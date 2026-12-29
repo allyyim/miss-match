@@ -1,6 +1,6 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 7;
+const SEED_VERSION = 8;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -8,15 +8,17 @@ const seedAdditions: Record<number, string[]> = {
  4: ['high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2','black-chunky-block-heel-loafers'],
 };
 const duplicateSeeds: Record<string, string> = { 'high-rise-straight-jeans': 'blue-jeans', 'merlot-shiny-mary-janes-pair-2': 'merlot-shiny-mary-janes' };
-function refreshSamples(profile: Profile): Profile {
+function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  const defaults = demoWardrobe();
  let wardrobe = profile.wardrobe.map(g => {
   const replacement = defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   return {...g, image: g.image === `/images/wardrobe/${g.id}.svg` ? replacement.image : g.image,
-   name: g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top' ? replacement.name : g.name,
-   color: g.id === 'chocolate-knit' && g.color === 'chocolate' ? replacement.color : g.color};
+   name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && g.name === 'Cropped white cotton tee with teddy bear') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
+   color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') ? replacement.color : g.color,
+   notes: g.id === 'yellow-knit' && g.notes === '' ? replacement.notes : g.notes};
  });
+ if (!migrateDuplicates) return {...profile, wardrobe};
  const remapped: Record<string, string> = {};
  for (const [duplicateId, targetId] of Object.entries(duplicateSeeds)) {
   const duplicate = wardrobe.find(g => g.id === duplicateId && g.sample);
@@ -53,7 +55,7 @@ export const ProfileService = {
   if (current < SEED_VERSION) {
    const ids = id === 'my-profile' ? Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list) : [];
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
-   const migrated = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION});
+   const migrated = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7);
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }

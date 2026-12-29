@@ -24,6 +24,32 @@ describe('USD outfit impact', () => {
   expect(html).toContain('2026-12-28');
   expect(html).toContain('not your purchase price');
  });
+ it('labels DSW prices as indexed estimates and prefers a purchase price', () => {
+  const shoes = {...initialProfile('my-profile').wardrobe.find(g => g.id === 'white-sneakers')!, wears:2};
+  const estimate = renderToStaticMarkup(<OutfitImpact items={[shoes]}/>);
+  expect(estimate).toContain('$35.00 / wear');
+  expect(estimate).toContain('DSW: adidas Grand Court 3.0 Sneaker, White');
+  expect(estimate).toContain('listed price indexed 2026-12-28');
+  const actual = renderToStaticMarkup(<OutfitImpact items={[{...shoes, price:40}]}/>);
+  expect(actual).toContain('$20.00 / wear');
+  expect(actual).not.toContain('DSW:');
+ });
+ it('explains the equal-piece material mix without presenting it as an environmental score', () => {
+  const wardrobe = initialProfile('my-profile').wardrobe;
+  const top = {...wardrobe.find(g => g.id === 'ivory-shirt')!, material:'100% cotton'};
+  const bottom = {...wardrobe.find(g => g.id === 'blue-jeans')!, material:'50% recycled polyester, 50% polyester'};
+  const shoes = wardrobe.find(g => g.id === 'white-sneakers')!;
+  const html = renderToStaticMarkup(<OutfitImpact items={[top,bottom,shoes]}/>);
+  expect(html).toContain('>75%</p>');
+  expect(html).toContain('weighted equally by item');
+  expect(html).toContain('not an environmental or sustainability score');
+  expect(html).toContain('Shoes are excluded');
+  const missing = renderToStaticMarkup(<OutfitImpact items={[top,{...bottom, material:''},shoes]}/>);
+  expect(missing).toContain('Not enough material information');
+  expect(missing).toContain('Complete supported fiber percentages needed');
+  expect(missing).toContain('Edit each piece in My wardrobe');
+  expect(missing).not.toContain('>75%</p>');
+ });
  it('shows missing information without dividing by zero or hiding conversion errors', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const item = {...wardrobe[0], price:20, currency:'XYZ', wears:0};

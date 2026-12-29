@@ -19,13 +19,21 @@ describe('comparable prices', () => {
   expect(priceReference(shoes)).toMatchObject({retailer:'Steve Madden', price:99.95, currency:'USD'});
   expect(OutfitImpactService.cpw(shoes)).toBeUndefined();
  });
+ it('provides DSW estimates for previously uncovered shoes', () => {
+  const wardrobe = initialProfile('my-profile').wardrobe;
+  for (const id of ['white-sneakers', 'white-tennis-sneakers', 'black-loafers', 'merlot-knee-high-block-heel-boots']) {
+   const shoes = wardrobe.find(g => g.id === id)!;
+   expect(priceReference(shoes)).toMatchObject({retailer:'DSW', currency:'USD'});
+   expect(shoes.price).toBeUndefined();
+  }
+ });
  it('provides sourced references for most samples', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const references = wardrobe.map(priceReference).filter(reference => reference !== undefined);
   expect(references.length).toBeGreaterThan(wardrobe.length / 2);
   for (const reference of references) {
    expect(reference.price).toBeGreaterThan(0);
-   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : 'www.stevemadden.com');
+   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : reference.retailer === 'DSW' ? 'www.dsw.com' : 'www.stevemadden.com');
   }
  });
 });
