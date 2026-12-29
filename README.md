@@ -47,6 +47,7 @@ Cost per wear (CPW) is purchase price divided by confirmed wears. It appears on 
 
 - **Both profiles:** available Aritzia, DSW and Steve Madden source amounts are stored in the sample garments' editable purchase-price fields and used directly for CPW. Existing unpriced samples receive these in a one-time migration; loading a demo wardrobe also seeds them. Entered prices, including zero, are preserved. Unknown amounts stay blank, and no wear history is invented.
 - The black sheer ruffle V-neck blouse uses the Aritzia Wilfred Frenchy Blouse source, at its $98 USD regular-price snapshot. Retailer-sourced sample inputs are not verified personal spending or live prices.
+- **Test User only:** existing and newly added jeans use Levi's; boots and loafers use Franco Sarto; ballet flats, espadrilles and Mary Janes use Steve Madden; sneakers use Adidas. Matched categories receive dated source amounts as purchase inputs when a price is missing. Prior automatically seeded demo prices migrate to these sources; manually entered prices and My Profile's retailer choices are preserved. Other pieces keep their existing sources. These are category references, not claims that an uploaded item is the linked product.
 - Demo wear counts begin at zero. Use I wore this to calculate CPW; no usage history is invented.
 - Prices and CPW display in USD. Supported currencies use the dated ECB snapshot from 2026-12-28; conversions are estimates, not historical purchase rates. Unsupported currencies require correction.
 - The outfit average requires a usable price and at least one confirmed wear for all three pieces. It is an average per item, not the total outfit cost per wear.
@@ -59,6 +60,8 @@ Reference products, retailers, amounts, dates and links are maintained in `src/p
 <summary>Materials</summary>
 
 Enter complete compositions such as `95% cotton, 5% elastane` on both the top and bottom. Outfit impact shows the average natural-or-recycled fiber percentage, equally weighted by piece. Shoes are excluded. Unrecognized or incomplete compositions remain unavailable rather than receiving an invented score.
+
+Test User fills missing top and non-jeans bottom compositions from dated Aritzia category references, and jeans from Levi's 501. Source products, compositions and links appear in the material panel. These are sample reference compositions, not verified labels for the uploaded photos. Existing entered compositions and My Profile are not overwritten. New Test User pieces use the same defaults when composition is blank.
 
 This material-mix indicator is **not an environmental or sustainability score**. Composition alone cannot determine production impacts, water use, emissions or durability.
 

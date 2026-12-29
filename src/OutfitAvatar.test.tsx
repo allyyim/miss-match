@@ -8,7 +8,9 @@ describe('outfit avatar', () => {
    const wardrobe=initialProfile('my-profile').wardrobe;
    const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe.find(g=>g.id==='chocolate-knit')!} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-sneakers')!}/>);
    expect(html).toContain('class="avatar-body"');
-   expect(html).toContain('Q103 203 98 226');
+   expect(html).toContain('Q120 184 133 179');
+     expect(html).not.toContain('class="avatar-exposed-arms"');
+     expect(html).not.toContain('class="avatar-feet"');
    expect(html).toContain('Q150 250 150 271');
    expect(html).toContain('L120 286');
    expect(html).not.toContain('L120 312');
@@ -57,7 +59,8 @@ describe('outfit avatar', () => {
   expect(shirt).toContain('L60 238 L73 244');
   expect(shirt).toContain('class="avatar-hands"');
   expect((shirt.match(/aria-label="Hand with thumb and four fingers"/g) ?? [])).toHaveLength(2);
-  expect(shirt).toContain('M97 486 L115 486');
+  expect(shirt).not.toContain('class="avatar-feet"');
+    expect(render({notes:'short sleeves'})).toContain('class="avatar-exposed-arms"');
   expect(shirt).toContain('L147 499');
   expect(render({name:'Cream puff-sleeve blouse', texture:'woven'})).toContain('Q69 179');
   expect(render({name:'T-shirt', texture:'cotton'})).toContain('L75 163 L85 171');

@@ -69,7 +69,7 @@ describe('profile persistence and sample assets', () => {
   const fetch = vi.fn(async () => response);
   runInNewContext(readFileSync('public/sw.js', 'utf8'), {
    self:{addEventListener:(type:string, callback:typeof handlers[string]) => {handlers[type] = callback;}, skipWaiting, clients:{claim}},
-   caches:{open:async () => ({put, addAll}), keys:async () => ['closet-muse-v10','closet-muse-v11','closet-muse-v12','other-app'], delete:remove}, fetch
+   caches:{open:async () => ({put, addAll}), keys:async () => ['closet-muse-v11','closet-muse-v12','closet-muse-v13','other-app'], delete:remove}, fetch
   });
   let pending: Promise<unknown> = Promise.resolve();
   handlers.install({waitUntil:promise => {pending = promise;}}); await pending;
@@ -79,7 +79,7 @@ describe('profile persistence and sample assets', () => {
   expect(skipWaiting).toHaveBeenCalledOnce();
   handlers.activate({waitUntil:promise => {pending = promise;}}); await pending;
   expect(claim).toHaveBeenCalledOnce(); expect(remove).toHaveBeenCalledTimes(2);
-  expect(remove).toHaveBeenCalledWith('closet-muse-v10'); expect(remove).toHaveBeenCalledWith('closet-muse-v11');
+  expect(remove).toHaveBeenCalledWith('closet-muse-v11'); expect(remove).toHaveBeenCalledWith('closet-muse-v12');
  });
  it('upgrades seed 7 photos and stale teddy metadata without changing references or user data', () => {
   const stored = new Map<string,string>();
@@ -98,7 +98,7 @@ describe('profile persistence and sample assets', () => {
   profile.history = [[teddy.id, trousers.id, boots.id].join('|')]; profile.feedback = {[teddy.id]:3};
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(10);
+  expect(migrated.seedVersion).toBe(11);
   expect(migrated.wardrobe.find(g => g.id === teddy.id)).toMatchObject({name:'Cropped red cotton tee with teddy bear', color:'red', image:'/images/wardrobe/white tshirt.webp', price:25, wears:8, favorite:true});
   expect(migrated.wardrobe.find(g => g.id === trousers.id)?.image).toBe('/images/wardrobe/tan trousers.jpg');
   expect(migrated.wardrobe.find(g => g.id === boots.id)?.image).toBe('/images/wardrobe/merlot boots.jpg');
@@ -116,7 +116,7 @@ describe('profile persistence and sample assets', () => {
   Object.assign(blouse, {image:'/images/wardrobe/pale-pink-cropped-poplin-blouse.svg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'', price:48, wears:6});
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(10);
+  expect(migrated.seedVersion).toBe(11);
   expect(migrated.wardrobe.find(g => g.id === blouse.id)).toMatchObject({image:'/images/wardrobe/Pale pink cropped poplin blouse.jpg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'Tie bow at the neckline.', price:48, wears:6});
   blouse.image = 'data:image/custom-blouse'; blouse.name = 'My renamed blouse'; blouse.color = 'mauve'; blouse.notes = 'My custom neckline note';
   ProfileService.save({...migrated, seedVersion:8, wardrobe:migrated.wardrobe.map(item => item.id === blouse.id ? blouse : item)});

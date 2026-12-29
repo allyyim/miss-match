@@ -6,7 +6,7 @@ export interface PriceReference {
  product: string;
  url: string;
  checked: string;
- retailer: 'Aritzia' | 'Steve Madden' | 'DSW';
+ retailer: 'Aritzia' | 'Steve Madden' | 'DSW' | "Levi's" | 'Franco Sarto' | 'Adidas';
 }
 const checked = '2026-12-29';
 const shirt: PriceReference = {price:98, currency:'USD', product:'Archive Poplin Shirt', url:'https://www.aritzia.com/us/en/product/archive-poplin-shirt/131200.html', checked, retailer:'Aritzia'};
@@ -38,5 +38,26 @@ const references: Record<string, PriceReference> = {
  'merlot-knee-high-block-heel-boots':merlotBoots
 };
 export function priceReference(garment: Garment): PriceReference | undefined {
- return garment.sample ? references[garment.id] : undefined;
+ return garment.priceSource ?? (garment.sample ? references[garment.id] : undefined);
+}
+
+const testJeans:PriceReference={price:98,currency:'USD',product:"501 Original Fit Women's Jeans",retailer:"Levi's",url:'https://www.levi.com/US/en_US/clothing/women/jeans/straight/501-original-fit-womens-jeans/p/125010382',checked};
+const testBoots:PriceReference={price:200,currency:'USD',product:'Franco Flexa Blix Knee High Boot',retailer:'Franco Sarto',url:'https://www.francosarto.com/browse/shoes/womens/boots/knee-high-boots',checked};
+const testAnkleBoots:PriceReference={price:175,currency:'USD',product:'Franco Gracely Ankle Boot',retailer:'Franco Sarto',url:'https://www.francosarto.com/product/womens-franco-gracely-ankle-boot-5281783',checked};
+const testLoafers:PriceReference={price:120,currency:'USD',product:'Franco Carolynn Tassel Loafer',retailer:'Franco Sarto',url:'https://www.francosarto.com/product/womens-franco-carolynn-tassel-loafer-5252189',checked};
+const testFlats:PriceReference={price:99.95,currency:'USD',product:'Lolli Black Patent Mary Jane Ballet Flat',retailer:'Steve Madden',url:'https://www.stevemadden.com/products/lolli-black-patent',checked};
+const testEspadrilles:PriceReference={price:109.95,currency:'USD',product:'Devin Bronze Raffia Espadrille',retailer:'Steve Madden',url:'https://www.stevemadden.com/collections/espadrilles/color_natural-raffia',checked};
+const testSneakers:PriceReference={price:70,currency:'USD',product:'Grand Court 2.0 Sneakers',retailer:'Adidas',url:'https://www.adidas.com/us/grand-court-2.0-shoes/ID2994.html',checked};
+
+export function testUserPriceReference(garment:Garment):PriceReference|undefined {
+ const details=`${garment.name} ${garment.silhouette}`.toLowerCase();
+ if(garment.category==='bottom' && /\bjeans?\b/.test(details)) return testJeans;
+ if(garment.category!=='shoes') return undefined;
+ if(/\bsneakers?\b|\btrainers?\b|\btennis shoes?\b/.test(details)) return testSneakers;
+ if(/\bboots?\b|\bbooties?\b/.test(details)) return /\bankle\b|\bbooties?\b/.test(details)?testAnkleBoots:testBoots;
+ if(/\bloafers?\b/.test(details)) return testLoafers;
+ if(/\besp(?:a|e)drilles?\b/.test(details)) return testEspadrilles;
+ if(/\bmary[\s-]*janes?\b/.test(details)) return /merlot|burgundy/.test(garment.color.toLowerCase())?maryJanes:testFlats;
+ if(/\bballet\b|\bballerinas?\b/.test(details)) return testFlats;
+ return undefined;
 }

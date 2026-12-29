@@ -1,8 +1,11 @@
+import type { PriceReference } from './priceReferences';
+import type { MaterialReference } from './materialReferences';
+
 export type Category = 'top' | 'bottom' | 'shoes';
 export interface Garment {
   id: string; name: string; category: Category; image: string; color: string; pattern: string; texture: string;
   styles: string[]; seasons: string[]; occasions: string[]; warmth: 'light' | 'medium' | 'warm' | 'unknown';
-  material: string; silhouette: string; notes: string; price?: number; demoPrice?: boolean; currency: string; wears: number; sample: boolean; favorite: boolean;
+  material: string; materialSource?: MaterialReference; silhouette: string; notes: string; price?: number; demoPrice?: boolean; priceSource?: PriceReference; currency: string; wears: number; sample: boolean; favorite: boolean;
 }
 export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; created: number }
 export interface Wear { id: string; items: string[]; date: number }
@@ -16,7 +19,7 @@ const photos: Record<string, string> = {
  'floral-skirt': 'floral skirt.webp', 'houndstooth-skirt': 'houndstooth.jpg', 'black-boots': 'black boots.webp',
  'brown-boots': 'brown boots.jpg', 'merlot-shiny-mary-janes': 'merlot mary janes.jpg', 'chocolate-trousers': 'chocolate trousers.jpg',
  'taupe-wide-leg-trousers': 'tan trousers.jpg', 'merlot-knee-high-block-heel-boots': 'merlot boots.jpg', 'yellow-knit': 'yellow tshirt.jpg',
- 'pale-pink-cropped-poplin-blouse': 'Pale pink cropped poplin blouse.jpg', 'black-knit':'black sheer blouse.jpg'
+ 'pale-pink-cropped-poplin-blouse': 'Pale pink cropped poplin blouse.jpg', 'black-knit':'black sheer blouse.jpg', 'black-loafers':'black loafers.jpg'
 };
 const item = (id: string, name: string, category: Category, color: string, pattern: string, texture: string, styles: string, occasions: string, warmth: Garment['warmth'], silhouette: string): Garment => ({id, name, category, image: `/images/wardrobe/${photos[id] ?? `${id}.svg`}`, color, pattern, texture, styles: styles.split(','), occasions: occasions.split(','), seasons: ['spring','summer','autumn','winter'], warmth, material: '', silhouette, notes: '', currency: 'USD', wears: 0, sample: true, favorite: false});
 export const demoWardrobe = (): Garment[] => [
@@ -47,4 +50,4 @@ export const demoWardrobe = (): Garment[] => [
  item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),
  item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 10}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 11}; }
