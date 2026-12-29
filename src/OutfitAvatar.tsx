@@ -22,8 +22,10 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const patternId = useId();
  const skinId = `${patternId}-skin`;
  const hairId = `${patternId}-hair`;
+  const topClipId = `${patternId}-top-clip`;
  const bottomDetails = `${description(bottom)} ${bottom.notes}`.toLowerCase();
  const skirt = /skirt/.test(bottomDetails);
+  const shorts = !skirt && /\bshorts\b/.test(bottomDetails);
  const maxiSkirt = skirt && /maxi|floor[\s-]*length/.test(bottomDetails);
  const midiSkirt = skirt && /midi|long/.test(bottomDetails);
  const wideLeg = /wide[\s-]*leg|palazzo/.test(bottomDetails);
@@ -41,6 +43,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const boatneck = /boat[\s-]*neck/.test(topMetadata);
  const ruffled = /ruffle/.test(topMetadata);
  const vNeck = /v[\s-]*neck/.test(topMetadata);
+  const squareNeck = /square[\s-]*neck/.test(topMetadata);
  const tieBow = /\btie bow\b/.test(topMetadata);
  const cropped = /crop/.test(topMetadata);
  const relaxed = /relaxed|oversized|loose/.test(topMetadata);
@@ -55,10 +58,11 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const waistLeft = relaxed ? 89 : 95;
  const waistRight = relaxed ? 151 : 145;
  const hem = cropped ? 224 : 245;
- const topShape = `M103 136 Q95 137 86 143 ${sleeveLeft} L${waistLeft} 188 Q${waistLeft - 1} 207 ${waistLeft - 3} ${hem} L${waistRight + 3} ${hem} Q${waistRight + 1} 207 ${waistRight} 188 L149 179 ${sleeveRight} Q145 137 137 136 ${vNeck?'L120 173 L103 136':'Q132 148 120 148 Q108 148 103 136'}Z`;
- const pantsHem = croppedPants ? 466 : 499;
+  const camisoleShape=`M104 151 L108 153 L110 166 Q120 172 130 166 L132 153 L136 151 L139 ${hem-4} L101 ${hem-4}Z`;
+ const topShape = `M103 136 Q95 137 86 143 ${sleeveLeft} L${waistLeft} 188 Q${waistLeft - 1} 207 ${waistLeft - 3} ${hem} L${waistRight + 3} ${hem} Q${waistRight + 1} 207 ${waistRight} 188 L149 179 ${sleeveRight} Q145 137 137 136 ${squareNeck?'L137 157 L103 157 L103 136':vNeck?'L120 173 L103 136':'Q132 148 120 148 Q108 148 103 136'}Z`;
+ const pantsHem = shorts ? 330 : croppedPants ? 466 : 499;
  const pantsShape = wideLeg ? `M94 239 Q120 234 146 239 Q150 250 150 271 L156 ${pantsHem} L123 ${pantsHem} L120 286 L117 ${pantsHem} L84 ${pantsHem} L90 271 Q90 250 94 239Z` : flared ? `M94 239 Q120 234 146 239 Q150 250 150 271 Q147 335 143 378 L143 390 L154 ${pantsHem} L125 ${pantsHem} L127 390 L120 286 L113 390 L115 ${pantsHem} L86 ${pantsHem} L97 390 Q93 335 90 271 Q90 250 94 239Z` : slim ? `M94 239 Q120 234 146 239 Q150 250 150 271 Q147 335 143 390 L141 ${pantsHem} L126 ${pantsHem} L127 359 Q123 309 120 286 Q117 309 113 359 L114 ${pantsHem} L99 ${pantsHem} L97 390 Q93 335 90 271 Q90 250 94 239Z` : `M94 239 Q120 234 146 239 Q150 250 150 271 L147 ${pantsHem} L124 ${pantsHem} L120 286 L116 ${pantsHem} L93 ${pantsHem} L90 271 Q90 250 94 239Z`;
- const skirtHem = maxiSkirt ? 486 : midiSkirt ? 400 : 295;
+ const skirtHem = maxiSkirt ? 486 : midiSkirt ? 400 : 325;
  const bottomShape = skirt ? `M94 239 Q120 234 146 239 Q152 280 165 ${skirtHem} L75 ${skirtHem} Q88 280 94 239Z` : pantsShape;
  const pattern = /floral|argyle|houndstooth/.test(`${top.pattern} ${bottom.pattern}`.toLowerCase());
  const topPatterned = pattern && /floral|argyle|houndstooth/.test(top.pattern.toLowerCase());
@@ -70,6 +74,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const outline = '#684b49';
  return <svg className="avatar-illustration" viewBox="0 0 240 560" role="img" aria-label={`Illustrated outfit: ${top.name}, ${bottom.name}, and ${shoes.name}.`}>
   <defs>
+   <clipPath id={topClipId}><path d={topShape}/></clipPath>
    <pattern id={`${patternId}-argyle`} width="20" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 10 0l10 12-10 12z" fill="#f0e5d3" fillOpacity=".65"/><path d="m-10 0 20 24L30 0M-10 24 10 0l20 24" stroke="#684b49" strokeWidth=".6" strokeDasharray="2 1" fill="none"/></pattern>
       <pattern id={`${patternId}-floral`} width="18" height="22" patternUnits="userSpaceOnUse"><path d="m8 10 2 8m-1-3q-6-4-5 0 3 3 5 0m0-2q6-5 5-1-2 3-5 1" fill="#667658" stroke="#667658" strokeWidth=".6"/><g fill="#f2d4d8"><ellipse cx="9" cy="7" rx="2" ry="3"/><ellipse cx="9" cy="11" rx="2" ry="3"/><ellipse cx="7" cy="9" rx="3" ry="2"/><ellipse cx="11" cy="9" rx="3" ry="2"/></g><circle cx="9" cy="9" r="1.2" fill="#e6c77e"/></pattern>
       <pattern id={`${patternId}-houndstooth`} width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h3v2h2V0h2v3L5 5v2H3V5H0l2-2H0ZM5 5h3v2h2v3H8V8H5L3 10H1l4-4Z" fill="#f1e7db"/></pattern>
@@ -84,8 +89,8 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    {!longSleeves && <g className="avatar-exposed-arms"><path d={sleeveless?'M91 142 Q83 145 79 158 L60 239 L73 245 L95 174Z':puff?'M72 169 L84 178 L73 245 L60 239Z':'M75 163 L85 171 L73 245 L60 239Z'}/><path d={sleeveless?'M91 142 Q83 145 79 158 L60 239 L73 245 L95 174Z':puff?'M72 169 L84 178 L73 245 L60 239Z':'M75 163 L85 171 L73 245 L60 239Z'} transform="translate(240 0) scale(-1 1)"/></g>}
    <path className="avatar-body" d="M104 117 L104 135 Q107 143 103 145 L107 179 Q120 184 133 179 L137 145 Q133 143 136 135 L136 117Z"/>
    {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
-   {skirt && <path className="avatar-legs" d="M92 255 Q91 290 96 340 L99 416 L99 495 L98 514 Q84 521 90 529 Q112 527 115 519 L115 506 L120 300 L125 506 L125 519 Q128 527 150 529 Q156 521 142 514 L141 495 L143 416 L148 340 Q151 290 148 255Z"/>}
-   {!skirt && croppedPants && <path className="avatar-ankles" d="M99 455 L115 455 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 455 L141 455 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519Z"/>}
+   {(skirt || shorts) && <path className="avatar-legs" d="M92 255 Q91 290 96 340 L99 416 L99 495 L98 514 Q84 521 90 529 Q112 527 115 519 L115 506 L120 276 L125 506 L125 519 Q128 527 150 529 Q156 521 142 514 L141 495 L143 416 L148 340 Q151 290 148 255Z"/>}
+   {!skirt && !shorts && croppedPants && <path className="avatar-ankles" d="M99 455 L115 455 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 455 L141 455 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519Z"/>}
    <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L148 84 Q146 109 120 121 Q94 109 92 84Z"/>
   </g>
   <path d="M89 65 Q84 30 109 25 Q138 18 151 38 Q156 49 151 67 Q135 59 120 43 Q111 57 89 65Z" fill={`url(#${hairId})`}/>
@@ -96,9 +101,9 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
   <path d="M118 83 Q116 90 120 90" fill="none" stroke="#ca928b" strokeWidth="1.2" strokeLinecap="round"/>
   <ellipse cx="100" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/><ellipse cx="140" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/>
   <path d="M111 98 Q120 103 129 98 Q125 108 120 108 Q115 108 111 98Z" fill="#b75d68"/><path d="M114 99 Q120 101 126 99" fill="none" stroke="#fff0e9" strokeWidth="1.6" strokeLinecap="round"/>
-  {/sheer/.test(topMetadata) && <path className="avatar-base-layer" d={`M101 146 L105 143 L109 157 Q120 163 131 157 L135 143 L139 146 L140 ${hem-3} L100 ${hem-3}Z`} fill="#d5aea1"/>}
   <g stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
-   <path className="avatar-top" d={topShape} fill={garmentColor(top)} fillOpacity={/sheer/.test(topMetadata)?'.9':undefined}/>
+   <path className="avatar-top" d={topShape} fill={garmentColor(top)}/>
+      {/sheer|chiffon/.test(topMetadata) && <g className="avatar-camisole" aria-label="Nude camisole under sheer top" clipPath={`url(#${topClipId})`}><path d={camisoleShape} fill="#d5aea1" stroke="#b58d81" strokeWidth=".5"/><path d={camisoleShape} fill={garmentColor(top)} fillOpacity=".55" stroke="none"/></g>}
        {ruffled && <g className="avatar-ruffle-front" fill={garmentColor(top)} stroke="#635761" strokeWidth=".6"><path d="M103 136q-5 8 3 13t3 13q-4 5 7 11l-3 15q-6 6 1 13t-4 15q-5 6 1 13l-6 15 10-1q8-11 2-17t3-16q5-7-1-14t4-16l3-10q-17-20-18-35Z"/><path d="M137 136q5 8-3 13t-3 13q4 5-7 11l3 15q6 6-1 13t4 15q5 6-1 13l6 15-10-1q-8-11-2-17t-3-16q-5-7 1-14t-4-16l-3-10q17-20 18-35Z"/><g className="avatar-front-ties" fill="none"><path d="M119 174q-14-10-14-2t14 4q15-11 16-3t-14 3m-2 0-7 14m9-14 8 13M119 201q-14-10-14-2t14 4q15-11 16-3t-14 3m-2 0-7 14m9-14 8 13"/></g><path d={`M${waistLeft-3} ${hem-2}q7 5 14 0t14 0 14 0 14 0`} fill="none"/></g>}
     {topPatterned && <path className="avatar-top-pattern" d={topShape} fill={patternFill(top.pattern)} stroke="none"/>}
         {boatneck && <path className="avatar-boatneck" d="M99 142 Q120 149 141 142" fill="none" stroke={outline} strokeOpacity=".7"/>}
@@ -108,7 +113,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    {buttonFront && <g className="avatar-button-front"><path d={`M120 150V${hem}`} fill="none" stroke={outline} strokeOpacity=".45" strokeWidth=".8"/>{[163,181,199,217,235].filter(y=>y<hem-4).map(y=><circle key={y} cx="123" cy={y} r="1.3" fill="#f8eee3" stroke={outline} strokeWidth=".5"/>)}</g>}
    {/wrap/.test(topDetails) && <path d={`M104 145 Q119 171 143 182 M136 145 Q123 172 97 187`} fill="none" stroke={outline} strokeOpacity=".5"/>}
    {collared && <path className="avatar-collar" d="M103 137 L108 156 L120 148 L132 156 L137 137 M108 156 103 151m29 5 5-5" fill={garmentColor(top)} stroke={outline} strokeWidth=".9"/>}
-   <path className="avatar-shoes" d={boots ? `M99 ${bootTop} L115 ${bootTop} L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 ${bootTop} L142 ${bootTop} L142 514 L151 521 Q157 527 150 529 Q128 527 125 519Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>
+   <path className="avatar-shoes" d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>
    <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)}/>
    {bottomPatterned && <path className="avatar-bottom-pattern" d={bottomShape} fill={patternFill(bottom.pattern)} stroke="none"/>}
    {!skirt && <g className="avatar-trouser-details" fill="none" stroke={outline} strokeWidth=".7" strokeOpacity=".55"><path d="M94 245 Q120 241 146 245M120 245v36q6-1 6-9v-27M95 250q10 3 8 15m42-15q-10 3-8 15"/><path d="m105 240 1 7m28-7-1 7"/><circle cx="120" cy="242" r="1" fill={outline}/></g>}

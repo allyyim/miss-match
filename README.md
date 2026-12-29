@@ -16,7 +16,7 @@ A local-first wardrobe and outfit-styling app for wearing more of what you alrea
 - Regenerate the whole look from the doll card. Save combinations, undo replacements and log confirmed wears.
 - Browse saved looks in a mobile swipe carousel, with previous/next buttons as an alternative.
 - Palette-matched notifications appear at the top and dismiss after 2.5 seconds, or immediately using the close button.
-- Sample wardrobe cards use SVG artwork. View / edit shows the original garment photo, and Studio retains photo references. Custom uploads remain visible. Images fit their frames on mobile; original photo backgrounds have not been removed.
+- The Home collection thumbnails and sample wardrobe cards use SVG artwork. View / edit shows the original garment photo, and Studio retains photo references. Custom uploads remain visible. Images fit their frames on mobile; original photo backgrounds have not been removed.
 
 </details>
 
@@ -34,7 +34,7 @@ The deterministic ranker considers recognized requirements and exclusions, prefe
 <details>
 <summary>Illustrated preview</summary>
 
-The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. Garments follow a contoured torso and hip outline; trousers have distinct rises and leg cuts, and the hands use a smaller, gently grouped-finger silhouette. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
+The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. Garments follow a contoured torso and hip outline; trousers have distinct rises and leg cuts, and the hands use a smaller, gently grouped-finger silhouette. Skirts and shorts cover the upper leg junction; boot shafts follow the calf outline. Clothing silhouettes stay opaque for clarity so stray skin and hair layers do not show through. Sheer and chiffon tops include a nude camisole with a clipped fabric-color overlay to suggest the underlayer without making the whole doll transparent. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
 
 Edit a piece's name, color or notes to refine the preview. Descriptions such as `long sleeves`, `short sleeves`, `wide-leg`, `skinny`, `flare` and `cropped` affect the illustration. The sample pink poplin blouse uses its supplied photo and bow detail.
 
@@ -84,9 +84,9 @@ The current prompt may require it or exclude the alternatives. Broaden the promp
 </details>
 
 <details>
-<summary>Why is CPW unavailable?</summary>
+<summary>Why is cost per wear (CPW) unavailable?</summary>
 
-Add a purchase price (or use an available sample reference) and log a wear. Missing/invalid prices and unsupported currencies are reported explicitly. Demo prices are sample inputs, not evidence that a purchase happened.
+CPW is the stored purchase price divided by confirmed wears. Add a purchase price in View / edit, then choose I wore this after wearing the outfit. Retailer-sourced sample prices are already filled where available, but a new sample still has zero confirmed wears, so its CPW is unavailable until a wear is logged. Generating, liking or saving does not count as wearing. Missing/invalid prices and unsupported currencies are reported explicitly. Sample price inputs are not verified personal spending.
 
 </details>
 

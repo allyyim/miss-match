@@ -1,6 +1,6 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 11;
+const SEED_VERSION = 12;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -13,6 +13,12 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  let wardrobe = profile.wardrobe.map(g => {
   const replacement = defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
+  if(g.id==='cream-blouse') return {...g,
+   image:g.image==='/images/wardrobe/cream-blouse.svg'?replacement.image:g.image,
+   name:g.name==='Cream puff-sleeve blouse'?replacement.name:g.name,
+   color:g.color==='cream'?replacement.color:g.color,
+   silhouette:g.silhouette==='soft'?replacement.silhouette:g.silhouette,
+   notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='black-knit') return {...g,
    image:g.image==='/images/wardrobe/black-knit.svg'?replacement.image:g.image,
    name:g.name==='Black cropped wrap knit with balloon sleeves'?replacement.name:g.name,

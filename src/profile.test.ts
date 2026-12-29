@@ -98,7 +98,7 @@ describe('profile persistence and sample assets', () => {
   profile.history = [[teddy.id, trousers.id, boots.id].join('|')]; profile.feedback = {[teddy.id]:3};
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(11);
+  expect(migrated.seedVersion).toBe(12);
   expect(migrated.wardrobe.find(g => g.id === teddy.id)).toMatchObject({name:'Cropped red cotton tee with teddy bear', color:'red', image:'/images/wardrobe/white tshirt.webp', price:25, wears:8, favorite:true});
   expect(migrated.wardrobe.find(g => g.id === trousers.id)?.image).toBe('/images/wardrobe/tan trousers.jpg');
   expect(migrated.wardrobe.find(g => g.id === boots.id)?.image).toBe('/images/wardrobe/merlot boots.jpg');
@@ -116,7 +116,7 @@ describe('profile persistence and sample assets', () => {
   Object.assign(blouse, {image:'/images/wardrobe/pale-pink-cropped-poplin-blouse.svg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'', price:48, wears:6});
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(11);
+  expect(migrated.seedVersion).toBe(12);
   expect(migrated.wardrobe.find(g => g.id === blouse.id)).toMatchObject({image:'/images/wardrobe/Pale pink cropped poplin blouse.jpg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'Tie bow at the neckline.', price:48, wears:6});
   blouse.image = 'data:image/custom-blouse'; blouse.name = 'My renamed blouse'; blouse.color = 'mauve'; blouse.notes = 'My custom neckline note';
   ProfileService.save({...migrated, seedVersion:8, wardrobe:migrated.wardrobe.map(item => item.id === blouse.id ? blouse : item)});
@@ -167,9 +167,9 @@ describe('profile persistence and sample assets', () => {
   vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
   const profile = initialProfile('my-profile'); profile.seedVersion = 5;
   const blouse = profile.wardrobe.find(g => g.id === 'cream-blouse')!;
-  blouse.image = '/images/wardrobe/cream-blouse.svg';
+  Object.assign(blouse,{image:'/images/wardrobe/cream-blouse.svg',name:'Cream puff-sleeve blouse',color:'cream',silhouette:'soft',notes:'',price:45,wears:3});
   ProfileService.save(profile);
-  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'cream-blouse')?.image).toBe('/images/wardrobe/cream blouse.jpg');
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'cream-blouse')).toMatchObject({image:'/images/wardrobe/cream blouse.jpg',name:'Ivory square-neck long-sleeve top',color:'ivory',silhouette:'fitted',notes:'Long sleeves. Square neckline.',price:45,wears:3});
   blouse.image = 'data:image/custom'; ProfileService.save(profile);
   expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'cream-blouse')?.image).toBe('data:image/custom');
  });

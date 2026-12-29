@@ -27,7 +27,7 @@ export const demoWardrobe = (): Garment[] => [
  item('blush-blouse','Blush smocked sheer puff-sleeve blouse','top','blush','solid','sheer, smocked','romantic,vintage','dinner,date-night,casual','light','cropped smocked'),
  ({...item('black-knit','Black sheer ruffle V-neck blouse','top','black','solid','sheer','90s minimalism,office siren,romantic','dinner,date-night,evening','light','fitted'), notes:'Long sleeves. Ruffled V-neck and front opening with two narrow tie closures. Sheer fabric and softly ruffled hem.'}),
  item('chocolate-knit','Green fine-knit top','top','green','solid','fine knit','Scandinavian minimalism,90s minimalism,minimalist','work,casual,dinner,date-night','medium','fitted'),
- item('cream-blouse','Cream puff-sleeve blouse','top','cream','solid','woven','romantic,preppy,classic','work,casual,dinner','light','soft'),
+ ({...item('cream-blouse','Ivory square-neck long-sleeve top','top','ivory','solid','woven','romantic,preppy,classic','work,casual,dinner','light','fitted'),notes:'Long sleeves. Square neckline.'}),
  ({...item('yellow-knit','Butter-yellow boatneck knit T-shirt','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'), notes: 'Short sleeves.'}),
  item('gray-argyle-collared-sweater','Gray collared argyle sweater','top','gray turquoise rose butter yellow','argyle','knit','preppy,Scandinavian minimalism,classic','casual,work','unknown','fitted'),
  ({...item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'), notes:'Tie bow at the neckline.'}),
@@ -50,4 +50,4 @@ export const demoWardrobe = (): Garment[] => [
  item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),
  item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 11}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 12}; }
