@@ -5,6 +5,16 @@ import { OutfitAvatar } from './OutfitAvatar';
 import { initialProfile } from './model';
 
 describe('outfit avatar', () => {
+ it('renders the mocha cotton boatneck with long sleeves and fine ribbing',()=>{
+  const wardrobe=initialProfile('my-profile').wardrobe,top=wardrobe.find(g=>g.id==='brown-boatneck')!;
+  const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='black-loafers')!}/>);
+  expect(top).toMatchObject({material:'100% cotton',neckline:'boatneck',sleeveLength:'long',texture:'ribbed cotton'});expect(html).toContain('class="avatar-boatneck"');expect(html).toContain('class="avatar-ribbed-texture"');expect(html).toContain('fill="#71584e"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);
+ });
+ it('matches the trouser and pink poplin SVGs to the supplied photo construction',()=>{
+  const trousers=readFileSync('public/images/wardrobe/taupe-wide-leg-trousers.svg','utf8'),blouse=readFileSync('public/images/wardrobe/pale-pink-cropped-poplin-blouse.svg','utf8');
+  expect(trousers).toContain('caramel-brown sheen');expect(trousers).toContain('curved front pockets');expect(trousers).toContain('stitched fly');expect(trousers).toContain('id="tan-grain"');expect(trousers).toContain('id="tan-sheen"');
+  expect(blouse).toContain('pointed collar');expect(blouse).toContain('three-button placket');expect(blouse).toContain('rolled short sleeves');expect(blouse).toContain('right waist near the hip');expect(blouse).toContain('id="pink-poplin-weave"');
+ });
  it('uses a contoured torso, fitted trouser hips and gently grouped hands',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe;
    const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe.find(g=>g.id==='chocolate-knit')!} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-tennis-sneakers')!}/>);
@@ -279,7 +289,7 @@ describe('outfit avatar', () => {
     expect(withBow).not.toContain('class="avatar-cuffs"');
     expect(withBow).toContain('L75 163 L85 171');
     expect(blouse.sleeveLength).toBe('short');
-    expect(readFileSync('public/images/wardrobe/pale-pink-cropped-poplin-blouse.svg','utf8')).toContain('with short sleeves');
+    expect(readFileSync('public/images/wardrobe/pale-pink-cropped-poplin-blouse.svg','utf8')).toContain('rolled short sleeves');
   expect(withoutBow).not.toContain('avatar-tie-bow');
   expect(withBow).toContain('Q94 207 92 224');
   expect(withBow).toContain('M94 239 Q120 234 146 239');

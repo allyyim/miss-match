@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(25); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(26); });
  it('styles the requested argyle sweater', () => { const result=OutfitRecommendationService.generate(initialProfile('my-profile'),'style my argyle sweater'); expect(result.outfit?.items).toContain('gray-argyle-collared-sweater'); });
+ it('styles the mocha ribbed boatneck and respects neckline or texture exclusions',()=>{
+  const p=initialProfile('my-profile');expect(OutfitRecommendationService.generate(p,'style my mocha brown ribbed boatneck').outfit?.items).toContain('brown-boatneck');expect(OutfitRecommendationService.generate(p,'without ribbed boatneck').outfit?.items).not.toContain('brown-boatneck');expect(interpret('boat neck')).toMatchObject({required:['boatneck']});
+ });
  it('recognizes cardigan and sweater requests and exclusions', () => {
   const p = initialProfile('my-profile');
   expect(OutfitRecommendationService.generate(p,'style my red cardigan').outfit?.items).toContain('warm-red-fitted-cardigan');

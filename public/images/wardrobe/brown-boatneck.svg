@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="boatneck-title boatneck-description">
+ <title id="boatneck-title">Mocha brown ribbed boatneck long-sleeve top</title>
+ <desc id="boatneck-description">Fitted, hip-length top with a wide shallow boat neckline, fine vertical ribbing, straight long sleeves, narrow cuffs and a stitched hem. Composition entered by the owner: 100% cotton.</desc>
+ <defs>
+  <linearGradient id="mocha-cotton" x1="0" x2="1" y2=".18"><stop stop-color="#59423b"/><stop offset=".24" stop-color="#765b50"/><stop offset=".5" stop-color="#84675a"/><stop offset=".76" stop-color="#71554c"/><stop offset="1" stop-color="#58423c"/></linearGradient>
+  <pattern id="brown-rib" width="2.7" height="8" patternUnits="userSpaceOnUse"><path d="M.6 0v8" stroke="#382822" stroke-width=".65" opacity=".28"/><path d="M1.5 0v8" stroke="#c5a58f" stroke-width=".45" opacity=".3"/></pattern>
+  <clipPath id="boatneck-cut"><path d="M88 34Q120 43 152 34l19 9q8 5 12 21l34 167-26 5-25-133-5 57 7 84q-48 12-96 0l7-84-5-57-25 133-26-5L57 64q4-16 12-21Z"/></clipPath>
+ </defs>
+ <g stroke="#49372f" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M88 34Q120 43 152 34l19 9q8 5 12 21l34 167-26 5-25-133-5 57 7 84q-48 12-96 0l7-84-5-57-25 133-26-5L57 64q4-16 12-21Z" fill="url(#mocha-cotton)" stroke-width="1.7"/>
+  <path d="M18 28h204v232H18Z" fill="url(#brown-rib)" stroke="none" clip-path="url(#boatneck-cut)"/>
+  <path d="M88 37q32 10 64 0" fill="none" stroke="#a58a77" stroke-width="2"/>
+  <path d="M89 40q31 9 62 0M75 238q45 10 90 0m-139-13 25 5m138 0 25-5" fill="none" stroke="#b39680" stroke-width=".7" opacity=".7"/>
+  <path d="M72 48q-7 19-9 39m105-39q7 19 9 39M77 107q8 21 5 48m81-48q-8 21-5 48M84 190l-2 37m74-37 2 37" fill="none" stroke="#49352f" stroke-width=".8" opacity=".55"/>
+  <path d="m87 160 6 32m60-32-6 32" fill="none" stroke="#c1a08a" stroke-width=".8" opacity=".35"/>
+ </g>
+</svg>

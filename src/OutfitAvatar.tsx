@@ -4,7 +4,7 @@ import type { Garment } from './model';
 type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment };
 
 const palette: [RegExp, string][] = [
- [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
+ [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
  [/\bblack\b/, '#29252b'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
  [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
@@ -80,6 +80,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
   <defs>
    <clipPath id={topClipId}><path d={topShape}/></clipPath>
    <clipPath id={topPatternClipId}><path d={`M96 143 L144 143 L148 ${hem} L92 ${hem}Z`}/></clipPath>
+   <pattern id={`${patternId}-rib`} width="2.4" height="5" patternUnits="userSpaceOnUse"><path d="M.5 0v5" stroke="#352723" strokeOpacity=".23" strokeWidth=".5"/><path d="M1.3 0v5" stroke="#dfc2a8" strokeOpacity=".2" strokeWidth=".35"/></pattern>
    <pattern id={`${patternId}-denim`} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2 2-2M0 6 6 0M4 8 8 4" fill="none" stroke="#e8eff3" strokeOpacity=".23" strokeWidth=".7"/><path d="M-2 4 4-2M0 8 8 0" fill="none" stroke="#294d67" strokeOpacity=".17" strokeWidth=".4"/></pattern>
    <pattern id={`${patternId}-argyle`} width="40" height="44" patternUnits="userSpaceOnUse"><path d="M0 11 10 0 20 11 10 22Z M20 33 30 22 40 33 30 44Z" fill="#c98f99"/><path d="M20 11 30 0 40 11 30 22Z M0 33 10 22 20 33 10 44Z" fill="#c98f99"/><path d="M-10 0 30 44M10 0 50 44M-10 44 30 0M10 44 50 0" stroke="#e8cfd5" strokeWidth=".8" strokeDasharray="2 1.3" fill="none"/></pattern>
       <pattern id={`${patternId}-floral`} width="18" height="22" patternUnits="userSpaceOnUse"><path d="m8 10 2 8m-1-3q-6-4-5 0 3 3 5 0m0-2q6-5 5-1-2 3-5 1" fill="#667658" stroke="#667658" strokeWidth=".6"/><g fill="#f2d4d8"><ellipse cx="9" cy="7" rx="2" ry="3"/><ellipse cx="9" cy="11" rx="2" ry="3"/><ellipse cx="7" cy="9" rx="3" ry="2"/><ellipse cx="11" cy="9" rx="3" ry="2"/></g><circle cx="9" cy="9" r="1.2" fill="#e6c77e"/></pattern>
@@ -109,6 +110,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
   <path d="M111 98 Q120 103 129 98 Q125 108 120 108 Q115 108 111 98Z" fill="#b75d68"/><path d="M114 99 Q120 101 126 99" fill="none" stroke="#fff0e9" strokeWidth="1.6" strokeLinecap="round"/>
   <g stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    <path className="avatar-top" d={topShape} fill={garmentColor(top)}/>
+   {/\brib(?:bed|bing)?\b/.test(topMetadata)&&<path className="avatar-ribbed-texture" d={topShape} fill={`url(#${patternId}-rib)`} stroke="none"/>}
       {/sheer|chiffon/.test(topMetadata) && <g className="avatar-camisole" aria-label="Nude camisole under sheer top" clipPath={`url(#${topClipId})`}><path d={camisoleShape} fill="#d5aea1" stroke="#b58d81" strokeWidth=".5"/><path d={camisoleShape} fill={garmentColor(top)} fillOpacity=".55" stroke="none"/></g>}
        {ruffled && <g className="avatar-ruffle-front" fill={garmentColor(top)} stroke="#635761" strokeWidth=".6"><path d="M103 136q-5 8 3 13t3 13q-4 5 7 11l-3 15q-6 6 1 13t-4 15q-5 6 1 13l-6 15 10-1q8-11 2-17t3-16q5-7-1-14t4-16l3-10q-17-20-18-35Z"/><path d="M137 136q5 8-3 13t-3 13q4 5-7 11l3 15q6 6-1 13t4 15q5 6-1 13l6 15-10-1q-8-11-2-17t-3-16q-5-7 1-14t-4-16l-3-10q17-20 18-35Z"/><g className="avatar-front-ties" fill="none"><path d="M119 174q-14-10-14-2t14 4q15-11 16-3t-14 3m-2 0-7 14m9-14 8 13M119 201q-14-10-14-2t14 4q15-11 16-3t-14 3m-2 0-7 14m9-14 8 13"/></g><path d={`M${waistLeft-3} ${hem-2}q7 5 14 0t14 0 14 0 14 0`} fill="none"/></g>}
     {topPatterned && <path className="avatar-top-pattern" d={topShape} fill={patternFill(top.pattern)} clipPath={/argyle/i.test(top.pattern)?`url(#${topPatternClipId})`:undefined} stroke="none"/>}
