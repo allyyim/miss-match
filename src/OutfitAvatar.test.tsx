@@ -146,7 +146,7 @@ describe('outfit avatar', () => {
   expect(markup).toContain('class="avatar-top"'); expect(markup).toContain('fill="#bd555b"');
   expect(markup).toContain('class="avatar-teddy"');
   expect(markup).toContain('165 400 L75 400');
-  expect(render('mini')).toContain('165 325 L75 325');
+  expect(render('mini')).toContain('165 310 L75 310');
   expect(render('maxi')).toContain('165 486 L75 486');
   expect(markup).toContain('class="avatar-shoes" d="M95 382');
   expect(renderToStaticMarkup(<OutfitAvatar top={top} bottom={midi} shoes={{...shoes, name:'Below-knee boots', silhouette:'below-knee'}}/>)).toContain('class="avatar-shoes" d="M95 406');
@@ -178,7 +178,7 @@ describe('outfit avatar', () => {
    const bottom=wardrobe.find(g=>g.id==='blue-jeans')!;
    const shoes=wardrobe.find(g=>g.id==='black-boots')!;
    const render=(name:string)=>renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom,name,silhouette:'',notes:''}} shoes={shoes}/>);
-   expect(render('Mini skirt')).toContain('165 325 L75 325');
+   expect(render('Mini skirt')).toContain('165 310 L75 310');
    expect(render('Mini skirt')).toContain('L120 276');
    const shorts=render('Tailored shorts');
    expect(shorts).toContain('class="avatar-legs"');
@@ -267,7 +267,8 @@ describe('outfit avatar', () => {
   const shoes = wardrobe.find(g => g.id === 'white-tennis-sneakers')!;
   const withBow = renderToStaticMarkup(<OutfitAvatar top={blouse} bottom={bottom} shoes={shoes}/>);
   const withoutBow = renderToStaticMarkup(<OutfitAvatar top={plainTop} bottom={bottom} shoes={shoes}/>);
-  expect(withBow).toContain('class="avatar-tie-bow"');
+  expect(withBow).toContain('class="avatar-tie-bow" transform="translate(22 61)"');
+    expect(withBow).toContain('class="avatar-wrap-waist"');
     expect(withBow).toContain('fill="#f5e4e0"');
     expect(withBow).not.toContain('class="avatar-cuffs"');
     expect(withBow).toContain('L75 163 L85 171');

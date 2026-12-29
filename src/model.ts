@@ -39,14 +39,14 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('cream-blouse','Ivory square-neck long-sleeve top','top','ivory','solid','woven','romantic,preppy,classic','work,casual,dinner','light','fitted'),notes:'Long sleeves. Square neckline.'}),
  ({...item('yellow-knit','Butter-yellow boatneck knit T-shirt','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'), notes: 'Short sleeves.'}),
  item('gray-argyle-collared-sweater','Gray collared argyle sweater','top','gray pink','argyle','cashmere knit','preppy,Scandinavian minimalism,classic','casual,work','unknown','fitted'),
- ({...item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'), notes:'Short sleeves. Tie bow at the neckline.'}),
+ ({...item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'), notes:'Short sleeves. Wrap tie bow at the right waist near the hip.'}),
  item('warm-red-fitted-cardigan','Warm red fitted cardigan','top','warm red','solid','knit','classic,preppy,romantic','work,casual,dinner','medium','fitted'),
  ({...item('white-cropped-teddy-tee','Hip-hugging red cotton tee with teddy bear','top','red','graphic','cotton','casual,minimalist,90s minimalism','casual','light','hip-hugging fitted'), material: '100% cotton', notes: 'Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'}),
  item('blue-jeans','Medium-blue straight-leg jeans','bottom','blue denim','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','straight'),
  item('black-trousers','Black tailored trousers','bottom','black','solid','tailoring','office siren,minimalist,classic','work,dinner,date-night,evening','medium','straight'),
  item('chocolate-trousers','Chocolate tailored trousers','bottom','chocolate','solid','tailoring','office siren,classic,Scandinavian minimalism','work,dinner,date-night','medium','straight'),
  item('floral-skirt','Black sheer floral midi skirt','bottom','black','floral','sheer pleated woven','romantic,vintage,preppy','casual,dinner,date-night','light','midi pleated'),
- item('houndstooth-skirt','Black and ivory houndstooth skirt','bottom','black ivory','houndstooth','woven','preppy,classic,90s minimalism','work,dinner,date-night','medium','A-line'),
+ item('houndstooth-skirt','Black and ivory houndstooth skirt','bottom','black ivory','houndstooth','woven','preppy,classic,90s minimalism','work,dinner,date-night','medium','A-line mini'),
  item('medium-denim-a-line-mini-skirt','Medium-wash denim A-line mini skirt','bottom','medium blue','solid','denim','casual,90s minimalism,preppy','casual,dinner','medium','A-line mini'),
  ({...item('taupe-wide-leg-trousers','Taupe wide-leg trousers','bottom','taupe','solid','woven','classic,minimalist,Scandinavian minimalism','work,dinner','medium','wide-leg'), notes: 'Aritzia-style reference. Color and cut are placeholders to confirm.'}),
  item('black-boots','Black knee-high boots','shoes','black','solid','smooth','classic,90s minimalism','work,dinner,date-night,evening','warm','knee-high'),
@@ -58,4 +58,4 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),notes:'Leather upper. Side zipper. Rounded almond toe. Black block heel.'}),
  item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 14}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 15}; }

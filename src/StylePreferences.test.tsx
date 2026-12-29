@@ -13,7 +13,8 @@ describe('style preferences',()=>{
   const preferences={...myPreferences(),styles:'romantic, my custom style'};
   const html=renderToStaticMarkup(<StylePreferences preferences={preferences} onChange={()=>{}}/>);
   expect(html).toContain('aria-pressed="true"');
-  expect(html).toContain('my custom style');
+  expect(html).toContain('My custom style');
+    expect(html).toContain('Scandinavian minimalism');expect(html).toContain('A-line');expect(html).not.toContain('Scandinavian Minimalism');
   expect(html).toContain('<legend>Your style</legend>');
   expect(html).toContain('More personal details');
   expect(html).toContain('Add your own');

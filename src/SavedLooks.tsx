@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Trash2 } from 'lucide-react';
 import type { Outfit, Profile } from './model';
-import { garmentArtwork } from './garmentArtwork';
 
 type SavedLooksProps = {
  profile: Profile;
@@ -41,7 +40,8 @@ export function SavedLooks({profile, onOpen, onFavorite, onRemove}: SavedLooksPr
     <div className="saved-look-heading"><span className="eyebrow">LOOK {String(index+1).padStart(2,'0')}</span><button className="piece-arrow" type="button" aria-label={outfit.favorite?'Unfavorite saved outfit':'Favorite saved outfit'} aria-pressed={outfit.favorite} onClick={()=>onFavorite(outfit)}><Heart size={20} aria-hidden="true" fill={outfit.favorite?'currentColor':'none'}/></button></div>
     <div className="mini-grid">{outfit.items.map(id=>{
      const garment=profile.wardrobe.find(item=>item.id===id);
-     return <div key={id}>{garment?.image ? <img src={garment.category==='shoes'?garment.image:garmentArtwork(garment)} alt={garment.name} loading="lazy"/> : <span>{garment?.name ?? 'Piece removed'}</span>}</div>;
+     const photo=garment?.image && !/\.svg(?:[?#]|$)|^data:image\/svg\+xml/i.test(garment.image) ? garment.image : undefined;
+     return <div key={id}>{photo && garment ? <img src={photo} alt={garment.name} loading="lazy"/> : <span>{garment ? `${garment.name} — add a photo in Wardrobe` : 'Piece removed'}</span>}</div>;
     })}</div>
     <h2>{outfit.prompt || 'A look from your wardrobe'}</h2>
     <div className="saved-look-actions"><button className="primary" type="button" onClick={()=>onOpen(outfit)}>Open look <ArrowRight size={17} aria-hidden="true"/></button><button className="utility-button" type="button" onClick={()=>onRemove(outfit)}><Trash2 size={17} aria-hidden="true"/>Remove</button></div>

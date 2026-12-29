@@ -41,6 +41,7 @@ describe('USD outfit impact', () => {
   const shoes = wardrobe.find(g => g.id === 'white-tennis-sneakers')!;
   const html = renderToStaticMarkup(<OutfitImpact items={[top,bottom,shoes]}/>);
   expect(html).toContain('75% natural or recycled in total');
+    expect(html).toContain('25 / 100');expect(html).toContain('Recycled-content score');expect(html).toContain('value="25"');expect(html).toContain('not a lower overall footprint');expect(html).toContain('<details class="material-method"><summary>Fiber details &amp; sources</summary>');
     expect(html).toContain('<dt>Natural</dt><dd>50%</dd>');expect(html).toContain('<dt>Recycled</dt><dd>25%</dd>');expect(html).toContain('<dt>Other fibers</dt><dd>25%</dd>');
   expect(html).toContain('weighted equally by item');
   expect(html).toContain('not an environmental or sustainability score');
@@ -50,6 +51,7 @@ describe('USD outfit impact', () => {
   expect(missing).toContain('Complete supported fiber percentages needed');
   expect(missing).toContain('Edit each piece in My wardrobe');
   expect(missing).not.toContain('75% natural or recycled in total');
+    expect(missing).not.toContain('Recycled-content score');expect(missing).not.toContain('<meter');
  });
  it('uses demo purchase inputs for CPW and labels the source honestly',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe.slice(0,3).map(item=>({...item,price:60,currency:'USD',demoPrice:true,wears:3}));

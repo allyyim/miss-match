@@ -1,6 +1,6 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 14;
+const SEED_VERSION = 15;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -33,8 +33,8 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    texture:(g.id==='blush-blouse' && g.texture==='sheer, smocked') || (g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && g.texture==='knit') || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
    name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
-   silhouette:g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped'?replacement.silhouette:g.silhouette,
-   notes: (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.') ? replacement.notes : g.notes};
+   silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
+   notes: (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
  });
  const remapped: Record<string, string> = {};
  const retired=wardrobe.find(g=>g.id==='white-sneakers' && g.sample);

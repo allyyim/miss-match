@@ -6,7 +6,6 @@ import { Notification } from './Notification';
 import { PieceSwitcher } from './PieceSwitcher';
 import { DollControls } from './DollControls';
 import { SavedLooks } from './SavedLooks';
-import { garmentArtwork } from './garmentArtwork';
 import { GarmentPreviewFields } from './GarmentPreviewFields';
 
 describe('outfit controls', () => {
@@ -43,6 +42,12 @@ describe('outfit controls', () => {
   expect(html).toContain('aria-label="Dismiss notification"');
   expect(html).not.toContain('role="dialog"');
  });
+ it('uses original uploaded references for every Saved category, never substituted artwork',()=>{
+  const profile=initialProfile('my-profile');const ids=['pale-pink-cropped-poplin-blouse','floral-skirt','brown-boots'] as [string,string,string];
+  const look=OutfitRecommendationService.generate(profile,'',{top:ids[0],bottom:ids[1],shoes:ids[2]}).outfit!;profile.saved=[look];
+  const html=renderToStaticMarkup(<SavedLooks profile={profile} onOpen={()=>{}} onFavorite={()=>{}} onRemove={()=>{}}/>);
+  for(const id of ids){expect(html).toContain(`src="${profile.wardrobe.find(g=>g.id===id)!.image}"`);expect(html).not.toContain(`src="/images/wardrobe/${id}.svg"`);}
+ });
  it('provides saved-look navigation, favorite state and a removed-piece fallback', () => {
   const profile = initialProfile('my-profile');
   const outfit = OutfitRecommendationService.generate(profile, '').outfit!;
@@ -53,6 +58,6 @@ describe('outfit controls', () => {
   expect(html).toContain('aria-pressed="true"');
   expect(html).toContain('Piece removed');
   expect(html).toContain('Saved look 2 of 2');
-  for(const id of outfit.items) {const item=profile.wardrobe.find(g=>g.id===id)!;expect(html).toContain(`src="${item.category==='shoes'?item.image:garmentArtwork(item)}"`);}
+  for(const id of outfit.items) {const item=profile.wardrobe.find(g=>g.id===id)!;if(item.image.endsWith('.svg')){expect(html).not.toContain(`src="${item.image}"`);expect(html).toContain(`${item.name} — add a photo in Wardrobe`);}else expect(html).toContain(`src="${item.image}"`);}
  });
 });

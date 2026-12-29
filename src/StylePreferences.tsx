@@ -23,7 +23,7 @@ function ChoiceGroup({title,options,value,onChange}:{title:string;options:string
  const addCustom=()=>{const next=custom.trim();if(next){onChange([...new Set([...selected,...preferenceValues(next)])].join(', '));setCustom('');}};
  return <fieldset className="preference-group"><legend>{title}</legend><div className="preference-chips">{choices.map(option=>{
   const active=selected.some(item=>item.toLowerCase()===option.toLowerCase());
-  return <button type="button" key={option} aria-pressed={active} onClick={()=>onChange(togglePreference(value,option))}>{active && <Check size={15} aria-hidden="true"/>}{option}</button>;
+  return <button type="button" key={option} aria-pressed={active} onClick={()=>onChange(togglePreference(value,option))}>{active && <Check size={15} aria-hidden="true"/>}{option.charAt(0).toUpperCase()+option.slice(1)}</button>;
  })}</div><details className="preference-custom"><summary>Add your own</summary><form onSubmit={event=>{event.preventDefault();addCustom();}}><label><span className="sr-only">Custom {title.toLowerCase()}</span><input value={custom} maxLength={100} onBlur={addCustom} onChange={event=>setCustom(event.target.value)} placeholder="Your own detail"/></label><button className="piece-arrow" type="submit" aria-label={`Add custom ${title.toLowerCase()}`} disabled={!custom.trim()}><Plus size={18} aria-hidden="true"/></button></form></details></fieldset>;
 }
 export function StylePreferences({preferences,onChange,onSave}:{preferences:Preferences;onChange:(preferences:Preferences)=>void;onSave?:()=>void}) {
