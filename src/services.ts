@@ -1,12 +1,48 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 4;
+const SEED_VERSION = 7;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
  3: ['warm-red-fitted-cardigan','white-cropped-teddy-tee','medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots'],
  4: ['high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2','black-chunky-block-heel-loafers'],
 };
+const duplicateSeeds: Record<string, string> = { 'high-rise-straight-jeans': 'blue-jeans', 'merlot-shiny-mary-janes-pair-2': 'merlot-shiny-mary-janes' };
+function refreshSamples(profile: Profile): Profile {
+ const defaults = demoWardrobe();
+ let wardrobe = profile.wardrobe.map(g => {
+  const replacement = defaults.find(item => item.id === g.id);
+  if (!g.sample || !replacement) return g;
+  return {...g, image: g.image === `/images/wardrobe/${g.id}.svg` ? replacement.image : g.image,
+   name: g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top' ? replacement.name : g.name,
+   color: g.id === 'chocolate-knit' && g.color === 'chocolate' ? replacement.color : g.color};
+ });
+ const remapped: Record<string, string> = {};
+ for (const [duplicateId, targetId] of Object.entries(duplicateSeeds)) {
+  const duplicate = wardrobe.find(g => g.id === duplicateId && g.sample);
+  const target = wardrobe.find(g => g.id === targetId && g.sample);
+  if (!duplicate) continue;
+  const replacement = defaults.find(g => g.id === targetId)!;
+  const jeans = duplicateId === 'high-rise-straight-jeans';
+  const original = {...replacement, id: duplicateId, image: `/images/wardrobe/${duplicateId}.svg`,
+   name: jeans ? 'High-rise medium-wash straight-leg jeans' : 'Dark merlot shiny Mary Janes (second pair)',
+   color: jeans ? 'medium blue' : replacement.color, silhouette: jeans ? 'high-rise straight' : replacement.silhouette,
+   favorite: duplicate.favorite, wears: duplicate.wears};
+  // Preserve personalized duplicate entries rather than discarding conflicting details.
+  if ((Object.keys(original) as (keyof Garment)[]).some(field => JSON.stringify(duplicate[field]) !== JSON.stringify(original[field])) || duplicate.price !== undefined) continue;
+  if (target) {
+   wardrobe = wardrobe.filter(g => g !== duplicate).map(g => g === target ? {...g, favorite: g.favorite || duplicate.favorite, wears: g.wears + duplicate.wears} : g);
+  } else if (!wardrobe.some(g => g.id === targetId)) {
+   wardrobe = wardrobe.map(g => g === duplicate ? {...replacement, favorite: duplicate.favorite, wears: duplicate.wears} : g);
+  } else continue;
+  remapped[duplicateId] = targetId;
+ }
+ const mapId = (id: string) => remapped[id] ?? id;
+ const feedback = {...profile.feedback};
+ for (const [from, to] of Object.entries(remapped)) { if (feedback[from] !== undefined) { feedback[to] = (feedback[to] ?? 0) + feedback[from]; delete feedback[from]; } }
+ return {...profile, wardrobe, feedback, saved: profile.saved.map(outfit => ({...outfit, items: [mapId(outfit.items[0]), mapId(outfit.items[1]), mapId(outfit.items[2])]})),
+  wears: profile.wears.map(wear => ({...wear, items: [...new Set(wear.items.map(mapId))]})), history: profile.history.map(entry => entry.split('|').map(mapId).join('|'))};
+}
 export const ProfileService = {
  load(id: Profile['id']): Profile {
   const raw = localStorage.getItem(key(id)); if (!raw) return initialProfile(id);
@@ -14,10 +50,10 @@ export const ProfileService = {
   if (!parsed || typeof parsed !== 'object' || (parsed as Profile).id !== id || !Array.isArray((parsed as Profile).wardrobe) || !Array.isArray((parsed as Profile).saved)) throw new Error('Stored profile data is invalid. No data has been overwritten.');
   const profile = parsed as Profile;
   const current = profile.seedVersion ?? 1;
-  if (id === 'my-profile' && current < SEED_VERSION) {
-   const ids = Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list);
+  if (current < SEED_VERSION) {
+   const ids = id === 'my-profile' ? Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list) : [];
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
-   const migrated = {...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION};
+   const migrated = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION});
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }
@@ -34,7 +70,7 @@ export const WearHistoryService = {
  remove(profile: Profile, id: string): Profile { const wear = profile.wears.find(w => w.id === id); if (!wear) return profile; return {...profile, wears: profile.wears.filter(w => w.id !== id), wardrobe: profile.wardrobe.map(g => wear.items.includes(g.id) ? {...g, wears: Math.max(0, g.wears - 1)} : g)}; }
 };
 const words = (value: string) => value.toLowerCase().split(/[,\s-]+/).filter(w => w.length > 2);
-const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['yellow'], satin:['satin'], lace:['lace'], sheer:['sheer'], boots:['boots'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
+const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['yellow'], satin:['satin'], lace:['lace'], sheer:['sheer'], boots:['boots'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
 export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; rain: boolean; novelty: boolean }
 export function interpret(prompt: string): Intent {
  const text = prompt.toLowerCase(); const required: string[] = [], excluded: string[] = [], styles: string[] = [], occasions: string[] = [];

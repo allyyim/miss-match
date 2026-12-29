@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { initialProfile } from './model';
 import { ProfileService } from './services';
 
@@ -14,18 +14,87 @@ describe('profile persistence and sample assets', () => {
   const test = initialProfile('test-user'); test.preferences.styles = 'grunge';
   ProfileService.save(original); ProfileService.save(test);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.wardrobe).toHaveLength(28);
+  expect(migrated.wardrobe).toHaveLength(26);
   expect(migrated.preferences.colors).toBe('personal edit');
-  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(28);
+  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(26);
   expect(ProfileService.load('test-user').wardrobe).toHaveLength(0);
   expect(ProfileService.load('test-user').preferences.styles).toBe('grunge');
   migrated.wardrobe = migrated.wardrobe.filter(g => g.id !== 'gray-argyle-collared-sweater');
   ProfileService.save(migrated);
-  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(27);
+  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(25);
  });
- it('has a distinct local illustration for every sample', () => {
+ it('has a distinct local image for every sample', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
-  expect(new Set(wardrobe.map(g => g.image)).size).toBe(28);
+  expect(new Set(wardrobe.map(g => g.image)).size).toBe(26);
   for (const garment of wardrobe) expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
+ });
+ it('precaches all sample and retained legacy images', () => {
+  const source = readFileSync('public/sw.js', 'utf8');
+  const list = source.match(/const artwork = \[([^\]]+)\]/)?.[1];
+  expect(list).toBeDefined();
+  const files = [...list!.matchAll(/'([^']+)'/g)].map(match => match[1]);
+  for (const garment of initialProfile('my-profile').wardrobe) expect(files).toContain(garment.image.replace('/images/wardrobe/', ''));
+  for (const file of files) expect(existsSync(`public/images/wardrobe/${file}`), file).toBe(true);
+  expect(files).toContain('high-rise-straight-jeans.svg');
+  expect(files).toContain('merlot-shiny-mary-janes-pair-2.svg');
+ });
+ it('updates the cream blouse in an existing profile without replacing a custom image', () => {
+  const stored = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
+  const profile = initialProfile('my-profile'); profile.seedVersion = 5;
+  const blouse = profile.wardrobe.find(g => g.id === 'cream-blouse')!;
+  blouse.image = '/images/wardrobe/cream-blouse.svg';
+  ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'cream-blouse')?.image).toBe('/images/wardrobe/cream blouse.jpg');
+  blouse.image = 'data:image/custom'; ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'cream-blouse')?.image).toBe('data:image/custom');
+ });
+ it('updates the trousers photo while preserving custom uploads', () => {
+  const stored = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
+  const profile = initialProfile('my-profile'); profile.seedVersion = 6;
+  const trousers = profile.wardrobe.find(g => g.id === 'chocolate-trousers')!;
+  trousers.image = '/images/wardrobe/chocolate-trousers.svg'; ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'chocolate-trousers')?.image).toBe('/images/wardrobe/chocolate trousers.jpg');
+  trousers.image = 'data:image/custom'; ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === 'chocolate-trousers')?.image).toBe('data:image/custom');
+ });
+ it('migrates sample photos and duplicate references without losing wear history', () => {
+  const stored = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
+  const profile = initialProfile('my-profile'); profile.seedVersion = 4;
+  const jeans = profile.wardrobe.find(g => g.id === 'blue-jeans')!;
+  const shoes = profile.wardrobe.find(g => g.id === 'merlot-shiny-mary-janes')!;
+  const knit = profile.wardrobe.find(g => g.id === 'chocolate-knit')!;
+  knit.name = 'Chocolate fine-knit top'; knit.color = 'chocolate'; knit.image = '/images/wardrobe/chocolate-knit.svg';
+  jeans.image = '/images/wardrobe/blue-jeans.svg'; jeans.wears = 2;
+  shoes.image = 'data:image/custom';
+  profile.wardrobe.push({...jeans, id:'high-rise-straight-jeans', name:'High-rise medium-wash straight-leg jeans', image:'/images/wardrobe/high-rise-straight-jeans.svg', color:'medium blue', silhouette:'high-rise straight', wears:3, favorite:true});
+  profile.wardrobe.push({...shoes, id:'merlot-shiny-mary-janes-pair-2', name:'Dark merlot shiny Mary Janes (second pair)', image:'/images/wardrobe/merlot-shiny-mary-janes-pair-2.svg', wears:1});
+  profile.saved = [{id:'outfit', items:['chocolate-knit','high-rise-straight-jeans','merlot-shiny-mary-janes-pair-2'], prompt:'', explanation:'', favorite:false, created:0}];
+  profile.wears = [{id:'wear', items:profile.saved[0].items, date:0}]; profile.feedback = {'high-rise-straight-jeans':2, 'blue-jeans':1};
+  profile.history = ['chocolate-knit|high-rise-straight-jeans|merlot-shiny-mary-janes-pair-2'];
+  ProfileService.save(profile);
+  const migrated = ProfileService.load('my-profile');
+  expect(migrated.wardrobe).toHaveLength(26);
+  expect(migrated.wardrobe.find(g => g.id === 'blue-jeans')).toMatchObject({image:'/images/wardrobe/blue jeans.jpg', wears:5, favorite:true});
+  expect(migrated.wardrobe.find(g => g.id === 'merlot-shiny-mary-janes')).toMatchObject({image:'data:image/custom', wears:1});
+  expect(migrated.wardrobe.find(g => g.id === 'chocolate-knit')).toMatchObject({name:'Green fine-knit top', color:'green', image:'/images/wardrobe/green knit.jpg'});
+  expect(migrated.saved[0].items).toEqual(['chocolate-knit','blue-jeans','merlot-shiny-mary-janes']);
+  expect(migrated.wears[0].items).toEqual(migrated.saved[0].items);
+  expect(migrated.history).toEqual(['chocolate-knit|blue-jeans|merlot-shiny-mary-janes']);
+  expect(migrated.feedback).toEqual({'blue-jeans':3});
+  expect(ProfileService.load('my-profile')).toEqual(migrated);
+ });
+ it('retains a personalized duplicate and migrates a Test User demo without adding pieces', () => {
+  const stored = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
+  const profile = initialProfile('test-user'); profile.seedVersion = 4;
+  const jeans = initialProfile('my-profile').wardrobe.find(g => g.id === 'blue-jeans')!;
+  profile.wardrobe = [{...jeans, id:'high-rise-straight-jeans', name:'High-rise medium-wash straight-leg jeans', image:'/images/wardrobe/high-rise-straight-jeans.svg', color:'medium blue', silhouette:'high-rise straight', pattern:'custom'}];
+  ProfileService.save(profile);
+  const migrated = ProfileService.load('test-user');
+  expect(migrated.wardrobe).toHaveLength(1);
+  expect(migrated.wardrobe[0]).toMatchObject({id:'high-rise-straight-jeans', pattern:'custom'});
  });
 });

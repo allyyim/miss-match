@@ -1,3 +1,3 @@
 # Demo wardrobe artwork
 
-The 28 SVG files in this directory are original vector illustrations created for Closet Muse. They are not photographs of actual retail products and do not depict branded designs. No external images were sourced. Each illustration corresponds to the similarly named sample garment and is stored locally for offline use.
+The wardrobe uses supplied JPEG and WebP photographs where available, alongside original local SVG illustrations for the remaining pieces. Sample images are stored locally for offline use.
