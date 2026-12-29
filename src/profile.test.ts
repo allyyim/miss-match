@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { initialProfile } from './model';
 import { ProfileService } from './services';
+import { garmentArtwork } from './garmentArtwork';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('profile persistence and sample assets', () => {
@@ -43,7 +44,12 @@ describe('profile persistence and sample assets', () => {
   const blouse = wardrobe.find(g => g.id === 'pale-pink-cropped-poplin-blouse')!;
   expect(blouse.image).toBe('/images/wardrobe/Pale pink cropped poplin blouse.jpg');
   expect(blouse.notes).toBe('Tie bow at the neckline.');
-  for (const garment of wardrobe) expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
+  for (const garment of wardrobe) {
+     expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
+     expect(garmentArtwork(garment)).toMatch(/\.svg$/);
+     expect(existsSync(`public${garmentArtwork(garment)}`),garment.name).toBe(true);
+    }
+    expect(garmentArtwork({...blouse,image:'data:image/custom'})).toBe('data:image/custom');
  });
  it('precaches all sample and retained legacy images', () => {
   const source = readFileSync('public/sw.js', 'utf8');

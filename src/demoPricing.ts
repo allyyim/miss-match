@@ -9,5 +9,5 @@ export function demoPurchasePrices(items: Garment[]): Garment[] {
 }
 
 export function applyDemoPrices(profile: Profile): Profile {
- return profile.id==='test-user' && !profile.demoPricingVersion ? {...profile,wardrobe:demoPurchasePrices(profile.wardrobe),demoPricingVersion:1} : profile;
+ return (profile.demoPricingVersion??0)<2 ? {...profile,wardrobe:demoPurchasePrices(profile.wardrobe),demoPricingVersion:2} : profile;
 }

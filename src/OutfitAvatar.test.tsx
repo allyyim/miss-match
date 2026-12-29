@@ -4,7 +4,19 @@ import { OutfitAvatar } from './OutfitAvatar';
 import { initialProfile } from './model';
 
 describe('outfit avatar', () => {
- it('renders the selected pieces and updates for a different outfit', () => {
+ it('uses a contoured torso, fitted trouser hips and gently grouped hands',()=>{
+   const wardrobe=initialProfile('my-profile').wardrobe;
+   const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe.find(g=>g.id==='chocolate-knit')!} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-sneakers')!}/>);
+   expect(html).toContain('class="avatar-body"');
+   expect(html).toContain('Q103 203 98 226');
+   expect(html).toContain('Q150 250 150 271');
+   expect(html).toContain('L120 286');
+   expect(html).not.toContain('L120 312');
+   expect((html.match(/class="avatar-hand-outline"/g)??[])).toHaveLength(2);
+   expect(html).not.toContain('Q80 249 81 253');
+   expect(html).not.toContain('class="avatar-base-layer"');
+  });
+  it('renders the selected pieces and updates for a different outfit', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const find = (id: string) => wardrobe.find(g => g.id === id)!;
   const first = renderToStaticMarkup(<OutfitAvatar top={find('chocolate-knit')} bottom={find('blue-jeans')} shoes={find('black-boots')}/>);

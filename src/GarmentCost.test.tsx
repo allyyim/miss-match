@@ -36,8 +36,8 @@ describe('GarmentCost', () => {
  });
  it('uses the demo purchase input directly and keeps its provenance visible',()=>{
   const html=render({price:69.99,wears:2,demoPrice:true});
-  expect(html).toContain('Demo $35.00 / wear');
-  expect(html).toContain('Demo purchase price');
+  expect(html).toContain('$35.00 / wear');
+  expect(html).toContain('Sample purchase price');
   expect(html).toContain('DSW');
   expect(html).not.toContain('Based on your purchase price');
  });

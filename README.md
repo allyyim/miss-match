@@ -15,8 +15,8 @@ A local-first wardrobe and outfit-styling app for wearing more of what you alrea
 - Generate a top, bottom and shoes from your wardrobe. Change one piece with arrows, touch swipes, mouse dragging, horizontal trackpad gestures or keyboard arrows on its photo.
 - Regenerate the whole look from the doll card. Save combinations, undo replacements and log confirmed wears.
 - Browse saved looks in a mobile swipe carousel, with previous/next buttons as an alternative.
-- Palette-matched notifications appear at the top and dismiss after 3.5 seconds, or immediately using the close button.
-- Garment images fit their frames on mobile. Original photo backgrounds have not been removed.
+- Palette-matched notifications appear at the top and dismiss after 2.5 seconds, or immediately using the close button.
+- Sample wardrobe cards use SVG artwork. View / edit shows the original garment photo, and Studio retains photo references. Custom uploads remain visible. Images fit their frames on mobile; original photo backgrounds have not been removed.
 
 </details>
 
@@ -34,7 +34,7 @@ The deterministic ranker considers recognized requirements and exclusions, prefe
 <details>
 <summary>Illustrated preview</summary>
 
-The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
+The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. Garments follow a contoured torso and hip outline; trousers have distinct rises and leg cuts, and the hands use a smaller, gently grouped-finger silhouette. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
 
 Edit a piece's name, color or notes to refine the preview. Descriptions such as `long sleeves`, `short sleeves`, `wide-leg`, `skinny`, `flare` and `cropped` affect the illustration. The sample pink poplin blouse uses its supplied photo and bow detail.
 
@@ -45,8 +45,8 @@ Edit a piece's name, color or notes to refine the preview. Descriptions such as 
 
 Cost per wear (CPW) is purchase price divided by confirmed wears. It appears on wardrobe cards and in Outfit impact. Generating, liking or saving an outfit never records a wear.
 
-- **My Profile:** user-entered prices take precedence. Missing prices can use dated Aritzia, DSW or Steve Madden comparables, clearly labeled estimates rather than actual spending.
-- **Test User:** load the demo collection to use available retailer source amounts as editable demo purchase prices. Existing unpriced demo samples receive these once. Prices are marked as demo inputs, not verified purchases; customized prices are preserved and unknown amounts remain blank.
+- **Both profiles:** available Aritzia, DSW and Steve Madden source amounts are stored in the sample garments' editable purchase-price fields and used directly for CPW. Existing unpriced samples receive these in a one-time migration; loading a demo wardrobe also seeds them. Entered prices, including zero, are preserved. Unknown amounts stay blank, and no wear history is invented.
+- The black sheer ruffle V-neck blouse uses the Aritzia Wilfred Frenchy Blouse source, at its $98 USD regular-price snapshot. Retailer-sourced sample inputs are not verified personal spending or live prices.
 - Demo wear counts begin at zero. Use I wore this to calculate CPW; no usage history is invented.
 - Prices and CPW display in USD. Supported currencies use the dated ECB snapshot from 2026-12-28; conversions are estimates, not historical purchase rates. Unsupported currencies require correction.
 - The outfit average requires a usable price and at least one confirmed wear for all three pieces. It is an average per item, not the total outfit cost per wear.

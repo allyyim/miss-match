@@ -15,6 +15,7 @@ const jeans: PriceReference = {price:110, currency:'USD', product:'004 Hi-Rise S
 const cardigan: PriceReference = {price:78, currency:'USD', product:'Joyride Cardigan', url:'https://www.aritzia.com/us/en/product/joyride-cardigan/134123.html', checked, retailer:'Aritzia'};
 const skirt: PriceReference = {price:88, currency:'USD', product:'The Gisele Micro Denim Skirt', url:'https://www.aritzia.com/us/en/product/microjupe-gisele-en-denim/127935.html', checked, retailer:'Aritzia'};
 const blouse: PriceReference = {price:98, currency:'USD', product:'Josephine Blouse', url:'https://www.aritzia.com/us/en/product/josephine-blouse/101653.html', checked, retailer:'Aritzia'};
+const frenchy: PriceReference = {price:98,currency:'USD',product:'Wilfred Frenchy Blouse (regular price)',url:'https://www.aritzia.com/us/en/product/frenchy-blouse/111838.html',checked,retailer:'Aritzia'};
 const croppedBlouse: PriceReference = {price:98, currency:'USD', product:'Wordsworth Poplin Blouse', url:'https://www.aritzia.com/us/en/product/wordsworth-poplin-blouse/125113.html', checked, retailer:'Aritzia'};
 const sweater: PriceReference = {price:98, currency:'USD', product:'Fine Merino Wool Boatneck Sweater', url:'https://www.aritzia.com/us/en/product/fine-merino-wool-boatneck-sweater/129422.html', checked, retailer:'Aritzia'};
 const argyle: PriceReference = {price:128, currency:'USD', product:'Peggy Sweater', url:'https://www.aritzia.com/us/en/product/peggy-sweater/112684.html', checked, retailer:'Aritzia'};
@@ -29,7 +30,7 @@ const merlotBoots: PriceReference = {price:179.99, currency:'USD', product:'ALDO
 const references: Record<string, PriceReference> = {
  'ivory-shirt':shirt, 'blue-jeans':jeans, 'black-trousers':trousers, 'chocolate-trousers':trousers,
  'taupe-wide-leg-trousers':trousers, 'warm-red-fitted-cardigan':cardigan, 'medium-denim-a-line-mini-skirt':skirt,
- 'blush-blouse':blouse, 'cream-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
+ 'black-knit':frenchy, 'blush-blouse':blouse, 'cream-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
  'yellow-knit':sweater, 'gray-argyle-collared-sweater':argyle, 'floral-skirt':floralSkirt,
  'black-boots':blackBoots, 'heeled-below-knee-boots':blackBoots, 'brown-boots':brownBoots,
  'merlot-shiny-mary-janes':maryJanes, 'black-chunky-block-heel-loafers':loafers,
