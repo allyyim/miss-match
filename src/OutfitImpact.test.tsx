@@ -50,7 +50,15 @@ describe('USD outfit impact', () => {
   expect(missing).toContain('Edit each piece in My wardrobe');
   expect(missing).not.toContain('>75%</p>');
  });
- it('shows missing information without dividing by zero or hiding conversion errors', () => {
+ it('uses demo purchase inputs for CPW and labels the source honestly',()=>{
+   const wardrobe=initialProfile('my-profile').wardrobe.slice(0,3).map(item=>({...item,price:60,currency:'USD',demoPrice:true,wears:3}));
+   const html=renderToStaticMarkup(<OutfitImpact items={wardrobe}/>);
+   expect(html).toContain('Demo average');
+   expect(html).toContain('$20.00 / wear');
+   expect(html).toContain('Demo purchase price');
+   expect(html).not.toContain('Estimated comparable price');
+  });
+  it('shows missing information without dividing by zero or hiding conversion errors', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const item = {...wardrobe[0], price:20, currency:'XYZ', wears:0};
   const html = renderToStaticMarkup(<OutfitImpact items={[item]}/>);

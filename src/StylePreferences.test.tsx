@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { StylePreferences, togglePreference } from './StylePreferences';
+import { myPreferences } from './model';
+
+describe('style preferences',()=>{
+ it('toggles choices without losing custom preferences',()=>{
+  expect(togglePreference('romantic, personal favorite','preppy')).toBe('romantic, personal favorite, preppy');
+  expect(togglePreference('romantic, personal favorite','ROMANTIC')).toBe('personal favorite');
+  expect(togglePreference('','classic')).toBe('classic');
+ });
+ it('shows selected choices, preserves custom values and keeps typing optional',()=>{
+  const preferences={...myPreferences(),styles:'romantic, my custom style'};
+  const html=renderToStaticMarkup(<StylePreferences preferences={preferences} onChange={()=>{}}/>);
+  expect(html).toContain('aria-pressed="true"');
+  expect(html).toContain('my custom style');
+  expect(html).toContain('<legend>Your style</legend>');
+  expect(html).toContain('More personal details');
+  expect(html).toContain('Add your own');
+  expect(html).toContain('type="checkbox"');
+ });
+});

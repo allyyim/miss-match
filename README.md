@@ -2,9 +2,116 @@
 
 Your wardrobe. Your style. Your muse.
 
-Outfit Muse is a local-first wardrobe and styling application for rediscovering what you already own. It encourages personal expression and thoughtful care without shopping pressure or unsupported environmental claims. Recommendations are starting points, not rules.
+A local-first wardrobe and outfit-styling app for wearing more of what you already own. Recommendations are starting points, not rules.
+
+[Open Outfit Muse](https://outfit-muse-ha6x.vercel.app/)
+
+## Explore
+
+<details open>
+<summary>Wardrobe and outfits</summary>
+
+- Add, edit, search and favorite garments, with photos, purchase prices, material compositions and wear counts.
+- Generate a top, bottom and shoes from your wardrobe. Change one piece with arrows, touch swipes, mouse dragging, horizontal trackpad gestures or keyboard arrows on its photo.
+- Regenerate the whole look from the doll card. Save combinations, undo replacements and log confirmed wears.
+- Browse saved looks in a mobile swipe carousel, with previous/next buttons as an alternative.
+- Palette-matched notifications appear at the top and dismiss after 3.5 seconds, or immediately using the close button.
+- Garment images fit their frames on mobile. Original photo backgrounds have not been removed.
+
+</details>
+
+<details>
+<summary>Personal style and suggestions</summary>
+
+My Style uses selectable chips for styles, colors, patterns, materials, fits and occasions. Existing custom preferences remain available, with optional custom choices and personal notes. Changes save automatically; Save preferences provides an explicit confirmation when finished.
+
+Try asking prompts evolve with the current look, edited wardrobe, preferences, favorites, saves and wears. Refresh ideas rotates them manually. Recent generated/replaced looks are remembered during the session; saved outfits, wears and preferences persist in this browser.
+
+The deterministic ranker considers recognized requirements and exclusions, preferences, color/pattern balance, limited season/weather/occasion cues and recent repetition. It is not a language model, image-understanding system or live weather service. Only some preference fields affect ranking; the interface identifies reference-only notes.
+
+</details>
+
+<details>
+<summary>Illustrated preview</summary>
+
+The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
+
+Edit a piece's name, color or notes to refine the preview. Descriptions such as `long sleeves`, `short sleeves`, `wide-leg`, `skinny`, `flare` and `cropped` affect the illustration. The sample pink poplin blouse uses its supplied photo and bow detail.
+
+</details>
+
+<details>
+<summary>Cost per wear and demo prices</summary>
+
+Cost per wear (CPW) is purchase price divided by confirmed wears. It appears on wardrobe cards and in Outfit impact. Generating, liking or saving an outfit never records a wear.
+
+- **My Profile:** user-entered prices take precedence. Missing prices can use dated Aritzia, DSW or Steve Madden comparables, clearly labeled estimates rather than actual spending.
+- **Test User:** load the demo collection to use available retailer source amounts as editable demo purchase prices. Existing unpriced demo samples receive these once. Prices are marked as demo inputs, not verified purchases; customized prices are preserved and unknown amounts remain blank.
+- Demo wear counts begin at zero. Use I wore this to calculate CPW; no usage history is invented.
+- Prices and CPW display in USD. Supported currencies use the dated ECB snapshot from 2026-12-28; conversions are estimates, not historical purchase rates. Unsupported currencies require correction.
+- The outfit average requires a usable price and at least one confirmed wear for all three pieces. It is an average per item, not the total outfit cost per wear.
+
+Reference products, retailers, amounts, dates and links are maintained in `src/priceReferences.ts`. DSW references use indexed listed prices; other existing references use regular prices. These are snapshots, not live feeds, and may differ from today's price.
+
+</details>
+
+<details>
+<summary>Materials</summary>
+
+Enter complete compositions such as `95% cotton, 5% elastane` on both the top and bottom. Outfit impact shows the average natural-or-recycled fiber percentage, equally weighted by piece. Shoes are excluded. Unrecognized or incomplete compositions remain unavailable rather than receiving an invented score.
+
+This material-mix indicator is **not an environmental or sustainability score**. Composition alone cannot determine production impacts, water use, emissions or durability.
+
+</details>
+
+## FAQ
+
+<details>
+<summary>Where is my wardrobe stored?</summary>
+
+Only in this browser's local storage. My Profile and Test User are separate local profiles, not online accounts. There is no cloud synchronization. Clearing browser data can remove your wardrobe; do not treat the app as your only copy.
+
+</details>
+
+<details>
+<summary>Why can I not switch a particular piece?</summary>
+
+The current prompt may require it or exclude the alternatives. Broaden the prompt when only one piece matches. For laptop navigation, drag the photo horizontally, use a horizontal trackpad gesture, click the arrows, or focus the photo and press Left/Right. Vertical scrolling remains available.
+
+</details>
+
+<details>
+<summary>Why is CPW unavailable?</summary>
+
+Add a purchase price (or use an available sample reference) and log a wear. Missing/invalid prices and unsupported currencies are reported explicitly. Demo prices are sample inputs, not evidence that a purchase happened.
+
+</details>
+
+<details>
+<summary>Why do I still see an older doll or garment photo?</summary>
+
+Pushing publishes only committed changes, and Vercel must finish its production deployment before they appear. Keep using the production URL above, not an older deployment-specific preview URL. Updated clients check for a new build on opening, returning to the tab and every minute while visible; choose Refresh to update when the notice appears. For a tab opened before this feature was published, refresh it manually once. Refreshing does not clear your saved wardrobe. Personalized uploaded photos are intentionally not overwritten by sample-image migrations.
+
+</details>
+
+<details>
+<summary>Does voice input work offline?</summary>
+
+It depends on the browser and platform service. Browser speech recognition may require connectivity and microphone permission. Outfit Muse does not store audio. You can always type a request instead.
+
+</details>
+
+<details>
+<summary>How can I reset or test safely?</summary>
+
+Switch to Test User using the profile picker or Settings. Load its demo collection from the empty wardrobe page. Reset controls apply only to the active profile and request confirmation; deleting a wardrobe piece does not silently erase saved-look or wear references.
+
+</details>
 
 ## Development
+
+<details>
+<summary>Install, run and verify</summary>
 
 Requires Node.js 20 or later.
 
@@ -16,25 +123,26 @@ npm run build
 npm run preview
 ```
 
-The Vite production output is `dist`. `vercel.json` provides an SPA rewrite for Vercel. The live app is https://outfit-muse-ha6x.vercel.app/; pushes to the connected `main` branch trigger deployment. HTTPS is required for service workers and may be required for browser speech recognition.
+React, TypeScript, Vite and Vitest power the app. The configured production build is `npm run build` (`tsc -b` followed by Vite), with output in `dist`. Visual Studio workspace diagnostics can use a different TypeScript project context; the configured build is the deployment check.
 
-## Current features
+</details>
 
-- My Profile starts with 26 sample pieces and editable style notes. Test User starts with an empty wardrobe and preferences and can load a demo collection. Switch profiles in Settings; data is stored under separate versioned localStorage keys. There is no account or cloud sync. Clearing browser data removes local profiles.
-- Add, edit, search, favorite and delete garments, including optional local image uploads, purchase price and confirmed wear counts. Sample images include supplied photos and local SVG illustrations; see `public/images/wardrobe/ASSETS.md`.
-- Enter a prompt in Home or Studio. The Try asking chips adapt to the selected pieces, wardrobe edits, preferences, saved outfits and recorded wears. Refresh ideas rotates them without a timer; generated and replaced looks refresh ideas during the current session, while saved looks, wears and preferences carry across visits. Browser-native speech recognition, where available, inserts editable text into the same prompt. Recognition processing varies by browser and may require connectivity; the app does not record audio itself.
-- Switch the top, bottom or shoes independently using previous/next arrows or swiping a piece's photo. Replacements preserve the other two pieces and the current prompt's requirements; broaden the request if only one piece matches. Regenerate is in the top-right of the doll card. Save, wear, like and replacement actions show a dismissible notification at the top of the screen without taking keyboard focus. Mobile saved outfits form a swipeable, scroll-snapping carousel with labeled arrow controls.
-- Every wardrobe card shows USD cost per wear or explains the missing price/wear information. Comparables and currency conversions remain clearly marked estimates, and actual purchase prices take precedence. Garment photos use contained image sizing on mobile; original photo backgrounds have not been removed.
-- The local deterministic ranker filters recognized garment requirements and exclusions, evaluates top/bottom/shoe combinations, and scores recognized style and occasion terms, style, color, pattern, texture, silhouette and custom-tag preferences, limited cold/rain and spring/picnic/cute context signals, color and pattern balance, recent pieces, saved-combination repetition, and optional feedback. Recently generated and replaced looks are considered during the active session; saved looks also contribute to history. It generally favors contrast between top and bottom; requests for monochrome or tonal outfits favor matching color families instead. Replacing a piece uses the same ranking while keeping the other two pieces. It does not use a language model. Missing recognized requirements produce an explanation instead of inventing a garment. Vocabulary and compatibility are deliberately limited, so check the result.
-- View generated outfits on a stylized illustrated avatar alongside the garment images. The avatar uses approximate garment shapes, colors and patterns, not a realistic try-on. Sleeve length and trouser fit are inferred from garment descriptions; add “short sleeves”, “long sleeves”, “wide-leg”, “skinny”, “flare” or “cropped” in a piece's notes when needed. Save and favorite outfits, replace pieces, and log confirmed wears. CPW is purchase price divided by confirmed wears. For some sample pieces without a purchase price, the outfit impact view uses a dated Aritzia, Steve Madden or DSW comparable as a clearly labeled estimate, not verified spending. DSW amounts are listed prices from indexed product pages and may have changed; other references are regular prices. Prices and CPW are shown in USD, using the ECB reference-rate snapshot dated 2026-12-28 for supported currencies; converted amounts are estimates, not historical purchase rates. Unknown currencies cannot be converted. The average requires a price or estimate and confirmed wears for all three pieces and is labeled estimated when it uses a comparable or conversion. Generating or saving never logs a wear. Rediscovery requests can give a small bonus to less-worn pieces; this is not a full CPW-based optimizer.
-- Outfit impact includes a material-mix indicator when both the top and bottom have complete recognized fiber percentages (for example, `95% cotton, 5% elastane`). It averages the percentage of natural or recycled fiber in each item equally; shoes are excluded. This is not a measure of environmental impact or overall sustainability.
-- Settings include profile-specific data clearing, feedback reset, and preference resets. Likes produce small capped per-garment local ranking adjustments when enabled; they do not rewrite explicit preferences.
-- A service worker caches the app shell and sample artwork after a successful online visit. Offline support requires a browser that supports service workers. Voice recognition may not work offline.
+<details>
+<summary>Deployment and offline behavior</summary>
 
-## Current limitations
+Pushes to the connected `main` branch trigger Vercel deployment. Check that the production deployment is Ready and its source commit matches the pushed commit. `vercel.json` provides SPA rewrites and no-store headers for the HTML shell and service worker; navigation also bypasses the browser's HTTP cache. Bundled assets use content-hashed filenames. HTTPS is required for service workers and may be required for speech recognition.
 
-This is an initial implementation, not a complete implementation of the requested product. Live forecasts, location and manual weather controls are not integrated. There is no onboarding flow, full metadata editor, complete style/comfort constraint handling, detailed learning review, or sophisticated occasion/weather compatibility. Not every preference field influences the ranker. Recommendation quality, WCAG 2.2 AA conformance, browser-specific speech behavior, responsive layouts, and PWA installation/offline behavior have not been comprehensively verified. Some sample images are illustrations rather than photographs. Browser storage can fill up, especially with uploaded images; saving failures are reported. Do not rely on the app as the only copy of important wardrobe data.
+The service worker caches the shell and sample artwork after a successful online visit. Updates activate without waiting for all tabs to close, but an already-running tab needs refreshing to load new JavaScript. Profile data uses the existing `closet-muse:v1:<profile>` storage keys independently of the asset cache.
 
-## Future directions
+</details>
 
-Priorities include better intent and outfit-level compatibility, accessible onboarding and dialogs, optional forecast integration with a suitable free provider, richer garment metadata, data export and import, and broader automated and device testing. Future ideas include garment photography and cross-device synchronization.
+<details>
+<summary>Assets, limitations and next steps</summary>
+
+See `public/images/wardrobe/ASSETS.md` for sample artwork notes. Uploaded photos retain their original backgrounds; not every piece has a photo or price reference.
+
+There is no live weather integration, cloud account, photo segmentation, exact virtual try-on, full natural-language understanding or comprehensive sustainability assessment. Keyboard, touch and responsive behavior have targeted tests, but a full accessibility audit and exhaustive device/offline testing remain outstanding. Browser storage limits can affect uploads; save failures are reported.
+
+Future priorities include data export/import, richer garment metadata, improved intent matching, optional forecast integration and broader accessibility/device testing.
+
+</details>

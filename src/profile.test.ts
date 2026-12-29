@@ -24,9 +24,25 @@ describe('profile persistence and sample assets', () => {
   ProfileService.save(migrated);
   expect(ProfileService.load('my-profile').wardrobe).toHaveLength(25);
  });
- it('has a distinct local image for every sample', () => {
+ it('replaces the black knit defaults with the ruffle blouse and preserves personal data',()=>{
+   const stored=new Map<string,string>();
+   vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value)});
+   const profile=initialProfile('my-profile');profile.seedVersion=9;
+   const black=profile.wardrobe.find(g=>g.id==='black-knit')!;
+   Object.assign(black,{name:'Black cropped wrap knit with balloon sleeves',image:'/images/wardrobe/black-knit.svg',texture:'fine knit',silhouette:'cropped wrap',warmth:'medium',notes:'',price:55,wears:4,favorite:true});
+   ProfileService.save(profile);
+   const migrated=ProfileService.load('my-profile');
+   expect(migrated.wardrobe.find(g=>g.id===black.id)).toMatchObject({name:'Black sheer ruffle V-neck blouse',image:'/images/wardrobe/black sheer blouse.jpg',texture:'sheer',silhouette:'fitted',warmth:'light',price:55,wears:4,favorite:true});
+   Object.assign(black,{name:'My black top',image:'data:image/custom',texture:'custom weave',silhouette:'relaxed',warmth:'warm',notes:'My notes'});
+   ProfileService.save(profile);
+   expect(ProfileService.load('my-profile').wardrobe.find(g=>g.id===black.id)).toEqual(black);
+  });
+  it('has a distinct local image for every sample', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   expect(new Set(wardrobe.map(g => g.image)).size).toBe(26);
+  const blouse = wardrobe.find(g => g.id === 'pale-pink-cropped-poplin-blouse')!;
+  expect(blouse.image).toBe('/images/wardrobe/Pale pink cropped poplin blouse.jpg');
+  expect(blouse.notes).toBe('Tie bow at the neckline.');
   for (const garment of wardrobe) expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
  });
  it('precaches all sample and retained legacy images', () => {
@@ -47,16 +63,17 @@ describe('profile persistence and sample assets', () => {
   const fetch = vi.fn(async () => response);
   runInNewContext(readFileSync('public/sw.js', 'utf8'), {
    self:{addEventListener:(type:string, callback:typeof handlers[string]) => {handlers[type] = callback;}, skipWaiting, clients:{claim}},
-   caches:{open:async () => ({put, addAll}), keys:async () => ['closet-muse-v9','closet-muse-v10','other-app'], delete:remove}, fetch
+   caches:{open:async () => ({put, addAll}), keys:async () => ['closet-muse-v10','closet-muse-v11','closet-muse-v12','other-app'], delete:remove}, fetch
   });
   let pending: Promise<unknown> = Promise.resolve();
   handlers.install({waitUntil:promise => {pending = promise;}}); await pending;
   expect(fetch).toHaveBeenCalledWith('/index.html', {cache:'reload'});
   expect(put.mock.calls.map(args => args[0])).toEqual(['/','/index.html']);
-  expect(addAll.mock.calls[0][0]).toEqual(expect.arrayContaining(['/assets/new.js','/images/wardrobe/tan trousers.jpg','/images/wardrobe/merlot boots.jpg','/images/wardrobe/yellow tshirt.jpg']));
+  expect(addAll.mock.calls[0][0]).toEqual(expect.arrayContaining(['/assets/new.js','/images/wardrobe/tan trousers.jpg','/images/wardrobe/merlot boots.jpg','/images/wardrobe/yellow tshirt.jpg','/images/wardrobe/Pale pink cropped poplin blouse.jpg']));
   expect(skipWaiting).toHaveBeenCalledOnce();
   handlers.activate({waitUntil:promise => {pending = promise;}}); await pending;
-  expect(claim).toHaveBeenCalledOnce(); expect(remove).toHaveBeenCalledOnce(); expect(remove).toHaveBeenCalledWith('closet-muse-v9');
+  expect(claim).toHaveBeenCalledOnce(); expect(remove).toHaveBeenCalledTimes(2);
+  expect(remove).toHaveBeenCalledWith('closet-muse-v10'); expect(remove).toHaveBeenCalledWith('closet-muse-v11');
  });
  it('upgrades seed 7 photos and stale teddy metadata without changing references or user data', () => {
   const stored = new Map<string,string>();
@@ -75,7 +92,7 @@ describe('profile persistence and sample assets', () => {
   profile.history = [[teddy.id, trousers.id, boots.id].join('|')]; profile.feedback = {[teddy.id]:3};
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(8);
+  expect(migrated.seedVersion).toBe(10);
   expect(migrated.wardrobe.find(g => g.id === teddy.id)).toMatchObject({name:'Cropped red cotton tee with teddy bear', color:'red', image:'/images/wardrobe/white tshirt.webp', price:25, wears:8, favorite:true});
   expect(migrated.wardrobe.find(g => g.id === trousers.id)?.image).toBe('/images/wardrobe/tan trousers.jpg');
   expect(migrated.wardrobe.find(g => g.id === boots.id)?.image).toBe('/images/wardrobe/merlot boots.jpg');
@@ -84,6 +101,20 @@ describe('profile persistence and sample assets', () => {
   expect(migrated.history).toEqual(profile.history); expect(migrated.feedback).toEqual(profile.feedback);
   expect(ProfileService.load('my-profile')).toEqual(migrated);
   expect(JSON.parse(stored.get('closet-muse:v1:my-profile')!)).toEqual(migrated);
+ });
+ it('migrates the seed 8 blouse photo and bow defaults without replacing personal edits', () => {
+  const stored = new Map<string,string>();
+  vi.stubGlobal('localStorage', { getItem: (key:string) => stored.get(key) ?? null, setItem: (key:string,value:string) => stored.set(key,value) });
+  const profile = initialProfile('my-profile'); profile.seedVersion = 8;
+  const blouse = profile.wardrobe.find(g => g.id === 'pale-pink-cropped-poplin-blouse')!;
+  Object.assign(blouse, {image:'/images/wardrobe/pale-pink-cropped-poplin-blouse.svg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'', price:48, wears:6});
+  ProfileService.save(profile);
+  const migrated = ProfileService.load('my-profile');
+  expect(migrated.seedVersion).toBe(10);
+  expect(migrated.wardrobe.find(g => g.id === blouse.id)).toMatchObject({image:'/images/wardrobe/Pale pink cropped poplin blouse.jpg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'Tie bow at the neckline.', price:48, wears:6});
+  blouse.image = 'data:image/custom-blouse'; blouse.name = 'My renamed blouse'; blouse.color = 'mauve'; blouse.notes = 'My custom neckline note';
+  ProfileService.save({...migrated, seedVersion:8, wardrobe:migrated.wardrobe.map(item => item.id === blouse.id ? blouse : item)});
+  expect(ProfileService.load('my-profile').wardrobe.find(g => g.id === blouse.id)).toMatchObject({image:'data:image/custom-blouse', name:'My renamed blouse', color:'mauve', notes:'My custom neckline note', price:48, wears:6});
  });
  it('preserves independent edits and does not restore deleted seed 7 pieces', () => {
   const stored = new Map<string,string>();

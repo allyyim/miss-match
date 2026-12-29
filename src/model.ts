@@ -2,12 +2,12 @@ export type Category = 'top' | 'bottom' | 'shoes';
 export interface Garment {
   id: string; name: string; category: Category; image: string; color: string; pattern: string; texture: string;
   styles: string[]; seasons: string[]; occasions: string[]; warmth: 'light' | 'medium' | 'warm' | 'unknown';
-  material: string; silhouette: string; notes: string; price?: number; currency: string; wears: number; sample: boolean; favorite: boolean;
+  material: string; silhouette: string; notes: string; price?: number; demoPrice?: boolean; currency: string; wears: number; sample: boolean; favorite: boolean;
 }
 export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; created: number }
 export interface Wear { id: string; items: string[]; date: number }
 export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean }
-export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; wears: Wear[]; feedback: Record<string, number>; history: string[]; seedVersion?: number }
+export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; wears: Wear[]; feedback: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }
 export const emptyPreferences = (): Preferences => ({ styles: '', colors: '', patterns: '', textures: '', silhouettes: '', jewelry: '', comfort: '', occasions: '', seasons: '', weather: '', sustainability: '', customTags: '', learning: true, cpw: true, showImpact: true, onboarded: false });
 export const myPreferences = (): Preferences => ({ ...emptyPreferences(), styles: '90s minimalism, romantic, Scandinavian minimalism, preppy, office siren, date-night', colors: 'black, chocolate, cream, baby blue, blush, lilac, butter yellow, muted turquoise', patterns: 'houndstooth, argyle, delicate floral', textures: 'fine knit, satin, lace, sheer', silhouettes: 'fitted, tailored, straight, A-line', jewelry: 'gold', comfort: 'classy, comfortable, understated', occasions: 'work, casual, dinner, evening', seasons: 'spring, summer, autumn, winter', sustainability: 'rewear and care', onboarded: true });
 const photos: Record<string, string> = {
@@ -15,18 +15,19 @@ const photos: Record<string, string> = {
  'warm-red-fitted-cardigan': 'red cardigan.webp', 'white-cropped-teddy-tee': 'white tshirt.webp', 'blue-jeans': 'blue jeans.jpg',
  'floral-skirt': 'floral skirt.webp', 'houndstooth-skirt': 'houndstooth.jpg', 'black-boots': 'black boots.webp',
  'brown-boots': 'brown boots.jpg', 'merlot-shiny-mary-janes': 'merlot mary janes.jpg', 'chocolate-trousers': 'chocolate trousers.jpg',
- 'taupe-wide-leg-trousers': 'tan trousers.jpg', 'merlot-knee-high-block-heel-boots': 'merlot boots.jpg', 'yellow-knit': 'yellow tshirt.jpg'
+ 'taupe-wide-leg-trousers': 'tan trousers.jpg', 'merlot-knee-high-block-heel-boots': 'merlot boots.jpg', 'yellow-knit': 'yellow tshirt.jpg',
+ 'pale-pink-cropped-poplin-blouse': 'Pale pink cropped poplin blouse.jpg', 'black-knit':'black sheer blouse.jpg'
 };
 const item = (id: string, name: string, category: Category, color: string, pattern: string, texture: string, styles: string, occasions: string, warmth: Garment['warmth'], silhouette: string): Garment => ({id, name, category, image: `/images/wardrobe/${photos[id] ?? `${id}.svg`}`, color, pattern, texture, styles: styles.split(','), occasions: occasions.split(','), seasons: ['spring','summer','autumn','winter'], warmth, material: '', silhouette, notes: '', currency: 'USD', wears: 0, sample: true, favorite: false});
 export const demoWardrobe = (): Garment[] => [
  item('ivory-shirt','Ivory poplin button-down','top','ivory','solid','poplin','classic,preppy,minimalist','work,casual', 'light','relaxed'),
  item('blush-blouse','Blush smocked sheer puff-sleeve blouse','top','blush','solid','sheer, smocked','romantic,vintage','dinner,date-night,casual','light','cropped smocked'),
- item('black-knit','Black cropped wrap knit with balloon sleeves','top','black','solid','fine knit','90s minimalism,office siren,minimalist','work,dinner,date-night,evening','medium','cropped wrap'),
+ ({...item('black-knit','Black sheer ruffle V-neck blouse','top','black','solid','sheer','90s minimalism,office siren,romantic','dinner,date-night,evening','light','fitted'), notes:'Long sleeves. Ruffled V-neck and front opening with two narrow tie closures. Sheer fabric and softly ruffled hem.'}),
  item('chocolate-knit','Green fine-knit top','top','green','solid','fine knit','Scandinavian minimalism,90s minimalism,minimalist','work,casual,dinner,date-night','medium','fitted'),
  item('cream-blouse','Cream puff-sleeve blouse','top','cream','solid','woven','romantic,preppy,classic','work,casual,dinner','light','soft'),
  ({...item('yellow-knit','Butter-yellow boatneck knit T-shirt','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'), notes: 'Short sleeves.'}),
  item('gray-argyle-collared-sweater','Gray collared argyle sweater','top','gray turquoise rose butter yellow','argyle','knit','preppy,Scandinavian minimalism,classic','casual,work','unknown','fitted'),
- item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'),
+ ({...item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'), notes:'Tie bow at the neckline.'}),
  item('warm-red-fitted-cardigan','Warm red fitted cardigan','top','warm red','solid','knit','classic,preppy,romantic','work,casual,dinner','medium','fitted'),
  ({...item('white-cropped-teddy-tee','Cropped red cotton tee with teddy bear','top','red','graphic','cotton','casual,minimalist,90s minimalism','casual','light','cropped'), material: '100% cotton', notes: 'Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.'}),
  item('blue-jeans','Medium-blue straight-leg jeans','bottom','blue denim','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','straight'),
@@ -46,4 +47,4 @@ export const demoWardrobe = (): Garment[] => [
  item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),
  item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 8}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 10}; }

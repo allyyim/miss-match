@@ -1,6 +1,6 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 8;
+const SEED_VERSION = 10;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -13,10 +13,17 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  let wardrobe = profile.wardrobe.map(g => {
   const replacement = defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
+  if(g.id==='black-knit') return {...g,
+   image:g.image==='/images/wardrobe/black-knit.svg'?replacement.image:g.image,
+   name:g.name==='Black cropped wrap knit with balloon sleeves'?replacement.name:g.name,
+   texture:g.texture==='fine knit'?replacement.texture:g.texture,
+   silhouette:g.silhouette==='cropped wrap'?replacement.silhouette:g.silhouette,
+   warmth:g.warmth==='medium'?replacement.warmth:g.warmth,
+   notes:g.notes===''?replacement.notes:g.notes};
   return {...g, image: g.image === `/images/wardrobe/${g.id}.svg` ? replacement.image : g.image,
    name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && g.name === 'Cropped white cotton tee with teddy bear') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') ? replacement.color : g.color,
-   notes: g.id === 'yellow-knit' && g.notes === '' ? replacement.notes : g.notes};
+   notes: (g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse') && g.notes === '' ? replacement.notes : g.notes};
  });
  if (!migrateDuplicates) return {...profile, wardrobe};
  const remapped: Record<string, string> = {};

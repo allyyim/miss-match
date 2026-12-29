@@ -34,6 +34,13 @@ describe('GarmentCost', () => {
   expect(render({price: -1, wears: 2})).toContain('Edit the price');
   expect(render({price: NaN, wears: 2})).not.toContain('NaN');
  });
+ it('uses the demo purchase input directly and keeps its provenance visible',()=>{
+  const html=render({price:69.99,wears:2,demoPrice:true});
+  expect(html).toContain('Demo $35.00 / wear');
+  expect(html).toContain('Demo purchase price');
+  expect(html).toContain('DSW');
+  expect(html).not.toContain('Based on your purchase price');
+ });
  it('exposes a reusable summary', () => {
   expect(garmentCost({...sample('white-sneakers'), price: 30, wears: 3})).toMatchObject({status: 'ok', price: 30, cpw: 10, estimated: false});
  });

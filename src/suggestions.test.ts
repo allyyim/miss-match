@@ -8,6 +8,7 @@ const expectUsable = (profile: Profile, prompts: string[]) => {
  expect(prompts).toHaveLength(4);
  expect(new Set(prompts).size).toBe(4);
  for (const prompt of prompts) {
+  expect(prompt).not.toMatch(/[.!?]$/);
   expect(interpret(prompt).required.length).toBeLessThanOrEqual(1);
   expect(interpret(prompt).excluded).toEqual([]);
   expect(OutfitRecommendationService.generate(profile, prompt).error).toBeUndefined();

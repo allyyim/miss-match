@@ -17,6 +17,7 @@ describe('outfit avatar', () => {
   expect(first).toContain('avatar-figure');
   expect(first).toContain('avatar-eyes');
   expect(first).toContain('linearGradient');
+  expect(first).toContain('avatar-ground-shadow');
   expect(first).not.toEqual(second);
  });
  it('reflects cropped and relaxed lengths and sleeve shapes', () => {
@@ -28,8 +29,8 @@ describe('outfit avatar', () => {
   const cropped = renderTop('Cropped tee','cropped fitted');
   const regular = renderTop('Relaxed shirt','relaxed');
   const sweater = renderTop('Balloon-sleeve sweater','cropped fitted');
-  expect(cropped).toContain('L95 224');
-  expect(regular).toContain('L89 245');
+  expect(cropped).toContain('Q94 207 92 224');
+  expect(regular).toContain('Q88 207 86 245');
   expect(sweater).toContain('Q69 179');
   expect(cropped).not.toEqual(regular);
   expect(cropped).not.toEqual(sweater);
@@ -43,6 +44,7 @@ describe('outfit avatar', () => {
   const shirt = render();
   expect(shirt).toContain('L60 238 L73 244');
   expect(shirt).toContain('class="avatar-hands"');
+  expect((shirt.match(/aria-label="Hand with thumb and four fingers"/g) ?? [])).toHaveLength(2);
   expect(shirt).toContain('M97 486 L115 486');
   expect(shirt).toContain('L147 499');
   expect(render({name:'Cream puff-sleeve blouse', texture:'woven'})).toContain('Q69 179');
@@ -120,5 +122,52 @@ describe('outfit avatar', () => {
   expect(skirt).toContain('class="avatar-legs"');
   expect(skirt).toContain('L120 300');
   expect(skirt).not.toContain('M94 226 L146 226');
+ });
+ it('matches the sheer black blouse with long sleeves, a V-neck, ruffles and two front ties',()=>{
+   const wardrobe=initialProfile('my-profile').wardrobe;
+   const top=wardrobe.find(g=>g.id==='black-knit')!;
+   const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-sneakers')!}/>);
+   expect(top.image).toBe('/images/wardrobe/black sheer blouse.jpg');
+   expect(html).toContain('Black sheer ruffle V-neck blouse');
+   expect(html).toContain('L120 173 L103 136');
+   expect(html).toContain('class="avatar-ruffle-front"');
+   expect(html).toContain('class="avatar-front-ties"');
+   expect(html).toContain('fill-opacity=".9"');
+   expect(html).toContain('L60 238 L73 244');
+  });
+  it('distinguishes garment patterns, construction and footwear details',()=>{
+   const wardrobe=initialProfile('my-profile').wardrobe;
+   const top=wardrobe.find(g=>g.id==='ivory-shirt')!;
+   const bottom=wardrobe.find(g=>g.id==='blue-jeans')!;
+   const shoes=wardrobe.find(g=>g.id==='white-sneakers')!;
+   const render=(pattern:string,shoe=shoes)=>renderToStaticMarkup(<OutfitAvatar top={{...top,pattern}} bottom={bottom} shoes={shoe}/>);
+   for(const name of ['floral','houndstooth','argyle']) expect(render(name)).toMatch(new RegExp(`class="avatar-top-pattern"[^>]+fill="url\\(#.+-${name}\\)"`));
+   expect(render('solid')).not.toContain('class="avatar-top-pattern"');
+   expect(render('solid')).toContain('class="avatar-collar"');
+   expect(render('solid')).toContain('class="avatar-button-front"');
+   expect(render('solid')).toContain('class="avatar-trouser-details"');
+   expect(render('solid')).toContain('class="avatar-sneaker-details"');
+   expect(render('solid',wardrobe.find(g=>g.id==='merlot-shiny-mary-janes')!)).toContain('class="avatar-mary-jane-straps"');
+   expect(render('solid',wardrobe.find(g=>g.id==='black-loafers')!)).toContain('class="avatar-loafer-details"');
+  });
+  it('draws the tie bow only from its garment metadata and grounds contoured clothes', () => {
+  const wardrobe = initialProfile('my-profile').wardrobe;
+  const blouse = wardrobe.find(g => g.id === 'pale-pink-cropped-poplin-blouse')!;
+  const plainTop = wardrobe.find(g => g.id === 'ivory-shirt')!;
+  const bottom = {...wardrobe.find(g => g.id === 'blue-jeans')!, name:'Cropped jeans', silhouette:'cropped straight'};
+  const shoes = wardrobe.find(g => g.id === 'white-sneakers')!;
+  const withBow = renderToStaticMarkup(<OutfitAvatar top={blouse} bottom={bottom} shoes={shoes}/>);
+  const withoutBow = renderToStaticMarkup(<OutfitAvatar top={plainTop} bottom={bottom} shoes={shoes}/>);
+  expect(withBow).toContain('class="avatar-tie-bow"');
+    expect(withBow).toContain('fill="#f5e4e0"');
+    expect(withBow).toContain('class="avatar-cuffs"');
+  expect(withoutBow).not.toContain('avatar-tie-bow');
+  expect(withBow).toContain('Q94 207 92 224');
+  expect(withBow).toContain('M94 239 Q120 234 146 239');
+  expect(withBow).toContain('L147 466');
+  expect(withBow).toContain('cy="530" rx="58" ry="4"');
+  expect(withBow).toContain('Q112 527 90 529');
+  expect(withBow).toContain('class="avatar-ankles"');
+  expect(withBow).not.toContain('avatar-legs');
  });
 });

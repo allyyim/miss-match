@@ -106,5 +106,5 @@ export function promptSuggestions(profile: Profile, currentItems: string[] = [],
   phrase => `Build a look around ${phrase} for ${occasion(3)}.`
  ) : undefined;
 
- return [anchor, rediscover, styled, accent].map((prompt, slot) => prompt ?? generic[slot][mod(seed, generic[slot].length)]);
+ return [anchor, rediscover, styled, accent].map((prompt, slot) => (prompt ?? generic[slot][mod(seed, generic[slot].length)]).replace(/[.!?]+$/, ''));
 }
