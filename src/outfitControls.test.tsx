@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { initialProfile } from './model';
+import { demoWardrobe, initialProfile } from './model';
+import { garmentArtwork } from './garmentArtwork';
 import { OutfitRecommendationService } from './services';
 import { Notification } from './Notification';
 import { PieceSwitcher } from './PieceSwitcher';
@@ -29,9 +30,19 @@ describe('outfit controls', () => {
   const html=renderToStaticMarkup(<GarmentPreviewFields item={profile.wardrobe.find(g=>g.id==='pale-pink-cropped-poplin-blouse')!} onChange={()=>{}}/>);
   expect(html).toContain('Preview sleeves');expect(html).toContain('value="short" selected=""');expect(html).toContain('Preview neckline');
  });
- it('links all doll regions to their real-photo panels and marks the mobile selection',()=>{
+ it.each(['my-profile','test-user'] as const)('keeps Magnolia and black trousers as SVGs in Studio and Wardrobe for %s',id=>{
+  const profile={...initialProfile(id),wardrobe:demoWardrobe()};
+  for(const [itemId,file] of [['ivory-shirt','magnolia-poplin-shirt.svg'],['black-trousers','black-trousers.svg']]){
+   const item=profile.wardrobe.find(g=>g.id===itemId)!;
+   expect(garmentArtwork(item)).toBe(`/images/wardrobe/${file}`);
+   for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="/images/wardrobe/${file}"`);
+   const uploaded={...item,image:'data:image/custom'};expect(garmentArtwork(uploaded)).toBe(uploaded.image);expect(renderToStaticMarkup(<PieceSwitcher item={uploaded} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
+   expect(item.image).toMatch(/\.jpg$/);
+  }
+ });
+ it('links all doll regions to their preview panels and marks the mobile selection',()=>{
   const html=renderToStaticMarkup(<DollControls counts={{top:3,bottom:2,shoes:1}} onSelect={()=>{}} onChange={()=>{}}/>);
-  for(const category of ['top','bottom','shoes']){expect(html).toContain(`aria-controls="piece-${category}"`);expect(html).toContain(`Show ${category} photo`);}
+  for(const category of ['top','bottom','shoes']){expect(html).toContain(`aria-controls="piece-${category}"`);expect(html).toContain(`Show ${category} preview`);}
     expect(html).toContain('Previous illustrated top');expect(html).toContain('Next illustrated top');
     const shoes=renderToStaticMarkup(<DollControls active="shoes" counts={{top:3,bottom:2,shoes:1}} onSelect={()=>{}} onChange={()=>{}}/>);
     expect(shoes).toContain('Next illustrated shoes');expect(shoes.match(/disabled=""/g)).toHaveLength(2);

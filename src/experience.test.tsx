@@ -4,6 +4,9 @@ import { About } from './About';
 import { AdminConfirm } from './AdminConfirm';
 import { LookFeedback } from './LookFeedback';
 import { Welcome } from './Welcome';
+import { Help } from './Help';
+import { WearHistory } from './WearHistory';
+import { initialProfile } from './model';
 
 afterEach(()=>vi.unstubAllGlobals());
 const feedback=(liked?:boolean,canUndo=false,canRestore=false)=>renderToStaticMarkup(<LookFeedback liked={liked} canUndo={canUndo} canRestore={canRestore} onRate={()=>{}} onUndo={()=>{}} onRestore={()=>{}} onClear={()=>{}}/>);
@@ -21,6 +24,31 @@ describe('clear first-use and outfit controls',()=>{
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
   vi.stubGlobal('localStorage',{getItem:()=>null});const html=renderToStaticMarkup(<Welcome onStart={()=>{}} onError={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 3');expect(html).toContain('aria-labelledby="welcome-title"');
   vi.stubGlobal('localStorage',{getItem:()=> 'seen'});expect(renderToStaticMarkup(<Welcome onStart={()=>{}} onError={()=>{}}/>)).toBe('');
+  expect(renderToStaticMarkup(<Welcome replay onStart={()=>{}} onError={()=>{}}/>)).toContain('Introduction, step 1 of 3');
+ });
+ it('opens directly in Studio with no Home tab and links Help and branding',async()=>{
+  vi.stubGlobal('window',{});vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{}});
+  const {default:App}=await import('./App');const html=renderToStaticMarkup(<App/>);
+  expect(html).toContain('data-page="studio"');expect(html).not.toContain('<span>Home</span>');expect(html).not.toContain('home-panels');expect(html.match(/Outfit Muse — back to Studio/g)).toHaveLength(2);expect(html).toContain('brand mobile-brand');expect(html).toContain('aria-label="Help"');
+ });
+ it('offers an accessible circular Help trigger with introduction replay and About',()=>{
+  const html=renderToStaticMarkup(<Help onOpen={()=>{}} onTour={()=>{}} onAbout={()=>{}}/>);
+  expect(html).toContain('aria-label="Help"');expect(html).toContain('aria-haspopup="dialog"');expect(html).toContain('aria-labelledby="help-title"');expect(html).toContain('Replay introduction');expect(html).toContain('About Outfit Muse');expect(html).toContain('aria-label="Close help"');
+ });
+ it('shows a helpful empty wear-history state without invented wears',()=>{
+  const html=renderToStaticMarkup(<WearHistory profile={initialProfile('my-profile')} onRemove={()=>{}}/>);
+  expect(html).toContain('0 looks logged');expect(html).toContain('Your rewear story starts here');expect(html).toContain('I wore this');expect(html).not.toContain('wear-remove');
+ });
+ it('keeps history newest-first and compact with dates, artwork and removed-piece fallback',()=>{
+  const profile=initialProfile('my-profile');profile.wears=Array.from({length:7},(_,i)=>({id:`wear-${i}`,date:Date.UTC(2026,11,i+1),items:['ivory-shirt','black-trousers',`removed-${i}`]}));
+  const html=renderToStaticMarkup(<WearHistory profile={profile} onRemove={()=>{}}/>);
+  expect(html).toContain('7 looks logged');expect(html.match(/class="wear-entry-heading"/g)).toHaveLength(5);expect(html.indexOf('2026-12-07')).toBeLessThan(html.indexOf('2026-12-06'));expect(html).not.toContain('2026-12-02');expect(html).toContain('Show 2 more');expect(html).toContain('Magnolia poplin shirt');expect(html).toContain('magnolia-poplin-shirt.svg');expect(html).toContain('Removed piece');expect(html.match(/aria-label="Remove wear logged/g)).toHaveLength(5);
+  expect(profile.wears[0].id).toBe('wear-0');
+ });
+ it('labels an invalid historical date explicitly without crashing Settings or dropping its entry',()=>{
+  const profile=initialProfile('my-profile');profile.wears=[{id:'old-log',date:1e20,items:['ivory-shirt']}];
+  const html=renderToStaticMarkup(<WearHistory profile={profile} onRemove={()=>{}}/>);
+  expect(html).toContain('1 look logged');expect(html).toContain('Date unavailable');expect(html).toContain('Remove wear with unavailable date');expect(html).toContain('Magnolia poplin shirt');expect(html).not.toContain('datetime=');
  });
  it('labels password approval for the specific action without exposing an expected password',()=>{
   const html=renderToStaticMarkup(<AdminConfirm description="Clear saved outfits" profile="Test User" onApprove={()=>{}} onCancel={()=>{}}/>);expect(html).toContain('type="password"');expect(html).toContain('Clear saved outfits');expect(html).toContain('Only Test User is affected');expect(html).toContain('Approval applies to this action only');expect(html).toContain('Approve this action');expect(html).not.toContain('test-only-secret');

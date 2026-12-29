@@ -65,7 +65,54 @@ body:has(dialog[open]){overflow:hidden}
 .garment-editor-body{padding:20px 22px;overflow-y:auto;min-height:0;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .garment-editor-actions{flex-shrink:0;gap:8px;padding:12px 22px max(12px,env(safe-area-inset-bottom));border-top:1px solid #e6d6c9;background:#fff8ed}
 .garment-editor-actions .primary{margin-right:auto}
+.mobile-brand{display:none}
+.topbar-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar .help-trigger{display:grid;place-items:center;flex-shrink:0;color:#8e1e47;border-radius:50%;width:44px;height:44px}
+.help-trigger:hover{background:#f5e1e4}
+.help-dialog{width:420px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:1px solid #e6d6c9;border-radius:18px;background:#fff8ed;color:#49352f;box-shadow:0 20px 70px #21141033;letter-spacing:normal;font-weight:400}
+.help-dialog::backdrop{background:#21141088}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.help-heading h2{margin:0;font-size:1.6rem}
+.help-dialog>p{font-size:.87rem;color:#6b5851;margin:10px 0 18px}
+.help-links{display:grid;gap:10px}
+.topbar .help-links button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;border:1px solid #e6d6c9;border-radius:10px;background:#fffaf4;font-weight:650;line-height:1.4}
+.help-links svg{flex-shrink:0;color:#8e1e47}
+.help-links small{display:block;font-size:.76rem;font-weight:400;color:#6b5851;margin-top:4px}
+.wear-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wear-history-heading h2{margin:0}
+.wear-history-heading>span{padding:5px 9px;border-radius:20px;background:#f5e1e4;color:#7a1f40;font-size:.73rem;white-space:nowrap}
+.settings .wear-history-intro{font-size:.83rem;color:#6b5851;margin:12px 0 18px}
+.wear-history-list,.wear-pieces{list-style:none;padding:0;margin:0}
+.wear-history-list{display:grid;gap:12px}
+.wear-history-list>li{padding:12px 14px;border:1px solid #e6d6c9;border-radius:10px;background:#fffaf4;min-width:0}
+.wear-entry-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wear-entry-heading time{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:650}
+.wear-entry-heading svg{flex-shrink:0;color:#8e1e47}
+.wear-remove{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px;border-radius:6px;color:#78665f;font-size:.73rem}
+.wear-remove:hover{background:#f5e1e4;color:#8e1e47}
+.wear-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wear-pieces>li{display:flex;align-items:center;gap:8px;min-width:0;font-size:.76rem;line-height:1.4;overflow-wrap:anywhere}
+.wear-thumbnail{width:36px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:6px;background:#f5ebdd;color:#78665f}
+.wear-thumbnail img{width:100%;height:100%;object-fit:contain;padding:3px}
+.wear-history-empty{text-align:center;padding:24px 12px 8px;color:#6b5851}
+.wear-history-empty>svg{color:#8e1e47;margin-bottom:12px}
+.wear-history-empty h3{margin:0 0 10px}
+.settings .wear-history-empty p{max-width:400px;margin:0 auto;font-size:.85rem}
+.wear-history-more{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+@media(max-width:767px){
+ .topbar>span{display:none}
+ .topbar{padding:0 12px;gap:8px}
+ .topbar .mobile-brand{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;font:21px Georgia,serif;white-space:nowrap}
+ .mobile-brand .brand-icon{font-size:26px}
+ .topbar-actions{gap:4px}
+ .topbar .profile-picker select{max-width:120px;padding:8px;font-size:.78rem}
+ .app .result .avatar-illustration{height:275px;max-height:275px}
+}
 @media(max-width:600px){
+ .wear-pieces{grid-template-columns:minmax(0,1fr);gap:7px}
+ .wear-thumbnail{width:28px;height:32px}
+ .wear-history-list>li{padding:8px 12px 12px}
+ .settings .wear-history{padding:20px}
  .welcome-dialog{padding:20px}
  .welcome-symbol{width:62px;height:62px;margin-bottom:18px;border-radius:20px}
  .welcome-dialog h2{font-size:1.7rem}

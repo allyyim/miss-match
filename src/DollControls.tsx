@@ -12,7 +12,7 @@ type DollControlsProps = {
 export function DollControls({counts,active='top',onSelect,onChange}: DollControlsProps) {
  const pointer=useRef<{x:number;y:number;id:number;category:Category}|null>(null);
  return <div className="doll-controls" aria-label="Change illustrated pieces">
-  {(['top','bottom','shoes'] as const).map(category=><button key={category} className={`doll-zone doll-zone-${category}`} type="button" aria-label={`Show ${category} photo; swipe or use arrow keys to change piece`} aria-controls={`piece-${category}`} onClick={()=>onSelect(category)} onKeyDown={event=>{
+  {(['top','bottom','shoes'] as const).map(category=><button key={category} className={`doll-zone doll-zone-${category}`} type="button" aria-label={`Show ${category} preview; swipe or use arrow keys to change piece`} aria-controls={`piece-${category}`} onClick={()=>onSelect(category)} onKeyDown={event=>{
    if(counts[category]>1 && (event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();onSelect(category);onChange(category,event.key==='ArrowRight'?1:-1);}
   }} onPointerDown={event=>{
    if(!event.isPrimary || event.button!==0 || counts[category]<2)return;

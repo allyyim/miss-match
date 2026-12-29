@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Garment } from './model';
 import { GarmentCost } from './GarmentCost';
+import { garmentArtwork } from './garmentArtwork';
 
 type PieceSwitcherProps = {
  item: Garment;
@@ -34,6 +35,7 @@ export function PieceSwitcher({item, index, count, active=true, onChange}: Piece
   return ()=>element.removeEventListener('wheel',wheel);
  },[count]);
  const label = item.category === 'bottom' ? 'bottom' : item.category;
+ const artwork = item.id==='ivory-shirt'||item.id==='black-trousers' ? garmentArtwork(item) : item.image;
  return <article id={`piece-${item.category}`} className="garment piece-switcher" data-active={active} aria-label={`${label} selection`}>
   <div className="piece-heading"><span className="eyebrow">{label}</span><span className="piece-count">{count > 1 ? `${index + 1} of ${count}` : 'Only matching piece'}</span></div>
   <div className="piece-image-row">
@@ -48,7 +50,7 @@ export function PieceSwitcher({item, index, count, active=true, onChange}: Piece
     const dx=event.clientX-start.x,dy=event.clientY-start.y;
     if(Math.abs(dx)>=45 && Math.abs(dx)>Math.abs(dy)*1.5) onChange(dx<0?1:-1);
    }}>
-    {item.image ? <img src={item.image} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
+    {artwork ? <img src={artwork} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
    </div>
    <button className="piece-arrow" type="button" aria-label={`Next ${label}`} disabled={count < 2} onClick={()=>onChange(1)}><ChevronRight size={20} aria-hidden="true"/></button>
   </div>
