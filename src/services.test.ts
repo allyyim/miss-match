@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(25); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(27); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
-   const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');
+   const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });
  it('styles the renamed blush bodysuit',()=>{expect(OutfitRecommendationService.generate(initialProfile('my-profile'),'style my blush bodysuit').outfit?.items).toContain('blush-blouse');});
  it('styles the requested argyle sweater', () => { const result=OutfitRecommendationService.generate(initialProfile('my-profile'),'style my argyle sweater'); expect(result.outfit?.items).toContain('gray-argyle-collared-sweater'); });
@@ -82,8 +82,8 @@ describe('local styling', () => {
  it('uses sentence case for sample names inside explanations without renaming pieces',()=>{
   const p=initialProfile('my-profile');const locked={top:'yellow-knit',bottom:'houndstooth-skirt',shoes:'merlot-knee-high-block-heel-boots'};
   const explanation=OutfitRecommendationService.generate(p,'',locked).outfit!.explanation;
-  expect(explanation).toContain('pairs with black and ivory houndstooth skirt and merlot knee-high boots');
-  expect(p.wardrobe.find(g=>g.id===locked.bottom)!.name).toBe('Black and ivory houndstooth skirt');
+  expect(explanation).toContain('pairs with Black and White Houndstooth Mini Skirt and merlot knee-high boots');
+  expect(p.wardrobe.find(g=>g.id===locked.bottom)!.name).toBe('Black and White Houndstooth Mini Skirt');
   p.wardrobe.find(g=>g.id===locked.bottom)!.name='My Designer Skirt';expect(OutfitRecommendationService.generate(p,'',locked).outfit!.explanation).toContain('pairs with My Designer Skirt');
  });
  it('requires a genuinely yellow garment rather than a colored pattern accent',()=>{

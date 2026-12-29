@@ -10,8 +10,8 @@ describe('Test User reference materials',()=>{
  it('uses Aritzia for tops and non-jeans bottoms, and Levis for jeans',()=>{
   const items=applyDemoPrices({...initialProfile('test-user'),wardrobe:demoWardrobe()}).wardrobe;
   for(const item of items.filter(g=>g.category!=='shoes')){
-   if(['white-cropped-teddy-tee','brown-boatneck'].includes(item.id)) {expect(item.material).toBe('100% cotton');expect(item.materialSource).toBeUndefined();continue;}
-   if(item.id==='yellow-knit'){expect(item.material).toBe('60% viscose, 40% polyester');expect(item.materialSource).toBeUndefined();expect(item.price).toBe(78.40);continue;}
+   const owner=demoWardrobe().find(original=>original.id===item.id)!;
+   if(owner.material){expect(item.material).toBe(owner.material);expect(item.materialSource).toBeUndefined();if(owner.price!==undefined)expect(item.price).toBe(owner.price);continue;}
    expect(item.materialSource?.retailer,item.name).toBe(item.id==='blue-jeans'?"Levi's":'Aritzia');
    expect(materialMix(item.material),item.name).toBeDefined();
   }

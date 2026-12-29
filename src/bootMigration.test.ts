@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {initialProfile, type Garment, type Outfit} from './model';
+import {demoWardrobe, initialProfile, type Garment, type Outfit} from './model';
 import {ProfileService} from './services';
 
 const legacyId='heeled-below-knee-boots';
@@ -26,8 +26,8 @@ describe('black knee-high boot consolidation',()=>{
   profile.outfitFeedback={[items.join('|')]:2,[['ivory-shirt','blue-jeans',canonicalId].join('|')]:1};
   ProfileService.save(profile);
   const next=ProfileService.load(id),merged=next.wardrobe.find(g=>g.id===canonicalId)!;
-  expect(next.seedVersion).toBe(20);
-  expect(next.wardrobe).toHaveLength(25);
+  expect(next.seedVersion).toBe(22);
+  expect(next.wardrobe).toHaveLength(demoWardrobe().length);
   expect(next.wardrobe.some(g=>g.id===legacyId)).toBe(false);
   expect(merged).toMatchObject({name:'Black knee-high boots',wears:4,favorite:true,price:130,currency:'USD',demoPrice:false,image:'data:image/my-boots',material:'Leather'});
   expect(merged.notes).toContain('My care notes');

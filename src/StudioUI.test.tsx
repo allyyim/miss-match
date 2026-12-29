@@ -1,0 +1,72 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { initialProfile, type Outfit } from './model';
+import { ProfileService, OutfitRecommendationService } from './services';
+import { StudioMaterialSummary } from './StudioMaterialSummary';
+import { StudioGenerateButton } from './StudioGenerateButton';
+import { WeatherSettings, WeatherStatus, type StudioWeatherState } from './StudioWeather';
+import { cycleStudioPiece, generateStudioLook, studioPieceOptions } from './studioNavigation';
+import type { RecommendationContext } from './weatherContext';
+
+const profile = () => initialProfile('my-profile');
+const items = () => ['ivory-shirt', 'black-trousers', 'black-boots'].map(id => profile().wardrobe.find(item => item.id === id)!);
+const state = (overrides: Partial<StudioWeatherState> = {}): StudioWeatherState => ({city: undefined, weather: undefined, status: '', stale: false, context: {}, chooseCity: () => true, refresh: () => {}, ...overrides});
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe('Studio flat lay', () => {
+ it('renders all three switchers, separate disclosures, and a secondary doll', async () => {
+  vi.stubGlobal('window', {}); vi.stubGlobal('localStorage', {getItem: () => 'seen', setItem: () => {}, removeItem: () => {}});
+  const p = profile(); p.currentOutfit = {id: 'look', items: ['ivory-shirt', 'black-trousers', 'black-boots'], prompt: '', explanation: 'A look', favorite: false, created: 1};
+  vi.spyOn(ProfileService, 'load').mockReturnValue(p); vi.spyOn(ProfileService, 'save').mockImplementation(() => {});
+  const {default: App} = await import('./App'); const html = renderToStaticMarkup(<App/>);
+  expect(html).toContain('DRESS ME'); expect(html).not.toContain('Regenerate');
+  expect(html).toContain('top selection'); expect(html).toContain('bottom selection'); expect(html).toContain('shoes selection');
+  expect(html).toContain('Previous top'); expect(html).toContain('Next shoes'); expect(html).toContain('drag, swipe or use left and right arrow keys');
+  expect(html.indexOf('piece-shoes')).toBeLessThan(html.indexOf('Outfit cost per wear'));
+  expect(html.indexOf('Outfit cost per wear')).toBeLessThan(html.indexOf('Material-only indicator'));
+  expect(html.indexOf('Material-only indicator')).toBeLessThan(html.indexOf('View on doll'));
+  expect(html).toContain('<details class="studio-doll"><summary>View on doll');
+  expect(html.slice(html.indexOf('piece-top'), html.indexOf('Outfit cost per wear'))).not.toContain('garment-cost');
+  expect(html).toContain('Save outfit'); expect(html).toContain('I wore this'); expect(html).toContain('Undo &amp; look options');
+ });
+ it('labels incomplete and complete composition without claiming an overall footprint', () => {
+  const pieces = items(); pieces[0] = {...pieces[0], material: ''};
+  let html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={true} onToggle={() => {}}/>);
+  expect(html).toContain('Composition incomplete'); expect(html).toContain('Overall environmental impact is unavailable'); expect(html).toContain('shoes are excluded');
+  pieces[0] = {...pieces[0], material: '100% recycled polyester'}; pieces[1] = {...pieces[1], material: '100% cotton'};
+  html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={false} onToggle={() => {}}/>);
+  expect(html).toContain('50% recycled fiber'); expect(html).toContain('not an overall footprint'); expect(html).toContain('aria-expanded="false"');
+ });
+ it('routes both whole-look buttons through the randomized ranked generation API', () => {
+  const p = profile(); const context: RecommendationContext = {weather: {source: 'manual', temperatureC: 4}};
+  const generate = vi.spyOn(OutfitRecommendationService, 'generate').mockReturnValue({});
+  const onGenerate = () => generateStudioLook(p, 'morning', context);
+  for (const primary of [true, false]) {
+   const button = StudioGenerateButton({primary, onGenerate});
+   button.props.onClick();
+  }
+  expect(generate).toHaveBeenCalledTimes(2);
+  for (const call of generate.mock.calls) expect(call).toEqual([p, 'morning', {}, [], {context}]);
+ });
+ it('passes the same weather context when listing and cycling pieces', () => {
+  const p = profile(); const outfit: Outfit = {id: 'look', items: ['ivory-shirt', 'black-trousers', 'black-boots'], prompt: '', explanation: '', favorite: false, created: 1};
+  const context: RecommendationContext = {weather: {source: 'manual', temperatureC: 4, rain: true}};
+  const generate = vi.spyOn(OutfitRecommendationService, 'generate');
+  studioPieceOptions(p, '', outfit, 'top', context); cycleStudioPiece(p, '', outfit, 'top', 1, context);
+  expect(generate.mock.calls.length).toBeGreaterThan(1); expect(generate.mock.calls.every(call => call[4]?.context === context)).toBe(true);
+ });
+});
+
+describe('weather controls', () => {
+ it('explains city privacy, manual overrides and no-city behavior', () => {
+  const html = renderToStaticMarkup(<WeatherSettings state={state()}/>);
+  expect(html).toContain('precise device location is not requested'); expect(html).toContain('Search city'); expect(html).toContain('No city selected'); expect(html).toContain('Open-Meteo'); expect(html).toContain('override');
+ });
+ it('shows loading, failure and stale weather states without representing stale data as live', () => {
+  const city = {name:'Seattle', label:'Seattle, US', latitude:47.6, longitude:-122.3, timezone:'America/Los_Angeles'};
+  const weather = {source:'open-meteo' as const, temperatureC:12, apparentTemperatureC:10, rain:true, snow:false, windKmh:5, precipitationMm:1, weatherCode:61, timezone:city.timezone, observedAt:'2026-01-01T10:00', fetchedAt:1};
+  expect(renderToStaticMarkup(<WeatherStatus state={state({city, status:'Loading live weather…'})}/>)).toContain('Loading live weather');
+  const html = renderToStaticMarkup(<WeatherStatus state={state({city, weather, stale:true, status:'Offline. Live weather is unavailable.'})}/>);
+  expect(html).toContain('Offline'); expect(html).toContain('Stale weather (not used)'); expect(html).toContain('Refresh weather');
+ });
+});

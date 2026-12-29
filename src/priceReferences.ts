@@ -26,7 +26,7 @@ const whiteSneakers: PriceReference = {price:69.99, currency:'USD', product:'adi
 const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy Street Genesis Loafer, Black', url:'https://www.dsw.com/product/easy-street-genesis-flat/340881', checked:'2026-12-16', retailer:'DSW'};
 const merlotBoots: PriceReference = {price:179.99, currency:'USD', product:'ALDO Elyne Boot, Burgundy', url:'https://www.dsw.com/product/aldo-elyne-boot/611698', checked:'2026-12-28', retailer:'DSW'};
 const references: Record<string, PriceReference> = {
- 'ivory-shirt':shirt, 'blue-jeans':jeans, 'black-trousers':trousers, 'chocolate-trousers':trousers,
+ 'ivory-shirt':shirt, 'blue-jeans':jeans, 'chocolate-trousers':trousers,
  'taupe-wide-leg-trousers':trousers, 'warm-red-fitted-cardigan':cardigan, 'medium-denim-a-line-mini-skirt':skirt,
  'black-knit':frenchy, 'blush-blouse':blouse, 'cream-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
  'gray-argyle-collared-sweater':argyle, 'floral-skirt':floralSkirt,

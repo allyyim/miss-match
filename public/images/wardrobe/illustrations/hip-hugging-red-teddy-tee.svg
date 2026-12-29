@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="icon-title icon-description">
+ <title id="icon-title">Little Ribbed Icon crewneck T-Shirt</title>
+ <desc id="icon-description">Reference-matched red fitted short-sleeve crewneck tee with fine vertical ribs, softly shaped sides, a hip-hugging hem, narrow stitched sleeve edges and a small tan teddy bear at the upper center chest. Main fabric: 57% cotton, 38% polyester, 5% elastane, exclusive of ornamentation, as supplied by the owner.</desc>
+ <defs>
+  <path id="icon-cut" d="M90 29 Q93 54 120 55 Q147 54 150 29 L178 40 Q190 44 199 59 L219 93 L194 107 L178 83 L169 125 Q159 160 164 192 L170 237 Q120 248 70 237 L76 192 Q81 160 71 125 L62 83 L46 107 L21 93 L41 59 Q50 44 62 40Z"/>
+  <clipPath id="icon-clip"><use href="#icon-cut"/></clipPath>
+  <linearGradient id="icon-cotton" x1="0" x2="1" y2=".12"><stop stop-color="#a73340"/><stop offset=".24" stop-color="#c4545c"/><stop offset=".5" stop-color="#bf4853"/><stop offset=".77" stop-color="#c7545d"/><stop offset="1" stop-color="#9c303e"/></linearGradient>
+  <pattern id="icon-rib" width="1.7" height="6" patternUnits="userSpaceOnUse"><path d="M.35 0v6" stroke="#6e2533" stroke-opacity=".25" stroke-width=".35"/><path d="M1 0v6" stroke="#ef9a99" stroke-opacity=".24" stroke-width=".35"/></pattern>
+  <linearGradient id="icon-fold" x1="0" x2="1"><stop stop-color="#6c2333" stop-opacity="0"/><stop offset=".5" stop-color="#6c2333" stop-opacity=".15"/><stop offset="1" stop-color="#f58e91" stop-opacity=".16"/></linearGradient>
+ </defs>
+ <use href="#icon-cut" fill="url(#icon-cotton)" stroke="#9b3b48" stroke-width=".9"/>
+ <g clip-path="url(#icon-clip)">
+  <use href="#icon-cut" fill="url(#icon-rib)"/>
+  <path d="M70 86 Q83 112 81 144 L88 178 L80 230 L86 239 Q98 190 90 155 L83 89Z M169 87 Q158 122 163 154 L155 206 L157 237 L164 236 Q162 213 169 184 L172 143Z" fill="url(#icon-fold)"/>
+  <path d="M59 46 Q63 66 57 87 M181 46 Q177 66 183 87 M83 195 Q80 218 80 232 M156 198 Q161 221 160 233" fill="none" stroke="#923342" stroke-opacity=".25" stroke-width=".75"/>
+ </g>
+ <path d="M90 29 Q93 54 120 55 Q147 54 150 29 L146 31 Q143 50 120 51 Q97 50 94 31Z" fill="#af3f4c" stroke="#93333f" stroke-width=".7"/>
+ <path d="M94 32 Q97 50 120 51 Q143 50 146 32 M24 92 L46 104 M194 104 L216 92 M73 233 Q120 243 167 233" fill="none" stroke="#da747b" stroke-opacity=".7" stroke-width=".7"/>
+ <g aria-label="Small embroidered teddy bear" transform="translate(120 80)" fill="#b88b60" stroke="#845b40" stroke-width=".45">
+  <circle cx="-3.1" cy="-4.1" r="1.8"/><circle cx="3.1" cy="-4.1" r="1.8"/>
+  <circle cy="-1.6" r="4.2"/><ellipse cy="5.1" rx="3.3" ry="4.1"/>
+  <ellipse cx="-4.1" cy="4" rx="1.4" ry="2.7" transform="rotate(24 -4.1 4)"/><ellipse cx="4.1" cy="4" rx="1.4" ry="2.7" transform="rotate(-24 4.1 4)"/>
+  <ellipse cx="-2.1" cy="8.5" rx="1.8" ry="1.5"/><ellipse cx="2.1" cy="8.5" rx="1.8" ry="1.5"/>
+  <ellipse cy="-.1" rx="2.1" ry="1.6" fill="#d7b48b" stroke="none"/>
+  <circle cx="-1.5" cy="-2.2" r=".35" fill="#49342a" stroke="none"/><circle cx="1.5" cy="-2.2" r=".35" fill="#49342a" stroke="none"/><path d="m-.6-.5 1.2 0-.6.7Z" fill="#49342a" stroke="none"/>
+  <path d="M0 .2v.6m-1 .1q1 1 2 0M-1 4q1.5-1 3 0" fill="none" stroke="#785238" stroke-width=".3"/>
+ </g>
+</svg>

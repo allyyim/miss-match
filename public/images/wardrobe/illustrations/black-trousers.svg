@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-labelledby="flare-title flare-description">
+ <title id="flare-title">Black super low-rise flared trousers</title>
+ <desc id="flare-description">Original illustration matched to the supplied photo: near-black softly structured brushed-back stretch twill, super low-rise flat front, slim hips and thighs, a clean narrow waistband, concealed side closure and long gently flared legs. Owner-provided composition: 47% viscose, 44% polyester, 6% acrylic, 3% elastane.</desc>
+ <defs>
+  <path id="flare-cut" d="M76 22 Q120 27 164 22 Q168 47 168 68 Q171 90 164 121 Q157 157 157 193 Q156 237 157 286 Q158 294 148 303 L141 309 Q130 306 127 299 Q128 252 129 209 Q130 162 124 111 L122 88 Q121 80 119 80 Q117 80 116 88 L112 117 Q108 159 110 203 Q111 251 114 298 Q109 306 99 309 L86 299 Q81 294 82 286 L81 215 Q80 162 74 119 Q67 82 72 56Z"/>
+  <clipPath id="flare-clip"><use href="#flare-cut"/></clipPath>
+  <linearGradient id="black-twill" x1="0" x2="1" y2=".12"><stop stop-color="#191a18"/><stop offset=".22" stop-color="#292a25"/><stop offset=".42" stop-color="#23241f"/><stop offset=".56" stop-color="#161713"/><stop offset=".76" stop-color="#282923"/><stop offset="1" stop-color="#181a16"/></linearGradient>
+  <linearGradient id="flare-sheen" x1="0" x2="1"><stop stop-color="#717269" stop-opacity="0"/><stop offset=".48" stop-color="#717269" stop-opacity=".19"/><stop offset="1" stop-color="#11130f" stop-opacity="0"/></linearGradient>
+  <linearGradient id="flare-waist" x2="0" y2="1"><stop stop-color="#090b09"/><stop offset=".45" stop-color="#393b34"/><stop offset="1" stop-color="#1d1f1a"/></linearGradient>
+  <pattern id="brushed-twill" width="2.4" height="3.2" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 3.2 3.2 0M2 4.2 4.2 2" stroke="#a0a395" stroke-opacity=".055" stroke-width=".25"/><path d="M.4 .3v2.2m1.3-1.6v2" stroke="#080a07" stroke-opacity=".14" stroke-width=".3"/></pattern>
+ </defs>
+ <use href="#flare-cut" fill="url(#black-twill)" stroke="#151711" stroke-width=".75"/>
+ <g clip-path="url(#flare-clip)">
+  <use href="#flare-cut" fill="url(#brushed-twill)"/>
+  <path d="M82 34 Q94 53 99 85 L95 165 Q93 237 100 305 L89 300 Q85 229 84 168 L77 88Z" fill="url(#flare-sheen)"/>
+  <path d="M143 34 Q153 54 156 85 Q147 147 146 199 L149 304 L137 304 Q138 241 138 194 L136 93Z" fill="url(#flare-sheen)"/>
+  <path d="M109 65 Q116 75 114 95 L109 110 Q108 85 105 74Z M126 65 Q119 78 125 100 L133 116 L129 79Z" fill="#080b07" fill-opacity=".2"/>
+  <path d="M90 164 Q88 220 92 266 M145 164 Q144 215 145 266" fill="none" stroke="#66695c" stroke-opacity=".12" stroke-width="1"/>
+  <path d="M76 22 Q120 27 164 22 L165 26 Q121 32 75 26Z" fill="url(#flare-waist)"/>
+ </g>
+ <path d="M77 23 Q120 28 163 23" fill="none" stroke="#60645a" stroke-opacity=".5" stroke-width=".7"/>
+ <path d="M119 29 Q120 52 120 77" fill="none" stroke="#10120e" stroke-opacity=".6" stroke-width=".8"/>
+ <path d="M164 27 L165 38" fill="none" stroke="#707569" stroke-width=".6"/>
+ <path d="M165 29l.8 2-.3 3" fill="none" stroke="#a2a69a" stroke-width=".5"/>
+ <path d="M76 43 Q70 74 77 115 Q84 164 84 213 L85 285 M163 42 Q169 77 161 118 Q155 161 155 206 L156 286" fill="none" stroke="#45483e" stroke-opacity=".25" stroke-width=".55"/>
+ <path d="M87 299 Q99 307 113 298 M128 299 Q139 307 148 303" fill="none" stroke="#52564a" stroke-opacity=".3" stroke-width=".6"/>
+</svg>

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Garment } from './model';
-import { GarmentCost } from './GarmentCost';
 import { garmentArtwork } from './garmentArtwork';
 
 type PieceSwitcherProps = {
@@ -35,7 +34,7 @@ export function PieceSwitcher({item, index, count, active=true, onChange}: Piece
   return ()=>element.removeEventListener('wheel',wheel);
  },[count]);
  const label = item.category === 'bottom' ? 'bottom' : item.category;
- const artwork = item.id==='ivory-shirt'||item.id==='black-trousers' ? garmentArtwork(item) : item.image;
+ const artwork = ['ivory-shirt','black-trousers','black-boots','brown-boots','merlot-knee-high-block-heel-boots'].includes(item.id) ? garmentArtwork(item) : item.image;
  return <article id={`piece-${item.category}`} className="garment piece-switcher" data-active={active} aria-label={`${label} selection`}>
   <div className="piece-heading"><span className="eyebrow">{label}</span><span className="piece-count">{count > 1 ? `${index + 1} of ${count}` : 'Only matching piece'}</span></div>
   <div className="piece-image-row">
@@ -55,7 +54,6 @@ export function PieceSwitcher({item, index, count, active=true, onChange}: Piece
    <button className="piece-arrow" type="button" aria-label={`Next ${label}`} disabled={count < 2} onClick={()=>onChange(1)}><ChevronRight size={20} aria-hidden="true"/></button>
   </div>
   <h3>{item.name}</h3>
-  <GarmentCost item={item}/>
   {count > 1 && <p className="piece-hint">Swipe the image, drag, or use the arrows to switch.</p>}
   {count < 2 && <p className="piece-hint">Only one piece matches this request. Broaden your prompt for more choices.</p>}
  </article>;

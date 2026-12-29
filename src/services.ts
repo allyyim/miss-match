@@ -1,8 +1,12 @@
-import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
+import { demoWardrobe, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
+import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
+import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 20;
+const SEED_VERSION = 22;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
+ 22: ['heather-grey-pleated-micro-skirt'],
+ 21: ['poolside-cardigan'],
  19: ['nine-west-flats'],
  18: ['brown-boatneck'],
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -15,36 +19,61 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  const blackBoots=defaults.find(g=>g.id==='black-boots')!;
  const legacyBlackBoots={...blackBoots,id:'heeled-below-knee-boots',styles:['office siren','classic','date-night']};
  let wardrobe = profile.wardrobe.filter(g=>g.id!=='black-chunky-block-heel-loafers').map(g => {
+  const image=wardrobeAssetPath(g.image);
+  if(image!==g.image)g={...g,image};
+  if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
-  const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/${g.id}.svg`;
+  const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/illustrations/${g.id}.svg`;
   const construction = defaultNotes && defaultImage ? {sleeveLength:g.sleeveLength ?? replacement.sleeveLength,neckline:g.neckline ?? replacement.neckline} : {};
+  if(g.id==='houndstooth-skirt'){
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   return {...g,...ownerPrice,name:g.name==='Black and ivory houndstooth skirt'?replacement.name:g.name,color:g.color==='black ivory'?replacement.color:g.color,silhouette:g.silhouette==='A-line'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/houndstooth-skirt.svg'?replacement.image:g.image};
+  }
+  if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/nine-west-flats.svg'?replacement.image:g.image};
+  if(g.id==='floral-skirt'){
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   return {...g,...ownerMaterial,name:['Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:g.color==='cream'?replacement.color:g.color,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/floral-skirt.svg'?replacement.image:g.image};
+  }
+  if(g.id==='white-cropped-teddy-tee'){
+   const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear'];
+   const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes);
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)||(g.material==='100% cotton'&&oldNotes)?{material:replacement.material,materialSource:undefined}:{};
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:g.color==='muted bright white'?replacement.color:g.color,silhouette:g.silhouette==='cropped'?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes?replacement.notes:g.notes};
+  }
+  if(g.id==='black-trousers'){
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   const oldPhoto=['/images/wardrobe/photos/black-trousers.jpg','/images/wardrobe/illustrations/black-trousers.svg'].includes(g.image);
+   return {...g,...ownerMaterial,...ownerPrice,name:g.name==='Black tailored trousers'?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,silhouette:g.silhouette==='straight'?replacement.silhouette:g.silhouette,texture:g.texture==='tailoring'?replacement.texture:g.texture,notes:g.notes===''?replacement.notes:g.notes};
+  }
   if(g.id==='yellow-knit'){
-   const oldPhoto=['/images/wardrobe/yellow-knit.svg','/images/wardrobe/yellow tshirt.jpg'].includes(g.image);
+   const oldPhoto=['/images/wardrobe/illustrations/yellow-knit.svg','/images/wardrobe/photos/yellow tshirt.jpg'].includes(g.image);
    const oldNotes=g.notes===''||g.notes==='Short sleeves.';
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
    return {...g,...construction,...ownerMaterial,...ownerPrice,name:['Butter-yellow boatneck knit','Butter-yellow boatneck knit T-shirt'].includes(g.name)?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,color:g.color==='butter yellow'?replacement.color:g.color,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:oldPhoto&&oldNotes&&g.neckline==='boatneck'?replacement.neckline:construction.neckline??g.neckline,notes:oldNotes?replacement.notes:g.notes};
   }
-  if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/heeled-below-knee-boots.svg'?replacement.image:g.image};
-  if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/merlot-knee-high-block-heel-boots.svg'?replacement.image:g.image};
-  if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/blush-blouse.svg'?replacement.image:g.image};
-  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/ivory-shirt.svg'||g.image==='/images/wardrobe/magnolia-poplin-shirt.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
+  if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/heeled-below-knee-boots.svg'?replacement.image:g.image};
+  if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/merlot-knee-high-block-heel-boots.svg'?replacement.image:g.image};
+  if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/blush-blouse.svg'?replacement.image:g.image};
+  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/illustrations/ivory-shirt.svg'||g.image==='/images/wardrobe/illustrations/magnolia-poplin-shirt.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='cream-blouse') return {...g, ...construction,
-   image:g.image==='/images/wardrobe/cream-blouse.svg'?replacement.image:g.image,
+   image:g.image==='/images/wardrobe/illustrations/cream-blouse.svg'?replacement.image:g.image,
    name:g.name==='Cream puff-sleeve blouse'?replacement.name:g.name,
    color:g.color==='cream'?replacement.color:g.color,
    silhouette:g.silhouette==='soft'?replacement.silhouette:g.silhouette,
    notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='black-knit') return {...g, ...construction,
-   image:g.image==='/images/wardrobe/black-knit.svg'?replacement.image:g.image,
+   image:g.image==='/images/wardrobe/illustrations/black-knit.svg'?replacement.image:g.image,
    name:g.name==='Black cropped wrap knit with balloon sleeves'?replacement.name:g.name,
    texture:g.texture==='fine knit' || g.texture==='sheer'?replacement.texture:g.texture,
    silhouette:g.silhouette==='cropped wrap'?replacement.silhouette:g.silhouette,
    warmth:g.warmth==='medium'?replacement.warmth:g.warmth,
    notes:g.notes===''?replacement.notes:g.notes};
-  return {...g, ...construction, image: g.image === `/images/wardrobe/${g.id}.svg` ? replacement.image : g.image,
+  return {...g, ...construction, image: g.image === `/images/wardrobe/illustrations/${g.id}.svg` ? replacement.image : g.image,
    texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && g.texture==='knit') || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
    name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
@@ -95,7 +124,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if (!duplicate) continue;
   const replacement = defaults.find(g => g.id === targetId)!;
   const jeans = duplicateId === 'high-rise-straight-jeans';
-  const original = {...replacement, id: duplicateId, image: `/images/wardrobe/${duplicateId}.svg`,
+  const original = {...replacement, id: duplicateId, image: `/images/wardrobe/illustrations/${duplicateId}.svg`,
    name: jeans ? 'High-rise medium-wash straight-leg jeans' : 'Dark merlot shiny Mary Janes (second pair)',
    color: jeans ? 'medium blue' : replacement.color, silhouette: jeans ? 'high-rise straight' : replacement.silhouette,
    favorite: duplicate.favorite, wears: duplicate.wears};
@@ -168,10 +197,15 @@ export const WearHistoryService = {
  remove(profile: Profile, id: string): Profile { const wear = profile.wears.find(w => w.id === id); if (!wear) return profile; return {...profile, wears: profile.wears.filter(w => w.id !== id), wardrobe: profile.wardrobe.map(g => wear.items.includes(g.id) ? {...g, wears: Math.max(0, g.wears - 1)} : g)}; }
 };
 const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
-const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], bodysuit:['bodysuit','bodysuits','body suit'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
+const lexicon: Record<string, string[]> = {
+ 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'],
+ floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
+ satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
+ flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
+};
 export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; hot: boolean; rain: boolean; snow: boolean; wind: boolean; seasons: string[]; temperatureC?: number; temperature?: string; temperatureError?: string; novelty: boolean; monochrome: boolean; spring: boolean; picnic: boolean; cute: boolean }
 function isNegated(before: string): boolean {
- return /\b(?:avoid|without|no|not|exclude)\s+(?:(?:any|the|a|too)\s+)?(?:(?:black|brown|green|red|blue|pink|white|cream|ribbed)\s+)*(?:(?:[a-z]+(?:[- ][a-z]+)?)(?:\s*,\s*|\s+(?:and|or)\s+))*$/.test(before);
+ return /\b(?:avoid|without|no|not|exclude)\s+(?:(?:any|the|a|too)\s+)?(?:(?:black|brown|green|red|blue|pink|white|cream|ribbed)\s+)*(?:(?:[a-z]+(?:[- ][a-z]+)?)(?:\s*,\s*|\s+(?:and|or)\s+))*$/.test(before.replace(/\bnine west\s+/g, ''));
 }
 function hasPositiveCue(text: string, expression: RegExp): boolean {
  return [...text.matchAll(expression)].some(match => !isNegated(text.slice(Math.max(0, match.index - 100), match.index)));
@@ -200,6 +234,8 @@ const textFor = (g: Garment) => [g.name,g.color,g.pattern,g.texture,g.silhouette
 export function matchesGarment(g: Garment, term: string): boolean {
  const family:Record<string,string>={black:'black',chocolate:'brown',blue:'blue',green:'green',red:'red',blush:'pink',cream:'white','butter yellow':'yellow'};
  if(family[term]) return colorFamily(g.color)===family[term];
+ // Brands live in the notes; the stable id covers profiles saved with the earlier name.
+ if(term==='nine west') return g.id==='nine-west-flats' || /\bnine west\b/i.test(`${g.name} ${g.notes}`);
  return (lexicon[term] ?? [term]).some(alias=>new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(textFor(g)));
 }
 function preferenceMatch(preference: string, values: string): number {
@@ -255,7 +291,20 @@ function contextScore(g: Garment, intent: Intent): number {
  if (intent.cute && /floral|argyle|romantic|preppy/.test(description)) score += 2;
  return score;
 }
-function outfitBalance([top,bottom,shoes]: [Garment,Garment,Garment], monochrome: boolean): number {
+type Items = [Garment,Garment,Garment];
+const neutralFamilies = ['black','white','gray','brown'];
+const clashingColors = ['red|green','red|pink','red|purple','red|turquoise','red|yellow','yellow|purple','yellow|pink','green|purple','pink|turquoise'];
+// Denim and deep wine shades behave like neutrals when judging clashes.
+function accentFamily(g: Garment): string | undefined {
+ const family = colorFamily(g.color);
+ if (!family || neutralFamilies.includes(family) || /denim|merlot|burgundy/.test(`${g.color} ${g.texture}`.toLowerCase())) return undefined;
+ return /turquoise/.test(g.color.toLowerCase()) ? 'turquoise' : family;
+}
+function hasColorClash(items: Items): boolean {
+ const accents = items.map(accentFamily);
+ return accents.some((a, i) => accents.slice(i + 1).some(b => a && b && (clashingColors.includes(`${a}|${b}`) || clashingColors.includes(`${b}|${a}`))));
+}
+function colorScore([top,bottom,shoes]: Items, monochrome: boolean): number {
  const colors = [top,bottom,shoes].map(g => colorFamily(g.color));
  let score = 0;
  if (colors[0] && colors[1]) score += colors[0] === colors[1] ? (monochrome ? 7 : -4) : (monochrome ? -3 : 3);
@@ -263,11 +312,62 @@ function outfitBalance([top,bottom,shoes]: [Garment,Garment,Garment], monochrome
   const coordinates = colors[2] === colors[0] || colors[2] === colors[1];
   score += monochrome ? (colors[2] === colors[0] && colors[2] === colors[1] ? 4 : -2) : (coordinates ? 1 : 0);
  }
- if (top.pattern && bottom.pattern && top.pattern !== 'solid' && bottom.pattern !== 'solid') score -= 12;
- if(colors.slice(0,2).some(color=>color && ['black','white','gray','brown'].includes(color))) score+=3;
+ if(colors.slice(0,2).some(color=>color && neutralFamilies.includes(color))) score+=3;
+ if(!monochrome && hasColorClash([top,bottom,shoes])) score-=10;
+ return score;
+}
+function silhouetteScore([top,bottom,shoes]: Items): number {
+ const upper = top.silhouette.toLowerCase(), lower = bottom.silhouette.toLowerCase();
+ const slimTop = /fitted|tailored|cropped/.test(upper), looseTop = /relaxed|oversized|boxy|loose|blouson/.test(upper);
+ const fullBottom = /wide|flare|pleated|midi|maxi|full/.test(lower), leanBottom = !fullBottom && /straight|slim|skinny|mini|pencil/.test(lower);
+ let score = 0;
+ if (slimTop && fullBottom) score += 3;
+ else if (slimTop && leanBottom) score += 2;
+ else if (looseTop && leanBottom) score += 3;
+ else if (looseTop && fullBottom) score -= 3;
+ const footwear = textFor(shoes);
+ if (/knee-high/.test(footwear)) score += /mini/.test(lower) ? 1 : /wide|flare|straight/.test(lower) ? -1 : 0;
+ return score;
+}
+// 0 sporty, 1 casual, 2 smart, 3 polished.
+function formality(g: Garment): number {
+ const description = textFor(g);
+ if (/sneaker|tennis|graphic|hoodie|athletic|sweatshirt|t-shirt/.test(description)) return 0;
+ if (/office siren|tailor|satin|heel|evening/.test(description)) return 3;
+ if (/denim|jeans/.test(description)) return 1;
+ return 2;
+}
+function styleScore(items: Items, relaxed: boolean): number {
+ const [top,bottom,shoes] = items;
+ let score = 0;
  if(top.styles.some(style=>bottom.styles.includes(style))) score+=3;
  if(shoes.styles.some(style=>top.styles.includes(style)||bottom.styles.includes(style))) score+=1;
+ // Sporty pieces are as appropriate as casual ones for relaxed plans.
+ const levels = items.map(g => relaxed ? Math.max(1, formality(g)) : formality(g));
+ score -= Math.max(0, Math.max(...levels) - Math.min(...levels) - 1) * 1.5;
  return score;
+}
+function fabricScore(items: Items): number {
+ const [top,bottom] = items;
+ let score = 0;
+ const patterned = items.filter(g => g.pattern && !/^(solid|plain)$/i.test(g.pattern));
+ if (patterned.includes(top) && patterned.includes(bottom)) score -= 12;
+ else if (patterned.length > 1) score -= 4;
+ const upper = `${top.texture} ${top.material}`.toLowerCase(), lower = `${bottom.texture} ${bottom.material}`.toLowerCase();
+ if (/sheer|chiffon|lace/.test(upper) && /sheer|chiffon|lace/.test(lower)) score -= 3;
+ const heavy = /cashmere|wool|fleece|tweed/, airy = /linen|chiffon|sheer/;
+ if ((heavy.test(upper) && airy.test(lower)) || (airy.test(upper) && heavy.test(lower))) score -= 2;
+ if (/knit|satin|poplin|chiffon/.test(upper) && /denim|tailor|twill/.test(lower)) score += 1;
+ return score;
+}
+function timeScore(items: Items, daypart: Daypart, occasions: string[]): number {
+ const late = daypart === 'evening' || daypart === 'night';
+ return items.reduce((total, g) => {
+  const eveningPiece = g.occasions.some(o => /dinner|evening|date-night/i.test(o));
+  const dayPiece = g.occasions.some(o => /work|casual/i.test(o));
+  if (late) return total + (eveningPiece ? 1.5 : 0) - (formality(g) === 0 && !occasions.includes('casual') ? 1 : 0);
+  return total + (dayPiece ? 1 : 0) - (eveningPiece && !dayPiece && !occasions.length ? 2 : 0);
+ }, 0);
 }
 function learnedOutfitScore(items:[Garment,Garment,Garment],profile:Profile):number {
  if(!profile.preferences.learning) return 0;
@@ -279,29 +379,117 @@ function learnedOutfitScore(items:[Garment,Garment,Garment],profile:Profile):num
  }
  return Math.max(-24,Math.min(18,score));
 }
-export const OutfitRecommendationService = {
- generate(profile: Profile, prompt: string, locked: Partial<Record<Garment['category'], string>> = {}, excludedIds: string[] = []): {outfit?: Outfit; error?: string} {
-  const intent = interpret(prompt); if(intent.temperatureError) return {error:intent.temperatureError};
+export interface OutfitDimensions {
+ request: number; weather: number; timeOfDay: number; personal: number; feedback: number;
+ color: number; silhouette: number; style: number; fabric: number; variety: number;
+}
+export interface RankedOutfit { rank: number; items: [string,string,string]; score: number; dimensions: OutfitDimensions; colorClash: boolean }
+export interface RecommendOptions { context?: RecommendationContext; random?: () => number }
+export interface Recommendation { outfit?: Outfit; error?: string; ranked: RankedOutfit[]; candidates: RankedOutfit[]; selected?: RankedOutfit }
+
+// Bare "warm" and "sunny" also describe colours and garments, so those uses are not read as weather.
+function statedSky(prompt: string): {dry: boolean; warm: boolean; calm: boolean} {
+ const text = prompt.toLowerCase();
+ return {
+  dry: hasPositiveCue(text, /\b(?:sunny(?!\s+yellow)|sunshine|dry(?![- ]clean)|clear (?:skies|sky|day|weather))\b/g),
+  warm: hasPositiveCue(text, /\b(?:mild|warm(?!\s+(?:layers?|red|brown|colou?rs?|tones?|knit|sweater|cardigan|coat|jacket|top|boots|pieces?|outfit)))\b/g),
+  calm: hasPositiveCue(text, /\b(?:calm|windless)\b/g)
+ };
+}
+// A request that states conditions takes precedence over live or manually entered weather.
+function withConditions(intent: Intent, prompt: string, weather?: Conditions): Intent {
+ if (!weather) return intent;
+ const text = prompt.toLowerCase();
+ const sky = statedSky(prompt);
+ const stated = intent.temperatureC !== undefined || intent.cold || intent.hot || sky.warm || intent.seasons.some(season => season !== 'spring');
+ const denied = (word: string) => new RegExp(`\\b(?:no|not|without)\\s+(?:${word})`).test(text);
+ const felt = weather.apparentTemperatureC ?? weather.temperatureC;
+ const tooWarmForSnow = sky.warm || intent.hot || (intent.temperatureC ?? 0) >= 16;
+ const snow = intent.snow || (!!weather.snow && !denied('snow') && !sky.dry && !tooWarmForSnow);
+ return {...intent, snow,
+  cold: intent.cold || (!stated && (snow || (felt !== undefined && felt < 16))),
+  hot: intent.hot || ((!stated || (sky.warm && !intent.cold && intent.temperatureC === undefined)) && felt !== undefined && felt >= 25),
+  rain: intent.rain || (!!weather.rain && !denied('rain') && !sky.dry),
+  wind: intent.wind || ((weather.windKmh ?? 0) >= 30 && !denied('wind') && !sky.calm)};
+}
+function describeWeather(context?: RecommendationContext): string {
+ const weather = context?.weather; if (!weather) return '';
+ const parts = [
+  weather.temperatureC === undefined ? '' : `${Math.round(weather.temperatureC)}°C`,
+  weather.apparentTemperatureC === undefined ? '' : `feels like ${Math.round(weather.apparentTemperatureC)}°C`,
+  weather.rain ? 'rain' : '', weather.snow ? 'snow' : '', (weather.windKmh ?? 0) >= 30 ? 'windy' : ''
+ ].filter(Boolean);
+ if (!parts.length) return '';
+ const source = weather.source === 'open-meteo' ? 'Current weather (Open-Meteo)' : 'Conditions you entered';
+ return ` ${source}${weather.locationLabel ? ` for ${weather.locationLabel}` : ''}: ${parts.join(', ')}.`;
+}
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+
+function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garment['category'], string>> = {}, excludedIds: string[] = [], options: RecommendOptions = {}): Recommendation {
+  const fail = (error: string): Recommendation => ({error, ranked: [], candidates: []});
+  const asked = interpret(prompt); if(asked.temperatureError) return fail(asked.temperatureError);
+  const intent = withConditions(asked, prompt, options.context?.weather);
+  const daypart: Daypart | undefined = /\b(tonight|night)\b/i.test(prompt) ? 'night' : /\bmorning\b/i.test(prompt) ? 'morning' : /\b(afternoon|noon|midday|daytime)\b/i.test(prompt) ? 'afternoon' : asked.occasions.includes('evening') ? 'evening' : options.context?.localTime?.daypart;
   const available = profile.wardrobe.filter(g => !excludedIds.includes(g.id) && !intent.excluded.some(t => matchesGarment(g,t)));
-  for (const term of intent.required) if (!available.some(g => matchesGarment(g,term))) return {error:`No available garment matches “${term}”. Try editing your request or adding the piece to your wardrobe.`};
+  for (const term of intent.required) if (!available.some(g => matchesGarment(g,term))) return fail(`No available garment matches “${term}”. Try editing your request or adding the piece to your wardrobe.`);
   const groups = (['top','bottom','shoes'] as const).map(category => available.filter(g => g.category === category && (!locked[category] || g.id === locked[category])));
-  if (groups.some(g => !g.length)) return {error:'Add an available top, bottom and pair of shoes to create an outfit.'};
+  if (groups.some(g => !g.length)) return fail('Add an available top, bottom and pair of shoes to create an outfit.');
   const recent = profile.history.slice(0, 12).map(signature => signature.split('|'));
-  let best: {items: [Garment,Garment,Garment]; score: number} | undefined;
+  const seen = new Set(profile.history);
+  // Per-garment scores are computed once; every combination is then scored.
+  const garmentScores = new Map(available.map(g => [g.id, {
+   request: intent.styles.filter(s => matchesGarment(g,s)).length * 5 + intent.occasions.filter(o => matchesGarment(g,o)).length * 7,
+   weather: contextScore(g, intent),
+   personal: personalScore(g, profile) + (profile.preferences.cpw && intent.novelty ? 1 / (1 + g.wears) : 0),
+   feedback: profile.preferences.learning ? Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)) : 0
+  }]));
+  const ranked: RankedOutfit[] = [];
   for (const top of groups[0]) for (const bottom of groups[1]) for (const shoes of groups[2]) {
-   const items: [Garment,Garment,Garment] = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matchesGarment(g,term)))) continue;
-   let score = 0;
-   for (const g of items) { score += intent.styles.filter(s => matchesGarment(g,s)).length * 5; score += intent.occasions.filter(o => matchesGarment(g,o)).length * 7; score += personalScore(g, profile) + contextScore(g, intent); if (profile.preferences.learning) score += Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)); if (profile.preferences.cpw && intent.novelty) score += 1 / (1 + g.wears); }
-   score += outfitBalance(items, intent.monochrome) + learnedOutfitScore(items,profile); if (intent.rain && /sneaker|tennis/.test(shoes.name.toLowerCase())) score -= 1;
-   for (let i = 0; i < items.length; i++) score -= Math.min(6, recent.reduce((sum, entry, index) => sum + (entry[i] === items[i].id ? 12 - index * 0.6 : 0), 0));
-   const signature = items.map(g => g.id).join('|'); if (profile.history.includes(signature)) score -= intent.novelty ? 8 : 3;
-   if (!best || score > best.score) best = {items, score};
+   const items: Items = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matchesGarment(g,term)))) continue;
+   const parts = items.map(g => garmentScores.get(g.id)!);
+   const ids: [string,string,string] = [top.id,bottom.id,shoes.id];
+   let variety = 0;
+   for (let i = 0; i < items.length; i++) variety -= Math.min(6, recent.reduce((total, entry, index) => total + (entry[i] === ids[i] ? 12 - index * 0.6 : 0), 0));
+   if (seen.has(ids.join('|'))) variety -= intent.novelty ? 8 : 3;
+   const dimensions: OutfitDimensions = {
+	request: sum(parts.map(p => p.request)),
+	weather: sum(parts.map(p => p.weather)) - (intent.rain && /sneaker|tennis/.test(shoes.name.toLowerCase()) ? 1 : 0),
+	timeOfDay: daypart ? timeScore(items, daypart, intent.occasions) : 0,
+	personal: sum(parts.map(p => p.personal)),
+	feedback: sum(parts.map(p => p.feedback)) + learnedOutfitScore(items,profile),
+	color: colorScore(items, intent.monochrome),
+	silhouette: silhouetteScore(items),
+	style: styleScore(items, intent.picnic || intent.occasions.includes('casual')),
+	fabric: fabricScore(items),
+	variety
+   };
+   ranked.push({rank: 0, items: ids, score: sum(Object.values(dimensions)), dimensions, colorClash: !intent.monochrome && hasColorClash(items)});
   }
-  if (!best) return {error:'Those requirements cannot be combined with the available pieces. Try relaxing one request.'};
-  const [top,bottom,shoes] = best.items;
-  const inSentence=(garment:Garment)=>garment.sample && demoWardrobe().some(sample=>sample.id===garment.id && sample.name===garment.name) ? garment.name.charAt(0).toLowerCase()+garment.name.slice(1) : garment.name;
+  if (!ranked.length) return fail('Those requirements cannot be combined with the available pieces. Try relaxing one request.');
+  ranked.sort((a, b) => b.score - a.score);
+  ranked.forEach((candidate, index) => { candidate.rank = index + 1; });
+
+  // The random band never trades away the requested occasion, conditions or harmony, or introduces a clash.
+  const best = ranked[0];
+  const fit = (c: RankedOutfit) => c.dimensions.request + c.dimensions.weather;
+  const harmony = (c: RankedOutfit) => c.dimensions.color + c.dimensions.fabric;
+  const candidates = ranked.filter(c => c.score >= best.score - 12 && fit(c) >= fit(best) - 2 && harmony(c) >= harmony(best) - 5 && (best.colorClash || !c.colorClash)).slice(0, 5);
+  const roll = options.random ? options.random() : Math.random();
+  const selected = candidates[Math.max(0, Math.min(candidates.length - 1, Math.floor(roll * candidates.length) || 0))];
+
+  const [top,bottom,shoes] = selected.items.map(id => available.find(g => g.id === id)!);
+  const inSentence=(garment:Garment)=>garment.sample && demoWardrobe().some(sample=>sample.id===garment.id && sample.name===garment.name) && (garment.name.match(/\s[A-Z]/g)?.length ?? 0) < 3 ? garment.name.charAt(0).toLowerCase()+garment.name.slice(1) : garment.name;
   const context = intent.spring && intent.picnic ? ' The selection considers your spring picnic request and the details saved for each piece.' : intent.spring ? ' The selection considers your spring request and the details saved for each piece.' : intent.picnic ? ' The selection considers your picnic request and the details saved for each piece.' : '';
-  const weather = `${intent.temperature?` You supplied ${intent.temperature}.`:''}${intent.seasons.some(season=>season!=='spring')?` Seasonal context: ${intent.seasons.join(', ')}.`:''}${intent.cold ? ' For cooler conditions, consider an additional layer if needed.' : ''}${intent.hot?' Lighter fabrics are prioritized for warmer conditions.':''}${intent.rain ? ' Check footwear and add rain protection if needed; rain suitability is not known.' : ''}${intent.wind?' Consider wind protection and secure loose hems.':''}${intent.snow?' Check traction and add appropriate insulation; snow suitability is not known.':''}${intent.seasons.length||intent.temperature||intent.cold||intent.hot||intent.rain||intent.wind||intent.snow?' Conditions come from your request, not live weather.':''}`;
-  return {outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${inSentence(bottom)} and ${inSentence(shoes)} for a look drawn from your wardrobe.${context}${weather}`,favorite:false,created:Date.now()}};
+  const weather = `${intent.temperature?` You supplied ${intent.temperature}.`:''}${intent.seasons.some(season=>season!=='spring')?` Seasonal context: ${intent.seasons.join(', ')}.`:''}${intent.cold ? ' For cooler conditions, consider an additional layer if needed.' : ''}${intent.hot?' Lighter fabrics are prioritized for warmer conditions.':''}${intent.rain ? ' Check footwear and add rain protection if needed; rain suitability is not known.' : ''}${intent.wind?' Consider wind protection and secure loose hems.':''}${intent.snow?' Check traction and add appropriate insulation; snow suitability is not known.':''}${(asked.seasons.length||asked.temperature||asked.cold||asked.hot||asked.rain||asked.wind||asked.snow||(options.context?.weather && Object.values(statedSky(prompt)).some(Boolean)))?(options.context?.weather?' Conditions stated in your request take priority.':' Conditions come from your request, not live weather.'):''}${describeWeather(options.context)}`;
+  return {ranked, candidates, selected, outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${inSentence(bottom)} and ${inSentence(shoes)} for a look drawn from your wardrobe.${context}${weather}`,favorite:false,created:Date.now()}};
+}
+
+export const OutfitRecommendationService = {
+ // Picks randomly (Math.random unless injected) among up to 5 of the best ranked outfits.
+ recommend,
+ // Without options: always the top-ranked outfit. With options (even {}): same random pick as recommend.
+ generate(profile: Profile, prompt: string, locked: Partial<Record<Garment['category'], string>> = {}, excludedIds: string[] = [], options?: RecommendOptions): {outfit?: Outfit; error?: string} {
+  const {outfit, error} = recommend(profile, prompt, locked, excludedIds, options ?? {random: () => 0});
+  return outfit ? {outfit} : {error};
  }
 };

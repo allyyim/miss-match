@@ -9,7 +9,7 @@ const OutfitAvatar=({top,bottom,shoes}:Parameters<typeof ReferenceAvatar>[0])=><
 
 describe('metadata-driven avatar fallback and SVG construction', () => {
  it('matches the blouse, loafers and flats artwork to their reference construction',()=>{
-  const blush=readFileSync('public/images/wardrobe/blush-blouse.svg','utf8'),loafers=readFileSync('public/images/wardrobe/black-loafers.svg','utf8'),flats=readFileSync('public/images/wardrobe/nine-west-flats.svg','utf8');
+  const blush=readFileSync('public/images/wardrobe/illustrations/blush-blouse.svg','utf8'),loafers=readFileSync('public/images/wardrobe/illustrations/black-loafers.svg','utf8'),flats=readFileSync('public/images/wardrobe/illustrations/nine-west-flats.svg','utf8');
   for(const detail of ['Blush bodysuit','round neckline','gathered cuffs','blouson waist','opaque fitted brief','blush-weave'])expect(blush).toContain(detail);expect(blush).not.toContain('smocked');
   for(const detail of ['penny straps','stitched apron seams','brown lining','welted soles','patent-grain'])expect(loafers).toContain(detail);
   for(const detail of ['Nine West','almond-toe','cream lining','edge stitching','tan soles'])expect(flats).toContain(detail);
@@ -18,12 +18,12 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(top).toMatchObject({name:'Blush bodysuit',neckline:'round',sleeveLength:'long'});expect(html).toContain('Blush bodysuit');expect(html).toContain('class="avatar-camisole"');expect(html).not.toContain('class="avatar-midriff"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).not.toContain('L137 157 L103 157');
  });
  it('matches the lemonade cardigan SVG to the supplied crewneck reference',()=>{
-  const asset=readFileSync('public/images/wardrobe/yellow-knit.svg','utf8');for(const detail of ['Lemonade knit crewneck cardigan','short cap sleeves','round crew neckline','scalloped button-through placket','wide ribbed waist hem','fine-knit','#f2edaa'])expect(asset).toContain(detail);expect((asset.match(/<circle cx="120"/g)??[])).toHaveLength(13);
+  const asset=readFileSync('public/images/wardrobe/illustrations/yellow-knit.svg','utf8');for(const detail of ['Lemonade knit crewneck cardigan','short cap sleeves','round crew neckline','scalloped button-through placket','wide ribbed waist hem','fine-knit','#f2edaa'])expect(asset).toContain(detail);expect((asset.match(/<circle cx="120"/g)??[])).toHaveLength(13);
  });
  it('uses the shell-toe white sneaker construction in standalone artwork and on the doll',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe,shoes=wardrobe.find(g=>g.id==='white-tennis-sneakers')!;
-  const asset=readFileSync('public/images/wardrobe/white-tennis-sneakers.svg','utf8');for(const detail of ['Superstar-style','shell toes','tonal side panels','perforations','white laces','cupsoles'])expect(asset).toContain(detail);
-  const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={shoes}/>);expect(html).toContain('class="avatar-shell-toe"');expect(shoes.image).toBe('/images/wardrobe/white sneakers.webp');
+  const asset=readFileSync('public/images/wardrobe/illustrations/white-tennis-sneakers.svg','utf8');for(const detail of ['Superstar-style','shell toes','tonal side panels','perforations','white laces','cupsoles'])expect(asset).toContain(detail);
+  const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={shoes}/>);expect(html).toContain('class="avatar-shell-toe"');expect(shoes.image).toBe('/images/wardrobe/cutouts/white sneakers.png');
  });
  it('renders the mocha cotton boatneck with long sleeves and fine ribbing',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe,top=wardrobe.find(g=>g.id==='brown-boatneck')!;
@@ -31,7 +31,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(top).toMatchObject({material:'100% cotton',neckline:'boatneck',sleeveLength:'long',texture:'ribbed cotton'});expect(html).toContain('class="avatar-boatneck"');expect(html).toContain('class="avatar-ribbed-texture"');expect(html).toContain('fill="#71584e"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);
  });
  it('matches the trouser and pink poplin SVGs to the supplied photo construction',()=>{
-  const trousers=readFileSync('public/images/wardrobe/taupe-wide-leg-trousers.svg','utf8'),blouse=readFileSync('public/images/wardrobe/pale-pink-cropped-poplin-blouse.svg','utf8');
+  const trousers=readFileSync('public/images/wardrobe/illustrations/taupe-wide-leg-trousers.svg','utf8'),blouse=readFileSync('public/images/wardrobe/illustrations/pale-pink-cropped-poplin-blouse.svg','utf8');
   expect(trousers).toContain('caramel-brown sheen');expect(trousers).toContain('curved front pockets');expect(trousers).toContain('stitched fly');expect(trousers).toContain('id="tan-grain"');expect(trousers).toContain('id="tan-sheen"');
   expect(blouse).toContain('pointed collar');expect(blouse).toContain('three-button placket');expect(blouse).toContain('rolled short sleeves');expect(blouse).toContain('right waist near the hip');expect(blouse).toContain('id="pink-poplin-weave"');
  });
@@ -42,8 +42,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    expect(html).toContain('Q120 184 133 179');
      expect(html).not.toContain('class="avatar-exposed-arms"');
      expect(html).not.toContain('class="avatar-feet"');
-   expect(html).toContain('Q150 250 150 271');
-   expect(html).toContain('Q121 313 120 313');
+   expect(html).toContain('Q153 251 152 275');
+   expect(html).toContain('Q121 333 120 333');
    expect(html).not.toContain('L120 286');
    expect((html.match(/class="avatar-hand-outline"/g)??[])).toHaveLength(2);
    expect(html).not.toContain('Q80 249 81 253');
@@ -51,15 +51,15 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   });
   it('keeps the floral skirt black and sheer with opaque upper coverage',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe,find=(id:string)=>wardrobe.find(g=>g.id===id)!;
-   const html=renderToStaticMarkup(<OutfitAvatar top={find('yellow-knit')} bottom={find('floral-skirt')} shoes={find('black-boots')}/>);
+   const html=renderToStaticMarkup(<OutfitAvatar top={find('yellow-knit')} bottom={{...find('floral-skirt'),image:'data:image/metadata-fixture'}} shoes={find('black-boots')}/>);
    expect(find('floral-skirt').color).toBe('black');expect(html).toMatch(/class="avatar-bottom"[^>]+fill="#29252b"[^>]+fill-opacity="0.45"/);expect(html).toContain('class="avatar-skirt-lining"');
-   const asset=readFileSync('public/images/wardrobe/floral-skirt.svg','utf8');expect(asset).toContain('fill="#29252b"');expect(asset).toContain('fill-opacity=".45"');expect(asset).not.toContain('fill="#f0e5d3"');
+   const asset=readFileSync('public/images/wardrobe/illustrations/floral-skirt.svg','utf8');for(const detail of ['Black floral twirl midi skirt','twirl-lining','chiffon-pleats','twirl-chiffon-weave','twirl-flowers','100% polyester'])expect(asset).toContain(detail);expect(asset).not.toContain('fill="#f0e5d3"');
   });
    it('shares the detailed denim SVG between Wardrobe and doll and respects customized cuts and colors',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe,find=(id:string)=>wardrobe.find(g=>g.id===id)!,skirt=find('medium-denim-a-line-mini-skirt');
    const html=renderToStaticMarkup(<OutfitAvatar top={find('white-cropped-teddy-tee')} bottom={skirt} shoes={find('white-tennis-sneakers')}/>);
-   expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);expect(html).toContain('class="avatar-denim-skirt" href="/images/wardrobe/medium-denim-a-line-mini-skirt.svg"');expect(html).not.toContain('class="avatar-denim-texture"');
-   const asset=readFileSync('public/images/wardrobe/medium-denim-a-line-mini-skirt.svg','utf8');expect(asset).toContain('viewBox="65 224 110 101"');for(const detail of ['Faded slate-blue','belt loops','metal button','riveted pockets','coin pocket','stitched fly','sewn hem'])expect(asset).toContain(detail);
+   expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);expect(html).toContain('class="avatar-denim-skirt" href="/images/wardrobe/illustrations/medium-denim-a-line-mini-skirt.svg"');expect(html).not.toContain('class="avatar-denim-texture"');
+   const asset=readFileSync('public/images/wardrobe/illustrations/medium-denim-a-line-mini-skirt.svg','utf8');expect(asset).toContain('viewBox="65 224 110 101"');for(const detail of ['Faded slate-blue','belt loops','metal button','riveted pockets','coin pocket','stitched fly','sewn hem'])expect(asset).toContain(detail);
    for(const edits of [{color:'black'},{silhouette:'midi fitted'}]){const personal=renderToStaticMarkup(<OutfitAvatar top={find('yellow-knit')} bottom={{...skirt,...edits}} shoes={find('black-loafers')}/>);expect(personal).not.toContain('class="avatar-denim-skirt"');expect(personal).toContain('class="avatar-bottom"');}
   });
   it('adds opaque denim twill without skin legs beneath full-length jeans',()=>{
@@ -71,7 +71,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    expect(html).toContain('class="avatar-denim-texture"');
    expect(html).toMatch(/class="avatar-denim-texture"[^>]+fill="url\(#.+-denim\)"/);
    expect(html).not.toContain('class="avatar-legs"');expect(html).not.toContain('class="avatar-ankles"');
-   for(const name of ['blue-jeans','high-rise-straight-jeans']) expect(readFileSync(`public/images/wardrobe/${name}.svg`,'utf8')).toContain('fill="url(#denim)"');
+   for(const name of ['blue-jeans','high-rise-straight-jeans']) expect(readFileSync(`public/images/wardrobe/illustrations/${name}.svg`,'utf8')).toContain('fill="url(#denim)"');
   });
   it('renders the selected pieces and updates for a different outfit', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
@@ -80,7 +80,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const second = renderToStaticMarkup(<OutfitAvatar top={find('warm-red-fitted-cardigan')} bottom={find('floral-skirt')} shoes={find('merlot-shiny-mary-janes')}/>);
   expect(first).toContain('Green fine-knit top, Medium-blue straight-leg jeans, and Black knee-high boots');
   expect(first).toContain('#738d69');
-  expect(second).toContain('Warm red fitted cardigan, Black sheer floral midi skirt, and Dark merlot shiny Mary Janes');
+  expect(second).toContain('Warm red fitted cardigan, Black floral twirl midi skirt, and Dark merlot shiny Mary Janes');
   expect(second).toContain('#bd555b');
   expect(second).toContain('url(#');
   expect(first).toContain('avatar-figure');
@@ -102,8 +102,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   it('matches the Magnolia shirt name, pale fitted artwork and supplied real photo',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe,top=wardrobe.find(g=>g.id==='ivory-shirt')!;
    const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='black-boots')!}/>);
-   expect(top.name).toBe('Magnolia poplin shirt');expect(top.image).toBe('/images/wardrobe/magnolia-poplin-shirt.jpg');expect(top.silhouette).toBe('fitted');expect(html).toContain('fill="#f3e8e2"');expect(html).toContain('class="avatar-collar"');expect(html).toContain('class="avatar-button-front"');
-   const svg=readFileSync('public/images/wardrobe/magnolia-poplin-shirt.svg','utf8');expect(svg).toContain('<title id="title">Magnolia poplin shirt</title>');expect(svg).toContain('open V front');expect(svg).toContain('princess seams');expect(svg).not.toContain('#e9dec6');
+   expect(top.name).toBe('Magnolia poplin shirt');expect(top.image).toBe('/images/wardrobe/cutouts/magnolia-poplin-shirt.png');expect(top.silhouette).toBe('fitted');expect(html).toContain('fill="#f3e8e2"');expect(html).toContain('class="avatar-collar"');expect(html).toContain('class="avatar-button-front"');
+   const svg=readFileSync('public/images/wardrobe/illustrations/magnolia-poplin-shirt.svg','utf8');expect(svg).toContain('<title id="title">Magnolia poplin shirt</title>');expect(svg).toContain('open V front');expect(svg).toContain('princess seams');expect(svg).not.toContain('#e9dec6');
   });
    it('reflects cropped and relaxed lengths and sleeve shapes', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
@@ -207,7 +207,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   }
   const skirt = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, name: 'Mini skirt', silhouette: 'mini skirt'}} shoes={shoes}/>);
   expect(skirt).toContain('class="avatar-legs"');
-  expect(skirt).toContain('L120 276');
+  expect(skirt).toContain('Q118 322 120 322');
   expect(skirt).not.toContain('M94 226 L146 226');
  });
  it('covers the leg junction with skirts or shorts and fits boots around the calf',()=>{
@@ -217,11 +217,11 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const shoes=wardrobe.find(g=>g.id==='black-boots')!;
    const render=(name:string)=>renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom,name,silhouette:'',notes:''}} shoes={shoes}/>);
    expect(render('Mini skirt')).toContain('165 310 L75 310');
-   expect(render('Mini skirt')).toContain('L120 276');
+   expect(render('Mini skirt')).toContain('Q118 322 120 322');
    const shorts=render('Tailored shorts');
    expect(shorts).toContain('class="avatar-legs"');
-   expect(shorts).toContain('L150 330');
-   expect(shorts).toContain('Q125 313 120 313');
+   expect(shorts).toContain('L150 350');
+   expect(shorts).toContain('Q125 333 120 333');
    expect(shorts).not.toContain('class="avatar-ankles"');
    expect(shorts).toContain('M95 382 Q106 380 118 382');
    expect(shorts).toContain('Q96 432.5 95 382');
@@ -241,7 +241,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const wardrobe=initialProfile('my-profile').wardrobe;
    const top=wardrobe.find(g=>g.id==='black-knit')!;
    const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-tennis-sneakers')!}/>);
-   expect(top.image).toBe('/images/wardrobe/black sheer blouse.jpg');
+   expect(top.image).toBe('/images/wardrobe/cutouts/black sheer blouse.png');
    expect(html).toContain('Black sheer ruffle V-neck blouse');
    expect(html).toContain('L120 173 L103 136');
    expect(html).toContain('class="avatar-ruffle-front"');
@@ -269,21 +269,22 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const wardrobe=initialProfile('my-profile').wardrobe;
    const top=wardrobe.find(g=>g.id==='gray-argyle-collared-sweater')!;
    const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-tennis-sneakers')!}/>);
-   const artwork=readFileSync('public/images/wardrobe/gray-argyle-collared-sweater.svg','utf8');
+   const artwork=readFileSync('public/images/wardrobe/illustrations/gray-argyle-collared-sweater.svg','utf8');
    for(const color of ['#a49fa0','#c98f99','#e8cfd5','#c5bfc0']){expect(html).toContain(color);expect(artwork).toContain(color);}
    expect(html).toContain('L120 153 L103 136');
    expect(html).toMatch(/class="avatar-top-pattern"[^>]+clip-path="url\(#/);
   });
-  it('uses the exact doll boot paths and colors in every boot card',()=>{
+  it('shares detailed leather-look boots and identical shaft/block-heel geometry across both views',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe;
-   const reference=readFileSync('public/images/wardrobe/black-boots.svg','utf8').match(/<path d="([^"]+)"/)![1];
+   const geometry=(source:string)=>[...source.matchAll(/\sd="([^"]+)"/g)].map(match=>match[1]);
+   const reference=readFileSync('public/images/wardrobe/illustrations/black-boots.svg','utf8');
    for(const id of ['black-boots','brown-boots','merlot-knee-high-block-heel-boots']){
     const shoes=wardrobe.find(g=>g.id===id)!;expect(shoes.name).toMatch(/^(Black|Brown|Merlot) knee-high boots$/);
-    const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='houndstooth-skirt')!} shoes={shoes}/>);
-    const artwork=readFileSync(`public/images/wardrobe/${id}.svg`,'utf8');
-    const avatarPath=html.match(/class="avatar-shoes" d="([^"]+)" fill="([^"]+)"/);
-    expect(avatarPath).not.toBeNull();
-    expect(artwork).toContain(`d="${avatarPath![1]}"`);expect(artwork).toContain(`fill="${avatarPath![2]}"`);expect(artwork).toContain('viewBox="74 365 92 178"');expect(avatarPath![1]).toBe(reference);
+    const html=renderToStaticMarkup(<ReferenceAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='houndstooth-skirt')!} shoes={shoes}/>);
+    const artwork=readFileSync(`public/images/wardrobe/illustrations/${id}.svg`,'utf8');
+    expect(html).toContain(`href="/images/wardrobe/illustrations/${id}.svg"`);expect(html).not.toContain('class="avatar-shoes"');
+    expect(geometry(artwork)).toEqual(geometry(reference));
+    for(const detail of ['boot-leather','block-heel','side zippers','edge stitching','viewBox="0 0 280 360"'])expect(artwork).toContain(detail);
    }
   });
   it('honors explicit construction over conflicting names or notes',()=>{
@@ -296,7 +297,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    expect(render('sleeveless','round')).not.toContain('class="avatar-collar"');
    const green=wardrobe.find(g=>g.id==='chocolate-knit')!;
    expect(green.neckline).toBe('collared');
-   expect(readFileSync('public/images/wardrobe/merlot-knee-high-block-heel-boots.svg','utf8')).toContain('front view matching the doll');
+   expect(readFileSync('public/images/wardrobe/illustrations/merlot-knee-high-block-heel-boots.svg','utf8')).toContain('substantial black block heels');
   });
   it('draws the tie bow only from its garment metadata and grounds contoured clothes', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
@@ -312,7 +313,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
     expect(withBow).not.toContain('class="avatar-cuffs"');
     expect(withBow).toContain('L75 163 L85 171');
     expect(blouse.sleeveLength).toBe('short');
-    expect(readFileSync('public/images/wardrobe/pale-pink-cropped-poplin-blouse.svg','utf8')).toContain('rolled short sleeves');
+    expect(readFileSync('public/images/wardrobe/illustrations/pale-pink-cropped-poplin-blouse.svg','utf8')).toContain('rolled short sleeves');
   expect(withoutBow).not.toContain('avatar-tie-bow');
   expect(withBow).toContain('Q94 207 92 224');
   expect(withBow).toContain('M94 239 Q120 234 146 239');

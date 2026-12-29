@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {OutfitAvatar} from './OutfitAvatar';
-import {avatarArtwork, garmentArtwork} from './garmentArtwork';
+import {avatarArtwork, avatarCuff, garmentArtwork} from './garmentArtwork';
 import {demoWardrobe, type Garment} from './model';
 
 const wardrobe=demoWardrobe();
@@ -25,7 +25,7 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   expect(source).toContain('<svg');
  });
 
- it.each(['medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers'])('retains the original surface detail and layering for %s',id=>{
+ it.each(['medium-denim-a-line-mini-skirt','heather-grey-pleated-micro-skirt','floral-skirt','taupe-wide-leg-trousers','black-trousers'])('retains the original surface detail and layering for %s',id=>{
   const html=render(find('blush-blouse'),find(id));
   expect(html).toContain(`href="${garmentArtwork(find(id))}"`);
   expect(html).not.toContain('class="avatar-trouser-details"');
@@ -35,7 +35,7 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   expect(html.indexOf('class="avatar-hands"')).toBeGreaterThan(html.indexOf(`href="${garmentArtwork(find(id))}"`));
  });
 
- it.each(['black-loafers','nine-west-flats','white-tennis-sneakers'])('uses detailed reference footwear without duplicate generic feet: %s',id=>{
+ it.each(['black-loafers','nine-west-flats','white-tennis-sneakers','black-boots','brown-boots','merlot-knee-high-block-heel-boots'])('uses detailed reference footwear without duplicate generic feet: %s',id=>{
   const html=render(find('yellow-knit'),find('medium-denim-a-line-mini-skirt'),find(id));
   expect(html).toContain(`href="${garmentArtwork(find(id))}"`);
   expect(html).toContain('class="avatar-reference-shoes"');
@@ -46,7 +46,7 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   if(id==='white-tennis-sneakers'){
    expect(html).toContain('viewBox="20 145 280 130"');
    expect(html).toContain('viewBox="20 30 280 125"');
-   expect(html.match(/href="\/images\/wardrobe\/white-tennis-sneakers.svg"/g)).toHaveLength(2);
+   expect(html.match(/href="\/images\/wardrobe\/illustrations\/white-tennis-sneakers.svg"/g)).toHaveLength(2);
   }
  });
 
@@ -56,7 +56,8 @@ describe('shared Wardrobe and doll reference artwork',()=>{
    expect(html).toContain('class="avatar-reference-torso"');
    expect(html).toContain('class="avatar-reference-camisole"');
    expect(html).toContain('class="avatar-exposed-arms"');
-   expect(html.match(/M91 142 Q83 145 79 158 L60 239 L73 245 L95 174Z/g)).toHaveLength(2);
+   expect(html.match(/class="avatar-arm-contour"/g)).toHaveLength(2);
+   expect(html.indexOf('M88 60 Q84 98 85 143')).toBeLessThan(html.indexOf('class="avatar-reference-torso"'));
    expect(html).not.toContain('class="avatar-ruffle-front"');
   }
  });
@@ -77,8 +78,41 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   expect(avatarArtwork({...top,price:25,wears:7,favorite:true,material:'Cotton',currency:'CAD'})).toEqual(avatarArtwork(top));
  });
 
+ it.each(wardrobe.filter(item=>item.category==='top'&&item.sleeveLength==='long'))('attaches both hands to the actual cuffs of $name',top=>{
+  const artwork=avatarArtwork(top)!,cuff=avatarCuff(top,artwork)!;
+  expect(cuff).toBeDefined();
+  const html=render(top);
+  expect(html.match(new RegExp(`transform="${cuff.transform.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"`,'g'))).toHaveLength(2);
+  const radians=cuff.rotation*Math.PI/180;
+  const startX=cuff.x-6.5*Math.cos(radians)+3*Math.sin(radians),startY=cuff.y-6.5*Math.sin(radians)-3*Math.cos(radians);
+  expect(Math.hypot(startX-cuff.outerX,startY-cuff.outerY)).toBeLessThan(1.5);
+  expect(html).not.toContain('class="avatar-hand-outline" d="M60 238 L73 244');
+ });
+
+ it.each(['black-loafers','nine-west-flats'])('fits feet inside %s with both skirts and full trousers',id=>{
+  for(const bottom of ['blue-jeans','taupe-wide-leg-trousers','medium-denim-a-line-mini-skirt']){
+   const html=render(find('yellow-knit'),find(bottom),find(id));
+   const back=html.indexOf('class="avatar-footwear-back"'),skin=html.indexOf(bottom.includes('skirt')?'class="avatar-legs"':'class="avatar-foot-connection"'),front=html.indexOf('class="avatar-footwear-front"');
+   expect(back).toBeGreaterThan(0);expect(skin).toBeGreaterThan(back);expect(front).toBeGreaterThan(skin);
+   expect(html).toContain(id==='nine-west-flats'?'Q104 521 115 516':'Q106 514 115 509');
+   expect(html).toContain(`y="${id==='nine-west-flats'?515:506}" width="80"`);
+  }
+ });
+
+ it('keeps thigh separation lower and hips softly curved without skin under full-length trouser inseams',()=>{
+  const legs=render(find('yellow-knit'),find('heather-grey-pleated-micro-skirt'));
+  expect(legs).toContain('Q86 290 93 340 Q99 370 99 416');
+  expect(legs).toContain('Q118 322 120 322 Q122 322 122 340');
+  expect(legs).not.toContain('L120 276');
+  for(const id of ['blue-jeans','black-trousers','taupe-wide-leg-trousers','chocolate-trousers']){
+   const html=render(find('yellow-knit'),find(id));
+   expect(html).not.toContain('class="avatar-legs"');
+   expect(html).not.toContain('class="avatar-skirt-lining"');
+  }
+ });
+
  it('makes the cardigan exactly 10% wider about its center while preserving its length and button count',()=>{
-  const svg=readFileSync('public/images/wardrobe/yellow-knit.svg','utf8');
+  const svg=readFileSync('public/images/wardrobe/illustrations/yellow-knit.svg','utf8');
   expect(svg).toContain('viewBox="0 0 240 280"');
   expect(svg).toContain('transform="translate(-12 0) scale(1.1 1)"');
   expect(-12+120*1.1).toBe(120);

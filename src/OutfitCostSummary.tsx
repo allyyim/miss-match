@@ -1,6 +1,5 @@
-import { Info } from 'lucide-react';
 import type { Garment } from './model';
-import { garmentCost } from './GarmentCost';
+import { GarmentCost, garmentCost } from './GarmentCost';
 
 export function OutfitCostSummary({items,expanded,onToggle}:{items:Garment[];expanded:boolean;onToggle:()=>void}) {
  const costs=items.map(garmentCost);
@@ -9,8 +8,9 @@ export function OutfitCostSummary({items,expanded,onToggle}:{items:Garment[];exp
  const label=items.some(item=>item.demoPrice)?'Demo total cost per wear':costs.some(cost=>cost.estimated)?'Estimated total cost per wear':'Total cost per wear';
  const needsPrice=costs.some(cost=>cost.status==='missing-price');
  const invalid=costs.some(cost=>cost.status==='invalid-price'||cost.status==='unsupported-currency');
- return <section className="outfit-cost-summary" aria-label="Outfit cost per wear">
-  <div><span>{label}</span><strong aria-live="polite">{total===undefined?'Not ready yet':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(total)}{total!==undefined && <small> / wear</small>}</strong><p>{total!==undefined?'Top + bottom + shoes, in USD':invalid?'Correct the price or currency in Wardrobe':needsPrice?'Add missing prices and log confirmed wears':'Log a wear for each piece to see the total'}</p></div>
-  <button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="impact-content" onClick={onToggle}><Info size={17} aria-hidden="true"/>{expanded?'Less':'See more'}</button>
+ return <section className="studio-summary outfit-cost-summary" aria-label="Outfit cost per wear">
+  <div className="studio-summary-row"><div><span>{label}</span><strong aria-live="polite">{total===undefined?'Not ready yet':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(total)}{total!==undefined && <small> / wear</small>}</strong><p>{total!==undefined?'Top + bottom + shoes, in USD':invalid?'Correct the price or currency in Wardrobe':needsPrice?'Add missing prices and log confirmed wears':'Log a wear for each piece to see the total'}</p></div>
+  <button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="cost-content" onClick={onToggle}><span aria-hidden="true">{expanded?'−':'+'}</span><span className="sr-only"> cost per wear details</span></button></div>
+  <div id="cost-content" hidden={!expanded}><p>Total is the sum of each piece’s price divided by confirmed wears, not an average.</p>{items.map(item=><div className="studio-cost-item" key={item.id}><strong>{item.name}</strong> · {item.wears} {item.wears===1?'wear':'wears'}<GarmentCost item={item}/></div>)}</div>
  </section>;
 }

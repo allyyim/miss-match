@@ -1,4 +1,11 @@
 {
  "headers":[{"source":"/((?!assets/|images/).*)","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}],
- "rewrites":[{"source":"/((?!api/|assets/|images/|manifest.webmanifest|sw.js|icon.svg).*)","destination":"/index.html"}]
+ "rewrites":[
+  {"source":"/images/wardrobe/:file.svg","destination":"/images/wardrobe/illustrations/:file.svg"},
+  {"source":"/images/wardrobe/:file.jpg","destination":"/images/wardrobe/photos/:file.jpg"},
+  {"source":"/images/wardrobe/:file.jpeg","destination":"/images/wardrobe/photos/:file.jpeg"},
+  {"source":"/images/wardrobe/:file.webp","destination":"/images/wardrobe/photos/:file.webp"},
+  {"source":"/images/wardrobe/:file.avif","destination":"/images/wardrobe/originals/:file.avif"},
+  {"source":"/((?!api/|assets/|images/|manifest.webmanifest|sw.js|icon.svg).*)","destination":"/index.html"}
+ ]
 }

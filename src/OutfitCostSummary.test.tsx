@@ -7,7 +7,7 @@ const items=()=>['ivory-shirt','blue-jeans','brown-boots'].map((id,index)=>({...
 const render=(pieces=items())=>renderToStaticMarkup(<OutfitCostSummary items={pieces} expanded={false} onToggle={()=>{}}/>);
 describe('visible total cost per wear',()=>{
  it('adds all three CPWs instead of displaying the average as a total',()=>{
-  const html=render();expect(html).toContain('Total cost per wear');expect(html).toContain('$70.00');expect(html).not.toContain('$23.33');expect(html).toContain('Top + bottom + shoes');expect(html).toContain('aria-expanded="false"');expect(html).toContain('See more');
+  const html=render();expect(html).toContain('Total cost per wear');expect(html).toContain('$70.00');expect(html).not.toContain('$23.33');expect(html).toContain('Top + bottom + shoes');expect(html).toContain('aria-expanded="false"');expect(html).toContain('cost per wear details');expect(html).toContain('id="cost-content" hidden');
  });
  it('accepts zero and marks demo and converted inputs honestly',()=>{
   expect(render(items().map(item=>({...item,price:0})))).toContain('$0.00');

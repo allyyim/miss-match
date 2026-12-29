@@ -1,0 +1,68 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { demoWardrobe, initialProfile } from './model';
+import { ProfileService } from './services';
+
+const storage = () => {
+ const values = new Map<string,string>();
+ vi.stubGlobal('localStorage',{getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>values.set(key,value)});
+};
+afterEach(()=>vi.unstubAllGlobals());
+
+describe('owner garment updates',()=>{
+ it('keeps main, trim and lining compositions separate from actual prices',()=>{
+  const pieces=demoWardrobe(),find=(id:string)=>pieces.find(piece=>piece.id===id)!;
+  expect(find('houndstooth-skirt')).toMatchObject({name:'Black and White Houndstooth Mini Skirt',price:70,currency:'USD',color:'black white',silhouette:'A-line mini'});
+  expect(find('houndstooth-skirt').demoPrice).toBeUndefined();
+  expect(find('heather-grey-pleated-micro-skirt')).toMatchObject({name:'Heather grey high-rise pleated micro skirt',price:88,currency:'USD',material:'',color:'heather grey'});
+  expect(find('nine-west-flats')).toMatchObject({name:'Nude ballet flats',price:90});
+  expect(find('nine-west-flats').priceSource).toBeUndefined();
+  expect(find('floral-skirt')).toMatchObject({name:'Black floral twirl midi skirt',material:'100% polyester',texture:'pleated chiffon'});
+  expect(find('floral-skirt').notes).toContain('Lining: 96% polyester, 4% elastane, exclusive of elastic. Care: Machine wash. Imported.');
+  expect(find('poolside-cardigan')).toMatchObject({price:118,material:'61% viscose, 39% polyester',neckline:'round',sleeveLength:'long'});
+  expect(find('poolside-cardigan').notes).toContain('Trim: 46% viscose, 30% polyester, 22% nylon, 2% elastane');
+  expect(find('black-trousers')).toMatchObject({price:118.40,material:'47% viscose, 44% polyester, 6% acrylic, 3% elastane',silhouette:'super low-rise slim flared'});
+  expect(find('white-cropped-teddy-tee')).toMatchObject({name:'Little Ribbed Icon crewneck T-Shirt',price:30,material:'57% cotton, 38% polyester, 5% elastane'});
+ });
+ it.each(['my-profile','test-user'] as const)('updates skirt and flats defaults in %s without losing references',id=>{
+  storage();
+  const profile={...initialProfile('my-profile'),id,seedVersion:20};
+  const houndstooth=profile.wardrobe.find(piece=>piece.id==='houndstooth-skirt')!,floral=profile.wardrobe.find(piece=>piece.id==='floral-skirt')!,flats=profile.wardrobe.find(piece=>piece.id==='nine-west-flats')!;
+  Object.assign(houndstooth,{name:'Black and ivory houndstooth skirt',color:'black ivory',price:undefined,notes:'',wears:4,favorite:true});
+  Object.assign(floral,{name:'Black sheer floral midi skirt',texture:'sheer pleated woven',material:'',notes:''});
+  flats.name='Nine West nude beige ballet flats';
+  profile.currentOutfit={id:'old-look',items:['ivory-shirt',houndstooth.id,flats.id],prompt:'Work',explanation:'Saved look',created:1,favorite:true};
+  profile.saved=[profile.currentOutfit];profile.wears=[{id:'worn',items:profile.currentOutfit.items,date:1}];profile.feedback={[houndstooth.id]:2};
+  ProfileService.save(profile);
+  const updated=ProfileService.load(id);
+  expect(updated.wardrobe.find(piece=>piece.id===houndstooth.id)).toMatchObject({name:'Black and White Houndstooth Mini Skirt',color:'black white',price:70,currency:'USD',demoPrice:false,wears:4,favorite:true});
+  expect(updated.wardrobe.find(piece=>piece.id===floral.id)).toMatchObject({name:'Black floral twirl midi skirt',texture:'pleated chiffon',material:'100% polyester'});
+  expect(updated.wardrobe.find(piece=>piece.id===flats.id)).toMatchObject({name:'Nude ballet flats',price:90});
+  expect(updated.currentOutfit).toEqual(profile.currentOutfit);expect(updated.saved).toEqual(profile.saved);expect(updated.wears).toEqual(profile.wears);expect(updated.feedback).toEqual(profile.feedback);
+  expect(ProfileService.load(id)).toEqual(updated);
+ });
+ it('adds the grey skirt once after the earlier Poolside update and respects later deletion',()=>{
+  storage();
+  const profile={...initialProfile('my-profile'),seedVersion:21};
+  profile.wardrobe=profile.wardrobe.filter(piece=>!['heather-grey-pleated-micro-skirt','poolside-cardigan'].includes(piece.id));
+  ProfileService.save(profile);
+  const updated=ProfileService.load('my-profile');
+  expect(updated.seedVersion).toBe(22);
+  expect(updated.wardrobe.filter(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toHaveLength(1);
+  expect(updated.wardrobe.some(piece=>piece.id==='poolside-cardigan')).toBe(false);
+  updated.wardrobe=updated.wardrobe.filter(piece=>piece.id!=='heather-grey-pleated-micro-skirt');ProfileService.save(updated);
+  expect(ProfileService.load('my-profile').wardrobe.some(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toBe(false);
+ });
+ it('replaces automatic houndstooth prices but preserves customized data and deletions',()=>{
+  storage();
+  const profile={...initialProfile('my-profile'),seedVersion:20},skirt=profile.wardrobe.find(piece=>piece.id==='houndstooth-skirt')!;
+  Object.assign(skirt,{price:95,demoPrice:true});ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(piece=>piece.id===skirt.id)).toMatchObject({price:70,demoPrice:false,priceSource:undefined});
+  for(const id of ['houndstooth-skirt','floral-skirt','nine-west-flats']){
+   const piece=profile.wardrobe.find(item=>item.id===id)!;
+   Object.assign(piece,{name:`My ${id}`,image:'data:image/custom-photo',color:'custom',texture:'custom',material:'100% cotton',notes:'My care notes',price:0,currency:'CAD',demoPrice:false,wears:7});
+   ProfileService.save(profile);expect(ProfileService.load('my-profile').wardrobe.find(item=>item.id===id)).toEqual(piece);
+  }
+  profile.wardrobe=profile.wardrobe.filter(piece=>piece.id!==skirt.id);ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.some(piece=>piece.id===skirt.id)).toBe(false);
+ });
+});

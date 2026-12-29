@@ -22,9 +22,14 @@ describe('outfit controls', () => {
  });
  it('uses actual garment references for each Studio category and preserves custom uploads',()=>{
   const profile=initialProfile('my-profile');
-  for(const id of ['pale-pink-cropped-poplin-blouse','blue-jeans','brown-boots']){
+  for(const id of ['pale-pink-cropped-poplin-blouse','blue-jeans']){
    const item=profile.wardrobe.find(g=>g.id===id)!;
    expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${item.image}"`);
+   expect(renderToStaticMarkup(<PieceSwitcher item={{...item,image:'data:image/custom'}} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
+  }
+  for(const id of ['black-boots','brown-boots','merlot-knee-high-block-heel-boots']){
+   const item=profile.wardrobe.find(g=>g.id===id)!;
+   expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${garmentArtwork(item)}"`);
    expect(renderToStaticMarkup(<PieceSwitcher item={{...item,image:'data:image/custom'}} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
   }
   const html=renderToStaticMarkup(<GarmentPreviewFields item={profile.wardrobe.find(g=>g.id==='pale-pink-cropped-poplin-blouse')!} onChange={()=>{}}/>);
@@ -32,7 +37,7 @@ describe('outfit controls', () => {
  });
  it.each(['my-profile','test-user'] as const)('uses the denim SVG in Wardrobe and real photo in Studio and Saved for %s',id=>{
   const profile={...initialProfile(id),wardrobe:demoWardrobe()},item=profile.wardrobe.find(g=>g.id==='medium-denim-a-line-mini-skirt')!;
-  expect(item.image).toBe('/images/wardrobe/medium-denim-a-line-mini-skirt.jpg');expect(garmentArtwork(item)).toBe('/images/wardrobe/medium-denim-a-line-mini-skirt.svg');
+  expect(item.image).toBe('/images/wardrobe/cutouts/medium-denim-a-line-mini-skirt.png');expect(garmentArtwork(item)).toBe('/images/wardrobe/illustrations/medium-denim-a-line-mini-skirt.svg');
   for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${item.image}"`);
   profile.saved=[{id:'denim-look',items:['ivory-shirt',item.id,'brown-boots'],prompt:'Denim skirt',explanation:'Saved',created:1,favorite:false}];
   const html=renderToStaticMarkup(<SavedLooks profile={profile} onOpen={()=>{}} onFavorite={()=>{}} onRemove={()=>{}}/>);expect(html).toContain(`src="${item.image}"`);expect(html).not.toContain('medium-denim-a-line-mini-skirt.svg');
@@ -41,10 +46,10 @@ describe('outfit controls', () => {
   const profile={...initialProfile(id),wardrobe:demoWardrobe()};
   for(const [itemId,file] of [['ivory-shirt','magnolia-poplin-shirt.svg'],['black-trousers','black-trousers.svg']]){
    const item=profile.wardrobe.find(g=>g.id===itemId)!;
-   expect(garmentArtwork(item)).toBe(`/images/wardrobe/${file}`);
-   for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="/images/wardrobe/${file}"`);
+   expect(garmentArtwork(item)).toBe(`/images/wardrobe/illustrations/${file}`);
+   for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="/images/wardrobe/illustrations/${file}"`);
    const uploaded={...item,image:'data:image/custom'};expect(garmentArtwork(uploaded)).toBe(uploaded.image);expect(renderToStaticMarkup(<PieceSwitcher item={uploaded} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
-   expect(item.image).toMatch(/\.jpg$/);
+   expect(item.image).toMatch(/\.png$/);
   }
  });
  it('links all doll regions to their preview panels and marks the mobile selection',()=>{
@@ -67,7 +72,7 @@ describe('outfit controls', () => {
   const profile=initialProfile('my-profile');const ids=['pale-pink-cropped-poplin-blouse','floral-skirt','brown-boots'] as [string,string,string];
   const look=OutfitRecommendationService.generate(profile,'',{top:ids[0],bottom:ids[1],shoes:ids[2]}).outfit!;profile.saved=[look];
   const html=renderToStaticMarkup(<SavedLooks profile={profile} onOpen={()=>{}} onFavorite={()=>{}} onRemove={()=>{}}/>);
-  for(const id of ids){expect(html).toContain(`src="${profile.wardrobe.find(g=>g.id===id)!.image}"`);expect(html).not.toContain(`src="/images/wardrobe/${id}.svg"`);}
+  for(const id of ids){expect(html).toContain(`src="${profile.wardrobe.find(g=>g.id===id)!.image}"`);expect(html).not.toContain(`src="/images/wardrobe/illustrations/${id}.svg"`);}
  });
  it('provides saved-look navigation, favorite state and a removed-piece fallback', () => {
   const profile = initialProfile('my-profile');
