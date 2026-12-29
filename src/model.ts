@@ -1,0 +1,33 @@
+export type Category = 'top' | 'bottom' | 'shoes';
+export interface Garment {
+  id: string; name: string; category: Category; image: string; color: string; pattern: string; texture: string;
+  styles: string[]; seasons: string[]; occasions: string[]; warmth: 'light' | 'medium' | 'warm' | 'unknown';
+  material: string; silhouette: string; notes: string; price?: number; currency: string; wears: number; sample: boolean; favorite: boolean;
+}
+export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; created: number }
+export interface Wear { id: string; items: string[]; date: number }
+export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean }
+export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; wears: Wear[]; feedback: Record<string, number>; history: string[]; seedVersion?: number }
+export const emptyPreferences = (): Preferences => ({ styles: '', colors: '', patterns: '', textures: '', silhouettes: '', jewelry: '', comfort: '', occasions: '', seasons: '', weather: '', sustainability: '', customTags: '', learning: true, cpw: true, showImpact: true, onboarded: false });
+export const myPreferences = (): Preferences => ({ ...emptyPreferences(), styles: '90s minimalism, romantic, Scandinavian minimalism, preppy, office siren, date-night', colors: 'black, chocolate, cream, baby blue, blush, lilac, butter yellow, muted turquoise', patterns: 'houndstooth, argyle, delicate floral', textures: 'fine knit, satin, lace, sheer', silhouettes: 'fitted, tailored, straight, A-line', jewelry: 'gold', comfort: 'classy, comfortable, understated', occasions: 'work, casual, dinner, evening', seasons: 'spring, summer, autumn, winter', sustainability: 'rewear and care', onboarded: true });
+const item = (id: string, name: string, category: Category, color: string, pattern: string, texture: string, styles: string, occasions: string, warmth: Garment['warmth'], silhouette: string): Garment => ({id, name, category, image: `/images/wardrobe/${id}.svg`, color, pattern, texture, styles: styles.split(','), occasions: occasions.split(','), seasons: ['spring','summer','autumn','winter'], warmth, material: '', silhouette, notes: '', currency: 'USD', wears: 0, sample: true, favorite: false});
+export const demoWardrobe = (): Garment[] => [
+ item('ivory-shirt','Ivory poplin button-down','top','ivory','solid','poplin','classic,preppy,minimalist','work,casual', 'light','relaxed'),
+ item('blush-blouse','Blush sheer floral blouse','top','blush','floral','sheer','romantic,vintage','dinner,date-night,casual','light','soft'),
+ item('black-knit','Black square-neck knit','top','black','solid','fine knit','90s minimalism,office siren,minimalist','work,dinner,date-night,evening','medium','fitted'),
+ item('chocolate-knit','Chocolate fine-knit top','top','chocolate','solid','fine knit','Scandinavian minimalism,90s minimalism,minimalist','work,casual,dinner,date-night','medium','fitted'),
+ item('cream-blouse','Cream puff-sleeve blouse','top','cream','solid','woven','romantic,preppy,classic','work,casual,dinner','light','soft'),
+ item('yellow-knit','Butter-yellow boatneck knit','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'),
+ item('gray-argyle-collared-sweater','Gray collared argyle sweater','top','gray turquoise rose butter yellow','argyle','knit','preppy,Scandinavian minimalism,classic','casual,work','unknown','fitted'),
+ item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'),
+ item('blue-jeans','Medium-blue straight-leg jeans','bottom','blue denim','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','straight'),
+ item('black-trousers','Black tailored trousers','bottom','black','solid','tailoring','office siren,minimalist,classic','work,dinner,date-night,evening','medium','straight'),
+ item('chocolate-trousers','Chocolate tailored trousers','bottom','chocolate','solid','tailoring','office siren,classic,Scandinavian minimalism','work,dinner,date-night','medium','straight'),
+ item('floral-skirt','Delicate floral A-line skirt','bottom','cream','floral','woven','romantic,vintage,preppy','casual,dinner,date-night','light','A-line'),
+ item('houndstooth-skirt','Black and ivory houndstooth skirt','bottom','black ivory','houndstooth','woven','preppy,classic,90s minimalism','work,dinner,date-night','medium','A-line'),
+ item('black-boots','Black knee-high boots','shoes','black','solid','smooth','classic,90s minimalism','work,dinner,date-night,evening','warm','knee-high'),
+ item('brown-boots','Brown knee-high boots','shoes','brown','solid','smooth','classic,vintage','work,casual,dinner,date-night','warm','knee-high'),
+ item('black-loafers','Black loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','flat'),
+ item('white-sneakers','White sneakers','shoes','white','solid','smooth','casual,minimalist','casual','medium','flat')
+];
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 2}; }

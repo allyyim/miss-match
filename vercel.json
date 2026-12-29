@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/((?!assets/|images/|manifest.webmanifest|sw.js|icon.svg).*)","destination":"/index.html"}]}
