@@ -13,8 +13,8 @@ export const myPreferences = (): Preferences => ({ ...emptyPreferences(), styles
 const item = (id: string, name: string, category: Category, color: string, pattern: string, texture: string, styles: string, occasions: string, warmth: Garment['warmth'], silhouette: string): Garment => ({id, name, category, image: `/images/wardrobe/${id}.svg`, color, pattern, texture, styles: styles.split(','), occasions: occasions.split(','), seasons: ['spring','summer','autumn','winter'], warmth, material: '', silhouette, notes: '', currency: 'USD', wears: 0, sample: true, favorite: false});
 export const demoWardrobe = (): Garment[] => [
  item('ivory-shirt','Ivory poplin button-down','top','ivory','solid','poplin','classic,preppy,minimalist','work,casual', 'light','relaxed'),
- item('blush-blouse','Blush sheer floral blouse','top','blush','floral','sheer','romantic,vintage','dinner,date-night,casual','light','soft'),
- item('black-knit','Black square-neck knit','top','black','solid','fine knit','90s minimalism,office siren,minimalist','work,dinner,date-night,evening','medium','fitted'),
+ item('blush-blouse','Blush smocked sheer puff-sleeve blouse','top','blush','solid','sheer, smocked','romantic,vintage','dinner,date-night,casual','light','cropped smocked'),
+ item('black-knit','Black cropped wrap knit with balloon sleeves','top','black','solid','fine knit','90s minimalism,office siren,minimalist','work,dinner,date-night,evening','medium','cropped wrap'),
  item('chocolate-knit','Chocolate fine-knit top','top','chocolate','solid','fine knit','Scandinavian minimalism,90s minimalism,minimalist','work,casual,dinner,date-night','medium','fitted'),
  item('cream-blouse','Cream puff-sleeve blouse','top','cream','solid','woven','romantic,preppy,classic','work,casual,dinner','light','soft'),
  item('yellow-knit','Butter-yellow boatneck knit','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'),
@@ -25,7 +25,7 @@ export const demoWardrobe = (): Garment[] => [
  item('blue-jeans','Medium-blue straight-leg jeans','bottom','blue denim','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','straight'),
  item('black-trousers','Black tailored trousers','bottom','black','solid','tailoring','office siren,minimalist,classic','work,dinner,date-night,evening','medium','straight'),
  item('chocolate-trousers','Chocolate tailored trousers','bottom','chocolate','solid','tailoring','office siren,classic,Scandinavian minimalism','work,dinner,date-night','medium','straight'),
- item('floral-skirt','Delicate floral A-line skirt','bottom','cream','floral','woven','romantic,vintage,preppy','casual,dinner,date-night','light','A-line'),
+ item('floral-skirt','Pleated floral midi skirt','bottom','cream','floral','pleated woven','romantic,vintage,preppy','casual,dinner,date-night','light','midi pleated'),
  item('houndstooth-skirt','Black and ivory houndstooth skirt','bottom','black ivory','houndstooth','woven','preppy,classic,90s minimalism','work,dinner,date-night','medium','A-line'),
  item('medium-denim-a-line-mini-skirt','Medium-wash denim A-line mini skirt','bottom','medium blue','solid','denim','casual,90s minimalism,preppy','casual,dinner','medium','A-line mini'),
  ({...item('taupe-wide-leg-trousers','Taupe wide-leg trousers','bottom','taupe','solid','woven','classic,minimalist,Scandinavian minimalism','work,dinner','medium','wide-leg'), notes: 'Aritzia-style reference. Color and cut are placeholders to confirm.'}),
