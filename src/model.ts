@@ -20,14 +20,21 @@ export const demoWardrobe = (): Garment[] => [
  item('yellow-knit','Butter-yellow boatneck knit','top','butter yellow','solid','fine knit','classic,Scandinavian minimalism,preppy','work,casual,dinner','medium','fitted'),
  item('gray-argyle-collared-sweater','Gray collared argyle sweater','top','gray turquoise rose butter yellow','argyle','knit','preppy,Scandinavian minimalism,classic','casual,work','unknown','fitted'),
  item('pale-pink-cropped-poplin-blouse','Pale pink cropped poplin blouse','top','pale pink blush','solid','poplin','romantic,preppy,classic','casual,work','unknown','fitted cropped'),
+ item('warm-red-fitted-cardigan','Warm red fitted cardigan','top','warm red','solid','knit','classic,preppy,romantic','work,casual,dinner','medium','fitted'),
+ ({...item('white-cropped-teddy-tee','Cropped white cotton tee with teddy bear','top','muted bright white','graphic','cotton','casual,minimalist,90s minimalism','casual','light','cropped'), material: '100% cotton', notes: 'Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.'}),
  item('blue-jeans','Medium-blue straight-leg jeans','bottom','blue denim','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','straight'),
  item('black-trousers','Black tailored trousers','bottom','black','solid','tailoring','office siren,minimalist,classic','work,dinner,date-night,evening','medium','straight'),
  item('chocolate-trousers','Chocolate tailored trousers','bottom','chocolate','solid','tailoring','office siren,classic,Scandinavian minimalism','work,dinner,date-night','medium','straight'),
  item('floral-skirt','Delicate floral A-line skirt','bottom','cream','floral','woven','romantic,vintage,preppy','casual,dinner,date-night','light','A-line'),
  item('houndstooth-skirt','Black and ivory houndstooth skirt','bottom','black ivory','houndstooth','woven','preppy,classic,90s minimalism','work,dinner,date-night','medium','A-line'),
+ item('medium-denim-a-line-mini-skirt','Medium-wash denim A-line mini skirt','bottom','medium blue','solid','denim','casual,90s minimalism,preppy','casual,dinner','medium','A-line mini'),
+ ({...item('taupe-wide-leg-trousers','Taupe wide-leg trousers','bottom','taupe','solid','woven','classic,minimalist,Scandinavian minimalism','work,dinner','medium','wide-leg'), notes: 'Aritzia-style reference. Color and cut are placeholders to confirm.'}),
  item('black-boots','Black knee-high boots','shoes','black','solid','smooth','classic,90s minimalism','work,dinner,date-night,evening','warm','knee-high'),
  item('brown-boots','Brown knee-high boots','shoes','brown','solid','smooth','classic,vintage','work,casual,dinner,date-night','warm','knee-high'),
  item('black-loafers','Black loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','flat'),
- item('white-sneakers','White sneakers','shoes','white','solid','smooth','casual,minimalist','casual','medium','flat')
+ item('white-sneakers','White sneakers','shoes','white','solid','smooth','casual,minimalist','casual','medium','flat'),
+ item('merlot-shiny-mary-janes','Dark merlot shiny Mary Janes','shoes','dark merlot','solid','shiny','classic,romantic,preppy','work,dinner,date-night,casual','light','Mary Jane tiny heel'),
+ ({...item('white-tennis-sneakers','White low-top tennis sneakers','shoes','white','solid','smooth','casual,minimalist,Scandinavian minimalism','casual','medium','low-top'), notes: 'Veja-style reference.'}),
+ item('heeled-below-knee-boots','Black heeled below-knee boots','shoes','black','solid','smooth','office siren,classic,date-night','work,dinner,date-night,evening','warm','below-knee heeled')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 2}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 3}; }

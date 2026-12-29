@@ -1,15 +1,22 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
+const SEED_VERSION = 3;
+// Sample pieces added to My Profile by each seed version. Migration adds only missing items.
+const seedAdditions: Record<number, string[]> = {
+ 2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
+ 3: ['warm-red-fitted-cardigan','white-cropped-teddy-tee','medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots'],
+};
 export const ProfileService = {
  load(id: Profile['id']): Profile {
   const raw = localStorage.getItem(key(id)); if (!raw) return initialProfile(id);
   const parsed: unknown = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || (parsed as Profile).id !== id || !Array.isArray((parsed as Profile).wardrobe) || !Array.isArray((parsed as Profile).saved)) throw new Error('Stored profile data is invalid. No data has been overwritten.');
   const profile = parsed as Profile;
-  if (id === 'my-profile' && !profile.seedVersion) {
-   const ids = ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'];
+  const current = profile.seedVersion ?? 1;
+  if (id === 'my-profile' && current < SEED_VERSION) {
+   const ids = Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list);
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
-   const migrated = {...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: 2};
+   const migrated = {...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION};
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }
