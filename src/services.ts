@@ -69,17 +69,35 @@ export const WearHistoryService = {
  log(profile: Profile, outfit: Outfit): Profile { return {...profile, wardrobe: profile.wardrobe.map(g => outfit.items.includes(g.id) ? {...g, wears: g.wears + 1} : g), wears: [...profile.wears, {id: crypto.randomUUID(), items: outfit.items, date: Date.now()}]}; },
  remove(profile: Profile, id: string): Profile { const wear = profile.wears.find(w => w.id === id); if (!wear) return profile; return {...profile, wears: profile.wears.filter(w => w.id !== id), wardrobe: profile.wardrobe.map(g => wear.items.includes(g.id) ? {...g, wears: Math.max(0, g.wears - 1)} : g)}; }
 };
-const words = (value: string) => value.toLowerCase().split(/[,\s-]+/).filter(w => w.length > 2);
-const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['yellow'], satin:['satin'], lace:['lace'], sheer:['sheer'], boots:['boots'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
-export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; rain: boolean; novelty: boolean; monochrome: boolean }
+const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['yellow'], satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boots:['boots'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
+export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; rain: boolean; novelty: boolean; monochrome: boolean; spring: boolean; picnic: boolean; cute: boolean }
+function isNegated(before: string): boolean {
+ return /\b(?:avoid|without|no|not|exclude)\s+(?:(?:any|the|a|too)\s+)?(?:(?:black|brown|green|red|blue|pink|white|cream)\s+)?(?:(?:[a-z]+(?:[- ][a-z]+)?)(?:\s*,\s*|\s+(?:and|or)\s+))*$/.test(before);
+}
+function hasPositiveCue(text: string, expression: RegExp): boolean {
+ return [...text.matchAll(expression)].some(match => !isNegated(text.slice(Math.max(0, match.index - 100), match.index)));
+}
 export function interpret(prompt: string): Intent {
  const text = prompt.toLowerCase(); const required: string[] = [], excluded: string[] = [], styles: string[] = [], occasions: string[] = [];
- for (const [term, aliases] of Object.entries(lexicon)) for (const alias of aliases) { const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); const re = new RegExp(`\\b${escaped}\\b`, 'g'); let match: RegExpExecArray | null; while ((match = re.exec(text))) { const before = text.slice(Math.max(0, match.index - 24), match.index); const negated = /(?:avoid|without|no|not|exclude)\s+(?:any\s+|too\s+|the\s+)?$/.test(before); if (negated) excluded.push(term); else if (['date-night','evening','work','casual'].includes(term)) occasions.push(term); else if (['romantic','minimalist','preppy','90s minimalism','Scandinavian minimalism'].includes(term)) styles.push(term); else required.push(term); } }
- const monochrome = /\b(monochrome|monochromatic|tonal|tone on tone)\b/.test(text) && !/\b(?:avoid|without|no|not|exclude)\s+(?:a\s+)?(?:monochrome|monochromatic|tonal|tone on tone)\b/.test(text);
- return {required:[...new Set(required)],excluded:[...new Set(excluded)],styles,occasions,cold:/\b(cold|cool|chilly|winter)\b/.test(text),rain:/\b(rain|rainy|wet)\b/.test(text),novelty:/\b(different|rediscover|new combination)\b/.test(text),monochrome};
+ for (const [term, aliases] of Object.entries(lexicon)) for (const alias of aliases) { const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); const re = new RegExp(`\\b${escaped}\\b`, 'g'); let match: RegExpExecArray | null; while ((match = re.exec(text))) { const before = text.slice(Math.max(0, match.index - 100), match.index); if (isNegated(before)) excluded.push(term); else if (['date-night','evening','work','casual'].includes(term)) occasions.push(term); else if (['romantic','minimalist','preppy','90s minimalism','Scandinavian minimalism'].includes(term)) styles.push(term); else required.push(term); } }
+ return {required:[...new Set(required)],excluded:[...new Set(excluded)],styles,occasions,
+  cold:hasPositiveCue(text,/\b(cold|cool|chilly|winter)\b/g),rain:hasPositiveCue(text,/\b(rain|rainy|wet)\b/g),novelty:/\b(different|rediscover|new combination)\b/.test(text),
+  monochrome:hasPositiveCue(text,/\b(monochrome|monochromatic|tonal|tone on tone)\b/g),
+  spring:hasPositiveCue(text,/\b(spring|easter)\b/g), picnic:hasPositiveCue(text,/\b(picnic|picnics)\b/g), cute:hasPositiveCue(text,/\b(cute|sweet|playful)\b/g)};
 }
 const textFor = (g: Garment) => [g.name,g.color,g.pattern,g.texture,g.silhouette,...g.styles,...g.occasions].join(' ').toLowerCase();
 const matches = (g: Garment, term: string) => textFor(g).includes(term.toLowerCase()) || (term === 'blue' && g.color.includes('blue')) || (term === 'boots' && g.name.toLowerCase().includes('boots'));
+function preferenceMatch(preference: string, values: string): number {
+ const preferred = new Set(words(preference));
+ return words(values).some(word => preferred.has(word)) ? 1 : 0;
+}
+function personalScore(g: Garment, profile: Profile): number {
+ const p = profile.preferences;
+ return preferenceMatch(p.styles, g.styles.join(' ')) * 1.5 + preferenceMatch(p.colors, g.color) +
+  preferenceMatch(p.patterns, g.pattern) + preferenceMatch(p.textures, `${g.texture} ${g.material}`) +
+  preferenceMatch(p.silhouettes, g.silhouette) + preferenceMatch(p.customTags, textFor(g));
+}
 const colorFamilies: Record<string, string[]> = {
  black:['black'], white:['white','ivory','cream'], brown:['brown','chocolate','taupe','beige'], blue:['blue','denim','navy'],
  red:['red','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac'], turquoise:['turquoise']
@@ -88,6 +106,25 @@ function colorFamily(color: string): string | undefined {
  const tokens = color.toLowerCase().split(/[^a-z]+/);
  const families = Object.entries(colorFamilies).filter(([, aliases]) => aliases.some(alias => tokens.includes(alias))).map(([family]) => family);
  return families.length === 1 ? families[0] : undefined;
+}
+function contextScore(g: Garment, intent: Intent): number {
+ let score = 0;
+ const description = textFor(g);
+ if (intent.spring) {
+  if (g.seasons.some(season => season.toLowerCase() === 'spring')) score += 1;
+  if (/\b(cream|ivory|white|blush|pink|yellow|green|turquoise|lilac)\b/i.test(g.color)) score += 3;
+  if (/\b(black|chocolate|brown|merlot)\b/i.test(g.color)) score -= 2;
+  if (/floral|argyle/.test(g.pattern.toLowerCase())) score += 2;
+  if (!intent.cold && !intent.rain && g.category === 'top' && g.warmth === 'light') score += 2;
+ }
+ if (intent.picnic) {
+  if (g.occasions.some(occasion => occasion.toLowerCase() === 'casual')) score += 3;
+  if (g.category === 'bottom' && /skirt|jeans/.test(description)) score += 2;
+  if (g.category === 'shoes' && /sneaker|flat|mary jane/.test(description)) score += 4;
+  if (g.category === 'shoes' && /boot|block.heel|chunky/.test(description)) score -= 3;
+ }
+ if (intent.cute && /floral|argyle|romantic|preppy/.test(description)) score += 2;
+ return score;
 }
 function outfitBalance([top,bottom,shoes]: [Garment,Garment,Garment], monochrome: boolean): number {
  const colors = [top,bottom,shoes].map(g => colorFamily(g.color));
@@ -106,17 +143,21 @@ export const OutfitRecommendationService = {
   for (const term of intent.required) if (!available.some(g => matches(g,term))) return {error:`No available garment matches “${term}”. Try editing your request or adding the piece to your wardrobe.`};
   const groups = (['top','bottom','shoes'] as const).map(category => available.filter(g => g.category === category && (!locked[category] || g.id === locked[category])));
   if (groups.some(g => !g.length)) return {error:'Add an available top, bottom and pair of shoes to create an outfit.'};
+  const recent = profile.history.slice(0, 12).map(signature => signature.split('|'));
   let best: {items: [Garment,Garment,Garment]; score: number} | undefined;
   for (const top of groups[0]) for (const bottom of groups[1]) for (const shoes of groups[2]) {
    const items: [Garment,Garment,Garment] = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matches(g,term)))) continue;
    let score = 0;
-   for (const g of items) { score += intent.styles.filter(s => matches(g,s)).length * 5; score += intent.occasions.filter(o => matches(g,o)).length * 7; score += words(profile.preferences.styles).filter(w => textFor(g).includes(w)).length * 0.4; if (intent.cold) score += g.warmth === 'warm' ? 3 : g.warmth === 'light' ? -2 : 0; if (profile.preferences.learning) score += Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)); if (profile.preferences.cpw && intent.novelty) score += 1 / (1 + g.wears); }
+   for (const g of items) { score += intent.styles.filter(s => matches(g,s)).length * 5; score += intent.occasions.filter(o => matches(g,o)).length * 7; score += personalScore(g, profile) + contextScore(g, intent); if (intent.cold) score += g.warmth === 'warm' ? 3 : g.warmth === 'light' ? -2 : 0; if (profile.preferences.learning) score += Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)); if (profile.preferences.cpw && intent.novelty) score += 1 / (1 + g.wears); }
    score += outfitBalance(items, intent.monochrome); if (intent.rain && /sneaker/.test(shoes.name.toLowerCase())) score -= 1;
+   for (let i = 0; i < items.length; i++) score -= Math.min(30, recent.reduce((sum, entry, index) => sum + (entry[i] === items[i].id ? 12 - index * 0.6 : 0), 0));
    const signature = items.map(g => g.id).join('|'); if (profile.history.includes(signature)) score -= intent.novelty ? 8 : 3;
    if (!best || score > best.score) best = {items, score};
   }
   if (!best) return {error:'Those requirements cannot be combined with the available pieces. Try relaxing one request.'};
-  const [top,bottom,shoes] = best.items; const weather = intent.cold ? ' For cooler conditions, consider an additional layer if needed.' : intent.rain ? ' Check footwear and add rain protection if needed; rain suitability is not known.' : '';
-  return {outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${bottom.name} and ${shoes.name} for a look drawn from your wardrobe.${weather}`,favorite:false,created:Date.now()}};
+  const [top,bottom,shoes] = best.items;
+  const context = intent.spring && intent.picnic ? ' The selection considers your spring picnic request and the details saved for each piece.' : intent.spring ? ' The selection considers your spring request and the details saved for each piece.' : intent.picnic ? ' The selection considers your picnic request and the details saved for each piece.' : '';
+  const weather = `${intent.cold ? ' For cooler conditions, consider an additional layer if needed.' : ''}${intent.rain ? ' Check footwear and add rain protection if needed; rain suitability is not known.' : ''}`;
+  return {outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${bottom.name} and ${shoes.name} for a look drawn from your wardrobe.${context}${weather}`,favorite:false,created:Date.now()}};
  }
 };
