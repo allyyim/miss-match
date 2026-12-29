@@ -1,22 +1,33 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 18;
+const SEED_VERSION = 19;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
+ 19: ['nine-west-flats'],
  18: ['brown-boatneck'],
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
  3: ['warm-red-fitted-cardigan','white-cropped-teddy-tee','medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots'],
- 4: ['high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2','black-chunky-block-heel-loafers'],
+ 4: ['high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2'],
 };
 const duplicateSeeds: Record<string, string> = { 'high-rise-straight-jeans': 'blue-jeans', 'merlot-shiny-mary-janes-pair-2': 'merlot-shiny-mary-janes' };
 function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  const defaults = demoWardrobe();
- let wardrobe = profile.wardrobe.map(g => {
+ let wardrobe = profile.wardrobe.filter(g=>g.id!=='black-chunky-block-heel-loafers').map(g => {
   const replacement = defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
   const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/${g.id}.svg`;
   const construction = defaultNotes && defaultImage ? {sleeveLength:g.sleeveLength ?? replacement.sleeveLength,neckline:g.neckline ?? replacement.neckline} : {};
+  if(g.id==='yellow-knit'){
+   const oldPhoto=['/images/wardrobe/yellow-knit.svg','/images/wardrobe/yellow tshirt.jpg'].includes(g.image);
+   const oldNotes=g.notes===''||g.notes==='Short sleeves.';
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:['Butter-yellow boatneck knit','Butter-yellow boatneck knit T-shirt'].includes(g.name)?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,color:g.color==='butter yellow'?replacement.color:g.color,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:oldPhoto&&oldNotes&&g.neckline==='boatneck'?replacement.neckline:construction.neckline??g.neckline,notes:oldNotes?replacement.notes:g.notes};
+  }
+  if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/heeled-below-knee-boots.svg'?replacement.image:g.image};
+  if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/merlot-knee-high-block-heel-boots.svg'?replacement.image:g.image};
+  if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/blush-blouse.svg'?replacement.image:g.image};
   if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/ivory-shirt.svg'||g.image==='/images/wardrobe/magnolia-poplin-shirt.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='cream-blouse') return {...g, ...construction,
    image:g.image==='/images/wardrobe/cream-blouse.svg'?replacement.image:g.image,
@@ -32,11 +43,11 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    warmth:g.warmth==='medium'?replacement.warmth:g.warmth,
    notes:g.notes===''?replacement.notes:g.notes};
   return {...g, ...construction, image: g.image === `/images/wardrobe/${g.id}.svg` ? replacement.image : g.image,
-   texture:(g.id==='blush-blouse' && g.texture==='sheer, smocked') || (g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && g.texture==='knit') || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
+   texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && g.texture==='knit') || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
    name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
    silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
-   notes: (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
+   notes: (g.id==='white-tennis-sneakers' && g.notes==='Veja-style reference.') || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
  });
  const remapped: Record<string, string> = {};
  const retired=wardrobe.find(g=>g.id==='white-sneakers' && g.sample);
@@ -72,7 +83,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  const remapOutfit=(outfit:Outfit):Outfit=>({...outfit,items:[mapId(outfit.items[0]),mapId(outfit.items[1]),mapId(outfit.items[2])]});
  const outfitFeedback:Record<string,number>={};
  for(const [signature,rating] of Object.entries(profile.outfitFeedback ?? {})){const mapped=signature.split('|').map(mapId).join('|');outfitFeedback[mapped]=Math.max(-5,Math.min(5,(outfitFeedback[mapped] ?? 0)+rating));}
- return {...profile, wardrobe, feedback,...(profile.currentOutfit?{currentOutfit:remapOutfit(profile.currentOutfit)}:{}),...(profile.outfitFeedback?{outfitFeedback}:{}),saved: profile.saved.map(remapOutfit),
+ return {...profile, wardrobe, feedback,currentOutfit:profile.currentOutfit && !profile.currentOutfit.items.includes('black-chunky-block-heel-loafers')?remapOutfit(profile.currentOutfit):undefined,...(profile.outfitFeedback?{outfitFeedback}:{}),saved: profile.saved.map(remapOutfit),
   wears: profile.wears.map(wear => ({...wear, items: [...new Set(wear.items.map(mapId))]})), history: profile.history.map(entry => entry.split('|').map(mapId).join('|'))};
 }
 const combinationKey=(outfit:Outfit)=>JSON.stringify([...outfit.items].sort());
@@ -125,17 +136,21 @@ export const WearHistoryService = {
  remove(profile: Profile, id: string): Profile { const wear = profile.wears.find(w => w.id === id); if (!wear) return profile; return {...profile, wears: profile.wears.filter(w => w.id !== id), wardrobe: profile.wardrobe.map(g => wear.items.includes(g.id) ? {...g, wears: Math.max(0, g.wears - 1)} : g)}; }
 };
 const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
-const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['yellow'], satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
+const lexicon: Record<string, string[]> = { 'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'], floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], bodysuit:['bodysuit','bodysuits','body suit'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'] };
 export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; hot: boolean; rain: boolean; snow: boolean; wind: boolean; seasons: string[]; temperatureC?: number; temperature?: string; temperatureError?: string; novelty: boolean; monochrome: boolean; spring: boolean; picnic: boolean; cute: boolean }
 function isNegated(before: string): boolean {
- return /\b(?:avoid|without|no|not|exclude)\s+(?:(?:any|the|a|too)\s+)?(?:(?:black|brown|green|red|blue|pink|white|cream)\s+)?(?:(?:[a-z]+(?:[- ][a-z]+)?)(?:\s*,\s*|\s+(?:and|or)\s+))*$/.test(before);
+ return /\b(?:avoid|without|no|not|exclude)\s+(?:(?:any|the|a|too)\s+)?(?:(?:black|brown|green|red|blue|pink|white|cream|ribbed)\s+)*(?:(?:[a-z]+(?:[- ][a-z]+)?)(?:\s*,\s*|\s+(?:and|or)\s+))*$/.test(before);
 }
 function hasPositiveCue(text: string, expression: RegExp): boolean {
  return [...text.matchAll(expression)].some(match => !isNegated(text.slice(Math.max(0, match.index - 100), match.index)));
 }
 export function interpret(prompt: string): Intent {
  const text = prompt.toLowerCase(); const required: string[] = [], excluded: string[] = [], styles: string[] = [], occasions: string[] = [];
- for (const [term, aliases] of Object.entries(lexicon)) for (const alias of aliases) { const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); const re = new RegExp(`\\b${escaped}\\b`, 'g'); let match: RegExpExecArray | null; while ((match = re.exec(text))) { const before = text.slice(Math.max(0, match.index - 100), match.index); if (isNegated(before)) excluded.push(term); else if (['date-night','evening','work','casual'].includes(term)) occasions.push(term); else if (['romantic','minimalist','preppy','90s minimalism','Scandinavian minimalism'].includes(term)) styles.push(term); else required.push(term); } }
+ for (const [term, aliases] of Object.entries(lexicon)) {
+  const escaped=[...aliases].sort((a,b)=>b.length-a.length).map(alias=>alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  const re=new RegExp(`\\b(?:${escaped})\\b`,'g');let match:RegExpExecArray|null;
+  while((match=re.exec(text))){const before=text.slice(Math.max(0,match.index-100),match.index);if(isNegated(before))excluded.push(term);else if(['date-night','evening','work','casual'].includes(term))occasions.push(term);else if(['romantic','minimalist','preppy','90s minimalism','Scandinavian minimalism'].includes(term))styles.push(term);else required.push(term);}
+ }
  const seasons = ['spring','summer','autumn','winter'].filter(season=>hasPositiveCue(text,new RegExp(`\\b${season==='autumn'?'(?:autumn|fall)':season==='spring'?'(?:spring|easter)':season}\\b`,'g')));
  const degrees = [...text.matchAll(/(?:^|[^\w.])(-?\d+(?:\.\d+)?)\s*(?:°\s*|degrees?\s*)?(c(?:elsius)?|f(?:ahrenheit)?)\b/g)].find(match=>!isNegated(text.slice(0,match.index)));
  const unit=degrees?.[2].startsWith('f')?'F':'C';

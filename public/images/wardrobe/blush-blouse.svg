@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><path d="M72 52h96l6 98H66z" fill="#ecc3c6" stroke="#b68d8f" stroke-width="3"/><path d="M80 66h80M80 82h80M80 98h80M80 114h80M80 130h80" stroke="#d9a7ab" stroke-width="2"/><path d="M66 148q9 10 18 0t18 0t18 0t18 0t18 0t18 0" fill="none" stroke="#b68d8f" stroke-width="3"/><path d="M72 52C40 58 22 80 16 120l-6 76c20 4 34 4 50-2l10-62Z" fill="#f6d7d9" fill-opacity=".6" stroke="#b68d8f" stroke-width="2"/><path d="M168 52c32 6 54 28 60 68l6 76c-20 4-34 4-50-2l-10-62Z" fill="#f6d7d9" fill-opacity=".6" stroke="#b68d8f" stroke-width="2"/><path d="M10 194l50-2M230 194l-50-2" stroke="#b68d8f" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-labelledby="title desc">
+ <title id="title">Blush bodysuit</title>
+ <desc id="desc">Pale dusty-blush sheer chiffon-like fabric, a round neckline, full long sleeves with gathered cuffs, an airy blouson waist, subtle V-shaped lining and an opaque fitted brief. Original illustration matched to the supplied photo, not a fiber-composition claim.</desc>
+ <defs>
+  <linearGradient id="blush-sheer" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#d7b4af" stop-opacity=".65"/><stop offset=".25" stop-color="#f1dbd6" stop-opacity=".74"/><stop offset=".55" stop-color="#e8cbc7" stop-opacity=".7"/><stop offset=".8" stop-color="#f0d9d4" stop-opacity=".76"/><stop offset="1" stop-color="#d6afab" stop-opacity=".72"/></linearGradient>
+  <linearGradient id="blush-brief" x2="0" y2="1"><stop stop-color="#c99e99"/><stop offset=".2" stop-color="#dfbdb8"/><stop offset="1" stop-color="#e3c2bc"/></linearGradient>
+  <linearGradient id="blush-fold" x2="1"><stop stop-color="#b88480" stop-opacity="0"/><stop offset=".5" stop-color="#c79b96" stop-opacity=".23"/><stop offset="1" stop-color="#fff5ee" stop-opacity=".12"/></linearGradient>
+  <pattern id="blush-weave" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><path d="M0 .3H1.5M.3 0V1.5" fill="none" stroke="#c69691" stroke-opacity=".07" stroke-width=".22"/></pattern>
+  <path id="blush-body" d="M84 23 Q120 53 156 23 L174 32 Q181 37 181 49 L170 107 L174 207 Q172 222 157 219 Q142 226 128 221 Q112 226 96 221 Q80 225 66 217 L70 107 L59 49 Q59 37 66 33Z"/>
+  <path id="blush-sleeve" d="M68 32 Q56 34 50 54 Q38 100 28 143 Q15 190 6 242 L29 253 Q44 234 48 207 L65 141 L76 91Z"/>
+  <clipPath id="blush-clip"><use href="#blush-body"/><use href="#blush-sleeve"/><use href="#blush-sleeve" transform="translate(240 0) scale(-1 1)"/></clipPath>
+ </defs>
+ <path d="M77 214 Q120 223 163 214 Q151 238 140 263 L126 292 L114 292 Q102 263 89 241Z" fill="url(#blush-brief)" stroke="#d0aaa3" stroke-width=".8"/>
+ <path d="M79 219 Q102 249 115 289 M161 219 Q138 249 125 289" fill="none" stroke="#edd1c9" stroke-width="1"/>
+ <use href="#blush-sleeve" fill="url(#blush-sheer)" stroke="#dabcb6" stroke-width=".7"/>
+ <use href="#blush-sleeve" transform="translate(240 0) scale(-1 1)" fill="url(#blush-sheer)" stroke="#dabcb6" stroke-width=".7"/>
+ <path d="M84 62 120 105 156 62 L165 207 Q120 220 75 207Z" fill="#e4c4bf" fill-opacity=".37"/>
+ <use href="#blush-body" fill="url(#blush-sheer)" stroke="#dabbb5" stroke-width=".7"/>
+ <g clip-path="url(#blush-clip)">
+  <path d="M61 49 Q53 120 23 247 L30 245 Q58 155 66 72Z M50 97 Q42 174 15 245 L19 247 Q47 179 56 104Z M72 82 Q89 142 78 213 L87 218 Q86 146 76 94Z M99 72 Q103 154 94 218 L105 221 Q107 156 102 83Z" fill="url(#blush-fold)"/>
+  <path d="M61 49 Q53 120 23 247 L30 245 Q58 155 66 72Z M50 97 Q42 174 15 245 L19 247 Q47 179 56 104Z M72 82 Q89 142 78 213 L87 218 Q86 146 76 94Z M99 72 Q103 154 94 218 L105 221 Q107 156 102 83Z" fill="url(#blush-fold)" transform="translate(240 0) scale(-1 1)"/>
+  <path d="M120 45 Q117 79 120 105 M71 72 Q69 130 69 192 M169 72 Q171 130 171 192" fill="none" stroke="#c99f99" stroke-opacity=".3" stroke-width=".7"/>
+  <path d="M67 209q4 12 12 10m18-6q4 13 13 8m25-8q-4 12-11 9m35-13q-4 12-12 12" fill="none" stroke="#bd8d86" stroke-opacity=".35" stroke-width=".8"/>
+  <use href="#blush-body" fill="url(#blush-weave)"/><use href="#blush-sleeve" fill="url(#blush-weave)"/><use href="#blush-sleeve" fill="url(#blush-weave)" transform="translate(240 0) scale(-1 1)"/>
+ </g>
+ <path d="M84 23 Q120 53 156 23" fill="none" stroke="#d8b7b1" stroke-width="2"/>
+ <path d="M7 240 29 251 M211 251 233 240" fill="none" stroke="#cba59e" stroke-width="2"/>
+ <path d="m11 239-1 3m5-2-1 4m5-2-1 4m5-2-1 4m5-2-1 3m187-2 1 3m3-5 1 4m3-6 1 4m3-6 1 4m3-6 1 3" fill="none" stroke="#f2dcd4" stroke-width=".8"/>
+</svg>

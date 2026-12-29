@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 224 110 101" role="img" aria-label="Denim A-line mini skirt matching the doll"><defs><pattern id="denim" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2 2-2M0 6 6 0M4 8 8 4" fill="none" stroke="#e8eff3" stroke-opacity=".23" stroke-width=".7"/><path d="M-2 4 4-2M0 8 8 0" fill="none" stroke="#294d67" stroke-opacity=".17" stroke-width=".4"/></pattern></defs><path d="M94 239 Q120 234 146 239 Q152 280 165 310 L75 310 Q88 280 94 239Z" fill="#6a8eac" stroke="#684b49" stroke-width="1.5" stroke-linejoin="round"/><path d="M94 239 Q120 234 146 239 Q152 280 165 310 L75 310 Q88 280 94 239Z" fill="url(#denim)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 224 110 101" role="img" aria-labelledby="title desc">
+ <title id="title">Washed blue denim A-line mini skirt</title>
+ <desc id="desc">Faded slate-blue denim with a wide waistband, belt loops, metal button, curved riveted pockets, a coin pocket, stitched fly, center seam and a softly worn sewn hem, matched to the supplied jean-skirt photo.</desc>
+ <defs>
+  <path id="skirt" d="M94 239 Q120 242 146 239 L158 307 Q120 313 82 307Z"/>
+  <clipPath id="skirt-clip"><use href="#skirt"/></clipPath>
+  <linearGradient id="wash" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#496573"/><stop offset=".22" stop-color="#829ba6"/><stop offset=".48" stop-color="#637e8b"/><stop offset=".72" stop-color="#91a7af"/><stop offset="1" stop-color="#526e7b"/></linearGradient>
+  <linearGradient id="waist" x2="0" y2="1"><stop stop-color="#7c96a2"/><stop offset=".6" stop-color="#496675"/><stop offset="1" stop-color="#819aa5"/></linearGradient>
+  <radialGradient id="fade"><stop stop-color="#c6d1cf" stop-opacity=".4"/><stop offset="1" stop-color="#c6d1cf" stop-opacity="0"/></radialGradient>
+  <pattern id="denim" width="1.8" height="2.4" patternUnits="userSpaceOnUse"><path d="M-.6 .6 .6-.6M0 2.4 2.4 0M1.2 3 3 1.2" stroke="#d7dfdc" stroke-opacity=".24" stroke-width=".22"/><path d="M0 1.2H1.8" stroke="#2c4f60" stroke-opacity=".16" stroke-width=".18"/></pattern>
+ </defs>
+ <use href="#skirt" fill="url(#wash)" stroke="#4b6370" stroke-width=".7" stroke-linejoin="round"/>
+ <g clip-path="url(#skirt-clip)">
+  <ellipse cx="101" cy="285" rx="17" ry="28" fill="url(#fade)"/><ellipse cx="143" cy="282" rx="17" ry="29" fill="url(#fade)"/>
+  <path d="M94 239 Q120 242 146 239 L148 249 Q120 253 92 249Z" fill="url(#waist)"/>
+  <use href="#skirt" fill="url(#denim)"/>
+  <g fill="none" stroke="#365564" stroke-width="1.3" stroke-opacity=".65">
+   <path d="M96 253 Q101 263 110 252 M130 252 Q135 263 145 253 M120 251 L120 310 M124 251 V274 Q124 279 120 280 M94 253 85 306 M146 253 155 306"/>
+  </g>
+  <g fill="none" stroke="#c5b9a1" stroke-width=".42" stroke-linecap="round">
+   <path d="M94 240 Q120 243 146 240 M93 248 Q120 252 147 248 M95 252 Q103 265 111 252 M129 252 Q135 265 146 252 M98 254 V257 H106 M119 251 V310 M121 251 V310 M125 251 V274 Q125 280 121 281 M94 253 84 306 M146 253 156 306 M83 304 Q120 310 157 304 M83 307 Q120 313 158 307"/>
+  </g>
+  <path d="M91 270 Q102 273 113 270 M90 273 Q102 275 113 273 M129 270 Q141 273 151 269 M129 274 Q140 276 151 273" fill="none" stroke="#b4c6ca" stroke-opacity=".27" stroke-width=".75"/>
+  <path d="M83 307 Q120 313 158 307" fill="none" stroke="#d5d0b4" stroke-opacity=".6" stroke-width=".7" stroke-dasharray=".6 1.2"/>
+ </g>
+ <g fill="url(#waist)" stroke="#c4b8a0" stroke-width=".4"><path d="m110 241 2 .2-1.3 13-2-.2Z M132 241l2-.2 1.4 13-2 .2Z"/></g>
+ <g fill="#ba977d" stroke="#6e716c" stroke-width=".35"><circle cx="95.6" cy="253" r=".65"/><circle cx="110.4" cy="252.6" r=".65"/><circle cx="130" cy="252.6" r=".65"/><circle cx="145" cy="253" r=".65"/></g>
+ <path d="M121 245h3" stroke="#bb9570" stroke-width=".7"/>
+ <circle cx="119.5" cy="245.5" r="1.3" fill="#c3c0ae" stroke="#6b736f" stroke-width=".35"/>
+ <circle cx="119.2" cy="245.1" r=".4" fill="#e4e0ce"/>
+</svg>

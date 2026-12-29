@@ -7,7 +7,7 @@ const palette: [RegExp, string][] = [
  [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
  [/\bblack\b/, '#29252b'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
- [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
+ [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
  [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
 ];
 function garmentColor(garment: Garment): string {
@@ -28,6 +28,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const skirt = /skirt/.test(bottomDetails);
  const sheerSkirt=skirt && /sheer|chiffon|tulle/.test(bottomDetails);
  const denimBottom = /denim|\bjeans?\b/.test(bottomDetails);
+ const referenceDenimSkirt = bottom.sample && bottom.id==='medium-denim-a-line-mini-skirt' && bottom.color==='medium blue' && bottom.silhouette==='A-line mini';
   const shorts = !skirt && /\bshorts\b/.test(bottomDetails);
  const maxiSkirt = skirt && /maxi|floor[\s-]*length/.test(bottomDetails);
  const midiSkirt = skirt && /midi|long/.test(bottomDetails);
@@ -50,8 +51,8 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const tieBow = /\btie bow\b/.test(topMetadata);
   const waistBow=tieBow && /waist|hip/.test(top.notes.toLowerCase());
  const cropped = /crop/.test(topMetadata);
- const relaxed = /relaxed|oversized|loose/.test(topMetadata);
- const puff = /puff|balloon/.test(topMetadata);
+ const relaxed = /relaxed|oversized|loose|blouson/.test(topMetadata);
+ const puff = /puff|balloon|blouson/.test(topMetadata);
  const sleeveDetails = `${topDetails} ${top.notes}`.toLowerCase();
  const sleeveNotes = top.notes.toLowerCase();
  const sleeveless = top.sleeveLength ? top.sleeveLength === 'sleeveless' : /\bsleeveless\b|\btank\b|\bcami(?:sole)?\b/.test(sleeveDetails) && !/\blong[\s-]*sleeves?\b/.test(sleeveNotes);
@@ -123,13 +124,14 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    {/wrap/.test(topDetails) && <path d={`M104 145 Q119 171 143 182 M136 145 Q123 172 97 187`} fill="none" stroke={outline} strokeOpacity=".5"/>}
    {collared && <path className="avatar-collar" d="M103 137 L108 156 L120 148 L132 156 L137 137 M108 156 103 151m29 5 5-5" fill={/argyle/i.test(top.pattern)?'#c5bfc0':top.sample && top.id==='chocolate-knit'?'#93a885':garmentColor(top)} stroke={outline} strokeWidth=".9"/>}
    <path className="avatar-shoes" d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>
-   <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>
+   {referenceDenimSkirt ? <image className="avatar-denim-skirt" href="/images/wardrobe/medium-denim-a-line-mini-skirt.svg" x="65" y="224" width="110" height="101"/> : <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>}
    {sheerSkirt && <path className="avatar-skirt-lining" d="M94 239 Q120 234 146 239 Q150 280 156 345 L84 345 Q90 280 94 239Z" fill={garmentColor(bottom)} stroke="none"/>}
-   {denimBottom && <path className="avatar-denim-texture" d={bottomShape} fill={`url(#${patternId}-denim)`} stroke="none"/>}
+   {denimBottom && !referenceDenimSkirt && <path className="avatar-denim-texture" d={bottomShape} fill={`url(#${patternId}-denim)`} stroke="none"/>}
    {bottomPatterned && <path className="avatar-bottom-pattern" d={bottomShape} fill={patternFill(bottom.pattern)} stroke="none"/>}
    {!skirt && <g className="avatar-trouser-details" fill="none" stroke={outline} strokeWidth=".7" strokeOpacity=".55"><path d="M94 245 Q120 241 146 245M120 245v36q6-1 6-9v-27M95 250q10 3 8 15m42-15q-10 3-8 15"/><path d="m105 240 1 7m28-7-1 7"/><circle cx="120" cy="242" r="1" fill={outline}/></g>}
    {maryJanes && <g className="avatar-mary-jane-straps"><path d="M101 497h11v15h-15Z M128 497h11l4 15h-15Z" fill={`url(#${skinId})`} strokeWidth=".6"/><path d="m99 505 14 2m14 0 14-2" stroke={garmentColor(shoes)} strokeWidth="4"/><path d="m101 504 3 1-1 3-3-1Zm35 0 3-1 1 3-3 1Z" fill="#d5b67c" strokeWidth=".4"/></g>}
    {sneakers && <g className="avatar-sneaker-details" fill="none" stroke="#b1aba5" strokeWidth=".8"><path d="M88 524q14 4 26-4m12 0q12 8 27 4" stroke="#f9f8f2" strokeWidth="3"/><path d="m102 502 9 2m-11 3 10 2m-12 3 10 2m21-12 9 2m-8 3 10 2m-8 3 10 2"/></g>}
+   {shoes.sample && shoes.id==='white-tennis-sneakers' && <g className="avatar-shell-toe" fill="none" stroke="#c4cdca" strokeWidth=".65"><path d="M89 520q13-8 25-2m-26 5q13-8 26-2m-25 4q13-6 24-2m14-5q13-6 24 2m-24 1q13-6 25 2m-24 0q13-4 24 2"/><path d="m96 515 3 2m2-4 3 2m31-2 3 2m3 0 3 2" stroke="#f5f6f3" strokeWidth="1.8"/></g>}
    {loafers && <g className="avatar-loafer-details" fill="none" stroke="#b79b86" strokeWidth=".9"><path d="m98 512q8-5 16 0m13 0q8-5 16 0m-48 5q10-6 18 0m15 0q8-6 18 0"/></g>}
    <g className="avatar-hands" fill={`url(#${skinId})`} strokeWidth=".85" strokeLinecap="round">
     {[false,true].map(mirrored=><g key={String(mirrored)} className="avatar-hand" aria-label="Hand with thumb and four fingers" transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path className="avatar-hand-outline" d="M60 238 L73 244 L70 249 Q72 250 73 252 Q74 254 72 254 L69 252 L65 262 Q64 264 62 263 L60 262 Q58 263 57 261 L55 258 Q53 258 53 256 L56 246Z"/><path d="M62 262 64 255 M59 261 61 254 M56 259 58 253" fill="none" stroke={outline} strokeWidth=".45" strokeOpacity=".65"/></g>)}

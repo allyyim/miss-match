@@ -11,7 +11,8 @@ describe('demo purchase prices',()=>{
    const source=priceReference(item);
    expect(item.wears).toBe(0);
    if(source){expect(item.price).toBe(source.price);expect(item.currency).toBe('USD');expect(item.demoPrice).toBe(true);}
-   else expect(item.price).toBeUndefined();
+   else {expect(item.price).toBe(demoWardrobe().find(original=>original.id===item.id)?.price);expect(item.demoPrice).toBeUndefined();}
+   if(item.id==='nine-west-flats'){expect(item.price).toBe(90);expect(item.currency).toBe('USD');expect(item.priceSource).toBeUndefined();}
   }
  });
  it('applies purchase inputs to My Profile too, while preserving entered prices',()=>{

@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><path d="M35 102q7-33 42-33t42 33l8 87q0 23-50 23t-50-23zM122 102q7-33 42-33t42 33l8 87q0 23-50 23t-50-23z" fill="#282627" stroke="#151415" stroke-width="3"/><path d="M35 126q42 20 84 0m3 0q42 20 84 0M40 143h75m12 0h75" fill="none" stroke="#6e6664" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title desc">
+ <title id="title">Glossy black penny loafers</title>
+ <desc id="desc">A pair of rounded-square-toe black loafers with broad penny straps, raised stitched apron seams, warm brown lining and substantial low welted soles. Pebbled patent-like grain and cool reflections match the supplied leather-look reference.</desc>
+ <defs>
+  <linearGradient id="leather" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#090b0d"/><stop offset=".22" stop-color="#333b41"/><stop offset=".38" stop-color="#0c1014"/><stop offset=".7" stop-color="#20272e"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+  <linearGradient id="insole" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#443029"/><stop offset=".45" stop-color="#956b50"/><stop offset="1" stop-color="#c19472"/></linearGradient>
+  <linearGradient id="outsole" x2="0" y2="1"><stop stop-color="#343a3c"/><stop offset=".4" stop-color="#161c20"/><stop offset="1" stop-color="#282c2d"/></linearGradient>
+  <radialGradient id="shine"><stop stop-color="#e4edf4" stop-opacity=".73"/><stop offset=".38" stop-color="#a9bfce" stop-opacity=".32"/><stop offset="1" stop-color="#b1c2cf" stop-opacity="0"/></radialGradient>
+  <pattern id="patent-grain" width="3.5" height="4" patternUnits="userSpaceOnUse"><path d="m.2 1.2 1-.7 1.4.8m-1 1.5 1 .6M.4 3l.6-.4" fill="none" stroke="#aab7bf" stroke-opacity=".22" stroke-width=".35"/><path d="M1 .5 1.7 2l-.4 1.2" fill="none" stroke="#020406" stroke-opacity=".6" stroke-width=".45"/></pattern>
+  <path id="loafer-upper" d="M55 22 Q69 11 83 23 Q102 43 105 85 L119 193 Q121 221 106 236 Q83 251 54 238 Q35 227 38 204 L39 91 Q37 44 55 22Z"/>
+  <g id="loafer">
+   <path d="M52 22 Q68 10 85 23 Q104 43 108 85 L123 197 Q127 228 108 245 Q83 260 52 246 Q31 235 33 209 L35 90 Q33 44 52 22Z" fill="url(#outsole)" stroke="#161a1c" stroke-width="1.2"/>
+   <path d="M36 193 Q28 231 53 242 Q84 255 111 239 Q123 231 122 210" fill="none" stroke="#768087" stroke-width="1.6"/>
+   <use href="#loafer-upper" fill="url(#leather)" stroke="#090d10" stroke-width="1"/>
+   <use href="#loafer-upper" fill="url(#patent-grain)"/>
+   <path d="M57 25 Q69 17 81 27 Q96 46 99 81 L100 105 Q76 119 45 102 L44 81 Q42 47 57 25Z" fill="url(#insole)" stroke="#56514a" stroke-width="1.5"/>
+   <path d="M57 42 Q69 33 81 44 Q91 61 91 89 Q71 100 52 88 Q49 61 57 42Z" fill="#b88a69" fill-opacity=".55"/>
+   <path d="M56 27 Q42 47 45 83 L46 100 M82 28 Q95 47 98 82 L100 103" fill="none" stroke="#b09882" stroke-opacity=".5" stroke-width=".55" stroke-dasharray="1.3 1.5"/>
+   <path d="M45 105 Q73 91 101 106 L111 199 Q115 221 103 230 Q81 242 57 231 Q44 225 45 207Z" fill="url(#leather)" stroke="#56606a" stroke-width="1.2"/>
+   <path d="M45 105 Q73 91 101 106 L111 199 Q115 221 103 230 Q81 242 57 231 Q44 225 45 207Z" fill="url(#patent-grain)"/>
+   <ellipse cx="85" cy="196" rx="25" ry="34" fill="url(#shine)" transform="rotate(-22 85 196)"/>
+   <path d="M44 108 Q73 95 102 109 L106 140 Q77 154 43 140Z" fill="url(#leather)" stroke="#080b0e" stroke-width="1.1"/>
+   <path d="M44 108 Q73 95 102 109 L106 140 Q77 154 43 140Z" fill="url(#patent-grain)"/>
+   <path d="M44 109 Q73 97 102 110 M44 139 Q76 151 105 139" fill="none" stroke="#5d6872" stroke-width=".9"/>
+   <path d="M66 119 Q75 116 84 120 L83 124 Q75 122 67 125Z" fill="#070a0c" stroke="#59636b" stroke-width=".65"/>
+   <path d="M49 148 49 204 Q46 221 58 227 Q81 239 102 226 Q111 219 108 204 L103 147" fill="none" stroke="#a3a9aa" stroke-opacity=".6" stroke-width=".6" stroke-dasharray="1.4 1.3"/>
+   <path d="M55 42 Q44 67 47 92 M96 153 Q101 171 103 183" fill="none" stroke="#c6d3df" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <use href="#loafer" transform="translate(1 0) rotate(-8 77 140)"/>
+ <use href="#loafer" transform="translate(157 -5) rotate(8 77 140)"/>
+</svg>

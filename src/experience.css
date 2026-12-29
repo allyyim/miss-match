@@ -100,6 +100,11 @@ body:has(dialog[open]){overflow:hidden}
 .wear-history-empty h3{margin:0 0 10px}
 .settings .wear-history-empty p{max-width:400px;margin:0 auto;font-size:.85rem}
 .wear-history-more{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.wardrobe-sections{display:grid;gap:32px}
+.wardrobe-group{min-width:0}
+.wardrobe-group-heading{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #e6d6c9;padding-bottom:10px;margin-bottom:18px}
+.wardrobe-group-heading h2{margin:0;font-size:1.45rem}
+.wardrobe-group-heading span{font-size:.76rem;color:#78665f;white-space:nowrap}
 @media(max-width:767px){
  .topbar>span{display:none}
  .topbar{padding:0 12px;gap:8px}
