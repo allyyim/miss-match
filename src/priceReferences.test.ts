@@ -21,7 +21,7 @@ describe('comparable prices', () => {
  });
  it('provides DSW estimates for previously uncovered shoes', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
-  for (const id of ['white-sneakers', 'white-tennis-sneakers', 'black-loafers', 'merlot-knee-high-block-heel-boots']) {
+  for (const id of ['white-tennis-sneakers', 'black-loafers', 'merlot-knee-high-block-heel-boots']) {
    const shoes = wardrobe.find(g => g.id === id)!;
    expect(priceReference(shoes)).toMatchObject({retailer:'DSW', currency:'USD'});
    expect(shoes.price).toBeUndefined();

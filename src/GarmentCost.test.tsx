@@ -4,7 +4,7 @@ import { GarmentCost, garmentCost } from './GarmentCost';
 import { initialProfile } from './model';
 
 const sample = (id: string) => initialProfile('my-profile').wardrobe.find(g => g.id === id)!;
-const render = (changes: object) => renderToStaticMarkup(<GarmentCost item={{...sample('white-sneakers'), ...changes}}/>);
+const render = (changes: object) => renderToStaticMarkup(<GarmentCost item={{...sample('white-tennis-sneakers'), ...changes}}/>);
 
 describe('GarmentCost', () => {
  it('labels a linked reference estimate', () => {
@@ -42,6 +42,6 @@ describe('GarmentCost', () => {
   expect(html).not.toContain('Based on your purchase price');
  });
  it('exposes a reusable summary', () => {
-  expect(garmentCost({...sample('white-sneakers'), price: 30, wears: 3})).toMatchObject({status: 'ok', price: 30, cpw: 10, estimated: false});
+  expect(garmentCost({...sample('white-tennis-sneakers'), price: 30, wears: 3})).toMatchObject({status: 'ok', price: 30, cpw: 10, estimated: false});
  });
 });

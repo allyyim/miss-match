@@ -1,8 +1,7 @@
 import type { Garment, Profile } from './model';
-import { interpret } from './services';
+import { interpret, matchesGarment } from './services';
 
-// Terms the ranker treats as hard requirements, so each prompt carries at most one.
-// 'red' is omitted because the ranker's substring match also accepts words such as "tailored".
+// Each suggested prompt carries at most one garment requirement.
 const features: { term: string; phrase: string; fields: (keyof Garment)[] }[] = [
  ...['boots', 'trousers', 'jeans'].map(term => ({term, phrase: term, fields: ['name'] as (keyof Garment)[]})),
  ...['skirt', 'cardigan', 'sweater', 'camisole'].map(term => ({term, phrase: `a ${term}`, fields: ['name'] as (keyof Garment)[]})),
@@ -14,7 +13,7 @@ const features: { term: string; phrase: string; fields: (keyof Garment)[] }[] = 
  {term: 'floral', phrase: 'a floral piece', fields: ['name', 'pattern']},
  {term: 'houndstooth', phrase: 'houndstooth', fields: ['name', 'pattern']},
  {term: 'argyle', phrase: 'argyle', fields: ['name', 'pattern']},
- ...['black', 'chocolate', 'blue', 'green', 'blush', 'cream', 'butter yellow'].map(term => ({term, phrase: `a ${term} piece`, fields: ['color'] as (keyof Garment)[]}))
+ ...['black', 'chocolate', 'blue', 'green', 'red', 'blush', 'cream', 'butter yellow'].map(term => ({term, phrase: `a ${term} piece`, fields: ['color'] as (keyof Garment)[]}))
 ];
 
 const occasionLabels: Record<string, string> = {casual: 'a casual day', 'date-night': 'date night', evening: 'an evening out'};
@@ -29,7 +28,7 @@ const generic = [
 ];
 
 const has = (text: string, term: string) => new RegExp(`(^|[^a-z0-9])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text);
-const supports = (g: Garment, feature: typeof features[number]) => feature.fields.some(field => has(String(g[field]), feature.term));
+const supports = (g: Garment, feature: typeof features[number]) => feature.fields.some(field => has(String(g[field]), feature.term)) && matchesGarment(g,feature.term);
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 const hash = (text: string) => [...text].reduce((value, char) => (value * 31 + char.charCodeAt(0)) % 100003, 0);
 
@@ -39,7 +38,7 @@ function isSoft(value: string): boolean {
  return /^[a-z0-9][a-z0-9 -]{1,29}$/i.test(value) && !/\b(no|not|avoid|without|exclude)\b/i.test(value) && !intent.required.length && !intent.excluded.length;
 }
 
-export function promptSuggestions(profile: Profile, currentItems: string[] = [], revision = 0): string[] {
+export function promptSuggestions(profile: Profile, currentItems: string[] = [], revision = 0, contextPrompt = ''): string[] {
  const {wardrobe, preferences, saved, wears} = profile;
  // An outfit needs all three categories, otherwise any named requirement is premature.
  const complete = (['top', 'bottom', 'shoes'] as const).every(category => wardrobe.some(g => g.category === category));
@@ -106,5 +105,15 @@ export function promptSuggestions(profile: Profile, currentItems: string[] = [],
   phrase => `Build a look around ${phrase} for ${occasion(3)}.`
  ) : undefined;
 
- return [anchor, rediscover, styled, accent].map((prompt, slot) => (prompt ?? generic[slot][mod(seed, generic[slot].length)]).replace(/[.!?]+$/, ''));
+ const active=interpret(contextPrompt),preferredWeather=interpret(preferences.weather);
+ const conditions=active.temperature || active.cold || active.hot || active.rain || active.wind || active.snow ? active : preferredWeather;
+ const seasons=active.seasons.length?active.seasons:interpret(preferences.seasons).seasons;
+ const climates:Record<string,{weather:string;temperature:string}>={spring:{weather:'sunny',temperature:'18°C'},summer:{weather:'hot',temperature:'28°C'},autumn:{weather:'rainy',temperature:'12°C'},winter:{weather:'cold',temperature:'5°C'}};
+ const seasonOptions=seasons.length?seasons:Object.keys(climates);
+ return [anchor, rediscover, styled, accent].map((prompt,slot)=>{
+  const season=seasonOptions[mod(seed+slot,seasonOptions.length)];
+  const weather=conditions.snow?'snowy':conditions.rain?'rainy':conditions.wind?'windy':conditions.hot?'hot':conditions.cold?'cold':climates[season].weather;
+  const temperature=conditions.temperature ?? (conditions.snow?'0°C':conditions.hot?'28°C':conditions.cold?'8°C':climates[season].temperature);
+  return `${(prompt ?? generic[slot][mod(seed,generic[slot].length)]).replace(/[.!?]+$/, '')}, for a ${weather} ${season} day at ${temperature}`;
+ });
 }

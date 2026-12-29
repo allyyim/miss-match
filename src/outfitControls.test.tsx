@@ -4,6 +4,7 @@ import { initialProfile } from './model';
 import { OutfitRecommendationService } from './services';
 import { Notification } from './Notification';
 import { PieceSwitcher } from './PieceSwitcher';
+import { DollControls } from './DollControls';
 import { SavedLooks } from './SavedLooks';
 import { garmentArtwork } from './garmentArtwork';
 import { GarmentPreviewFields } from './GarmentPreviewFields';
@@ -19,15 +20,21 @@ describe('outfit controls', () => {
   const only = renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={1} onChange={()=>{}}/>);
   expect(only.match(/disabled=""/g)).toHaveLength(2);
  });
- it('uses the same SVGs for each Studio category and preserves custom uploads',()=>{
+ it('uses actual garment references for each Studio category and preserves custom uploads',()=>{
   const profile=initialProfile('my-profile');
   for(const id of ['pale-pink-cropped-poplin-blouse','blue-jeans','brown-boots']){
    const item=profile.wardrobe.find(g=>g.id===id)!;
-   expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${garmentArtwork(item)}"`);
+   expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${item.image}"`);
    expect(renderToStaticMarkup(<PieceSwitcher item={{...item,image:'data:image/custom'}} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
   }
   const html=renderToStaticMarkup(<GarmentPreviewFields item={profile.wardrobe.find(g=>g.id==='pale-pink-cropped-poplin-blouse')!} onChange={()=>{}}/>);
   expect(html).toContain('Preview sleeves');expect(html).toContain('value="short" selected=""');expect(html).toContain('Preview neckline');
+ });
+ it('links all doll regions to their real-photo panels and marks the mobile selection',()=>{
+  const html=renderToStaticMarkup(<DollControls counts={{top:3,bottom:2,shoes:1}} onSelect={()=>{}} onChange={()=>{}}/>);
+  for(const category of ['top','bottom','shoes']){expect(html).toContain(`aria-controls="piece-${category}"`);expect(html).toContain(`Show ${category} photo`);}
+  const item=initialProfile('my-profile').wardrobe[0];
+  expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} active={false} onChange={()=>{}}/>)).toContain('data-active="false"');
  });
  it('announces notifications and provides a dismiss button without trapping focus', () => {
   const html = renderToStaticMarkup(<Notification message="Outfit saved." onDismiss={()=>{}}/>);
@@ -46,6 +53,6 @@ describe('outfit controls', () => {
   expect(html).toContain('aria-pressed="true"');
   expect(html).toContain('Piece removed');
   expect(html).toContain('Saved look 2 of 2');
-  for(const id of outfit.items) expect(html).toContain(`src="${garmentArtwork(profile.wardrobe.find(g=>g.id===id)!)}"`);
+  for(const id of outfit.items) {const item=profile.wardrobe.find(g=>g.id===id)!;expect(html).toContain(`src="${item.category==='shoes'?item.image:garmentArtwork(item)}"`);}
  });
 });

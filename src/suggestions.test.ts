@@ -54,12 +54,17 @@ describe('promptSuggestions', () => {
   expect(edited.wardrobe.every(g => !prompts.join(' ').includes(g.name))).toBe(true);
   expectUsable(edited, prompts);
  });
+ it('includes weather, temperature and season dimensions and keeps supplied conditions',()=>{
+  const p=mine();const prompts=promptSuggestions(p,[],0,'rainy autumn at 50\u00b0F');
+  for(const prompt of prompts){expect(prompt).toContain('rainy autumn');expect(prompt).toContain('50\u00b0F');}
+  expectUsable(p,prompts);
+ });
  it('never requests removed garments or imports requirements from metadata', () => {
   const profile = mine();
   const wardrobe = profile.wardrobe.filter(g => !/boots|skirt/i.test(g.name)).map(g => ({...g, styles: ['no black', 'red satin'], occasions: ['rainy jeans']}));
   for (let revision = 0; revision < 25; revision++) {
    const prompts = promptSuggestions({...profile, wardrobe}, [], revision);
-   expect(prompts.join(' ')).not.toMatch(/boots|skirt|no black|red satin|rainy/);
+   expect(prompts.join(' ')).not.toMatch(/boots|skirt|no black|red satin|rainy jeans/);
    expectUsable({...profile, wardrobe}, prompts);
   }
  });

@@ -25,7 +25,7 @@ describe('USD outfit impact', () => {
   expect(html).toContain('not your purchase price');
  });
  it('labels DSW prices as indexed estimates and prefers a purchase price', () => {
-  const shoes = {...initialProfile('my-profile').wardrobe.find(g => g.id === 'white-sneakers')!, wears:2};
+  const shoes = {...initialProfile('my-profile').wardrobe.find(g => g.id === 'white-tennis-sneakers')!, wears:2};
   const estimate = renderToStaticMarkup(<OutfitImpact items={[shoes]}/>);
   expect(estimate).toContain('$35.00 / wear');
   expect(estimate).toContain('DSW: adidas Grand Court 3.0 Sneaker, White');
@@ -38,9 +38,10 @@ describe('USD outfit impact', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const top = {...wardrobe.find(g => g.id === 'ivory-shirt')!, material:'100% cotton'};
   const bottom = {...wardrobe.find(g => g.id === 'blue-jeans')!, material:'50% recycled polyester, 50% polyester'};
-  const shoes = wardrobe.find(g => g.id === 'white-sneakers')!;
+  const shoes = wardrobe.find(g => g.id === 'white-tennis-sneakers')!;
   const html = renderToStaticMarkup(<OutfitImpact items={[top,bottom,shoes]}/>);
-  expect(html).toContain('>75%</p>');
+  expect(html).toContain('75% natural or recycled in total');
+    expect(html).toContain('<dt>Natural</dt><dd>50%</dd>');expect(html).toContain('<dt>Recycled</dt><dd>25%</dd>');expect(html).toContain('<dt>Other fibers</dt><dd>25%</dd>');
   expect(html).toContain('weighted equally by item');
   expect(html).toContain('not an environmental or sustainability score');
   expect(html).toContain('Shoes are excluded');
@@ -48,7 +49,7 @@ describe('USD outfit impact', () => {
   expect(missing).toContain('Not enough material information');
   expect(missing).toContain('Complete supported fiber percentages needed');
   expect(missing).toContain('Edit each piece in My wardrobe');
-  expect(missing).not.toContain('>75%</p>');
+  expect(missing).not.toContain('75% natural or recycled in total');
  });
  it('uses demo purchase inputs for CPW and labels the source honestly',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe.slice(0,3).map(item=>({...item,price:60,currency:'USD',demoPrice:true,wears:3}));

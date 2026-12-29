@@ -2,16 +2,16 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Garment } from './model';
 import { GarmentCost } from './GarmentCost';
-import { garmentArtwork } from './garmentArtwork';
 
 type PieceSwitcherProps = {
  item: Garment;
  index: number;
  count: number;
+ active?: boolean;
  onChange: (direction: -1 | 1) => void;
 };
 
-export function PieceSwitcher({item, index, count, onChange}: PieceSwitcherProps) {
+export function PieceSwitcher({item, index, count, active=true, onChange}: PieceSwitcherProps) {
  const pointer = useRef<{x:number; y:number; id:number} | null>(null);
  const frame = useRef<HTMLDivElement>(null);
  const change = useRef(onChange);
@@ -34,7 +34,7 @@ export function PieceSwitcher({item, index, count, onChange}: PieceSwitcherProps
   return ()=>element.removeEventListener('wheel',wheel);
  },[count]);
  const label = item.category === 'bottom' ? 'bottom' : item.category;
- return <article className="garment piece-switcher" aria-label={`${label} selection`}>
+ return <article id={`piece-${item.category}`} className="garment piece-switcher" data-active={active} aria-label={`${label} selection`}>
   <div className="piece-heading"><span className="eyebrow">{label}</span><span className="piece-count">{count > 1 ? `${index + 1} of ${count}` : 'Only matching piece'}</span></div>
   <div className="piece-image-row">
    <button className="piece-arrow" type="button" aria-label={`Previous ${label}`} disabled={count < 2} onClick={()=>onChange(-1)}><ChevronLeft size={23} aria-hidden="true"/></button>
@@ -48,7 +48,7 @@ export function PieceSwitcher({item, index, count, onChange}: PieceSwitcherProps
     const dx=event.clientX-start.x,dy=event.clientY-start.y;
     if(Math.abs(dx)>=45 && Math.abs(dx)>Math.abs(dy)*1.5) onChange(dx<0?1:-1);
    }}>
-    {item.image ? <img src={garmentArtwork(item)} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
+    {item.image ? <img src={item.image} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
    </div>
    <button className="piece-arrow" type="button" aria-label={`Next ${label}`} disabled={count < 2} onClick={()=>onChange(1)}><ChevronRight size={23} aria-hidden="true"/></button>
   </div>

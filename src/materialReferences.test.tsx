@@ -37,7 +37,7 @@ describe('Test User reference materials',()=>{
  });
  it('shows the reference sources and calculates the material mix from their percentages',()=>{
   const items=referenceMaterials(demoWardrobe());
-  const html=renderToStaticMarkup(<OutfitImpact items={['ivory-shirt','blue-jeans','white-sneakers'].map(id=>items.find(g=>g.id===id)!)}/>);
+  const html=renderToStaticMarkup(<OutfitImpact items={['ivory-shirt','blue-jeans','white-tennis-sneakers'].map(id=>items.find(g=>g.id===id)!)}/>);
   expect(html).toContain('99.5%');
   expect(html).toContain('retailer reference compositions, not verified garment labels');
   expect(html).toContain('Aritzia: Archive Poplin Shirt');

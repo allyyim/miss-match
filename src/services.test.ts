@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
-import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, interpret } from './services';
+import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(26); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(25); });
  it('styles the requested argyle sweater', () => { const result=OutfitRecommendationService.generate(initialProfile('my-profile'),'style my argyle sweater'); expect(result.outfit?.items).toContain('gray-argyle-collared-sweater'); });
  it('recognizes cardigan and sweater requests and exclusions', () => {
   const p = initialProfile('my-profile');
@@ -71,6 +71,44 @@ describe('local styling', () => {
   p.wardrobe = [plain, patterned, p.wardrobe.find(g=>g.id === 'blue-jeans')!, p.wardrobe.find(g=>g.id === 'black-boots')!];
   p.preferences.styles=''; p.preferences.colors=''; p.preferences.patterns='argyle'; p.preferences.textures='knit'; p.preferences.silhouettes='';
   expect(OutfitRecommendationService.generate(p,'').outfit?.items[0]).toBe('patterned');
+ });
+ it('uses sentence case for sample names inside explanations without renaming pieces',()=>{
+  const p=initialProfile('my-profile');const locked={top:'yellow-knit',bottom:'houndstooth-skirt',shoes:'merlot-knee-high-block-heel-boots'};
+  const explanation=OutfitRecommendationService.generate(p,'',locked).outfit!.explanation;
+  expect(explanation).toContain('pairs with black and ivory houndstooth skirt and merlot knee-high block-heel boots');
+  expect(p.wardrobe.find(g=>g.id===locked.bottom)!.name).toBe('Black and ivory houndstooth skirt');
+  p.wardrobe.find(g=>g.id===locked.bottom)!.name='My Designer Skirt';expect(OutfitRecommendationService.generate(p,'',locked).outfit!.explanation).toContain('pairs with My Designer Skirt');
+ });
+ it('requires a genuinely yellow garment rather than a colored pattern accent',()=>{
+  const p=initialProfile('my-profile');
+  p.wardrobe.find(g=>g.id==='gray-argyle-collared-sweater')!.color='gray turquoise rose butter yellow';
+  for(const prompt of ['Help me rediscover a butter yellow piece for work','yellow in summer at 28°C','butter yellow at 77°F']) expect(OutfitRecommendationService.generate(p,prompt).outfit?.items).toContain('yellow-knit');
+  p.wardrobe=p.wardrobe.filter(g=>g.id!=='yellow-knit');expect(OutfitRecommendationService.generate(p,'butter yellow').error).toContain('No available garment');
+ });
+ it('parses all seasons and signed Celsius/Fahrenheit temperatures with explicit errors',()=>{
+  expect(interpret('rainy autumn at 50°F')).toMatchObject({seasons:['autumn'],rain:true,cold:true,temperatureC:10});
+  expect(interpret('winter at 30°C')).toMatchObject({seasons:['winter'],hot:true,cold:false,temperatureC:30});
+  expect(interpret('windy summer at -5 Celsius')).toMatchObject({seasons:['summer'],wind:true,cold:true,hot:false,temperatureC:-5});
+  expect(interpret('no rain, not windy')).toMatchObject({rain:false,wind:false});
+  const p=initialProfile('my-profile');expect(OutfitRecommendationService.generate(p,'20 degrees').error).toContain('Celsius');expect(OutfitRecommendationService.generate(p,'200°C').error).toContain('between');
+ });
+ it('ranks thermal coverage and season metadata but keeps explicit garments mandatory',()=>{
+  const p=initialProfile('my-profile');
+  const base=p.wardrobe[0];
+  p.preferences={...p.preferences,styles:'',colors:'',patterns:'',textures:'',silhouettes:'',customTags:''};
+  p.wardrobe=[{...base,id:'light',name:'Cotton shirt',texture:'cotton',warmth:'light',seasons:['summer'],styles:[]},{...base,id:'warm',name:'Wool shirt',texture:'wool',warmth:'warm',seasons:['winter'],styles:[]},p.wardrobe.find(g=>g.id==='blue-jeans')!,p.wardrobe.find(g=>g.id==='white-tennis-sneakers')!];
+  expect(OutfitRecommendationService.generate(p,'summer at 30°C').outfit?.items[0]).toBe('light');expect(OutfitRecommendationService.generate(p,'winter at 30°F').outfit?.items[0]).toBe('warm');
+  const explanation=OutfitRecommendationService.generate(p,'windy autumn at 50°F').outfit!.explanation;expect(explanation).toContain('50°F');expect(explanation).toContain('autumn');expect(explanation).toContain('not live weather');
+ });
+ it('learns combinations and honors the learning toggle without overriding requests',()=>{
+  const p=initialProfile('my-profile');const baseline=OutfitRecommendationService.generate(p,'').outfit!;
+  const alternate=OutfitRecommendationService.generate(p,'',{top:'yellow-knit',bottom:'blue-jeans',shoes:'white-tennis-sneakers'}).outfit!;
+  const rated=OutfitFeedbackService.rate(p,alternate,-1);expect(rated.feedback).toEqual(p.feedback);expect(rated.outfitFeedback?.[alternate.items.join('|')]).toBe(-1);
+  expect(OutfitRecommendationService.generate({...rated,preferences:{...rated.preferences,learning:false}},'').outfit?.items).toEqual(baseline.items);
+  const liked=OutfitFeedbackService.rate(p,alternate,1);expect(liked.feedback['yellow-knit']).toBe(1);expect(liked.outfitFeedback?.[alternate.items.join('|')]).toBe(1);
+  expect(OutfitRecommendationService.generate(rated,'butter yellow').outfit?.items).toContain('yellow-knit');
+  expect(sameCombination(baseline,{...baseline,id:'new-id',prompt:'another prompt',items:[baseline.items[2],baseline.items[0],baseline.items[1]]})).toBe(true);
+  expect(sameCombination(baseline,{...baseline,items:['other',baseline.items[1],baseline.items[2]]})).toBe(false);
  });
  it('only counts explicit wears and requires complete CPW', () => { const p=initialProfile('my-profile'); const outfit=OutfitRecommendationService.generate(p,'casual').outfit!; expect(p.wardrobe.every(g=>g.wears===0)).toBe(true); const logged=WearHistoryService.log(p,outfit); expect(logged.wardrobe.filter(g=>g.wears===1)).toHaveLength(3); expect(OutfitImpactService.average(logged.wardrobe.filter(g=>outfit.items.includes(g.id)))).toBeUndefined(); expect(WearHistoryService.remove(logged,logged.wears[0].id).wardrobe.every(g=>g.wears===0)).toBe(true); });
 });
