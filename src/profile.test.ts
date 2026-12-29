@@ -7,6 +7,16 @@ import { garmentArtwork } from './garmentArtwork';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('profile persistence and sample assets', () => {
+ it.each(['my-profile','test-user'] as const)('persists the denim photo in %s without losing references or overwriting personal edits',id=>{
+  const stored=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value)});
+  const profile={...initialProfile('my-profile'),id,seedVersion:16};const skirt=profile.wardrobe.find(g=>g.id==='medium-denim-a-line-mini-skirt')!;
+  Object.assign(skirt,{image:'/images/wardrobe/medium-denim-a-line-mini-skirt.svg',name:'My denim skirt',price:38,wears:3,favorite:true,notes:'My care notes'});
+  profile.currentOutfit={id:'skirt-look',items:['ivory-shirt',skirt.id,'brown-boots'],prompt:'Denim skirt',explanation:'Saved look',created:1,favorite:true};profile.saved=[profile.currentOutfit];profile.wears=[{id:'skirt-wear',items:profile.currentOutfit.items,date:1}];profile.feedback={[skirt.id]:2};ProfileService.save(profile);
+  const migrated=ProfileService.load(id),updated=migrated.wardrobe.find(g=>g.id===skirt.id)!;
+  expect(migrated.seedVersion).toBe(17);expect(updated).toEqual({...skirt,image:'/images/wardrobe/medium-denim-a-line-mini-skirt.jpg'});expect(garmentArtwork(updated)).toBe(updated.image);expect(migrated.saved).toEqual(profile.saved);expect(migrated.currentOutfit).toEqual(profile.currentOutfit);expect(migrated.wears).toEqual(profile.wears);expect(migrated.feedback).toEqual(profile.feedback);expect(ProfileService.load(id)).toEqual(migrated);
+  skirt.image='data:image/my-denim-skirt';ProfileService.save(profile);expect(ProfileService.load(id).wardrobe.find(g=>g.id===skirt.id)?.image).toBe(skirt.image);
+  profile.wardrobe=profile.wardrobe.filter(g=>g.id!==skirt.id);ProfileService.save(profile);expect(ProfileService.load(id).wardrobe.some(g=>g.id===skirt.id)).toBe(false);
+ });
  it('removes legacy duplicate saved combinations and prevents them returning on save',()=>{
   const stored=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value)});
   const profile=initialProfile('my-profile');
@@ -86,7 +96,7 @@ describe('profile persistence and sample assets', () => {
    const mine=initialProfile('my-profile');mine.seedVersion=14;
    const blouse=mine.wardrobe.find(g=>g.id==='pale-pink-cropped-poplin-blouse')!,skirt=mine.wardrobe.find(g=>g.id==='houndstooth-skirt')!;
    blouse.notes='Short sleeves. Tie bow at the neckline.';skirt.silhouette='A-line';ProfileService.save(mine);
-   const next=ProfileService.load('my-profile');expect(next.seedVersion).toBe(16);expect(next.wardrobe.find(g=>g.id===blouse.id)?.notes).toContain('right waist near the hip');expect(next.wardrobe.find(g=>g.id===skirt.id)?.silhouette).toBe('A-line mini');
+   const next=ProfileService.load('my-profile');expect(next.seedVersion).toBe(17);expect(next.wardrobe.find(g=>g.id===blouse.id)?.notes).toContain('right waist near the hip');expect(next.wardrobe.find(g=>g.id===skirt.id)?.silhouette).toBe('A-line mini');
    blouse.notes='My own neckline note';skirt.silhouette='midi fitted';ProfileService.save(mine);
    const custom=ProfileService.load('my-profile');expect(custom.wardrobe.find(g=>g.id===blouse.id)?.notes).toBe(blouse.notes);expect(custom.wardrobe.find(g=>g.id===skirt.id)?.silhouette).toBe(skirt.silhouette);
   });
@@ -119,7 +129,8 @@ describe('profile persistence and sample assets', () => {
   expect(blouse.notes).toBe('Short sleeves. Wrap tie bow at the right waist near the hip.');
   for (const garment of wardrobe) {
      expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
-     expect(garmentArtwork(garment)).toMatch(/\.svg$/);
+     if(garment.id==='medium-denim-a-line-mini-skirt')expect(garmentArtwork(garment)).toBe('/images/wardrobe/medium-denim-a-line-mini-skirt.jpg');
+     else expect(garmentArtwork(garment)).toMatch(/\.svg$/);
      expect(existsSync(`public${garmentArtwork(garment)}`),garment.name).toBe(true);
     }
     expect(garmentArtwork({...blouse,image:'data:image/custom'})).toBe('data:image/custom');
@@ -171,7 +182,7 @@ describe('profile persistence and sample assets', () => {
   profile.history = [[teddy.id, trousers.id, boots.id].join('|')]; profile.feedback = {[teddy.id]:3};
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(16);
+  expect(migrated.seedVersion).toBe(17);
   expect(migrated.wardrobe.find(g => g.id === teddy.id)).toMatchObject({name:'Hip-hugging red cotton tee with teddy bear', color:'red', image:'/images/wardrobe/white tshirt.webp', price:25, wears:8, favorite:true});
   expect(migrated.wardrobe.find(g => g.id === trousers.id)?.image).toBe('/images/wardrobe/tan trousers.jpg');
   expect(migrated.wardrobe.find(g => g.id === boots.id)?.image).toBe('/images/wardrobe/merlot boots.jpg');
@@ -189,7 +200,7 @@ describe('profile persistence and sample assets', () => {
   Object.assign(blouse, {image:'/images/wardrobe/pale-pink-cropped-poplin-blouse.svg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'', price:48, wears:6});
   ProfileService.save(profile);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.seedVersion).toBe(16);
+  expect(migrated.seedVersion).toBe(17);
   expect(migrated.wardrobe.find(g => g.id === blouse.id)).toMatchObject({image:'/images/wardrobe/Pale pink cropped poplin blouse.jpg', name:'My tailored pale blouse', color:'rose', silhouette:'cropped fitted', notes:'Short sleeves. Wrap tie bow at the right waist near the hip.', price:48, wears:6});
   blouse.image = 'data:image/custom-blouse'; blouse.name = 'My renamed blouse'; blouse.color = 'mauve'; blouse.notes = 'My custom neckline note';
   ProfileService.save({...migrated, seedVersion:8, wardrobe:migrated.wardrobe.map(item => item.id === blouse.id ? blouse : item)});

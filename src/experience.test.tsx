@@ -6,6 +6,7 @@ import { LookFeedback } from './LookFeedback';
 import { Welcome } from './Welcome';
 import { Help } from './Help';
 import { WearHistory } from './WearHistory';
+import { Brand } from './Brand';
 import { initialProfile } from './model';
 
 afterEach(()=>vi.unstubAllGlobals());
@@ -30,6 +31,12 @@ describe('clear first-use and outfit controls',()=>{
   vi.stubGlobal('window',{});vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{}});
   const {default:App}=await import('./App');const html=renderToStaticMarkup(<App/>);
   expect(html).toContain('data-page="studio"');expect(html).not.toContain('<span>Home</span>');expect(html).not.toContain('home-panels');expect(html.match(/Outfit Muse — back to Studio/g)).toHaveLength(2);expect(html).toContain('brand mobile-brand');expect(html).toContain('aria-label="Help"');
+ });
+ it('uses the same eight-ray vector mark and small tagline on mobile and desktop',()=>{
+  for(const mobile of [false,true]){
+   const html=renderToStaticMarkup(<Brand mobile={mobile} onClick={()=>{}}/>);
+   expect(html).toContain('<svg');expect(html).toContain('M20 4v32M4 20h32M8.7 8.7l22.6 22.6M8.7 31.3 31.3 8.7');expect(html).toContain('stroke-width="1.5"');expect(html).toContain('<small>YOUR WARDROBE, REIMAGINED</small>');expect(html).toContain('back to Studio');expect(html).not.toContain('✳');
+  }
  });
  it('offers an accessible circular Help trigger with introduction replay and About',()=>{
   const html=renderToStaticMarkup(<Help onOpen={()=>{}} onTour={()=>{}} onAbout={()=>{}}/>);

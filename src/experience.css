@@ -103,7 +103,8 @@ body:has(dialog[open]){overflow:hidden}
  .topbar>span{display:none}
  .topbar{padding:0 12px;gap:8px}
  .topbar .mobile-brand{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;font:21px Georgia,serif;white-space:nowrap}
- .mobile-brand .brand-icon{font-size:26px}
+ .mobile-brand .brand-icon{width:30px;height:30px}
+ .mobile-brand small{font-size:6.5px;letter-spacing:.07em;margin-top:3px}
  .topbar-actions{gap:4px}
  .topbar .profile-picker select{max-width:120px;padding:8px;font-size:.78rem}
  .app .result .avatar-illustration{height:275px;max-height:275px}

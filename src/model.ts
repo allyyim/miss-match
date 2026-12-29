@@ -15,7 +15,7 @@ export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; 
 export const emptyPreferences = (): Preferences => ({ styles: '', colors: '', patterns: '', textures: '', silhouettes: '', jewelry: '', comfort: '', occasions: '', seasons: '', weather: '', sustainability: '', customTags: '', learning: true, cpw: true, showImpact: true, onboarded: false });
 export const myPreferences = (): Preferences => ({ ...emptyPreferences(), styles: '90s minimalism, romantic, Scandinavian minimalism, preppy, office siren, date-night', colors: 'black, chocolate, cream, baby blue, blush, lilac, butter yellow, muted turquoise', patterns: 'houndstooth, argyle, delicate floral', textures: 'fine knit, satin, lace, sheer', silhouettes: 'fitted, tailored, straight, A-line', jewelry: 'gold', comfort: 'classy, comfortable, understated', occasions: 'work, casual, dinner, evening', seasons: 'spring, summer, autumn, winter', sustainability: 'rewear and care', onboarded: true });
 const photos: Record<string, string> = {
- 'ivory-shirt':'magnolia-poplin-shirt.jpg','black-trousers':'black-trousers.jpg',
+ 'ivory-shirt':'magnolia-poplin-shirt.jpg','black-trousers':'black-trousers.jpg','medium-denim-a-line-mini-skirt':'medium-denim-a-line-mini-skirt.jpg',
  'blush-blouse': 'blush blouse.jpg', 'cream-blouse': 'cream blouse.jpg', 'chocolate-knit': 'green knit.jpg', 'gray-argyle-collared-sweater': 'argyle sweater.jpg',
  'warm-red-fitted-cardigan': 'red cardigan.webp', 'white-cropped-teddy-tee': 'white tshirt.webp', 'blue-jeans': 'blue jeans.jpg',
  'floral-skirt': 'floral skirt.webp', 'houndstooth-skirt': 'houndstooth.jpg', 'black-boots': 'black boots.webp', 'heeled-below-knee-boots':'black boots.webp',
@@ -59,4 +59,4 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),notes:'Leather upper. Side zipper. Rounded almond toe. Black block heel.'}),
  item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 16}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 17}; }
