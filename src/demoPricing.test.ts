@@ -6,7 +6,7 @@ import { priceReference, testUserPriceReference } from './priceReferences';
 describe('demo purchase prices',()=>{
  it('uses sourced amounts as test profile price inputs without inventing wears',()=>{
   const profile=applyDemoPrices({...initialProfile('test-user'),wardrobe:demoWardrobe()});
-  expect(profile.demoPricingVersion).toBe(4);
+  expect(profile.demoPricingVersion).toBe(5);
   for(const item of profile.wardrobe){
    const source=priceReference(item);
    expect(item.wears).toBe(0);
@@ -17,8 +17,8 @@ describe('demo purchase prices',()=>{
  it('applies purchase inputs to My Profile too, while preserving entered prices',()=>{
   const mine=applyDemoPrices(initialProfile('my-profile'));
   expect(mine.wardrobe.find(g=>g.id==='black-knit')).toMatchObject({price:98,demoPrice:true});
-  expect(applyDemoPrices({...mine,demoPricingVersion:1}).demoPricingVersion).toBe(4);
-  const items=demoWardrobe();items[0]={...items[0],price:42,currency:'CAD',wears:3};
+  expect(applyDemoPrices({...mine,demoPricingVersion:1}).demoPricingVersion).toBe(5);
+  const items=demoWardrobe();items[0]={...items[0],material:'95% linen, 5% elastane',price:42,currency:'CAD',wears:3};
   expect(demoPurchasePrices(items)[0]).toEqual(items[0]);
     items[0]={...items[0],price:0};
     expect(demoPurchasePrices(items)[0]).toEqual(items[0]);

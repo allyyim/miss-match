@@ -12,11 +12,11 @@ A local-first wardrobe and outfit-styling app for wearing more of what you alrea
 <summary>Wardrobe and outfits</summary>
 
 - Add, edit, search and favorite garments, with photos, purchase prices, material compositions and wear counts.
-- Generate a top, bottom and shoes from your wardrobe. Change one piece with arrows, touch swipes, mouse dragging, horizontal trackpad gestures or keyboard arrows on its photo.
+- Generate a top, bottom and shoes from your wardrobe. Change one piece with arrows, touch swipes, mouse dragging, horizontal trackpad gestures or keyboard arrows on its photo. The latest look stays visible on Home and Studio and persists across reloads, separately for each profile; Save outfit still bookmarks a look in Saved.
 - Regenerate the whole look from the doll card. Save combinations, undo replacements and log confirmed wears.
 - Browse saved looks in a mobile swipe carousel, with previous/next buttons as an alternative.
-- Palette-matched notifications appear at the top and dismiss after 2.5 seconds, or immediately using the close button.
-- The Home collection thumbnails and sample wardrobe cards use SVG artwork. View / edit shows the original garment photo, and Studio retains photo references. Custom uploads remain visible. Images fit their frames on mobile; original photo backgrounds have not been removed.
+- Palette-matched notifications have centered text, appear at the top and dismiss after 2 seconds, or immediately using the close button.
+- Home, Wardrobe, Studio piece switchers and Saved outfits use the same sample SVG artwork. View / edit shows the original garment photo. Custom uploads remain visible. Images fit their frames on mobile; original photo backgrounds have not been removed.
 
 </details>
 
@@ -36,7 +36,7 @@ The deterministic ranker considers recognized requirements and exclusions, prefe
 
 The doll shows approximate garment colors, sleeve lengths, fits and patterns from metadata, including a neckline bow for bow-described tops. Garments follow a contoured torso and hip outline; trousers have distinct rises and leg cuts, and the hands use a smaller, gently grouped-finger silhouette. Skirts and shorts cover the upper leg junction; boot shafts follow the calf outline. Clothing silhouettes stay opaque for clarity so stray skin and hair layers do not show through. Sheer and chiffon tops include a nude camisole with a clipped fabric-color overlay to suggest the underlayer without making the whole doll transparent. It is not a photo-based or size-accurate try-on. The original garment photo remains the reference.
 
-Edit a piece's name, color or notes to refine the preview. Descriptions such as `long sleeves`, `short sleeves`, `wide-leg`, `skinny`, `flare` and `cropped` affect the illustration. The sample pink poplin blouse uses its supplied photo and bow detail.
+Edit a piece's name, color or notes to refine the preview. Explicit Preview sleeves and Preview neckline controls override description guesses; sample tops carry these values directly. Descriptions such as `wide-leg`, `skinny`, `flare` and `cropped` affect the illustration. The pink poplin blouse has short sleeves, a cropped hem and a bow. The green cashmere top has a pointed collar. The argyle sweater uses the standalone artwork's gray, pink, turquoise and yellow palette with plain sleeves. Jeans include subtle denim twill. Long trousers have a lower, narrower rounded inner-leg join, and no skin-leg layer is rendered beneath full-length trousers. Boot cards use exactly the doll's front-facing shaft and toe geometry and matching colors, as requested, rather than a separate side-view illustration. Original boot photos remain in View / edit; their side zippers and block heels are not visible in this simplified front view.
 
 </details>
 
@@ -61,7 +61,7 @@ Reference products, retailers, amounts, dates and links are maintained in `src/p
 
 Enter complete compositions such as `95% cotton, 5% elastane` on both the top and bottom. Outfit impact shows the average natural-or-recycled fiber percentage, equally weighted by piece. Shoes are excluded. Unrecognized or incomplete compositions remain unavailable rather than receiving an invented score.
 
-Test User fills missing top and non-jeans bottom compositions from dated Aritzia category references, and jeans from Levi's 501. Source products, compositions and links appear in the material panel. These are sample reference compositions, not verified labels for the uploaded photos. Existing entered compositions and My Profile are not overwritten. New Test User pieces use the same defaults when composition is blank.
+Demo pieces in both profiles fill missing top and non-jeans bottom compositions from dated Aritzia category references, and jeans from Levi's 501. New custom Test User pieces use the same defaults; custom My Profile pieces do not. Source products, compositions and links appear in the material panel. The user identified the gray argyle and green knit tops as cashmere; their demo percentage uses Aritzia's 100% cashmere reference, not a verified label or a claimed internet-wide average. The two sheer blouses are chiffon, which is a fabric construction rather than a fiber; their sample recycled-polyester composition stays explicitly labeled as a retailer reference. Entered compositions are preserved. Previously automatic merino references on the two cashmere tops are corrected; no real garment percentages are inferred from a photo.
 
 This material-mix indicator is **not an environmental or sustainability score**. Composition alone cannot determine production impacts, water use, emissions or durability.
 

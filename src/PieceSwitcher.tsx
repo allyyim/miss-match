@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Garment } from './model';
 import { GarmentCost } from './GarmentCost';
+import { garmentArtwork } from './garmentArtwork';
 
 type PieceSwitcherProps = {
  item: Garment;
@@ -37,7 +38,7 @@ export function PieceSwitcher({item, index, count, onChange}: PieceSwitcherProps
   <div className="piece-heading"><span className="eyebrow">{label}</span><span className="piece-count">{count > 1 ? `${index + 1} of ${count}` : 'Only matching piece'}</span></div>
   <div className="piece-image-row">
    <button className="piece-arrow" type="button" aria-label={`Previous ${label}`} disabled={count < 2} onClick={()=>onChange(-1)}><ChevronLeft size={23} aria-hidden="true"/></button>
-   <div className="image" ref={frame} tabIndex={count>1?0:undefined} role="group" aria-label={`${label} photo; drag, swipe or use left and right arrow keys to switch`} onKeyDown={event=>{if(count>1 && (event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();onChange(event.key==='ArrowRight'?1:-1);}}} onPointerDown={event=>{
+   <div className="image" ref={frame} tabIndex={count>1?0:undefined} role="group" aria-label={`${label} artwork; drag, swipe or use left and right arrow keys to switch`} onKeyDown={event=>{if(count>1 && (event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();onChange(event.key==='ArrowRight'?1:-1);}}} onPointerDown={event=>{
     if (!event.isPrimary || event.button!==0 || count<2) return;
     pointer.current={x:event.clientX,y:event.clientY,id:event.pointerId};
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -47,13 +48,13 @@ export function PieceSwitcher({item, index, count, onChange}: PieceSwitcherProps
     const dx=event.clientX-start.x,dy=event.clientY-start.y;
     if(Math.abs(dx)>=45 && Math.abs(dx)>Math.abs(dy)*1.5) onChange(dx<0?1:-1);
    }}>
-    {item.image ? <img src={item.image} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
+    {item.image ? <img src={garmentArtwork(item)} alt={item.name} draggable={false}/> : <div className="no-image">No image added</div>}
    </div>
    <button className="piece-arrow" type="button" aria-label={`Next ${label}`} disabled={count < 2} onClick={()=>onChange(1)}><ChevronRight size={23} aria-hidden="true"/></button>
   </div>
   <h3>{item.name}</h3>
   <GarmentCost item={item}/>
-  {count > 1 && <p className="piece-hint">Swipe the photo, drag, or use the arrows to switch.</p>}
+  {count > 1 && <p className="piece-hint">Swipe the image, drag, or use the arrows to switch.</p>}
   {count < 2 && <p className="piece-hint">Only one piece matches this request. Broaden your prompt for more choices.</p>}
  </article>;
 }

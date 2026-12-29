@@ -10,6 +10,7 @@ export interface MaterialReference {
 const checked='2026-12-29';
 const cotton:MaterialReference={retailer:'Aritzia',product:'Archive Poplin Shirt',url:'https://www.aritzia.com/en/product/archive-poplin-shirt/110651.html',composition:'100% cotton',checked};
 const wool:MaterialReference={retailer:'Aritzia',product:'Fine Merino Wool Boatneck Sweater',url:'https://www.aritzia.com/en/product/fine-merino-wool-boatneck-sweater/129422.html',composition:'100% wool',checked};
+const cashmere:MaterialReference={retailer:'Aritzia',product:'Essential Cashmere Relic Sweater (category reference)',url:'https://www.aritzia.com/us/en/product/essential-cashmere-relaxed-crew-sweater/121652.html',composition:'100% cashmere',checked};
 const chiffon:MaterialReference={retailer:'Aritzia',product:'Frenchy Blouse',url:'https://www.aritzia.com/us/en/product/frenchy-blouse/111838.html',composition:'100% recycled polyester',checked};
 const denimSkirt:MaterialReference={retailer:'Aritzia',product:'The Gisele Micro Denim Skirt',url:'https://www.aritzia.com/en/product/the-gisele-micro-denim-skirt/127935.html',composition:'100% cotton',checked};
 const pleated:MaterialReference={retailer:'Aritzia',product:'Twirl Pleated Skirt',url:'https://www.aritzia.com/us/en/product/twirl-pleated-skirt/120828005.html',composition:'100% recycled polyester',checked};
@@ -19,15 +20,17 @@ const jeans:MaterialReference={retailer:"Levi's",product:'501 Original Fit, Sals
 
 export function testUserMaterialReference(item:Garment):MaterialReference|undefined {
  const details=`${item.name} ${item.silhouette} ${item.texture} ${item.pattern}`.toLowerCase();
- if(item.category==='top') return /sheer|chiffon/.test(details)?chiffon:/knit|sweater|cardigan|wool/.test(details)?wool:cotton;
+ if(item.category==='top') return /cashmere/.test(details) || (item.sample && ['gray-argyle-collared-sweater','chocolate-knit'].includes(item.id)) ? cashmere : /sheer|chiffon/.test(details)?chiffon:/knit|sweater|cardigan|wool/.test(details)?wool:cotton;
  if(item.category!=='bottom') return undefined;
  if(/skirt/.test(details)) return /denim/.test(details)?denimSkirt:/floral|midi|pleated/.test(details)?pleated:skirt;
  return /\bjeans?\b/.test(details)?jeans:trousers;
 }
 
-export function testUserMaterials(items:Garment[]):Garment[] {
+export function referenceMaterials(items:Garment[],includeCustom=false):Garment[] {
  return items.map(item=>{
+  if(!item.sample && !includeCustom) return item;
   const source=testUserMaterialReference(item);
-  return !item.material.trim() && source ? {...item,material:source.composition,materialSource:source} : item;
+  const outdatedCashmere=source===cashmere && item.materialSource?.url===wool.url && item.material===wool.composition;
+  return source && (!item.material.trim() || outdatedCashmere) ? {...item,material:source.composition,materialSource:source} : item;
  });
 }

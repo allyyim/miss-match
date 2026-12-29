@@ -5,6 +5,8 @@ import { OutfitRecommendationService } from './services';
 import { Notification } from './Notification';
 import { PieceSwitcher } from './PieceSwitcher';
 import { SavedLooks } from './SavedLooks';
+import { garmentArtwork } from './garmentArtwork';
+import { GarmentPreviewFields } from './GarmentPreviewFields';
 
 describe('outfit controls', () => {
  it('labels both piece navigation directions and disables unavailable options', () => {
@@ -13,9 +15,19 @@ describe('outfit controls', () => {
   expect(html).toContain('aria-label="Previous top"');
   expect(html).toContain('aria-label="Next top"');
   expect(html).toContain('2 of 3');
-  expect(html).toContain('Swipe the photo');
+  expect(html).toContain('Swipe the image');
   const only = renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={1} onChange={()=>{}}/>);
   expect(only.match(/disabled=""/g)).toHaveLength(2);
+ });
+ it('uses the same SVGs for each Studio category and preserves custom uploads',()=>{
+  const profile=initialProfile('my-profile');
+  for(const id of ['pale-pink-cropped-poplin-blouse','blue-jeans','brown-boots']){
+   const item=profile.wardrobe.find(g=>g.id===id)!;
+   expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${garmentArtwork(item)}"`);
+   expect(renderToStaticMarkup(<PieceSwitcher item={{...item,image:'data:image/custom'}} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
+  }
+  const html=renderToStaticMarkup(<GarmentPreviewFields item={profile.wardrobe.find(g=>g.id==='pale-pink-cropped-poplin-blouse')!} onChange={()=>{}}/>);
+  expect(html).toContain('Preview sleeves');expect(html).toContain('value="short" selected=""');expect(html).toContain('Preview neckline');
  });
  it('announces notifications and provides a dismiss button without trapping focus', () => {
   const html = renderToStaticMarkup(<Notification message="Outfit saved." onDismiss={()=>{}}/>);
@@ -34,5 +46,6 @@ describe('outfit controls', () => {
   expect(html).toContain('aria-pressed="true"');
   expect(html).toContain('Piece removed');
   expect(html).toContain('Saved look 2 of 2');
+  for(const id of outfit.items) expect(html).toContain(`src="${garmentArtwork(profile.wardrobe.find(g=>g.id===id)!)}"`);
  });
 });
