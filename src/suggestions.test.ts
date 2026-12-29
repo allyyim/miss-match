@@ -54,6 +54,13 @@ describe('promptSuggestions', () => {
   expect(edited.wardrobe.every(g => !prompts.join(' ').includes(g.name))).toBe(true);
   expectUsable(edited, prompts);
  });
+ it('keeps everyday ideas short without invented temperatures and repeated weather clauses',()=>{
+  const prompts=promptSuggestions(mine());
+  expect(prompts.every(prompt=>prompt.length<110)).toBe(true);
+  expect(prompts.slice(0,3).every(prompt=>!prompt.includes(' weather'))).toBe(true);
+  expect(prompts.join(' ')).not.toMatch(/\d+\s*\u00b0|, for a |rediscover a .* piece/);
+  expectUsable(mine(),prompts);
+ });
  it('includes weather, temperature and season dimensions and keeps supplied conditions',()=>{
   const p=mine();const prompts=promptSuggestions(p,[],0,'rainy autumn at 50\u00b0F');
   for(const prompt of prompts){expect(prompt).toContain('rainy autumn');expect(prompt).toContain('50\u00b0F');}

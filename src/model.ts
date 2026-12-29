@@ -8,7 +8,7 @@ export interface Garment {
   sleeveLength?: 'short' | 'long' | 'sleeveless'; neckline?: 'round' | 'v-neck' | 'square' | 'boatneck' | 'collared';
   material: string; materialSource?: MaterialReference; silhouette: string; notes: string; price?: number; demoPrice?: boolean; priceSource?: PriceReference; currency: string; wears: number; sample: boolean; favorite: boolean;
 }
-export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; created: number }
+export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; liked?: boolean; created: number }
 export interface Wear { id: string; items: string[]; date: number }
 export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean }
 export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; currentOutfit?: Outfit; wears: Wear[]; feedback: Record<string, number>; outfitFeedback?: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }

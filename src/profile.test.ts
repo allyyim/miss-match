@@ -42,7 +42,7 @@ describe('profile persistence and sample assets', () => {
    const stored=new Map<string,string>();
    vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value)});
    const mine=initialProfile('my-profile');
-   mine.currentOutfit={id:'preview',items:['ivory-shirt','blue-jeans','white-tennis-sneakers'],prompt:'Work',explanation:'Current look',favorite:false,created:1};
+   mine.currentOutfit={id:'preview',items:['ivory-shirt','blue-jeans','white-tennis-sneakers'],prompt:'Work',explanation:'Current look',favorite:false,liked:true,created:1};
    ProfileService.save(mine);
    expect(ProfileService.load('my-profile').currentOutfit).toEqual(mine.currentOutfit);
    expect(ProfileService.load('my-profile').saved).toEqual([]);

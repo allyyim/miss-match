@@ -3,7 +3,7 @@ import { interpret, matchesGarment } from './services';
 
 // Each suggested prompt carries at most one garment requirement.
 const features: { term: string; phrase: string; fields: (keyof Garment)[] }[] = [
- ...['boots', 'trousers', 'jeans'].map(term => ({term, phrase: term, fields: ['name'] as (keyof Garment)[]})),
+ ...['boots', 'trousers', 'jeans'].map(term => ({term, phrase: `my ${term}`, fields: ['name'] as (keyof Garment)[]})),
  ...['skirt', 'cardigan', 'sweater', 'camisole'].map(term => ({term, phrase: `a ${term}`, fields: ['name'] as (keyof Garment)[]})),
  {term: 'halter', phrase: 'a halter piece', fields: ['name']},
  {term: 'knit', phrase: 'a knit piece', fields: ['name', 'texture']},
@@ -13,7 +13,7 @@ const features: { term: string; phrase: string; fields: (keyof Garment)[] }[] = 
  {term: 'floral', phrase: 'a floral piece', fields: ['name', 'pattern']},
  {term: 'houndstooth', phrase: 'houndstooth', fields: ['name', 'pattern']},
  {term: 'argyle', phrase: 'argyle', fields: ['name', 'pattern']},
- ...['black', 'chocolate', 'blue', 'green', 'red', 'blush', 'cream', 'butter yellow'].map(term => ({term, phrase: `a ${term} piece`, fields: ['color'] as (keyof Garment)[]}))
+ ...['black', 'chocolate', 'blue', 'green', 'red', 'blush', 'cream', 'butter yellow'].map(term => ({term, phrase: `something ${term}`, fields: ['color'] as (keyof Garment)[]}))
 ];
 
 const occasionLabels: Record<string, string> = {casual: 'a casual day', 'date-night': 'date night', evening: 'an evening out'};
@@ -87,33 +87,35 @@ export function promptSuggestions(profile: Profile, currentItems: string[] = [],
  const selected = wardrobe.filter(g => currentItems.includes(g.id));
  const anchor = complete ? featurePrompt(
   rank(selected.length ? selected : wardrobe, (g, term) => affinity(g) + preferred(term)),
-  phrase => selected.length ? `Show me a different outfit with ${phrase} for ${occasion(0)}.` : `Style an outfit with ${phrase} for ${occasion(0)}.`
+  phrase => selected.length ? `Try ${phrase} another way for ${occasion(0)}` : `Style ${phrase} for ${occasion(0)}`
  ) : undefined;
  const rediscover = complete ? featurePrompt(
   rank(wardrobe.filter(g => !currentItems.includes(g.id)), (g, term) => preferred(term) - g.wears * 10 - (usage.get(g.id) ?? 0)),
-  phrase => `Help me rediscover ${phrase} for ${occasion(1)}.`
+  phrase => `Help me wear ${phrase} for ${occasion(1)}`
  ) : undefined;
  let styled: string | undefined;
  if (complete && styles.length) {
   const style = styles[mod(seed, styles.length)];
   const label = styleLabels[style] ?? style;
-  const prompt = `Create ${/^[aeio]/i.test(label) ? 'an' : 'a'} ${label} outfit for ${occasion(2)}.`;
+  const prompt = `Something ${label} for ${occasion(2)}`;
   if (!interpret(prompt).required.length) styled = prompt;
  }
  const accent = complete ? featurePrompt(
   rank(wardrobe, (g, term) => preferred(term) * 2 + affinity(g)),
-  phrase => `Build a look around ${phrase} for ${occasion(3)}.`
+  phrase => `Build a look around ${phrase}`
  ) : undefined;
 
  const active=interpret(contextPrompt),preferredWeather=interpret(preferences.weather);
- const conditions=active.temperature || active.cold || active.hot || active.rain || active.wind || active.snow ? active : preferredWeather;
+ const hasConditions=Boolean(active.temperature || active.cold || active.hot || active.rain || active.wind || active.snow || active.seasons.length);
+ const conditions=hasConditions?active:preferredWeather;
  const seasons=active.seasons.length?active.seasons:interpret(preferences.seasons).seasons;
- const climates:Record<string,{weather:string;temperature:string}>={spring:{weather:'sunny',temperature:'18°C'},summer:{weather:'hot',temperature:'28°C'},autumn:{weather:'rainy',temperature:'12°C'},winter:{weather:'cold',temperature:'5°C'}};
- const seasonOptions=seasons.length?seasons:Object.keys(climates);
+ const seasonOptions=seasons.length?seasons:['spring','summer','autumn','winter'];
  return [anchor, rediscover, styled, accent].map((prompt,slot)=>{
-  const season=seasonOptions[mod(seed+slot,seasonOptions.length)];
-  const weather=conditions.snow?'snowy':conditions.rain?'rainy':conditions.wind?'windy':conditions.hot?'hot':conditions.cold?'cold':climates[season].weather;
-  const temperature=conditions.temperature ?? (conditions.snow?'0°C':conditions.hot?'28°C':conditions.cold?'8°C':climates[season].temperature);
-  return `${(prompt ?? generic[slot][mod(seed,generic[slot].length)]).replace(/[.!?]+$/, '')}, for a ${weather} ${season} day at ${temperature}`;
+  const text=(prompt ?? generic[slot][mod(seed,generic[slot].length)]).replace(/[.!?]+$/, '');
+  if(!hasConditions && slot!==3)return text;
+  const season=hasConditions?active.seasons[0]:seasonOptions[mod(seed,seasonOptions.length)];
+  const weather=conditions.snow?'snowy':conditions.rain?'rainy':conditions.wind?'windy':conditions.hot?'hot':conditions.cold?'cold':undefined;
+  const context=[weather,season].filter(Boolean).join(' ');
+  return `${text}${context?` in ${context} weather`:''}${conditions.temperature?` at ${conditions.temperature}`:''}`;
  });
 }

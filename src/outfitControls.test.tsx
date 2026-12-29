@@ -32,6 +32,9 @@ describe('outfit controls', () => {
  it('links all doll regions to their real-photo panels and marks the mobile selection',()=>{
   const html=renderToStaticMarkup(<DollControls counts={{top:3,bottom:2,shoes:1}} onSelect={()=>{}} onChange={()=>{}}/>);
   for(const category of ['top','bottom','shoes']){expect(html).toContain(`aria-controls="piece-${category}"`);expect(html).toContain(`Show ${category} photo`);}
+    expect(html).toContain('Previous illustrated top');expect(html).toContain('Next illustrated top');
+    const shoes=renderToStaticMarkup(<DollControls active="shoes" counts={{top:3,bottom:2,shoes:1}} onSelect={()=>{}} onChange={()=>{}}/>);
+    expect(shoes).toContain('Next illustrated shoes');expect(shoes.match(/disabled=""/g)).toHaveLength(2);
   const item=initialProfile('my-profile').wardrobe[0];
   expect(renderToStaticMarkup(<PieceSwitcher item={item} index={0} count={2} active={false} onChange={()=>{}}/>)).toContain('data-active="false"');
  });

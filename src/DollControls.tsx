@@ -1,13 +1,15 @@
 import { useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Category } from './model';
 
 type DollControlsProps = {
  counts: Record<Category, number>;
+ active?: Category;
  onSelect: (category: Category) => void;
  onChange: (category: Category, direction: -1 | 1) => void;
 };
 
-export function DollControls({counts,onSelect,onChange}: DollControlsProps) {
+export function DollControls({counts,active='top',onSelect,onChange}: DollControlsProps) {
  const pointer=useRef<{x:number;y:number;id:number;category:Category}|null>(null);
  return <div className="doll-controls" aria-label="Change illustrated pieces">
   {(['top','bottom','shoes'] as const).map(category=><button key={category} className={`doll-zone doll-zone-${category}`} type="button" aria-label={`Show ${category} photo; swipe or use arrow keys to change piece`} aria-controls={`piece-${category}`} onClick={()=>onSelect(category)} onKeyDown={event=>{
@@ -22,5 +24,9 @@ export function DollControls({counts,onSelect,onChange}: DollControlsProps) {
    const dx=event.clientX-start.x,dy=event.clientY-start.y;
    if(Math.abs(dx)>=45 && Math.abs(dx)>Math.abs(dy)*1.5){onSelect(category);onChange(category,dx<0?1:-1);}
   }}><span className="sr-only">{category}</span></button>)}
+  <div className={`doll-arrows doll-arrows-${active}`}>
+   <button type="button" className="studio-arrow" aria-label={`Previous illustrated ${active}`} disabled={counts[active]<2} onClick={()=>onChange(active,-1)}><ChevronLeft size={20} aria-hidden="true"/></button>
+   <button type="button" className="studio-arrow" aria-label={`Next illustrated ${active}`} disabled={counts[active]<2} onClick={()=>onChange(active,1)}><ChevronRight size={20} aria-hidden="true"/></button>
+  </div>
  </div>;
 }

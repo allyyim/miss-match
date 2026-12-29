@@ -6,10 +6,11 @@ import { cyclePiece, pieceOptions } from './outfitNavigation';
 describe('piece navigation', () => {
  it.each(['top', 'bottom', 'shoes'] as const)('cycles %s in both directions without changing the other pieces', category => {
   const profile = initialProfile('my-profile');
-  const outfit = OutfitRecommendationService.generate(profile, '').outfit!;
+  const outfit = {...OutfitRecommendationService.generate(profile, '').outfit!,liked:true};
   const index = {top:0, bottom:1, shoes:2}[category];
   const next = cyclePiece(profile, '', outfit, category, 1).outfit!;
   expect(next).toBeDefined();
+  expect(next.liked).not.toBe(true);
   expect(next.items[index]).not.toBe(outfit.items[index]);
   for (let i=0; i<3; i++) if (i !== index) expect(next.items[i]).toBe(outfit.items[i]);
   expect(cyclePiece(profile, '', next, category, -1).outfit?.items).toEqual(outfit.items);
