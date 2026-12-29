@@ -28,7 +28,7 @@ const generic = [
 ];
 
 const has = (text: string, term: string) => new RegExp(`(^|[^a-z0-9])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i').test(text);
-const supports = (g: Garment, feature: typeof features[number]) => feature.fields.some(field => has(String(g[field]), feature.term)) && matchesGarment(g,feature.term);
+const supports = (g: Garment, feature: typeof features[number]) => (feature.term==='sweater' || feature.fields.some(field => has(String(g[field]), feature.term))) && matchesGarment(g,feature.term);
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 const hash = (text: string) => [...text].reduce((value, char) => (value * 31 + char.charCodeAt(0)) % 100003, 0);
 

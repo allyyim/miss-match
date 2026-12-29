@@ -1,0 +1,110 @@
+{
+  "/images/wardrobe/cutouts/magnolia-poplin-shirt.png": {
+    "src": "/images/wardrobe/fitted/magnolia-poplin-shirt.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/blush blouse.png": {
+    "src": "/images/wardrobe/fitted/blush blouse.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/black sheer blouse.png": {
+    "src": "/images/wardrobe/fitted/black sheer blouse.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/green knit.png": {
+    "src": "/images/wardrobe/fitted/green knit.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/brown-boatneck.png": {
+    "src": "/images/wardrobe/fitted/brown-boatneck.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/cream blouse.png": {
+    "src": "/images/wardrobe/fitted/cream blouse.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/lemonade-crewneck-cardigan.png": {
+    "src": "/images/wardrobe/fitted/lemonade-crewneck-cardigan.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/poolside-cardigan.png": {
+    "src": "/images/wardrobe/fitted/poolside-cardigan.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/argyle sweater.png": {
+    "src": "/images/wardrobe/fitted/argyle sweater.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/Pale pink cropped poplin blouse.png": {
+    "src": "/images/wardrobe/fitted/Pale pink cropped poplin blouse.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/red cardigan.png": {
+    "src": "/images/wardrobe/fitted/red cardigan.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/white tshirt.png": {
+    "src": "/images/wardrobe/fitted/white tshirt.png",
+    "category": "top"
+  },
+  "/images/wardrobe/cutouts/floral skirt.png": {
+    "src": "/images/wardrobe/fitted/floral skirt.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/houndstooth new.png": {
+    "src": "/images/wardrobe/fitted/houndstooth new.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/medium-denim-a-line-mini-skirt.png": {
+    "src": "/images/wardrobe/fitted/medium-denim-a-line-mini-skirt.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/heather-grey-pleated-micro-skirt.png": {
+    "src": "/images/wardrobe/fitted/heather-grey-pleated-micro-skirt.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/blue jeans.png": {
+    "src": "/images/wardrobe/fitted/blue jeans.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/flared-black-trousers.png": {
+    "src": "/images/wardrobe/fitted/flared-black-trousers.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/chocolate trousers.png": {
+    "src": "/images/wardrobe/fitted/chocolate trousers.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/tan trousers.png": {
+    "src": "/images/wardrobe/fitted/tan trousers.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/cutouts/black boots.png": {
+    "src": "/images/wardrobe/fitted/black boots.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/brown new boots.png": {
+    "src": "/images/wardrobe/fitted/brown new boots.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/merlot boots.png": {
+    "src": "/images/wardrobe/fitted/merlot boots.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/black loafers.png": {
+    "src": "/images/wardrobe/fitted/black loafers.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/merlot mary janes.png": {
+    "src": "/images/wardrobe/fitted/merlot mary janes.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/nine-west-flats.png": {
+    "src": "/images/wardrobe/fitted/nine-west-flats.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/cutouts/white sneakers.png": {
+    "src": "/images/wardrobe/fitted/white sneakers.png",
+    "category": "shoes"
+  }
+}

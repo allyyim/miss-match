@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
-import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret } from './services';
+import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
  it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(27); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
@@ -16,6 +16,17 @@ describe('local styling', () => {
   expect(OutfitRecommendationService.generate(p,'style my red cardigan').outfit?.items).toContain('warm-red-fitted-cardigan');
   expect(OutfitRecommendationService.generate(p,'without cardigan').outfit?.items).not.toContain('warm-red-fitted-cardigan');
   expect(OutfitRecommendationService.generate(p,'without sweater').outfit?.items).not.toContain('gray-argyle-collared-sweater');
+ });
+ it.each(['Cardigan','Fine knit','Henley','Pullover','Sweater vest','Knit polo','Knitted top'])('treats %s as a sweater for inclusions and exclusions', name => {
+  const p=initialProfile('my-profile');
+  const sweater={...p.wardrobe[0],id:'sweater-family',name,texture:'cotton',silhouette:'regular',notes:'',sample:false};
+  const shirt={...sweater,id:'woven-shirt',name:'Woven poplin shirt',texture:'poplin'};
+  p.wardrobe=[sweater,shirt,...p.wardrobe.filter(g=>g.category!=='top')];
+  expect(matchesGarment(sweater,'sweater')).toBe(true);
+  expect(matchesGarment({...sweater,category:'bottom'},'sweater')).toBe(false);
+  expect(OutfitRecommendationService.generate(p,'a sweater').outfit?.items[0]).toBe(sweater.id);
+  expect(OutfitRecommendationService.generate(p,'without sweaters').outfit?.items[0]).toBe(shirt.id);
+  expect(OutfitRecommendationService.recommend(p,'a sweater').ranked.every(candidate=>candidate.items[0]===sweater.id)).toBe(true);
  });
  it('rotates recently shown pieces without losing explicit requirements', () => {
   const p = initialProfile('my-profile'); const tops = new Set<string>();

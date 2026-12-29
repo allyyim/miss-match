@@ -1,6 +1,6 @@
-import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Category } from './model';
+import { usePieceGestures } from './usePieceGestures';
 
 type DollControlsProps = {
  counts: Record<Category, number>;
@@ -9,24 +9,19 @@ type DollControlsProps = {
  onChange: (category: Category, direction: -1 | 1) => void;
 };
 
-export function DollControls({counts,active='top',onSelect,onChange}: DollControlsProps) {
- const pointer=useRef<{x:number;y:number;id:number;category:Category}|null>(null);
- return <div className="doll-controls" aria-label="Change illustrated pieces">
-  {(['top','bottom','shoes'] as const).map(category=><button key={category} className={`doll-zone doll-zone-${category}`} type="button" aria-label={`Show ${category} preview; swipe or use arrow keys to change piece`} aria-controls={`piece-${category}`} onClick={()=>onSelect(category)} onKeyDown={event=>{
-   if(counts[category]>1 && (event.key==='ArrowLeft'||event.key==='ArrowRight')){event.preventDefault();onSelect(category);onChange(category,event.key==='ArrowRight'?1:-1);}
-  }} onPointerDown={event=>{
-   if(!event.isPrimary || event.button!==0 || counts[category]<2)return;
-   pointer.current={x:event.clientX,y:event.clientY,id:event.pointerId,category};
-   event.currentTarget.setPointerCapture(event.pointerId);
-  }} onPointerCancel={()=>{pointer.current=null;}} onLostPointerCapture={()=>{pointer.current=null;}} onPointerUp={event=>{
-   const start=pointer.current;pointer.current=null;
-   if(!start || start.id!==event.pointerId || start.category!==category || counts[category]<2)return;
-   const dx=event.clientX-start.x,dy=event.clientY-start.y;
-   if(Math.abs(dx)>=45 && Math.abs(dx)>Math.abs(dy)*1.5){onSelect(category);onChange(category,dx<0?1:-1);}
-  }}><span className="sr-only">{category}</span></button>)}
-  <div className={`doll-arrows doll-arrows-${active}`}>
-   <button type="button" className="studio-arrow" aria-label={`Previous illustrated ${active}`} disabled={counts[active]<2} onClick={()=>onChange(active,-1)}><ChevronLeft size={20} aria-hidden="true"/></button>
-   <button type="button" className="studio-arrow" aria-label={`Next illustrated ${active}`} disabled={counts[active]<2} onClick={()=>onChange(active,1)}><ChevronRight size={20} aria-hidden="true"/></button>
+function DollRegion({category, count, active, onSelect, onChange}: {category: Category; count: number; active: boolean; onSelect: () => void; onChange: (direction: -1 | 1) => void}) {
+ const gestures = usePieceGestures<HTMLButtonElement>(count, onChange);
+ return <>
+  <button {...gestures} className={`doll-zone doll-zone-${category}`} type="button" aria-label={`Change ${category}; swipe or use left and right arrow keys`} aria-controls={`piece-${category}`} aria-describedby="doll-instructions" aria-pressed={active} onClick={onSelect} onFocus={onSelect}><span className="sr-only">{category}</span></button>
+  <div className={`doll-arrows doll-arrows-${category}`}>
+   <button type="button" className="studio-arrow" aria-label={`Previous ${category}`} disabled={count < 2} onClick={() => onChange(-1)}><ChevronLeft size={20} aria-hidden="true"/></button>
+   <button type="button" className="studio-arrow" aria-label={`Next ${category}`} disabled={count < 2} onClick={() => onChange(1)}><ChevronRight size={20} aria-hidden="true"/></button>
   </div>
+ </>;
+}
+
+export function DollControls({counts,active='top',onSelect,onChange}: DollControlsProps) {
+ return <div className="doll-controls" aria-label="Change outfit pieces">
+  {(['top','bottom','shoes'] as const).map(category => <DollRegion key={category} category={category} count={counts[category]} active={active === category} onSelect={() => onSelect(category)} onChange={direction => { onSelect(category); onChange(category, direction); }}/>) }
  </div>;
 }

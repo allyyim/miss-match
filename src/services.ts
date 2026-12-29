@@ -1,8 +1,9 @@
 import { demoWardrobe, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
+import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 22;
+const SEED_VERSION = 23;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  22: ['heather-grey-pleated-micro-skirt'],
@@ -22,6 +23,8 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   const image=wardrobeAssetPath(g.image);
   if(image!==g.image)g={...g,image};
   if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
+  if(g.sample&&g.id==='brown-boots'&&['/images/wardrobe/photos/brown boots.jpg','/images/wardrobe/cutouts/brown boots.png'].includes(g.image))g={...g,image:wardrobeCutoutPath(sourcePhotoPath(g.id)!)};
+  if(g.sample&&g.id==='houndstooth-skirt'&&['/images/wardrobe/photos/houndstooth.jpg','/images/wardrobe/cutouts/houndstooth.png'].includes(g.image))g={...g,image:wardrobeCutoutPath(sourcePhotoPath(g.id)!)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
@@ -222,7 +225,7 @@ export function interpret(prompt: string): Intent {
  const unit=degrees?.[2].startsWith('f')?'F':'C';
  const temperatureC=degrees ? unit==='F'?(Number(degrees[1])-32)*5/9:Number(degrees[1]) : undefined;
  const temperatureError=temperatureC!==undefined && (temperatureC < -90 || temperatureC > 60) ? 'Please enter a temperature between -90°C and 60°C (or -130°F and 140°F).' : !degrees && /\b-?\d+(?:\.\d+)?\s*(?:degrees?\b|°)/.test(text) ? 'Please include Celsius (°C) or Fahrenheit (°F) with your temperature.' : undefined;
- const snow=hasPositiveCue(text,/\b(snow|snowy|snowing|icy|ice)\b/g);
+ const snow=hasPositiveCue(text,/\b(?:snow|snowy|snowing|icy(?![ -]+(?:blue|palette|colou?rs?|mood|vibes?|tones?))|ice(?![ -]+(?:princess|queen|skating|rink|vibes?|blue)))\b/g);
  return {required:[...new Set(required)],excluded:[...new Set(excluded)],styles,occasions,seasons,snow,temperatureC,temperature:degrees?`${Number(degrees[1])}°${unit}`:undefined,temperatureError,
   cold:snow || (temperatureC!==undefined?temperatureC<16:hasPositiveCue(text,/\b(cold|cool|chilly|winter|warm layers)\b/g)),
   hot:temperatureC!==undefined?temperatureC>=25:hasPositiveCue(text,/\b(hot|heat|summer|warm weather|warm day|breathable)\b/g),
@@ -234,6 +237,7 @@ const textFor = (g: Garment) => [g.name,g.color,g.pattern,g.texture,g.silhouette
 export function matchesGarment(g: Garment, term: string): boolean {
  const family:Record<string,string>={black:'black',chocolate:'brown',blue:'blue',green:'green',red:'red',blush:'pink',cream:'white','butter yellow':'yellow'};
  if(family[term]) return colorFamily(g.color)===family[term];
+ if(term==='sweater')return g.category==='top' && /\b(?:sweaters?|cardigans?|knits?|knitted|knitwear|henleys?|pullovers?)\b/i.test(`${g.name} ${g.texture} ${g.silhouette}`);
  // Brands live in the notes; the stable id covers profiles saved with the earlier name.
  if(term==='nine west') return g.id==='nine-west-flats' || /\bnine west\b/i.test(`${g.name} ${g.notes}`);
  return (lexicon[term] ?? [term]).some(alias=>new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(textFor(g)));
@@ -381,7 +385,7 @@ function learnedOutfitScore(items:[Garment,Garment,Garment],profile:Profile):num
 }
 export interface OutfitDimensions {
  request: number; weather: number; timeOfDay: number; personal: number; feedback: number;
- color: number; silhouette: number; style: number; fabric: number; variety: number;
+ color: number; silhouette: number; style: number; fabric: number; variety: number; mood: number;
 }
 export interface RankedOutfit { rank: number; items: [string,string,string]; score: number; dimensions: OutfitDimensions; colorClash: boolean }
 export interface RecommendOptions { context?: RecommendationContext; random?: () => number }
@@ -428,7 +432,10 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garment['category'], string>> = {}, excludedIds: string[] = [], options: RecommendOptions = {}): Recommendation {
   const fail = (error: string): Recommendation => ({error, ranked: [], candidates: []});
   const asked = interpret(prompt); if(asked.temperatureError) return fail(asked.temperatureError);
-  const intent = withConditions(asked, prompt, options.context?.weather);
+  const skating=hasPositiveCue(prompt.toLowerCase(),/\b(?:ice[ -]?skating|ice rink)\b/g);
+  const intent = withConditions({...asked,cold:asked.cold||(skating&&!asked.hot&&asked.temperatureC===undefined)}, prompt, options.context?.weather);
+  const mood=interpretStylingMood(prompt,isNegated);
+  const hasMood=Object.keys(mood.traits).length>0;
   const daypart: Daypart | undefined = /\b(tonight|night)\b/i.test(prompt) ? 'night' : /\bmorning\b/i.test(prompt) ? 'morning' : /\b(afternoon|noon|midday|daytime)\b/i.test(prompt) ? 'afternoon' : asked.occasions.includes('evening') ? 'evening' : options.context?.localTime?.daypart;
   const available = profile.wardrobe.filter(g => !excludedIds.includes(g.id) && !intent.excluded.some(t => matchesGarment(g,t)));
   for (const term of intent.required) if (!available.some(g => matchesGarment(g,term))) return fail(`No available garment matches “${term}”. Try editing your request or adding the piece to your wardrobe.`);
@@ -440,6 +447,7 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
   const garmentScores = new Map(available.map(g => [g.id, {
    request: intent.styles.filter(s => matchesGarment(g,s)).length * 5 + intent.occasions.filter(o => matchesGarment(g,o)).length * 7,
    weather: contextScore(g, intent),
+   mood:hasMood?garmentMoodTraits(g):{},
    personal: personalScore(g, profile) + (profile.preferences.cpw && intent.novelty ? 1 / (1 + g.wears) : 0),
    feedback: profile.preferences.learning ? Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)) : 0
   }]));
@@ -451,8 +459,11 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
    let variety = 0;
    for (let i = 0; i < items.length; i++) variety -= Math.min(6, recent.reduce((total, entry, index) => total + (entry[i] === ids[i] ? 12 - index * 0.6 : 0), 0));
    if (seen.has(ids.join('|'))) variety -= intent.novelty ? 8 : 3;
+   // Repeating a mood should not lose its defining traits merely to avoid a recently shown piece.
+   if(hasMood&&!intent.novelty)variety*=.25;
    const dimensions: OutfitDimensions = {
 	request: sum(parts.map(p => p.request)),
+	mood:hasMood?stylingMoodScore(mood,parts.map(p=>p.mood)):0,
 	weather: sum(parts.map(p => p.weather)) - (intent.rain && /sneaker|tennis/.test(shoes.name.toLowerCase()) ? 1 : 0),
 	timeOfDay: daypart ? timeScore(items, daypart, intent.occasions) : 0,
 	personal: sum(parts.map(p => p.personal)),
@@ -472,8 +483,9 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
   // The random band never trades away the requested occasion, conditions or harmony, or introduces a clash.
   const best = ranked[0];
   const fit = (c: RankedOutfit) => c.dimensions.request + c.dimensions.weather;
+  const moodFit = (c: RankedOutfit) => c.dimensions.mood;
   const harmony = (c: RankedOutfit) => c.dimensions.color + c.dimensions.fabric;
-  const candidates = ranked.filter(c => c.score >= best.score - 12 && fit(c) >= fit(best) - 2 && harmony(c) >= harmony(best) - 5 && (best.colorClash || !c.colorClash)).slice(0, 5);
+  const candidates = ranked.filter(c => c.score >= best.score - 12 && fit(c) >= fit(best) - 2 && moodFit(c) >= moodFit(best) - 2 && harmony(c) >= harmony(best) - 5 && (best.colorClash || !c.colorClash)).slice(0, 5);
   const roll = options.random ? options.random() : Math.random();
   const selected = candidates[Math.max(0, Math.min(candidates.length - 1, Math.floor(roll * candidates.length) || 0))];
 
@@ -481,7 +493,7 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
   const inSentence=(garment:Garment)=>garment.sample && demoWardrobe().some(sample=>sample.id===garment.id && sample.name===garment.name) && (garment.name.match(/\s[A-Z]/g)?.length ?? 0) < 3 ? garment.name.charAt(0).toLowerCase()+garment.name.slice(1) : garment.name;
   const context = intent.spring && intent.picnic ? ' The selection considers your spring picnic request and the details saved for each piece.' : intent.spring ? ' The selection considers your spring request and the details saved for each piece.' : intent.picnic ? ' The selection considers your picnic request and the details saved for each piece.' : '';
   const weather = `${intent.temperature?` You supplied ${intent.temperature}.`:''}${intent.seasons.some(season=>season!=='spring')?` Seasonal context: ${intent.seasons.join(', ')}.`:''}${intent.cold ? ' For cooler conditions, consider an additional layer if needed.' : ''}${intent.hot?' Lighter fabrics are prioritized for warmer conditions.':''}${intent.rain ? ' Check footwear and add rain protection if needed; rain suitability is not known.' : ''}${intent.wind?' Consider wind protection and secure loose hems.':''}${intent.snow?' Check traction and add appropriate insulation; snow suitability is not known.':''}${(asked.seasons.length||asked.temperature||asked.cold||asked.hot||asked.rain||asked.wind||asked.snow||(options.context?.weather && Object.values(statedSky(prompt)).some(Boolean)))?(options.context?.weather?' Conditions stated in your request take priority.':' Conditions come from your request, not live weather.'):''}${describeWeather(options.context)}`;
-  return {ranked, candidates, selected, outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${inSentence(bottom)} and ${inSentence(shoes)} for a look drawn from your wardrobe.${context}${weather}`,favorite:false,created:Date.now()}};
+  return {ranked, candidates, selected, outfit:{id:crypto.randomUUID(),items:[top.id,bottom.id,shoes.id],prompt,explanation:`${top.name} pairs with ${inSentence(bottom)} and ${inSentence(shoes)} for a look drawn from your wardrobe.${mood.labels.length?` Mood associations: ${mood.labels.join(', ')}; these are soft preferences based on your saved garment details, not required pieces.`:''}${context}${weather}${skating?' For the rink, wear actual ice skates; the pictured shoes are for before or after skating. Check freedom of movement, secure loose hems and add suitable warm layers.':''}`,favorite:false,created:Date.now()}};
 }
 
 export const OutfitRecommendationService = {

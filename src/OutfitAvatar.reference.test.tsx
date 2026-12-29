@@ -102,7 +102,9 @@ describe('shared Wardrobe and doll reference artwork',()=>{
  it('keeps thigh separation lower and hips softly curved without skin under full-length trouser inseams',()=>{
   const legs=render(find('yellow-knit'),find('heather-grey-pleated-micro-skirt'));
   expect(legs).toContain('Q86 290 93 340 Q99 370 99 416');
-  expect(legs).toContain('Q118 322 120 322 Q122 322 122 340');
+  expect(legs).toContain('L118 340 L118 255Z M122 255 L122 340');
+  expect(legs).toContain('class="avatar-modesty-shorts"');
+  expect(legs).not.toContain('Q118 322 120 322');
   expect(legs).not.toContain('L120 276');
   for(const id of ['blue-jeans','black-trousers','taupe-wide-leg-trousers','chocolate-trousers']){
    const html=render(find('yellow-knit'),find(id));

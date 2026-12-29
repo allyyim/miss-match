@@ -1,0 +1,269 @@
+"""Fit bundled transparent garment photos to the shared 240 x 560 doll pose.
+
+Run after cutout_photos.py. Uses local, calibrated scanline meshes, not a generative
+model. Photos, seams and patterns are sampled from the original cutout. This is a
+2-D styling approximation, not reconstruction of hidden fabric or physical fit.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'public' / 'images' / 'wardrobe'
+SCALE = 3
+SIZE = (240 * SCALE, 560 * SCALE)
+# Body hem and side seams are measured in each tightly cropped source photograph.
+TOPS = {
+	'magnolia-poplin-shirt': (.82, .25, 'long', 252),
+	'blush blouse': (.69, .25, 'long', 254),
+	'black sheer blouse': (.84, .26, 'long', 249),
+	'green knit': (.70, .25, 'long', 246),
+	'brown-boatneck': (.77, .23, 'long', 250),
+	'cream blouse': (.78, .27, 'long', 248),
+	'lemonade-crewneck-cardigan': (.99, .19, 'short', 244),
+	'poolside-cardigan': (.71, .27, 'long', 254),
+	'argyle sweater': (.84, .24, 'long', 246),
+	'Pale pink cropped poplin blouse': (.88, .23, 'short', 254),
+	'red cardigan': (.84, .24, 'long', 249),
+	'white tshirt': (.99, .20, 'short', 254),
+}
+SKIRTS = {'floral skirt': 410, 'houndstooth new': 329,
+		  'medium-denim-a-line-mini-skirt': 329, 'heather-grey-pleated-micro-skirt': 325}
+PANTS = {'blue jeans': .35, 'flared-black-trousers': .25,
+		 'chocolate trousers': .44, 'tan trousers': .44}
+# Polygons isolate one real shoe from overlapping pairs; its mate uses the mirrored photo.
+SHOES = {
+	'black boots': ('boots', [(0, 0), (.62, 0), (.66, .7), (.63, 1), (.20, 1), (.12, .5)], None),
+	'brown new boots': ('boots', [(0, 0), (.50, 0), (.52, 1), (0, 1)], None),
+	'merlot boots': ('boots', [(0, 0), (.58, 0), (.56, .72), (.40, .9), (0, 1)], None),
+	'black loafers': ('flat', [(0, .13), (.23, .18), (.70, .87), (.70, 1), (.40, 1), (.12, .65), (0, .40)], -33),
+	'merlot mary janes': ('flat', [(0, .06), (.28, .10), (.72, .73), (.70, 1), (.38, 1), (0, .60)], -32),
+	'nine-west-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
+	'white sneakers': ('sneakers', [(0, .49), (.68, .43), (1, .53), (1, .96), (.5, 1), (0, .86)], -90),
+}
+
+
+def cropped(image):
+	bounds = image.getchannel('A').getbbox()
+	if not bounds:
+		raise ValueError('Empty cutout')
+	return image.crop(bounds)
+
+
+def load(stem):
+	return cropped(Image.open(ASSETS / 'cutouts' / f'{stem}.png').convert('RGBA'))
+
+
+def canvas():
+	return Image.new('RGBA', SIZE)
+
+
+def rows(image, side=None):
+	a = np.array(image.getchannel('A')) > 64
+	if side == 'left':
+		a[:, int(a.shape[1] * .48):] = False
+	elif side == 'right':
+		a[:, :int(a.shape[1] * .52)] = False
+	left, right = [], []
+	for row in a:
+		x = np.flatnonzero(row)
+		left.append(float(x.min()) if x.size else np.nan)
+		right.append(float(x.max()) if x.size else np.nan)
+	axis = np.arange(len(left))
+	def smooth(values):
+		good = np.isfinite(values)
+		if not good.any():
+			raise ValueError('No foreground in source region')
+		return ndimage.median_filter(np.interp(axis, axis[good], np.array(values)[good]), size=7)
+	return smooth(left), smooth(right)
+
+
+def strip(target, image, mapping, left, right, shade=True):
+	"""Inverse-map a tapered mesh strip with premultiplied-alpha bilinear sampling."""
+	data = np.asarray(image, dtype=np.float64) / 255
+	data[..., :3] *= data[..., 3:4]
+	y0, y1 = mapping[0][0], mapping[-1][0]
+	ys = np.arange(int(y0 * SCALE), int(y1 * SCALE)) / SCALE
+	source_y = np.interp(ys, [p[0] for p in mapping], [p[1] for p in mapping])
+	tx0 = np.interp(ys, [p[0] for p in mapping], [p[2] for p in mapping])
+	tx1 = np.interp(ys, [p[0] for p in mapping], [p[3] for p in mapping])
+	sx0 = np.interp(source_y, np.arange(len(left)), left)
+	sx1 = np.interp(source_y, np.arange(len(right)), right)
+	xs = np.arange(SIZE[0]) / SCALE
+	t = (xs[None, :] - tx0[:, None]) / np.maximum(1, (tx1 - tx0)[:, None])
+	sx = sx0[:, None] + t * (sx1 - sx0)[:, None]
+	sy = np.broadcast_to(source_y[:, None], sx.shape)
+	result = np.stack([ndimage.map_coordinates(data[..., c], [sy, sx], order=1, mode='constant', cval=0)
+					   for c in range(4)], axis=-1)
+	result[(t < 0) | (t > 1)] = 0
+	alpha = result[..., 3:4]
+	result[..., :3] /= np.maximum(alpha, 1 / 255)
+	if shade:
+		result[..., :3] *= (1 - .075 * np.abs(2 * np.clip(t, 0, 1) - 1) ** 2)[..., None]
+	layer = Image.fromarray(np.uint8(np.clip(result, 0, 1) * 255 + .5))
+	target.alpha_composite(layer, (0, int(y0 * SCALE)))
+
+
+def top(stem, settings):
+	end, seam, sleeve, hem = settings
+	hem = max(hem, 254)
+	image = load(stem)
+	w, h = image.size
+	result = canvas()
+	sy = np.arange(h)
+	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
+	right = w - left
+	shoulder_source = .28 if stem == 'cream blouse' else .14
+	body = [(134, 0, 102, 138), (143, h * shoulder_source, 85, 155), (169, h * .35, 89, 151),
+			(191, h * .55, 94, 146), (hem, h * end - 1, 91, 149)]
+	strip(result, image, body, left, right)
+	for side in ['left', 'right']:
+		outer, inner = rows(image, side)
+		if side == 'right':
+			outer, inner = inner, outer
+		if sleeve == 'long':
+			support = np.array(image.getchannel('A')) > 128
+			if side == 'left':
+				support[:, int(w * .40):] = False
+			else:
+				support[:, :int(w * .60)] = False
+			cuff_y = np.flatnonzero(support.any(axis=1))[-1]
+			source_y = [h * .14, h * .36, h * .64, cuff_y - 1]
+			outer_x, inner_x = [84, 76, 67, 59], [95, 92, 83, 74]
+			target_y = [141, 169, 208, 244]
+		else:
+			source_y = [h * .14, h * .24, h * (.40 if stem != 'lemonade-crewneck-cardigan' else .32)]
+			outer_x, inner_x = [85, 74, 73], [95, 94, 86]
+			target_y = [142, 157, 176]
+		if side == 'left':
+			edge = np.minimum(inner, np.interp(sy, [0, h * .4, h * end, h - 1], [w * seam, w * seam, w * seam, w * .45]))
+			if sleeve == 'long':
+				edge[sy > h * end] = inner[sy > h * end]
+			strip(result, image, list(zip(target_y, source_y, outer_x, inner_x)), outer, edge)
+		else:
+			edge = np.maximum(inner, np.interp(sy, [0, h * .4, h * end, h - 1], [w * (1-seam), w * (1-seam), w * (1-seam), w * .55]))
+			if sleeve == 'long':
+				edge[sy > h * end] = inner[sy > h * end]
+			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
+	# Flat lays include the rear collar inside the opening; it belongs behind the neck.
+	opening = Image.new('L', SIZE)
+	draw = ImageDraw.Draw(opening)
+	if stem == 'cream blouse':
+		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 157)), fill=255)
+	elif stem in ['magnolia-poplin-shirt', 'green knit', 'red cardigan', 'black sheer blouse', 'Pale pink cropped poplin blouse']:
+		depth = 168 if stem == 'black sheer blouse' else 158
+		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
+	else:
+		bounds = (97, 121, 143, 148) if stem == 'brown-boatneck' else (103, 119, 137, 150)
+		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
+	data = np.array(result)
+	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))
+	return Image.fromarray(data)
+
+
+def skirt(stem, hem):
+	image = load(stem)
+	left, right = rows(image)
+	# Freeze near the hem to retain its real curved edge, instead of widening sparse last rows.
+	for a in [left, right]:
+		a[int(len(a) * .93):] = a[int(len(a) * .93)]
+	result = canvas()
+	width = 60 if hem > 350 else 49
+	strip(result, image, [(237, 0, 93, 147), (264, image.height * .25, 86, 154),
+						  (hem, image.height-1, 120-width, 120+width)], left, right)
+	return result
+
+
+def pants(stem, crotch):
+	image = load(stem)
+	h = image.height
+	left, right = rows(image)
+	result = canvas()
+	waist = 249 if stem == 'flared-black-trousers' else 237
+	strip(result, image, [(waist, 0, 93, 147), (269, h * .13, 87, 153),
+						  (319, h * crotch, 90, 150)], left, right)
+	for side in ['left', 'right']:
+		a, b = rows(image, side)
+		# Distinct photo legs are warped independently so the source inseam cannot expose skin.
+		outer, inner = ([90, 90, 90, 88], [120, 119, 119, 119]) if side == 'left' else ([120, 121, 121, 121], [150, 150, 150, 152])
+		strip(result, image, list(zip([318, 350, 425, 510], [h*crotch, h*.52, h*.76, h-1], outer, inner)), a, b)
+	return result
+
+
+def footwear(stem, settings):
+	kind, polygon, angle = settings
+	image = load(stem)
+	mask = Image.new('L', image.size)
+	ImageDraw.Draw(mask).polygon([(round(x*image.width), round(y*image.height)) for x,y in polygon], fill=255)
+	data = np.array(image)
+	data[..., 3] = np.minimum(data[..., 3], np.array(mask))
+	image = cropped(Image.fromarray(data))
+	if angle:
+		image = cropped(image.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True))
+	left, right = rows(image)
+	for a in [left, right]:
+		a[:max(1, len(a)//30)] = a[max(1, len(a)//30)]
+		a[int(len(a)*.96):] = a[int(len(a)*.96)]
+	result = canvas()
+	mapping = [(382, 0, 92, 120), (414, image.height*.24, 93, 119),
+			   (488, image.height*.75, 96, 118), (512, image.height*.90, 87, 119),
+			   (531, image.height-1, 87, 119)] if kind == 'boots' else [
+			   (498, 0, 99, 116), (510, image.height*.38, 95, 119),
+			   (526, image.height*.87, 88, 119), (532, image.height-1, 90, 118)]
+	strip(result, image, mapping, left, right, shade=False)
+	result.alpha_composite(result.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+	return result
+
+
+def validate(path, category):
+	with Image.open(path) as image:
+		if image.mode != 'RGBA' or image.size != SIZE:
+			raise ValueError(f'{path.name}: invalid mode or dimensions')
+		a = np.array(image.getchannel('A'))
+	if a.max() != 255 or any(a[y,x] for y,x in [(0,0), (0,-1), (-1,0), (-1,-1)]):
+		raise ValueError(f'{path.name}: empty image or opaque corner')
+	if category == 'top':
+		if np.mean(a[236*SCALE:250*SCALE, 102*SCALE:138*SCALE] > 200) < .98:
+			raise ValueError(f'{path.name}: exposed waist above waistband')
+		if np.mean(a[175*SCALE:225*SCALE, 100*SCALE:140*SCALE] > 150) < .98:
+			raise ValueError(f'{path.name}: insufficient torso coverage')
+		for left, right in [(88, 98), (142, 152)]:
+			if np.mean(a[151*SCALE:159*SCALE, left*SCALE:right*SCALE] > 150) < .95:
+				raise ValueError(f'{path.name}: shoulder does not reach body anchor')
+	if category == 'bottom':
+		# The torso/upper-leg junction must remain covered, including the shortest mini.
+		if np.mean(a[270*SCALE:307*SCALE, 101*SCALE:139*SCALE] > 200) < .98:
+			raise ValueError(f'{path.name}: insufficient modesty coverage')
+	return int(np.count_nonzero(a))
+
+
+def main():
+	parser = argparse.ArgumentParser(description=__doc__)
+	parser.add_argument('--check', action='store_true')
+	args = parser.parse_args()
+	output = ASSETS / 'fitted'
+	output.mkdir(exist_ok=True)
+	manifest = {}
+	for category, recipes, build in [('top', TOPS, top), ('bottom', SKIRTS, skirt),
+									 ('bottom', PANTS, pants), ('shoes', SHOES, footwear)]:
+		for stem, recipe in recipes.items():
+			path = output / f'{stem}.png'
+			if not args.check:
+				build(stem, recipe).save(path, optimize=True)
+			pixels = validate(path, category)
+			manifest[f'/images/wardrobe/cutouts/{stem}.png'] = {'src': f'/images/wardrobe/fitted/{stem}.png', 'category': category}
+			print(f'PASS {stem}: {pixels} fitted pixels')
+	manifest_path = ROOT / 'src' / 'photoFits.json'
+	if not args.check:
+		manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
+	elif json.loads(manifest_path.read_text()) != manifest:
+		raise ValueError('Fitted-photo manifest is out of date')
+	print(f'{len(manifest)} fitted photographic garments validated')
+
+
+if __name__ == '__main__':
+	main()

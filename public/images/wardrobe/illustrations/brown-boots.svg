@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" role="img" aria-labelledby="boot-title boot-description">
  <title id="boot-title">Brown knee-high boots</title>
- <desc id="boot-description">Reference-matched smooth sleek brown leather-look knee-high boots, with equally tall fitted shafts, softly rounded almond toes, subtle ankle creases, fine edge stitching, discreet side zippers, thin welted soles and substantial black block heels. Original three-quarter illustration; leather appearance is not a fiber-content claim.</desc>
+ <desc id="boot-description">Dark chocolate-brown knee-high boots matched to the replacement front-view photograph: slim tall shafts, softly rounded toes, broad crossed leather-look ankle straps, fine stitched edges, discreet side zippers and low black soles. Original illustration; leather appearance is not a fiber-content claim.</desc>
  <defs>
-  <linearGradient id="boot-leather" x1="0" x2="1" y2=".12"><stop stop-color="#321d17"/><stop offset=".2" stop-color="#654234"/><stop offset=".38" stop-color="#89634b"/><stop offset=".52" stop-color="#61412f"/><stop offset=".82" stop-color="#452c21"/><stop offset="1" stop-color="#2c1a14"/></linearGradient>
+  <linearGradient id="boot-leather" x1="0" x2="1" y2=".12"><stop stop-color="#211711"/><stop offset=".2" stop-color="#38271e"/><stop offset=".38" stop-color="#604735"/><stop offset=".52" stop-color="#493225"/><stop offset=".82" stop-color="#302019"/><stop offset="1" stop-color="#211612"/></linearGradient>
   <linearGradient id="boot-heel" x2="1" y2=".18"><stop stop-color="#0a0c0e"/><stop offset=".4" stop-color="#303336"/><stop offset="1" stop-color="#111416"/></linearGradient>
   <linearGradient id="boot-shine" x1="0" x2="1"><stop stop-color="#dce4e7" stop-opacity="0"/><stop offset=".48" stop-color="#dce4e7" stop-opacity=".19"/><stop offset="1" stop-color="#dce4e7" stop-opacity="0"/></linearGradient>
   <g id="sleek-boot" stroke-linejoin="round">
@@ -19,6 +19,12 @@
    <path d="M90 43l3 2-1 6-3-1Z" fill="#8c9393" stroke="#282f31" stroke-width=".5"/>
    <path d="M48 224 Q65 230 86 220 M48 230 Q64 235 85 226 M51 255 Q67 250 87 257" fill="none" stroke="#080d10" stroke-opacity=".55" stroke-width=".9"/>
    <path d="M50 222 Q68 226 84 218 M51 232 Q68 236 83 230 M53 253 Q68 249 84 254" fill="none" stroke="#8d9597" stroke-opacity=".2" stroke-width=".6"/>
+   <g class="crossed-ankle-straps" fill="url(#boot-leather)" stroke="#241a14" stroke-width="1">
+    <path d="M46 229 Q65 236 89 225 L91 246 Q68 252 47 246Z"/>
+    <path d="M47 246 Q65 253 91 247 L94 264 Q68 270 48 259Z"/>
+    <path d="M48 241 Q70 242 90 254 L91 268 Q67 255 48 256Z"/>
+    <path d="M50 232 Q68 240 86 230 M50 248 Q70 251 87 247 M51 245 Q70 246 87 257" fill="none" stroke="#9b7c5c" stroke-opacity=".45" stroke-width=".6" stroke-dasharray="1 1.6"/>
+   </g>
    <path d="M52 31 Q54 133 49 226 M52 287 Q70 289 89 309 Q109 321 129 311" fill="none" stroke="#929a9a" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1.2 1.8"/>
    <path d="M76 309 L73 332 M90 316 Q111 327 130 317" fill="none" stroke="#61696a" stroke-opacity=".35" stroke-width=".7"/>
   </g>

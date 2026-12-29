@@ -2,8 +2,9 @@ import { useId } from 'react';
 import type { Garment } from './model';
 import { avatarArtwork, avatarCuff } from './garmentArtwork';
 import { AvatarReferenceFootwear } from './AvatarReferenceFootwear';
+import { FittedPhoto, photoFitArtwork } from './photoFit';
 
-type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment };
+type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment; photographic?: boolean; onPhotoError?: (item: Garment) => void };
 
 const palette: [RegExp, string][] = [
  [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
@@ -20,15 +21,18 @@ function description(garment: Garment): string {
  return `${garment.name} ${garment.silhouette} ${garment.texture}`.toLowerCase();
 }
 
-export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
+export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhotoError }: OutfitAvatarProps) {
  const patternId = useId();
  const skinId = `${patternId}-skin`;
  const hairId = `${patternId}-hair`;
   const topClipId = `${patternId}-top-clip`;
  const topPatternClipId = `${patternId}-top-pattern-clip`;
- const topArtwork=avatarArtwork(top),bottomArtwork=avatarArtwork(bottom),shoeArtwork=avatarArtwork(shoes);
+ const artwork = photographic ? photoFitArtwork : avatarArtwork;
+ const topArtwork=artwork(top),bottomArtwork=artwork(bottom),shoeArtwork=artwork(shoes);
+ const shoeClipId = `${patternId}-photo-shoe-front`;
+ const bootClipId = `${patternId}-boot-hem`;
  const bottomDetails = `${description(bottom)} ${bottom.notes}`.toLowerCase();
- const skirt = /skirt/.test(bottomDetails);
+ const skirt = /skirt|dress/.test(bottomDetails);
  const lowRise = /low[\s-]*rise/.test(bottomDetails);
  const sheerSkirt=skirt && /sheer|chiffon|tulle/.test(bottomDetails);
  const denimBottom = /denim|\bjeans?\b/.test(bottomDetails);
@@ -43,11 +47,11 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const croppedPants = /cropped|ankle[\s-]*length/.test(bottomDetails);
  const shoeDetails = `${description(shoes)} ${shoes.notes}`.toLowerCase();
  const boots = /boot/.test(shoeDetails);
- const fittedReferenceShoes=!!shoeArtwork&&['black-loafers','nine-west-flats'].includes(shoes.id);
+ const fittedReferenceShoes=!!shoeArtwork&&(photographic ? !boots : ['black-loafers','nine-west-flats'].includes(shoes.id));
  const balletReference=shoes.id==='nine-west-flats';
  const leftFoot=balletReference?'L99 506 L98 514 Q104 521 115 516 L115 506':'L99 506 L98 509 Q106 514 115 509 L115 506';
  const rightFoot=balletReference?'L125 506 L125 516 Q136 521 142 514 L141 506':'L125 506 L125 509 Q134 514 142 509 L141 506';
- const legShape=`M92 255 Q86 290 93 340 Q99 370 99 416 ${fittedReferenceShoes?leftFoot:shoeArtwork?'L99 506 L115 506':'L99 495 L98 514 Q84 521 90 529 Q112 527 115 519 L115 506'} L118 340 Q118 322 120 322 Q122 322 122 340 ${fittedReferenceShoes?rightFoot:shoeArtwork?'L125 506 L141 506':'L125 506 L125 519 Q128 527 150 529 Q156 521 142 514 L141 495'} L141 416 Q141 370 151 340 Q154 290 148 255Z`;
+ const legShape=`M92 255 Q86 290 93 340 Q99 370 99 416 ${fittedReferenceShoes?leftFoot:shoeArtwork?'L99 506 L115 506':'L99 495 L98 514 Q84 521 90 529 Q112 527 115 519 L115 506'} L118 340 L118 255Z M122 255 L122 340 ${fittedReferenceShoes?rightFoot:shoeArtwork?'L125 506 L141 506':'L125 506 L125 519 Q128 527 150 529 Q156 521 142 514 L141 495'} L141 416 Q141 370 151 340 Q154 290 148 255Z`;
  const bootTop = /ankle/.test(shoeDetails) ? 472 : /below[\s-]*knee/.test(shoeDetails) ? 406 : 382;
  const topDetails = description(top);
  const topMetadata = `${topDetails} ${top.notes}`.toLowerCase();
@@ -68,7 +72,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const sleeveless = top.sleeveLength ? top.sleeveLength === 'sleeveless' : /\bsleeveless\b|\btank\b|\bcami(?:sole)?\b/.test(sleeveDetails) && !/\blong[\s-]*sleeves?\b/.test(sleeveNotes);
  const shortSleeves = /\b(?:short[\s-]*sleeves?|sleeveless)\b/.test(sleeveNotes) || (!/\blong[\s-]*sleeves?\b/.test(sleeveNotes) && /\b(?:short[\s-]*sleeves?|sleeveless|tank|cami|t[\s-]*shirt|tee)\b/.test(topDetails));
  const longSleeves = top.sleeveLength ? top.sleeveLength === 'long' : !shortSleeves && /\b(?:long[\s-]*sleeves?|sweater|cardigan|knit|balloon|blouse|button[\s-]*down|shirt)\b/.test(sleeveDetails);
- const cuff=topArtwork&&longSleeves?avatarCuff(top,topArtwork):undefined;
+ const cuff=topArtwork&&longSleeves?(photographic ? {outerX:60,outerY:238,innerX:73,innerY:244,x:66.5,y:241,rotation:0,transform:undefined} : avatarCuff(top,topArtwork)):undefined;
  const armOuter=cuff?`${cuff.outerX} ${cuff.outerY}`:'60 239',armInner=cuff?`${cuff.innerX} ${cuff.innerY}`:'73 245';
  const armShape=sleeveless||longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:puff?'M72 169 L84 178 L73 245 L60 239Z':'M75 163 L85 171 L73 245 L60 239Z';
  const armContour=sleeveless||longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:puff?'M60 239 L72 169 L84 178 L73 245':'M60 239 L75 163 L85 171 L73 245';
@@ -91,8 +95,10 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const sneakers = /sneaker|trainer|tennis/.test(shoeDetails);
  const loafers = /loafer/.test(shoeDetails);
  const outline = '#684b49';
- return <svg className="avatar-illustration" viewBox="0 0 240 560" role="img" aria-label={`Illustrated outfit: ${top.name}, ${bottom.name}, and ${shoes.name}.`}>
+ return <svg className="avatar-illustration" data-photographic={photographic} viewBox="0 0 240 560" role="img" aria-label={`${photographic ? 'Photographic' : 'Illustrated'} outfit: ${top.name}, ${bottom.name}, and ${shoes.name}.`}>
   <defs>
+   <clipPath id={shoeClipId}><rect x="80" y={balletReference?515:506} width="80" height="34"/></clipPath>
+   <clipPath id={bootClipId}><rect x="70" y={photographic?508:pantsHem} width="100" height="60"/></clipPath>
    <clipPath id={topClipId}><path d={topShape}/></clipPath>
    <clipPath id={topPatternClipId}><path d={`M96 143 L144 143 L148 ${hem} L92 ${hem}Z`}/></clipPath>
    <pattern id={`${patternId}-rib`} width="2.4" height="5" patternUnits="userSpaceOnUse"><path d="M.5 0v5" stroke="#352723" strokeOpacity=".23" strokeWidth=".5"/><path d="M1.3 0v5" stroke="#dfc2a8" strokeOpacity=".2" strokeWidth=".35"/></pattern>
@@ -103,16 +109,19 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    <linearGradient id={skinId} x1="0" x2="1" y1="0" y2=".3"><stop stopColor="#e5aaa1"/><stop offset=".42" stopColor="#f8d7cb"/><stop offset="1" stopColor="#e9b5ab"/></linearGradient>
    <linearGradient id={hairId} x1="0" x2="1" y1="0" y2=".5"><stop stopColor="#211a20"/><stop offset=".48" stopColor="#49323a"/><stop offset="1" stopColor="#211a20"/></linearGradient>
   </defs>
-  <ellipse className="avatar-ground-shadow" cx="120" cy="530" rx="58" ry="4" fill="#e6d3c7"/>
+  <ellipse className="avatar-ground-shadow" cx="120" cy={photographic?531:526} rx="43" ry="2" fill="#ddc7ba"/>
   <g className="avatar-figure">
   <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 L166 155 Q150 166 133 157 L120 159 L107 157 Q90 166 74 155Z" fill={`url(#${hairId})`} stroke="#3b2930" strokeWidth="2"/>
   <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#9b6b70" strokeOpacity=".35" strokeWidth="2"/>
   <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#30242b" strokeWidth="12" strokeLinecap="round"/>
-  {fittedReferenceShoes&&shoeArtwork&&<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>}
+  {fittedReferenceShoes&&shoeArtwork&&(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
   <g fill={`url(#${skinId})`} stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
-   {(!longSleeves || (topArtwork && /sheer|chiffon/.test(topMetadata))) && <g className="avatar-exposed-arms">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path stroke="none" d={armShape}/><path className="avatar-arm-contour" fill="none" d={armContour}/></g>)}</g>}
-   <path className="avatar-body" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
-   {topArtwork && <path className="avatar-reference-torso" d="M110 128 L110 132 Q108 134 103 134 Q95 133 86 139 L91 179 Q98 207 96 242 L144 242 Q142 207 149 179 L154 139 Q145 133 137 134 Q132 134 130 132 L130 128Z"/>}
+   {(!longSleeves || (topArtwork && /sheer|chiffon/.test(topMetadata))) && <g className="avatar-exposed-arms" fill="#f0c4b8">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path stroke="none" d={armShape}/><path className="avatar-arm-contour" fill="none" d={armContour}/></g>)}</g>}
+   <path className="avatar-body" stroke="none" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
+   <path className="avatar-neck-contour" fill="none" d="M110 119 L110 134 Q110 140 103 145 M130 119 L130 134 Q130 140 137 145"/>
+   {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 134 Q108 139 103 140 Q95 140 86 144 L91 179 Q98 207 96 254 L144 254 Q142 207 149 179 L154 144 Q145 140 137 140 Q132 139 130 134 L130 128Z"/>}
+   {photographic && <path className="avatar-modesty-bodice" fill="#d5aea1" stroke="none" d="M103 153 Q120 164 137 153 L145 254 H95Z"/>}
+   {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d="M94 239 Q120 234 146 239 L149 306 H122 L120 295 L118 306 H91Z"/>}
    {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
    {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
    {(skirt || shorts) && <path className="avatar-legs" d={legShape}/>}
@@ -130,7 +139,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
   <g stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {topArtwork ? <g className="avatar-reference-top">
     {/sheer|chiffon/.test(topMetadata) && <path className="avatar-reference-camisole" d={camisoleShape} fill="#d5aea1" stroke="none"/>}
-    <image href={topArtwork.src} x={topArtwork.x} y={topArtwork.y} width={topArtwork.width} height={topArtwork.height} preserveAspectRatio="none"/>
+    {photographic ? <FittedPhoto item={top} onError={onPhotoError}/> : <image href={topArtwork.src} x={topArtwork.x} y={topArtwork.y} width={topArtwork.width} height={topArtwork.height} preserveAspectRatio="none"/>}
    </g> : <>
    <path className="avatar-top" d={topShape} fill={garmentColor(top)}/>
    {/\brib(?:bed|bing)?\b/.test(topMetadata)&&<path className="avatar-ribbed-texture" d={topShape} fill={`url(#${patternId}-rib)`} stroke="none"/>}
@@ -146,13 +155,13 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    {/wrap/.test(topDetails) && <path d={`M104 145 Q119 171 143 182 M136 145 Q123 172 97 187`} fill="none" stroke={outline} strokeOpacity=".5"/>}
    {collared && <path className="avatar-collar" d="M103 137 L108 156 L120 148 L132 156 L137 137 M108 156 103 151m29 5 5-5" fill={/argyle/i.test(top.pattern)?'#c5bfc0':top.sample && top.id==='chocolate-knit'?'#93a885':garmentColor(top)} stroke={outline} strokeWidth=".9"/>}
    </>}
-   {shoeArtwork ? <g className="avatar-reference-shoes">
-    {fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
+   {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
+    {photographic ? <g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g> : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
      <svg x="83" y="494" width="36" height="36" viewBox="20 145 280 130" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
      <svg x="121" y="494" width="36" height="36" viewBox="20 30 280 125" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
     </> : <image href={shoeArtwork.src} x={shoeArtwork.x} y={shoeArtwork.y} width={shoeArtwork.width} height={shoeArtwork.height} preserveAspectRatio="none"/>}
-   </g> : <path className="avatar-shoes" d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>}
-   {bottomArtwork ? <image className={referenceDenimSkirt?'avatar-denim-skirt':'avatar-reference-bottom'} href={bottomArtwork.src} x={bottomArtwork.x} y={bottomArtwork.y} width={bottomArtwork.width} height={bottomArtwork.height} preserveAspectRatio="none"/> : <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>}
+   </g> : <path className="avatar-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined} d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>}
+   {bottomArtwork ? (photographic ? <FittedPhoto item={bottom} onError={onPhotoError}/> : <image className={referenceDenimSkirt?'avatar-denim-skirt':'avatar-reference-bottom'} href={bottomArtwork.src} x={bottomArtwork.x} y={bottomArtwork.y} width={bottomArtwork.width} height={bottomArtwork.height} preserveAspectRatio="none"/>) : <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>}
    {!bottomArtwork && sheerSkirt && <path className="avatar-skirt-lining" d="M94 239 Q120 234 146 239 Q150 280 156 345 L84 345 Q90 280 94 239Z" fill={garmentColor(bottom)} stroke="none"/>}
    {denimBottom && !bottomArtwork && <path className="avatar-denim-texture" d={bottomShape} fill={`url(#${patternId}-denim)`} stroke="none"/>}
    {!bottomArtwork && bottomPatterned && <path className="avatar-bottom-pattern" d={bottomShape} fill={patternFill(bottom.pattern)} stroke="none"/>}
@@ -161,7 +170,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
    {!shoeArtwork && sneakers && <g className="avatar-sneaker-details" fill="none" stroke="#b1aba5" strokeWidth=".8"><path d="M88 524q14 4 26-4m12 0q12 8 27 4" stroke="#f9f8f2" strokeWidth="3"/><path d="m102 502 9 2m-11 3 10 2m-12 3 10 2m21-12 9 2m-8 3 10 2m-8 3 10 2"/></g>}
    {!shoeArtwork && shoes.sample && shoes.id==='white-tennis-sneakers' && <g className="avatar-shell-toe" fill="none" stroke="#c4cdca" strokeWidth=".65"><path d="M89 520q13-8 25-2m-26 5q13-8 26-2m-25 4q13-6 24-2m14-5q13-6 24 2m-24 1q13-6 25 2m-24 0q13-4 24 2"/><path d="m96 515 3 2m2-4 3 2m31-2 3 2m3 0 3 2" stroke="#f5f6f3" strokeWidth="1.8"/></g>}
    {!shoeArtwork && loafers && <g className="avatar-loafer-details" fill="none" stroke="#b79b86" strokeWidth=".9"><path d="m98 512q8-5 16 0m13 0q8-5 16 0m-48 5q10-6 18 0m15 0q8-6 18 0"/></g>}
-   <g className="avatar-hands" fill={`url(#${skinId})`} strokeWidth=".85" strokeLinecap="round" data-cuff-x={cuff?.x} data-cuff-y={cuff?.y}>
+   <g className="avatar-hands" fill="#f0c4b8" strokeWidth=".85" strokeLinecap="round" data-cuff-x={cuff?.x} data-cuff-y={cuff?.y}>
     {[false,true].map(mirrored=><g key={String(mirrored)} className="avatar-hand" aria-label="Hand with thumb and four fingers" transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><g transform={cuff?.transform}><path d="M60 238 L73 244 L70 249 Q72 250 73 252 Q74 254 72 254 L69 252 L65 262 Q64 264 62 263 L60 262 Q58 263 57 261 L55 258 Q53 258 53 256 L56 246Z" stroke="none"/><path className="avatar-hand-outline" d="M73 244 L70 249 Q72 250 73 252 Q74 254 72 254 L69 252 L65 262 Q64 264 62 263 L60 262 Q58 263 57 261 L55 258 Q53 258 53 256 L56 246 L60 238" fill="none"/><path d="M62 262 64 255 M59 261 61 254 M56 259 58 253" fill="none" stroke={outline} strokeWidth=".45" strokeOpacity=".65"/></g></g>)}
    </g>
   </g>

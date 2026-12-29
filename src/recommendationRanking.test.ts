@@ -26,7 +26,7 @@ describe('exhaustive ranking', () => {
    expect(r.score).toBeCloseTo(Object.values(r.dimensions).reduce((a, b) => a + b, 0));
    if (i) expect(r.score).toBeLessThanOrEqual(ranked[i - 1].score);
   });
-  expect(Object.keys(ranked[0].dimensions).sort()).toEqual(['color','fabric','feedback','personal','request','silhouette','style','timeOfDay','variety','weather']);
+  expect(Object.keys(ranked[0].dimensions).sort()).toEqual(['color','fabric','feedback','mood','personal','request','silhouette','style','timeOfDay','variety','weather']);
  });
  it('honors locks, exclusions and inclusions across all candidates', () => {
   const p = initialProfile('my-profile');

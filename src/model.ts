@@ -20,8 +20,8 @@ const photos: Record<string, string> = {
  'ivory-shirt':'magnolia-poplin-shirt.jpg','black-trousers':'flared-black-trousers.jpg','medium-denim-a-line-mini-skirt':'medium-denim-a-line-mini-skirt.jpg','brown-boatneck':'brown-boatneck.jpg','nine-west-flats':'nine-west-flats.jpg','white-tennis-sneakers':'white sneakers.webp',
  'blush-blouse': 'blush blouse.jpg', 'cream-blouse': 'cream blouse.jpg', 'chocolate-knit': 'green knit.jpg', 'gray-argyle-collared-sweater': 'argyle sweater.jpg',
  'warm-red-fitted-cardigan': 'red cardigan.webp', 'white-cropped-teddy-tee': 'white tshirt.webp', 'blue-jeans': 'blue jeans.jpg',
- 'floral-skirt': 'floral skirt.webp', 'houndstooth-skirt': 'houndstooth.jpg', 'black-boots': 'black boots.webp', 'heeled-below-knee-boots':'black boots.webp',
- 'brown-boots': 'brown boots.jpg', 'merlot-shiny-mary-janes': 'merlot mary janes.jpg', 'chocolate-trousers': 'chocolate trousers.jpg',
+ 'floral-skirt': 'floral skirt.webp', 'houndstooth-skirt': 'houndstooth new.jpg', 'black-boots': 'black boots.webp', 'heeled-below-knee-boots':'black boots.webp',
+ 'brown-boots': 'brown new boots.jpg', 'merlot-shiny-mary-janes': 'merlot mary janes.jpg', 'chocolate-trousers': 'chocolate trousers.jpg',
  'taupe-wide-leg-trousers': 'tan trousers.jpg', 'merlot-knee-high-block-heel-boots': 'merlot boots.jpg', 'yellow-knit': 'lemonade-crewneck-cardigan.jpg',
  'pale-pink-cropped-poplin-blouse': 'Pale pink cropped poplin blouse.jpg', 'black-knit':'black sheer blouse.jpg', 'black-loafers':'black loafers.jpg'
 };
@@ -68,4 +68,4 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('merlot-knee-high-block-heel-boots','Merlot knee-high boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),notes:'Leather upper. Side zipper. Rounded almond toe. Black block heel.'}),
  ({...item('nine-west-flats','Nude ballet flats','shoes','nude beige','solid','smooth','classic,minimalist,romantic,preppy','work,casual,dinner,date-night','light','rounded almond-toe ballet flat'),price:90,notes:'Nine West. Price entered by the owner: $90 USD. Low-cut upper, softly rounded almond toe and a thin tan sole. Material composition not confirmed.'})
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 22}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 23}; }

@@ -167,7 +167,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(straight).not.toContain('avatar-ankles');
   const boots = wardrobe.find(g => g.id === 'black-boots')!;
   const withBoots = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, silhouette:'wide-leg'}} shoes={boots}/>);
-  expect(withBoots).toContain('class="avatar-shoes" d="M95 382');
+  expect(withBoots).toMatch(/class="avatar-shoes"[^>]+d="M95 382/);
+    expect(withBoots).toMatch(/class="avatar-shoes"[^>]+clip-path="url\(#/);
   expect(withBoots.indexOf('class="avatar-shoes"')).toBeLessThan(withBoots.indexOf('class="avatar-bottom"'));
   expect(straight).toContain('class="avatar-shoes" d="M98 496');
   const croppedBoots = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, silhouette:'cropped straight'}} shoes={boots}/>);
@@ -207,7 +208,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   }
   const skirt = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, name: 'Mini skirt', silhouette: 'mini skirt'}} shoes={shoes}/>);
   expect(skirt).toContain('class="avatar-legs"');
-  expect(skirt).toContain('Q118 322 120 322');
+  expect(skirt).toContain('L118 340 L118 255Z M122 255 L122 340');
   expect(skirt).not.toContain('M94 226 L146 226');
  });
  it('covers the leg junction with skirts or shorts and fits boots around the calf',()=>{
@@ -217,7 +218,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const shoes=wardrobe.find(g=>g.id==='black-boots')!;
    const render=(name:string)=>renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom,name,silhouette:'',notes:''}} shoes={shoes}/>);
    expect(render('Mini skirt')).toContain('165 310 L75 310');
-   expect(render('Mini skirt')).toContain('Q118 322 120 322');
+   expect(render('Mini skirt')).toContain('class="avatar-modesty-shorts"');
+   expect(render('Mini skirt')).not.toContain('Q118 322 120 322');
    const shorts=render('Tailored shorts');
    expect(shorts).toContain('class="avatar-legs"');
    expect(shorts).toContain('L150 350');
@@ -283,8 +285,9 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
     const html=renderToStaticMarkup(<ReferenceAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='houndstooth-skirt')!} shoes={shoes}/>);
     const artwork=readFileSync(`public/images/wardrobe/illustrations/${id}.svg`,'utf8');
     expect(html).toContain(`href="/images/wardrobe/illustrations/${id}.svg"`);expect(html).not.toContain('class="avatar-shoes"');
-    expect(geometry(artwork)).toEqual(geometry(reference));
-    for(const detail of ['boot-leather','block-heel','side zippers','edge stitching','viewBox="0 0 280 360"'])expect(artwork).toContain(detail);
+    if(id==='brown-boots')expect(artwork).toContain('crossed-ankle-straps');
+    else expect(geometry(artwork)).toEqual(geometry(reference));
+    for(const detail of ['boot-leather','block-heel','side zippers','viewBox="0 0 280 360"'])expect(artwork).toContain(detail);
    }
   });
   it('honors explicit construction over conflicting names or notes',()=>{
@@ -318,7 +321,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(withBow).toContain('Q94 207 92 224');
   expect(withBow).toContain('M94 239 Q120 234 146 239');
   expect(withBow).toContain('L147 466');
-  expect(withBow).toContain('cy="530" rx="58" ry="4"');
+  expect(withBow).toContain('cy="526" rx="43" ry="2"');
   expect(withBow).toContain('Q112 527 90 529');
   expect(withBow).toContain('class="avatar-ankles"');
   expect(withBow).not.toContain('avatar-legs');

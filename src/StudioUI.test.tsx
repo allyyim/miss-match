@@ -13,19 +13,21 @@ const items = () => ['ivory-shirt', 'black-trousers', 'black-boots'].map(id => p
 const state = (overrides: Partial<StudioWeatherState> = {}): StudioWeatherState => ({city: undefined, weather: undefined, status: '', stale: false, context: {}, chooseCity: () => true, refresh: () => {}, ...overrides});
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-describe('Studio flat lay', () => {
- it('renders all three switchers, separate disclosures, and a secondary doll', async () => {
+describe('unified photographic Studio', () => {
+ it('renders one photo-dressed swipeable doll with separate disclosures', async () => {
   vi.stubGlobal('window', {}); vi.stubGlobal('localStorage', {getItem: () => 'seen', setItem: () => {}, removeItem: () => {}});
   const p = profile(); p.currentOutfit = {id: 'look', items: ['ivory-shirt', 'black-trousers', 'black-boots'], prompt: '', explanation: 'A look', favorite: false, created: 1};
   vi.spyOn(ProfileService, 'load').mockReturnValue(p); vi.spyOn(ProfileService, 'save').mockImplementation(() => {});
   const {default: App} = await import('./App'); const html = renderToStaticMarkup(<App/>);
   expect(html).toContain('DRESS ME'); expect(html).not.toContain('Regenerate');
-  expect(html).toContain('top selection'); expect(html).toContain('bottom selection'); expect(html).toContain('shoes selection');
-  expect(html).toContain('Previous top'); expect(html).toContain('Next shoes'); expect(html).toContain('drag, swipe or use left and right arrow keys');
+  for(const category of ['top','bottom','shoes']) expect(html).toContain(`Change ${category}; swipe or use left and right arrow keys`);
+  expect(html).toContain('Previous top'); expect(html).toContain('Next shoes'); expect(html).toContain('Photo-based styling preview');
+  expect(html.match(/class="avatar-illustration"/g)).toHaveLength(1);
+  expect(html).not.toContain('piece-switcher'); expect(html).not.toContain('/illustrations/');
   expect(html.indexOf('piece-shoes')).toBeLessThan(html.indexOf('Outfit cost per wear'));
   expect(html.indexOf('Outfit cost per wear')).toBeLessThan(html.indexOf('Material-only indicator'));
-  expect(html.indexOf('Material-only indicator')).toBeLessThan(html.indexOf('View on doll'));
-  expect(html).toContain('<details class="studio-doll"><summary>View on doll');
+  expect(html).not.toContain('View on doll');
+  expect(html).toContain('aria-describedby="doll-instructions"');
   expect(html.slice(html.indexOf('piece-top'), html.indexOf('Outfit cost per wear'))).not.toContain('garment-cost');
   expect(html).toContain('Save outfit'); expect(html).toContain('I wore this'); expect(html).toContain('Undo &amp; look options');
  });

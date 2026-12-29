@@ -6,8 +6,9 @@
 - `photos/`: supplied JPEG/WebP references and compatible JPEG derivatives of AVIF uploads.
 - `originals/`: unchanged AVIF uploads.
 - `cutouts/`: transparent garment-only PNG derivatives, named after the source photo stem. Originals are never overwritten.
+- `fitted/`: 27 full-canvas 720 x 1680 transparent photographic layers, calibrated to the shared Studio doll by `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
 
-The 27-piece sample collection uses stable garment IDs. Vite development/preview, Vercel rewrites and the service worker preserve old flat photo/SVG URLs. Seed 21 adds Poolside; seed 22 adds the later grey micro skirt and refreshes known defaults. Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
+The 27-piece sample collection uses stable garment IDs. Vite development/preview, Vercel rewrites and the service worker preserve old flat photo/SVG URLs. Seed 21 adds Poolside; seed 22 adds the later grey micro skirt. Seed 23 migrates known old brown-boot and houndstooth image references to their replacements without adding pieces. Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
 
 ## Latest supplied pieces
 
@@ -19,7 +20,17 @@ The 27-piece sample collection uses stable garment IDs. Vite development/preview
 - **Heather grey high-rise pleated micro skirt**: `heather-grey-pleated-micro-skirt.svg`, supplied `grey pleat skirt.avif` and compatible JPEG. Photo-matched heather weave, broad waistband, two narrow belt loops, smooth yoke, two broad lower inverted box pleats and a short A-line hem. Owner price $88 USD; composition/care unconfirmed. Wardrobe and doll share the SVG.
 - **Nude ballet flats**: the concise requested title replaces the old default Nine West title. Nine West stays in product notes. The $90 USD owner entry is retained until an exact matching model/product price is verified; no potentially different retailer flat is claimed as the exact pair.
 
-## Shared artwork and fit
+## Current Studio: fitted photographs
+
+Studio has a single compact swipeable doll, not a flat lay plus a secondary illustration. Every default garment, including all footwear, is a real-photo layer. The offline fitting pipeline samples source pixels through calibrated scanline meshes; it is an approximate 2D styling aid, not 3D draping or size-accurate try-on. Run `python scripts/fit_photos.py` after cutout changes, then `python scripts/fit_photos.py --check`. Checks cover transparent canvas dimensions, torso/shoulder/waist alpha coverage and opaque short-hem modesty regions. Source photo edges cannot be reconstructed.
+
+The current brown boot uses `brown new boots.jpg`, its transparent cutout and fitted layer; its SVG has dark chocolate tones and crossed ankle straps. The current houndstooth skirt uses `houndstooth new.jpg`, its cutout and fitted layer, with a matching fine black/white A-line SVG. Previous photos/cutouts remain compatibility assets, not duplicate wardrobe pieces.
+
+Photographic tops overlap the waistband and mask photographed rear collars out of the front neck opening. Trouser legs cover boot shafts with an explicit hem clip. Skirts and shorts cover the upper-leg junction with an opaque modesty layer. Separate legs, continuous wrist fill, open neck contours and a sole-aligned ground shadow avoid the earlier anatomical seams and floating baseline. Custom uploads use their own image with an explicit uncalibrated-placement warning; metadata edits do not recolor or reconstruct photographs. Missing images show an error, never a substitute SVG in Studio.
+
+## Retained illustration and source-reference history
+
+The notes below describe standalone Wardrobe SVGs and the retained compatibility illustration renderer. They are historical artwork details, not the current photographic Studio renderer.
 
 
 The stable `yellow-knit` piece is now **Lemonade knit crewneck cardigan**, replacing the old butter-yellow boatneck T-shirt. The supplied `crewneck yellow.avif` is retained unchanged with compatible `lemonade-crewneck-cardigan.jpg`; `yellow-knit.svg` is redrawn with a pale lemonade fine-knit finish, round crewneck, short cap sleeves, scalloped button-through placket and wide ribbed hem. The owner supplied the $78.40 USD sale price, main composition (60% viscose, 40% polyester), separate trim composition (46% viscose, 30% polyester, 22% nylon, 2% elastane), Hand wash care and imported designation; these are not inferred from the image. The removed `yellow tshirt.jpg` is no longer an offline-cache requirement. Migration updates known old names, construction and photo URLs without losing personal edits or outfit references.
