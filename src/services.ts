@@ -1,19 +1,21 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 19;
+const SEED_VERSION = 20;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  19: ['nine-west-flats'],
  18: ['brown-boatneck'],
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
- 3: ['warm-red-fitted-cardigan','white-cropped-teddy-tee','medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots'],
+ 3: ['warm-red-fitted-cardigan','white-cropped-teddy-tee','medium-denim-a-line-mini-skirt','taupe-wide-leg-trousers','merlot-shiny-mary-janes','white-tennis-sneakers'],
  4: ['high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2'],
 };
 const duplicateSeeds: Record<string, string> = { 'high-rise-straight-jeans': 'blue-jeans', 'merlot-shiny-mary-janes-pair-2': 'merlot-shiny-mary-janes' };
 function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  const defaults = demoWardrobe();
+ const blackBoots=defaults.find(g=>g.id==='black-boots')!;
+ const legacyBlackBoots={...blackBoots,id:'heeled-below-knee-boots',styles:['office siren','classic','date-night']};
  let wardrobe = profile.wardrobe.filter(g=>g.id!=='black-chunky-block-heel-loafers').map(g => {
-  const replacement = defaults.find(item => item.id === g.id);
+  const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
   const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/${g.id}.svg`;
@@ -50,6 +52,35 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    notes: (g.id==='white-tennis-sneakers' && g.notes==='Veja-style reference.') || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
  });
  const remapped: Record<string, string> = {};
+ const duplicateBoots=wardrobe.find(g=>g.id===legacyBlackBoots.id && g.sample);
+ if(duplicateBoots){
+  const target=wardrobe.find(g=>g.id===blackBoots.id);
+  if(!target){
+   wardrobe=wardrobe.map(g=>g===duplicateBoots?{...g,id:blackBoots.id}:g);
+  }else{
+   const edits:Partial<Garment>={},conflicts:string[]=[];
+   const ignored=new Set<keyof Garment>(['id','wears','favorite','notes','price','currency','demoPrice','priceSource','material','materialSource']);
+   for(const field of Object.keys(duplicateBoots) as (keyof Garment)[]){
+    const value=duplicateBoots[field];
+    if(ignored.has(field)||value===undefined||JSON.stringify(value)===JSON.stringify(legacyBlackBoots[field])||JSON.stringify(value)===JSON.stringify(target[field]))continue;
+    if(JSON.stringify(target[field])===JSON.stringify(blackBoots[field]))Object.assign(edits,{[field]:value});
+    else conflicts.push(`${field}: ${JSON.stringify(value)}`);
+   }
+   if(duplicateBoots.price!==undefined){
+    if(target.price===undefined || (target.demoPrice&&!duplicateBoots.demoPrice))Object.assign(edits,{price:duplicateBoots.price,currency:duplicateBoots.currency,demoPrice:duplicateBoots.demoPrice,priceSource:duplicateBoots.priceSource});
+    else if(target.price!==duplicateBoots.price||target.currency!==duplicateBoots.currency)conflicts.push(`Price: ${duplicateBoots.price} ${duplicateBoots.currency}`);
+   }
+   if(duplicateBoots.material && duplicateBoots.material!==target.material){
+    if(!target.material || (target.materialSource&&!duplicateBoots.materialSource))Object.assign(edits,{material:duplicateBoots.material,materialSource:duplicateBoots.materialSource});
+    else conflicts.push(`Material: ${duplicateBoots.material}`);
+   }
+   const notes=[...new Set([target.notes,duplicateBoots.notes].filter(Boolean))];
+   if(conflicts.length)notes.push(`Details retained from the duplicate black boots: ${conflicts.join('; ')}`);
+   const sharedWears=profile.wears.filter(wear=>wear.items.includes(target.id)&&wear.items.includes(duplicateBoots.id)).length;
+   wardrobe=wardrobe.filter(g=>g!==duplicateBoots).map(g=>g===target?{...g,...edits,wears:Math.max(target.wears,duplicateBoots.wears,target.wears+duplicateBoots.wears-sharedWears),favorite:g.favorite||duplicateBoots.favorite,notes:notes.join('\n')}:g);
+  }
+  remapped[legacyBlackBoots.id]=blackBoots.id;
+ }
  const retired=wardrobe.find(g=>g.id==='white-sneakers' && g.sample);
  if(retired){
   const tennis=wardrobe.find(g=>g.id==='white-tennis-sneakers');
@@ -77,6 +108,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   } else continue;
   remapped[duplicateId] = targetId;
  }
+ if(wardrobe.some(g=>g.id===blackBoots.id) && !wardrobe.some(g=>g.id===legacyBlackBoots.id))remapped[legacyBlackBoots.id]=blackBoots.id;
  const mapId = (id: string) => remapped[id] ?? id;
  const feedback = {...profile.feedback};
  for (const [from, to] of Object.entries(remapped)) { if (feedback[from] !== undefined) { feedback[to] = (feedback[to] ?? 0) + feedback[from]; delete feedback[from]; } }

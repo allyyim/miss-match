@@ -8,6 +8,7 @@
   <pattern id="fine-knit" width="2" height="2.5" patternUnits="userSpaceOnUse"><path d="m.3 .4.7.9.7-.9" fill="none" stroke="#b6b376" stroke-opacity=".16" stroke-width=".22"/></pattern>
   <pattern id="hem-rib" width="1.5" height="5" patternUnits="userSpaceOnUse"><path d="M.3 0v5" stroke="#bdb778" stroke-opacity=".4" stroke-width=".35"/><path d="M.9 0v5" stroke="#fff8c9" stroke-opacity=".8" stroke-width=".3"/></pattern>
  </defs>
+ <g transform="translate(-12 0) scale(1.1 1)">
  <use href="#cardigan" fill="url(#lemonade)" stroke="#d5d198" stroke-width=".9"/>
  <g clip-path="url(#cardigan-clip)">
   <use href="#cardigan" fill="url(#fine-knit)"/>
@@ -24,4 +25,5 @@
   <circle cx="120" cy="69" r="1.9"/><circle cx="120" cy="83" r="1.9"/><circle cx="120" cy="97" r="1.9"/><circle cx="120" cy="111" r="1.9"/><circle cx="120" cy="125" r="1.9"/><circle cx="120" cy="139" r="1.9"/><circle cx="120" cy="153" r="1.9"/><circle cx="120" cy="167" r="1.9"/><circle cx="120" cy="181" r="1.9"/><circle cx="120" cy="195" r="1.9"/><circle cx="120" cy="209" r="1.9"/><circle cx="120" cy="223" r="1.9"/><circle cx="120" cy="237" r="1.9"/>
  </g>
  <path d="m31 86 26 18m126 0 26-18M85 242q35 4 70 0" fill="none" stroke="#fff6c1" stroke-width=".8"/>
+ </g>
 </svg>

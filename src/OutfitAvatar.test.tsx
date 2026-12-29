@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { OutfitAvatar } from './OutfitAvatar';
+import { OutfitAvatar as ReferenceAvatar } from './OutfitAvatar';
 import { initialProfile } from './model';
 
-describe('outfit avatar', () => {
+// Custom photos explicitly exercise the metadata fallback; default references have their own tests.
+const OutfitAvatar=({top,bottom,shoes}:Parameters<typeof ReferenceAvatar>[0])=><ReferenceAvatar top={{...top,image:'data:image/metadata-fixture'}} bottom={bottom} shoes={{...shoes,image:'data:image/metadata-fixture'}}/>;
+
+describe('metadata-driven avatar fallback and SVG construction', () => {
  it('matches the blouse, loafers and flats artwork to their reference construction',()=>{
   const blush=readFileSync('public/images/wardrobe/blush-blouse.svg','utf8'),loafers=readFileSync('public/images/wardrobe/black-loafers.svg','utf8'),flats=readFileSync('public/images/wardrobe/nine-west-flats.svg','utf8');
   for(const detail of ['Blush bodysuit','round neckline','gathered cuffs','blouson waist','opaque fitted brief','blush-weave'])expect(blush).toContain(detail);expect(blush).not.toContain('smocked');
@@ -274,7 +277,7 @@ describe('outfit avatar', () => {
   it('uses the exact doll boot paths and colors in every boot card',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe;
    const reference=readFileSync('public/images/wardrobe/black-boots.svg','utf8').match(/<path d="([^"]+)"/)![1];
-   for(const id of ['black-boots','brown-boots','heeled-below-knee-boots','merlot-knee-high-block-heel-boots']){
+   for(const id of ['black-boots','brown-boots','merlot-knee-high-block-heel-boots']){
     const shoes=wardrobe.find(g=>g.id===id)!;expect(shoes.name).toMatch(/^(Black|Brown|Merlot) knee-high boots$/);
     const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='houndstooth-skirt')!} shoes={shoes}/>);
     const artwork=readFileSync(`public/images/wardrobe/${id}.svg`,'utf8');
