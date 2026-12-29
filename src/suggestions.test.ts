@@ -61,9 +61,10 @@ describe('promptSuggestions', () => {
   expect(prompts.join(' ')).not.toMatch(/\d+\s*\u00b0|, for a |rediscover a .* piece/);
   expectUsable(mine(),prompts);
  });
- it('includes weather, temperature and season dimensions and keeps supplied conditions',()=>{
-  const p=mine();const prompts=promptSuggestions(p,[],0,'rainy autumn at 50\u00b0F');
-  for(const prompt of prompts){expect(prompt).toContain('rainy autumn');expect(prompt).toContain('50\u00b0F');}
+ it('does not append weather or temperatures from saved preferences',()=>{
+  const p=mine();p.preferences.weather='rainy autumn at 50\u00b0F';p.preferences.seasons='autumn';
+  const prompts=promptSuggestions(p);
+  for(const prompt of prompts)expect(prompt).not.toMatch(/rainy|autumn|weather|temperature|50|\u00b0/);
   expectUsable(p,prompts);
  });
  it('never requests removed garments or imports requirements from metadata', () => {

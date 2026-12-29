@@ -38,7 +38,7 @@ function isSoft(value: string): boolean {
  return /^[a-z0-9][a-z0-9 -]{1,29}$/i.test(value) && !/\b(no|not|avoid|without|exclude)\b/i.test(value) && !intent.required.length && !intent.excluded.length;
 }
 
-export function promptSuggestions(profile: Profile, currentItems: string[] = [], revision = 0, contextPrompt = ''): string[] {
+export function promptSuggestions(profile: Profile, currentItems: string[] = [], revision = 0): string[] {
  const {wardrobe, preferences, saved, wears} = profile;
  // An outfit needs all three categories, otherwise any named requirement is premature.
  const complete = (['top', 'bottom', 'shoes'] as const).every(category => wardrobe.some(g => g.category === category));
@@ -105,17 +105,5 @@ export function promptSuggestions(profile: Profile, currentItems: string[] = [],
   phrase => `Build a look around ${phrase}`
  ) : undefined;
 
- const active=interpret(contextPrompt),preferredWeather=interpret(preferences.weather);
- const hasConditions=Boolean(active.temperature || active.cold || active.hot || active.rain || active.wind || active.snow || active.seasons.length);
- const conditions=hasConditions?active:preferredWeather;
- const seasons=active.seasons.length?active.seasons:interpret(preferences.seasons).seasons;
- const seasonOptions=seasons.length?seasons:['spring','summer','autumn','winter'];
- return [anchor, rediscover, styled, accent].map((prompt,slot)=>{
-  const text=(prompt ?? generic[slot][mod(seed,generic[slot].length)]).replace(/[.!?]+$/, '');
-  if(!hasConditions && slot!==3)return text;
-  const season=hasConditions?active.seasons[0]:seasonOptions[mod(seed,seasonOptions.length)];
-  const weather=conditions.snow?'snowy':conditions.rain?'rainy':conditions.wind?'windy':conditions.hot?'hot':conditions.cold?'cold':undefined;
-  const context=[weather,season].filter(Boolean).join(' ');
-  return `${text}${context?` in ${context} weather`:''}${conditions.temperature?` at ${conditions.temperature}`:''}`;
- });
+ return [anchor, rediscover, styled, accent].map((prompt,slot)=>(prompt ?? generic[slot][mod(seed,generic[slot].length)]).replace(/[.!?]+$/, ''));
 }

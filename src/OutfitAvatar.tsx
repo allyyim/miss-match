@@ -8,7 +8,7 @@ const palette: [RegExp, string][] = [
  [/\bblack\b/, '#29252b'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
  [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
- [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
+ [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
 ];
 function garmentColor(garment: Garment): string {
  const color = garment.color.toLowerCase();
@@ -41,7 +41,7 @@ export function OutfitAvatar({ top, bottom, shoes }: OutfitAvatarProps) {
  const topDetails = description(top);
  const topMetadata = `${topDetails} ${top.notes}`.toLowerCase();
  const cardigan = /cardigan/.test(topDetails);
- const buttonFront = cardigan || /button[\s-]*down/.test(topMetadata);
+ const buttonFront = cardigan || /button[\s-]*(?:down|front|placket)/.test(topMetadata);
  const collared = top.neckline ? top.neckline === 'collared' : /collar|button[\s-]*down/.test(topMetadata);
  const boatneck = top.neckline ? top.neckline === 'boatneck' : /boat[\s-]*neck/.test(topMetadata);
  const ruffled = /ruffle/.test(topMetadata);

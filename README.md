@@ -8,13 +8,15 @@ A local-first wardrobe and outfit-styling app for wearing more of what you alrea
 
 ## Explore
 
+First-time visitors get a skippable, three-step introduction to styling their own clothes, accessible controls, mindful spending and rewear. Completion is remembered once per browser, independently of profiles. About combines a concise value proposition and quick start with expandable explanations of technology, accessibility, CPW, materials and privacy.
+
 <details open>
 <summary>Wardrobe and outfits</summary>
 
 - Add, edit, search and favorite garments, with photos, purchase prices, material compositions and wear counts.
 - Generate a top, bottom and shoes from your wardrobe. Change one piece with arrows, touch swipes, mouse dragging, horizontal trackpad gestures or keyboard arrows on its photo. The latest look stays visible on Home and Studio and persists across reloads, separately for each profile; Save outfit still bookmarks a look in Saved.
-- Regenerate the whole look from the doll card. Save combinations, undo replacements and log confirmed wears; equivalent combinations are not saved twice, regardless of item order or prompt.
-- On mobile, swipe the doll's top, bottom or shoes to replace just that piece. Tap a doll region or the Top / Bottom / Shoes buttons to see its real reference photo. Vertical scrolling remains available. The full-width doll has clean chevron controls for the selected category. A shallow real-photo card below it gives the image and garment name room without squeezing two tall panels side by side; Save and I wore this remain nearby. Arrow icons are 20px with 44px touch targets. Successful piece changes update quietly without notifications; errors still appear. The request, outfit explanation, feedback/secondary actions and material/price details expand when needed. Desktop retains all three photo cards and full explanations.
+- Regenerate the whole look from the doll card. Saved combinations are unique regardless of item order, ID or prompt. Older duplicates are consolidated when loaded or saved, retaining the first snapshot and any favorite flag. Love it / Not a match are always-visible feedback choices. Undo & look options explains Undo last swap versus Restore starting look, with secondary controls collapsed to avoid mobile clutter.
+- On mobile, swipe the doll's top, bottom or shoes to replace just that piece. Tap a doll region or the Top / Bottom / Shoes buttons to see its real reference photo. Vertical scrolling remains available. The full-width doll has clean chevron controls for the selected category. A shallow real-photo card below it gives the image and garment name room without squeezing two tall panels side by side; Save and I wore this remain nearby. Arrow icons are 20px with 44px touch targets. Successful piece changes update quietly without notifications; errors still appear. The request, outfit explanation, history/secondary actions and material/price details expand when needed. Pinch gestures and page-level sideways drift are suppressed on touch devices; vertical scrolling, garment gestures and the Saved carousel remain available. The wardrobe editor keeps Save / Cancel visible while its fields scroll inside a native, viewport-sized dialog. Desktop retains all three photo cards and full explanations.
 - I wore this immediately updates the selected pieces' wear counts and CPW in Wardrobe, without reloading. The sample collection has 25 pieces, with one white tennis-shoe entry rather than duplicate white sneakers; existing outfit and wear references migrate to that entry.
 - Browse saved looks in a mobile swipe carousel, with previous/next buttons as an alternative.
 - Palette-matched notifications have centered text, appear at the top and dismiss after 2 seconds, or immediately using the close button.
@@ -27,9 +29,9 @@ A local-first wardrobe and outfit-styling app for wearing more of what you alrea
 
 My Style uses selectable chips for styles, colors, patterns, materials, fits and occasions. Existing custom preferences remain available, with optional custom choices and personal notes. Changes save automatically; Save preferences provides an explicit confirmation when finished.
 
-Try asking uses short conversational requests based on the current look, edited wardrobe, preferences, favorites, saves and wears. Three ideas stay focused on clothes and plans; a fourth can suggest a season/weather context. Explicit conditions from the current request are preserved, but made-up numerical temperatures are not appended to every idea. Refresh ideas rotates them manually. Recent generated/replaced looks are remembered during the session; saved outfits, wears and preferences persist in this browser.
+Try asking uses short conversational requests based on the current look, edited wardrobe, preferences, favorites, saves and wears. Ideas stay focused on clothes and plans. No weather or temperature suffix is appended from preferences or the previous request; add those conditions yourself only when wanted. Refresh ideas rotates them manually. Recent generated/replaced looks are remembered during the session; saved outfits, wears and preferences persist in this browser.
 
-The deterministic ranker considers recognized requirements and exclusions, preferences, color/pattern balance, seasons, manual weather and Celsius/Fahrenheit temperatures, occasions and recent repetition. Color requirements match a garment's base color, not a small pattern accent. Try asking includes supplied conditions or a concise illustrative weather/season example rather than live weather. Like this look learns garments and combinations locally, shows a confirmation and fills the heart red-pink. The filled heart stays with the current look after the notification disappears, navigation or reload; generating a new look or changing a piece starts with an unfilled heart. Not a match clears the current heart and down-ranks the combination without penalizing each piece. Learning can be disabled or cleared in Settings. Explicit requests remain mandatory. It is not a language model, image-understanding system or live weather service. Only some preference fields affect ranking; the interface identifies reference-only notes.
+The deterministic ranker considers recognized requirements and exclusions, preferences, color/pattern balance, seasons, manual weather and Celsius/Fahrenheit temperatures, occasions and recent repetition. Color requirements match a garment's base color, not a small pattern accent. Weather is used only when you enter it in a request, never automatically copied to inspiration chips. Love it learns garments and combinations locally, shows a confirmation and fills the heart red-pink. The filled heart stays with the current look after the notification disappears, navigation or reload; generating a new look or changing a piece starts with an unfilled heart. Not a match clears the current heart and down-ranks the combination without penalizing each piece. Learning can be disabled or cleared in Settings. Explicit requests remain mandatory. It is not a language model, image-understanding system or live weather service. Only some preference fields affect ranking; the interface identifies reference-only notes.
 
 </details>
 
@@ -102,14 +104,14 @@ Pushing publishes only committed changes, and Vercel must finish its production 
 <details>
 <summary>Does voice input work offline?</summary>
 
-It depends on the browser and platform service. Browser speech recognition may require connectivity and microphone permission; some mobile browsers do not support it. Speak shows interim words live in the request box, preserves them when stopped, and stops automatically after five seconds without speech. Early mobile recognition endings resume within that same silence deadline. Typing, selecting an idea, generating or leaving the page stops dictation. Permission/support errors suggest browser settings or the mobile keyboard microphone. Outfit Muse does not store audio. You can always type instead.
+It depends on the browser and platform service. Browser speech recognition may require connectivity and microphone permission; some mobile browsers do not support it. Speak starts a fresh request when the first words arrive, instead of appending to an earlier prompt or preferences. It shows interim words live in the request box, preserves them when stopped, and stops automatically after five seconds without speech. Early mobile recognition endings resume within that same silence deadline. Typing, selecting an idea, generating or leaving the page stops dictation. Permission/support errors suggest browser settings or the mobile keyboard microphone. Outfit Muse does not store audio. You can always type instead.
 
 </details>
 
 <details>
 <summary>How can I reset or test safely?</summary>
 
-Switch to Test User using the profile picker or Settings. Load its demo collection from the empty wardrobe page. Reset controls apply only to the active profile and request confirmation; deleting a wardrobe piece does not silently erase saved-look or wear references.
+Switch to Test User using the profile picker or Settings. Load its demo collection from the empty wardrobe page. Reset/clear controls, garment and saved-look deletion, wear-log removal and clearing a preview require a fresh admin-password approval for each action. Incorrect passwords, unavailable connectivity or missing server configuration leave data unchanged. Loading a demo into an empty wardrobe is not destructive and does not require the password. Deleting a wardrobe piece does not silently erase saved-look or wear references.
 
 </details>
 
@@ -135,6 +137,8 @@ React, TypeScript, Vite and Vitest power the app. The configured production buil
 <details>
 <summary>Deployment and offline behavior</summary>
 
+Set `ADMIN_PASSWORD` as a server-only environment variable in the Vercel project before deploying admin controls. For local dev/preview, use an ignored `.env.local` file (see `.env.example`); never use a `VITE_` prefix, commit the password or embed it in client JavaScript. The approval endpoint validates same-origin JSON POST requests, sends no-store responses and limits repeated failures per warm server instance. It requires connectivity; deploy without the secret and destructive controls fail closed with an explicit configuration message. This is an accidental-change guard for local browser data, not account authorization: someone controlling the browser can still clear or edit local storage. Production-grade shared-data permissions would require server-owned data and durable authorization/rate limits.
+
 Pushes to the connected `main` branch trigger Vercel deployment. Check that the production deployment is Ready and its source commit matches the pushed commit. `vercel.json` provides SPA rewrites and no-store headers for the HTML shell and service worker; navigation also bypasses the browser's HTTP cache. Bundled assets use content-hashed filenames. HTTPS is required for service workers and may be required for speech recognition.
 
 The service worker caches the shell and sample artwork after a successful online visit. Updates activate without waiting for all tabs to close, but an already-running tab needs refreshing to load new JavaScript. Profile data uses the existing `closet-muse:v1:<profile>` storage keys independently of the asset cache.
@@ -144,7 +148,7 @@ The service worker caches the shell and sample artwork after a successful online
 <details>
 <summary>Assets, limitations and next steps</summary>
 
-See `public/images/wardrobe/ASSETS.md` for sample artwork notes. Uploaded photos retain their original backgrounds; not every piece has a photo or price reference.
+See `public/images/wardrobe/ASSETS.md` for sample artwork notes. Uploaded photos retain their original backgrounds; not every piece has a photo or price reference. The heeled black-boot reference uses the existing black-boots upload. Magnolia poplin shirt uses the supplied photo converted to `magnolia-poplin-shirt.jpg`, plus its renamed fitted magnolia-white SVG; its stable `ivory-shirt` ID preserves saved looks. Black tailored trousers use the newly supplied real photo converted to `black-trousers.jpg`. Seed-16 profiles migrate old sample SVG references without replacing custom photos, names or purchase/wear data.
 
 There is no live weather integration, cloud account, photo segmentation, exact virtual try-on, full natural-language understanding or comprehensive sustainability assessment. Keyboard, touch and responsive behavior have targeted tests, but a full accessibility audit and exhaustive device/offline testing remain outstanding. Browser storage limits can affect uploads; save failures are reported.
 

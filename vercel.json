@@ -1,4 +1,4 @@
 {
  "headers":[{"source":"/((?!assets/|images/).*)","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}],
- "rewrites":[{"source":"/((?!assets/|images/|manifest.webmanifest|sw.js|icon.svg).*)","destination":"/index.html"}]
+ "rewrites":[{"source":"/((?!api/|assets/|images/|manifest.webmanifest|sw.js|icon.svg).*)","destination":"/index.html"}]
 }

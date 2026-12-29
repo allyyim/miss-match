@@ -68,12 +68,18 @@ describe('outfit avatar', () => {
    expect(html).toContain('L60 238 L73 244');
    expect(html).not.toContain('Q69 179 60 237');
   });
-  it('reflects cropped and relaxed lengths and sleeve shapes', () => {
+  it('matches the Magnolia shirt name, pale fitted artwork and supplied real photo',()=>{
+   const wardrobe=initialProfile('my-profile').wardrobe,top=wardrobe.find(g=>g.id==='ivory-shirt')!;
+   const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='black-boots')!}/>);
+   expect(top.name).toBe('Magnolia poplin shirt');expect(top.image).toBe('/images/wardrobe/magnolia-poplin-shirt.jpg');expect(top.silhouette).toBe('fitted');expect(html).toContain('fill="#f3e8e2"');expect(html).toContain('class="avatar-collar"');expect(html).toContain('class="avatar-button-front"');
+   const svg=readFileSync('public/images/wardrobe/magnolia-poplin-shirt.svg','utf8');expect(svg).toContain('<title id="title">Magnolia poplin shirt</title>');expect(svg).toContain('open V front');expect(svg).toContain('princess seams');expect(svg).not.toContain('#e9dec6');
+  });
+   it('reflects cropped and relaxed lengths and sleeve shapes', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const top = wardrobe.find(g => g.id === 'ivory-shirt')!;
   const bottom = wardrobe.find(g => g.id === 'blue-jeans')!;
   const shoes = wardrobe.find(g => g.id === 'black-boots')!;
-  const renderTop = (name:string, silhouette:string) => renderToStaticMarkup(<OutfitAvatar top={{...top, name, silhouette, texture:'cotton',sleeveLength:undefined,neckline:undefined}} bottom={bottom} shoes={shoes}/>).match(/class="avatar-top" d="([^"]+)"/)?.[1];
+  const renderTop = (name:string, silhouette:string) => renderToStaticMarkup(<OutfitAvatar top={{...top, name, silhouette, notes:'',texture:'cotton',sleeveLength:undefined,neckline:undefined}} bottom={bottom} shoes={shoes}/>).match(/class="avatar-top" d="([^"]+)"/)?.[1];
   const cropped = renderTop('Cropped tee','cropped fitted');
   const regular = renderTop('Relaxed shirt','relaxed');
   const sweater = renderTop('Balloon-sleeve sweater','cropped fitted');
@@ -88,7 +94,7 @@ describe('outfit avatar', () => {
   const top = wardrobe.find(g => g.id === 'ivory-shirt')!;
   const bottom = wardrobe.find(g => g.id === 'blue-jeans')!;
   const shoes = wardrobe.find(g => g.id === 'white-tennis-sneakers')!;
-  const render = (overrides: Partial<typeof top> = {}) => renderToStaticMarkup(<OutfitAvatar top={{...top,sleeveLength:undefined,neckline:undefined,...overrides}} bottom={bottom} shoes={shoes}/>);
+  const render = (overrides: Partial<typeof top> = {}) => renderToStaticMarkup(<OutfitAvatar top={{...top,notes:'',sleeveLength:undefined,neckline:undefined,...overrides}} bottom={bottom} shoes={shoes}/>);
   const shirt = render();
   expect(shirt).toContain('L60 238 L73 244');
   expect(shirt).toContain('class="avatar-hands"');

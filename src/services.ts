@@ -1,6 +1,6 @@
 import { demoWardrobe, initialProfile, type Garment, type Outfit, type Profile } from './model';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 15;
+const SEED_VERSION = 16;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  2: ['gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse'],
@@ -16,6 +16,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
   const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/${g.id}.svg`;
   const construction = defaultNotes && defaultImage ? {sleeveLength:g.sleeveLength ?? replacement.sleeveLength,neckline:g.neckline ?? replacement.neckline} : {};
+  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/ivory-shirt.svg'||g.image==='/images/wardrobe/magnolia-poplin-shirt.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='cream-blouse') return {...g, ...construction,
    image:g.image==='/images/wardrobe/cream-blouse.svg'?replacement.image:g.image,
    name:g.name==='Cream puff-sleeve blouse'?replacement.name:g.name,
@@ -73,26 +74,37 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
  return {...profile, wardrobe, feedback,...(profile.currentOutfit?{currentOutfit:remapOutfit(profile.currentOutfit)}:{}),...(profile.outfitFeedback?{outfitFeedback}:{}),saved: profile.saved.map(remapOutfit),
   wears: profile.wears.map(wear => ({...wear, items: [...new Set(wear.items.map(mapId))]})), history: profile.history.map(entry => entry.split('|').map(mapId).join('|'))};
 }
+const combinationKey=(outfit:Outfit)=>JSON.stringify([...outfit.items].sort());
+function uniqueSaved(profile:Profile):Profile {
+ const saved:Outfit[]=[],positions=new Map<string,number>();
+ for(const outfit of profile.saved){
+  const key=combinationKey(outfit),position=positions.get(key);
+  if(position===undefined){positions.set(key,saved.length);saved.push(outfit);}
+  else if(outfit.favorite&&!saved[position].favorite)saved[position]={...saved[position],favorite:true};
+ }
+ return saved.length===profile.saved.length?profile:{...profile,saved};
+}
 export const ProfileService = {
  load(id: Profile['id']): Profile {
   const raw = localStorage.getItem(key(id)); if (!raw) return initialProfile(id);
   const parsed: unknown = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || (parsed as Profile).id !== id || !Array.isArray((parsed as Profile).wardrobe) || !Array.isArray((parsed as Profile).saved)) throw new Error('Stored profile data is invalid. No data has been overwritten.');
-  const profile = parsed as Profile;
+  const profile = uniqueSaved(parsed as Profile);
   const current = profile.seedVersion ?? 1;
   if (current < SEED_VERSION) {
    const ids = id === 'my-profile' ? Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list) : [];
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
-   const migrated = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7);
+   const migrated = uniqueSaved(refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7));
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }
+  if(profile!==parsed)localStorage.setItem(key(id),JSON.stringify(profile));
   return profile;
  },
- save(profile: Profile) { localStorage.setItem(key(profile.id), JSON.stringify(profile)); },
+ save(profile: Profile) { localStorage.setItem(key(profile.id), JSON.stringify(uniqueSaved(profile))); },
 };
 export function sameCombination(first:Outfit,second:Outfit):boolean {
- return [...first.items].sort().join('|')===[...second.items].sort().join('|');
+ return combinationKey(first)===combinationKey(second);
 }
 export const OutfitFeedbackService = {
  rate(profile:Profile,outfit:Outfit,rating:1|-1):Profile {

@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"><path d="M80 35 57 47Q47 53 43 75L17 230 43 237 70 112 65 235Q120 252 175 235L170 112 197 237 223 230 197 75Q193 53 183 47L160 35 120 55Z" fill="#e9dec6" stroke="#9b8b76" stroke-width="3"/><path d="m80 35 40 20-21 25-19-45m80 0-40 20 21 25 19-45M120 55v188" fill="#fff8e9" stroke="#9b8b76" stroke-width="2"/><path d="m19 220 27 7m148 0 27-7M68 231q52 15 104 0" fill="none" stroke="#9b8b76" stroke-width="1.5"/><g fill="#a99c8b"><circle cx="125" cy="96" r="2"/><circle cx="125" cy="122" r="2"/><circle cx="125" cy="148" r="2"/><circle cx="125" cy="174" r="2"/><circle cx="125" cy="200" r="2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Magnolia poplin shirt</title>
+ <desc id="desc">Soft off-white poplin, pointed collar, open V front, long cuffed sleeves, fitted waist, princess seams and curved hip-length hem.</desc>
+ <defs><linearGradient id="fabric" x1="0" x2="1"><stop stop-color="#e9ddd7"/><stop offset=".25" stop-color="#f7eeea"/><stop offset=".55" stop-color="#f3e8e2"/><stop offset=".8" stop-color="#faf2ed"/><stop offset="1" stop-color="#e8dcd5"/></linearGradient><linearGradient id="collar" x2=".5" y2="1"><stop stop-color="#fff8f2"/><stop offset="1" stop-color="#eee2da"/></linearGradient></defs>
+ <g stroke="#d7cac2" stroke-width="1.1" stroke-linejoin="round">
+  <path d="M88 30Q120 25 152 30L148 65H92Z" fill="#eee3dd"/>
+  <path d="M55 49Q45 53 41 80L20 246 46 252 68 111 75 58Z M185 49Q195 53 199 80L220 246 194 252 172 111 165 58Z" fill="url(#fabric)"/>
+  <path d="M88 30 55 49 68 114Q79 146 75 175L71 214Q120 225 169 214L165 175Q161 146 172 114L185 49 152 30 149 55Q130 84 120 130Q110 84 91 55Z" fill="url(#fabric)"/>
+  <path d="M88 30 113 36 99 59 76 69Z M152 30 127 36 141 59 164 69Z" fill="url(#collar)"/>
+  <path d="M119 130Q124 166 122 219M124 136V218" fill="none" stroke="#ded1c9" stroke-width=".8"/>
+  <path d="M89 78Q95 110 88 143Q83 175 86 217 M151 78Q145 110 152 143Q157 175 154 217" fill="none" stroke="#ded1ca" stroke-width=".85"/>
+  <path d="M21 234 48 240 46 252 20 246Z M192 240 219 234 220 246 194 252Z" fill="url(#fabric)"/>
+  <path d="M74 210Q120 220 166 210M52 72Q50 143 37 220M188 72Q190 143 203 220" fill="none" stroke="#e1d5ce" stroke-width=".75"/>
+  <g fill="#f9f1eb" stroke="#d8cbc3" stroke-width=".7"><circle cx="119" cy="151" r="1.5"/><circle cx="119" cy="170" r="1.5"/><circle cx="119" cy="189" r="1.5"/><circle cx="119" cy="208" r="1.5"/><circle cx="42" cy="246" r="1"/><circle cx="198" cy="246" r="1"/></g>
+ </g>
+</svg>
