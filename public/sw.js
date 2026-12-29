@@ -1,5 +1,5 @@
-const CACHE = 'closet-muse-v4';
-const artwork = ['ivory-shirt','blush-blouse','black-knit','chocolate-knit','cream-blouse','yellow-knit','gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse','blue-jeans','black-trousers','chocolate-trousers','floral-skirt','houndstooth-skirt','black-boots','brown-boots','black-loafers','white-sneakers','taupe-wide-leg-trousers','medium-denim-a-line-mini-skirt','warm-red-fitted-cardigan','white-cropped-teddy-tee','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots'].map(name => `/images/wardrobe/${name}.svg`);
+const CACHE = 'closet-muse-v5';
+const artwork = ['ivory-shirt','blush-blouse','black-knit','chocolate-knit','cream-blouse','yellow-knit','gray-argyle-collared-sweater','pale-pink-cropped-poplin-blouse','blue-jeans','black-trousers','chocolate-trousers','floral-skirt','houndstooth-skirt','black-boots','brown-boots','black-loafers','white-sneakers','taupe-wide-leg-trousers','medium-denim-a-line-mini-skirt','warm-red-fitted-cardigan','white-cropped-teddy-tee','merlot-shiny-mary-janes','white-tennis-sneakers','heeled-below-knee-boots','high-rise-straight-jeans','merlot-knee-high-block-heel-boots','merlot-shiny-mary-janes-pair-2','black-chunky-block-heel-loafers'].map(name => `/images/wardrobe/${name}.svg`);
 self.addEventListener('install', event => { event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   const response = await fetch('/index.html', { cache: 'reload' });

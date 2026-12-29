@@ -35,6 +35,10 @@ export const demoWardrobe = (): Garment[] => [
  item('white-sneakers','White sneakers','shoes','white','solid','smooth','casual,minimalist','casual','medium','flat'),
  item('merlot-shiny-mary-janes','Dark merlot shiny Mary Janes','shoes','dark merlot','solid','shiny','classic,romantic,preppy','work,dinner,date-night,casual','light','Mary Jane tiny heel'),
  ({...item('white-tennis-sneakers','White low-top tennis sneakers','shoes','white','solid','smooth','casual,minimalist,Scandinavian minimalism','casual','medium','low-top'), notes: 'Veja-style reference.'}),
- item('heeled-below-knee-boots','Black heeled below-knee boots','shoes','black','solid','smooth','office siren,classic,date-night','work,dinner,date-night,evening','warm','below-knee heeled')
+ item('heeled-below-knee-boots','Black heeled below-knee boots','shoes','black','solid','smooth','office siren,classic,date-night','work,dinner,date-night,evening','warm','below-knee heeled'),
+ item('high-rise-straight-jeans','High-rise medium-wash straight-leg jeans','bottom','medium blue','solid','denim','90s minimalism,classic,casual','casual,dinner','medium','high-rise straight'),
+ item('merlot-knee-high-block-heel-boots','Merlot knee-high block-heel boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),
+ item('merlot-shiny-mary-janes-pair-2','Dark merlot shiny Mary Janes (second pair)','shoes','dark merlot','solid','shiny','classic,romantic,preppy','work,dinner,date-night,casual','light','Mary Jane tiny heel'),
+ item('black-chunky-block-heel-loafers','Black chunky block-heel loafers','shoes','black','solid','smooth','preppy,classic,minimalist','work,casual,dinner','medium','block-heel loafer')
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 3}; }
+export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 4}; }

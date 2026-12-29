@@ -14,18 +14,18 @@ describe('profile persistence and sample assets', () => {
   const test = initialProfile('test-user'); test.preferences.styles = 'grunge';
   ProfileService.save(original); ProfileService.save(test);
   const migrated = ProfileService.load('my-profile');
-  expect(migrated.wardrobe).toHaveLength(24);
+  expect(migrated.wardrobe).toHaveLength(28);
   expect(migrated.preferences.colors).toBe('personal edit');
-  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(24);
+  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(28);
   expect(ProfileService.load('test-user').wardrobe).toHaveLength(0);
   expect(ProfileService.load('test-user').preferences.styles).toBe('grunge');
   migrated.wardrobe = migrated.wardrobe.filter(g => g.id !== 'gray-argyle-collared-sweater');
   ProfileService.save(migrated);
-  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(23);
+  expect(ProfileService.load('my-profile').wardrobe).toHaveLength(27);
  });
  it('has a distinct local illustration for every sample', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
-  expect(new Set(wardrobe.map(g => g.image)).size).toBe(24);
+  expect(new Set(wardrobe.map(g => g.image)).size).toBe(28);
   for (const garment of wardrobe) expect(existsSync(`public${garment.image}`), garment.name).toBe(true);
  });
 });
