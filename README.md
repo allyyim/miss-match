@@ -75,7 +75,7 @@ A local, rule-based ranker scores every eligible top, bottom and shoe combinatio
 - Your wardrobe, looks, history and preferences stay in **this browser's local storage**. There is no account or cloud sync, so clearing browser data removes them.
 - City searches and forecasts go to Open-Meteo. Precise device location is never requested.
 - Voice input uses your browser's speech service, which may need a connection. Outfit Muse does not store audio.
-- Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security.
+- Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. In the Alison demo profile, adding, editing or deleting wardrobe pieces and saving My style changes also need it; Studio and Saved stay open.
 
 ## FAQ
 

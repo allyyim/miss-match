@@ -110,6 +110,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const maryJanes = /mary[\s-]*janes?/.test(shoeDetails);
  const sneakers = /sneaker|trainer|tennis/.test(shoeDetails);
  const loafers = /loafer/.test(shoeDetails);
+ // A tucked top may not spill past the waistband; sleeves outside the torso stay whole.
+ const waistY = !photographic || !bottomArtwork ? undefined : /pine-houndstooth/.test(bottom.image) ? 230 : /micro-skort|flared/.test(bottom.image) ? 250 : 239;
  const outline = '#684b49';
  // Trouser legs sit wider apart than the paired shoes, so each shoe steps out to meet its hem.
  const underHems = (feet: ReactNode) => !photographic || skirt || shorts ? feet : [-5, 5].map(shift => <g key={shift} className="avatar-stance" transform={`translate(${shift} 0)`}><g clipPath={`url(#${patternId}-${shift < 0 ? 'left' : 'right'}-foot)`}>{feet}</g></g>);
@@ -160,7 +162,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   <g stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {topArtwork ? <g className="avatar-reference-top">
     {/sheer|chiffon/.test(topMetadata) && <path className="avatar-reference-camisole" d={camisoleShape} fill="#d5aea1" stroke="none"/>}
-    {photographic ? <FittedPhoto item={top} onError={onPhotoError}/> : <image href={topArtwork.src} x={topArtwork.x} y={topArtwork.y} width={topArtwork.width} height={topArtwork.height} preserveAspectRatio="none"/>}
+    {waistY!==undefined&&<clipPath id={`${patternId}-tuck`}><rect width="240" height={waistY}/><rect y={waistY} width="80" height="320"/><rect x="94.5" y={waistY} width="51" height="320"/><rect x="160" y={waistY} width="80" height="320"/></clipPath>}
+    {photographic ? <g clipPath={waistY===undefined?undefined:`url(#${patternId}-tuck)`}><FittedPhoto item={top} onError={onPhotoError}/></g> : <image href={topArtwork.src} x={topArtwork.x} y={topArtwork.y} width={topArtwork.width} height={topArtwork.height} preserveAspectRatio="none"/>}
    </g> : <>
    <path className="avatar-top" d={topShape} fill={garmentColor(top)}/>
    {/\brib(?:bed|bing)?\b/.test(topMetadata)&&<path className="avatar-ribbed-texture" d={topShape} fill={`url(#${patternId}-rib)`} stroke="none"/>}
