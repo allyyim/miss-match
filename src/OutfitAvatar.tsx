@@ -22,7 +22,7 @@ function description(garment: Garment): string {
 }
 
 export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhotoError, persona }: OutfitAvatarProps) {
- // Alice: tan olive skin, bigger eyes and a cool bronde bob on the same body.
+ // Alice: tan olive skin, bigger eyes and a cool bronde wavy bob on the same body.
  const alice = persona === 'alice';
  const skin = alice ? '#c4946c' : '#f0c4b8', nude = alice ? '#b58560' : '#d5aea1';
  const patternId = useId();
@@ -137,7 +137,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   </defs>
   <ellipse className="avatar-ground-shadow" cx="120" cy={photographic?531:526} rx="43" ry="2" fill="#ddc7ba"/>
   <g className="avatar-figure" transform={persona==='petite'?'translate(120 531) scale(.97 .93) translate(-120 -531)':alice?'translate(120 531) scale(1.01 1.028) translate(-120 -531)':undefined}>
-  {alice ? <g className="avatar-bob"><path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C164 92 169 115 167 137 C161 149 148 153 137 145 L103 145 C92 153 79 149 73 137 C71 115 76 92 79 66Z" fill={`url(#${hairId})`} stroke="#5d5044" strokeWidth="1.5"/><path d="M84 66 Q82 108 79 138 M157 62 Q159 104 161 138" fill="none" stroke="#e2d7c4" strokeOpacity=".65" strokeWidth="2"/><path d="M89 62 Q86 100 90 140 M151 62 Q154 100 150 140" fill="none" stroke="#6f6254" strokeWidth="8" strokeLinecap="round"/></g> : <><path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C165 96 170 121 168.5 146 C166.5 170 148 186 120 186 C92 186 73.5 170 71.5 146 C69.5 121 75 96 79 66Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
+  {alice ? <g className="avatar-bob"><path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C162 80 171 85 169 97 C167 108 161 112 164 123 C167 132 174 135 167 143 C159 152 146 152 137 145 L103 145 C94 152 81 152 73 143 C66 135 73 132 76 123 C79 112 73 108 71 97 C69 85 79 80 79 66Z" fill={`url(#${hairId})`} stroke="#5d5044" strokeWidth="1.5"/><path d="M84 66 C87 80 77 90 81 103 C86 115 75 125 80 139 M157 62 C154 78 164 88 159 101 C154 114 165 125 160 139" fill="none" stroke="#e2d7c4" strokeOpacity=".65" strokeWidth="2"/><path d="M89 62 C92 78 83 89 88 102 C93 115 84 126 90 140 M151 62 C148 78 157 89 152 102 C147 115 156 126 150 140" fill="none" stroke="#6f6254" strokeWidth="8" strokeLinecap="round"/></g> : <><path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C165 96 170 121 168.5 146 C166.5 170 148 186 120 186 C92 186 73.5 170 71.5 146 C69.5 121 75 96 79 66Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
   <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#7a4a2e" strokeOpacity=".35" strokeWidth="2"/>
   <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#220f08" strokeWidth="12" strokeLinecap="round"/></>}
   {fittedReferenceShoes&&shoeArtwork&&underHems(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
@@ -187,7 +187,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
     <filter id={`${patternId}-bust-blur`} x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
     <g fill="#1f0f0e" fillOpacity=".13" filter={`url(#${patternId}-bust-blur)`}><path d="M101 188 Q109 194 118 189 Q116 195 109 195 Q103 194.500 101 188Z"/><path d="M139 188 Q131 194 122 189 Q124 195 131 195 Q137 194.500 139 188Z"/></g>
    </g>
-  <g className="avatar-hair-front" stroke="none" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d={alice?'M90 92 C86 108 79 122 80 135 C82 142 87 145 95 146 C93 135 93 123 94 112 L93 98Z':'M90 92 C86 114 77.5 130 78 149 C79 164 87 175 99 181 C95 171 93 160 94 147 C95 128 93 112 93 98Z'} fill={`url(#${hairId})`}/></g>)}</g>
+  <g className="avatar-hair-front" stroke="none" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d={alice?'M90 92 C91 102 81 108 84 119 C87 128 77 134 81 141 C84 146 90 147 95 145 C90 136 97 129 94 119 C91 110 97 105 93 98Z':'M90 92 C86 114 77.5 130 78 149 C79 164 87 175 99 181 C95 171 93 160 94 147 C95 128 93 112 93 98Z'} fill={`url(#${hairId})`}/></g>)}</g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
     {photographic ? underHems(<g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g>) : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
      <svg x="83" y="494" width="36" height="36" viewBox="20 145 280 130" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
