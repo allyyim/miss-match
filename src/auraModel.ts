@@ -1,7 +1,8 @@
 import type { Garment, Preferences, Profile } from './model';
 
 export type AuraSource = 'My Style' | 'wardrobe' | 'saved & loved looks';
-export type AuraEnergy = { id: string; name: string; color: string; meaning: string; share: number; sources: AuraSource[]; words: string[]; vibes: string[] };
+export type AuraTone = 'soft pastel' | 'bright' | 'earthy';
+export type AuraEnergy = { id: string; name: string; color: string; tone: AuraTone; meaning: string; share: number; sources: AuraSource[]; words: string[]; vibes: string[] };
 export type Aura =
  | { revealed: false; hasStyle: boolean; hasPieces: boolean }
  | { revealed: true; level: number; stage: number; stageName: string; progress: number; energies: AuraEnergy[] };
@@ -9,16 +10,31 @@ export type Aura =
 export const auraStages = ['Baby aura', 'Growing aura', 'Blooming aura', 'Radiant aura'];
 const pointsPerLevel = 12;
 
-const energies: (Omit<AuraEnergy, 'share' | 'sources'> & { match: RegExp })[] = [
- { id: 'romantic', name: 'Romantic rose', color: '#f4b6c8', meaning: 'Lace, florals, blush and soft shapes.', match: /romantic|lace|floral|ruffle|blush|pink|rose|sheer|a-line/, words: ['romantic', 'soft-hearted', 'petal-soft'], vibes: ['rose-tinted romance', 'garden-party softness'] },
- { id: 'classic', name: 'Classic champagne', color: '#f2dca6', meaning: 'Staples, preppy details, camel, cream and gold.', match: /classic|preppy|camel|cream|argyle|houndstooth|stripe|check|gold|chocolate/, words: ['timeless', 'classic', 'heirloom-polished'], vibes: ['forever-staple ease', 'golden-hour classics'] },
- { id: 'minimal', name: 'Minimal sky', color: '#b9d9f2', meaning: 'Clean lines, solids and understated pieces.', match: /minimal|scandinavian|solid|white|black|straight|understated|baby blue/, words: ['clear-headed', 'minimalist', 'crisp'], vibes: ['open-sky simplicity', 'quiet clean lines'] },
- { id: 'polished', name: 'Polished lilac', color: '#cdc0f1', meaning: 'Office-ready tailoring and fitted shapes.', match: /office|siren|work|tailored|fitted|poplin|loafer|lilac|lavender|plum/, words: ['polished', 'self-assured', 'sharp-but-soft'], vibes: ['main-meeting confidence', 'tailored poise'] },
- { id: 'earthy', name: 'Earthy sage', color: '#bfe0bd', meaning: 'Greens, natural fibres and rewearing with care.', match: /green|sage|olive|linen|cotton|wool|rewear|repair|rediscover|brown|tan\b|taupe|autumn/, words: ['grounded', 'earthy', 'fresh-rooted'], vibes: ['new-leaf calm', 'wear-it-again wisdom'] },
- { id: 'playful', name: 'Playful peach', color: '#ffcaab', meaning: 'Weekends, denim, vintage and sunny colours.', match: /casual|weekend|picnic|vintage|90s|denim|butter|yellow|coral|peach|sneaker|spring/, words: ['playful', 'sunny', 'free-spirited'], vibes: ['weekend sunshine', 'throwback charm'] },
- { id: 'evening', name: 'Evening orchid', color: '#eeb2e0', meaning: 'Date nights, satin and rich reds.', match: /date|evening|dinner|satin|\bred\b|burgundy|merlot|crimson|halter|winter/, words: ['magnetic', 'after-dark', 'glowing'], vibes: ['candlelit allure', 'dinner-reservation energy'] },
- { id: 'calm', name: 'Calm aqua', color: '#ade2df', meaning: 'Comfort, soft knits, teal and relaxed fits.', match: /comfort|relaxed|easy|breathable|knit|teal|turquoise|aqua|wide-leg|coverage|summer/, words: ['at-ease', 'breezy', 'serene'], vibes: ['sea-glass calm', 'soft-knit comfort'] }
+const energies: (Omit<AuraEnergy, 'share' | 'sources' | 'tone'> & { bright: string; deep: string; match: RegExp })[] = [
+ { id: 'romantic', name: 'Romantic rose', color: '#f4b6c8', bright: '#ff4f8b', deep: '#c4847a', meaning: 'Lace, florals, blush and soft shapes.', match: /romantic|lace|floral|ruffle|blush|pink|rose|sheer|a-line/, words: ['romantic', 'soft-hearted', 'petal-soft'], vibes: ['rose-tinted romance', 'garden-party softness'] },
+ { id: 'classic', name: 'Classic champagne', color: '#f2dca6', bright: '#ffc400', deep: '#b08a57', meaning: 'Staples, preppy details, camel, cream and gold.', match: /classic|preppy|camel|cream|argyle|houndstooth|stripe|check|gold|chocolate/, words: ['timeless', 'classic', 'heirloom-polished'], vibes: ['forever-staple ease', 'golden-hour classics'] },
+ { id: 'minimal', name: 'Minimal sky', color: '#b9d9f2', bright: '#2f74ff', deep: '#8f9a98', meaning: 'Clean lines, solids and understated pieces.', match: /minimal|scandinavian|solid|white|black|straight|understated|baby blue/, words: ['clear-headed', 'minimalist', 'crisp'], vibes: ['open-sky simplicity', 'quiet clean lines'] },
+ { id: 'polished', name: 'Polished lilac', color: '#cdc0f1', bright: '#7c4dff', deep: '#7d5a72', meaning: 'Office-ready tailoring and fitted shapes.', match: /office|siren|work|tailored|fitted|poplin|loafer|lilac|lavender|plum/, words: ['polished', 'self-assured', 'sharp-but-soft'], vibes: ['main-meeting confidence', 'tailored poise'] },
+ { id: 'earthy', name: 'Earthy sage', color: '#bfe0bd', bright: '#1fb45a', deep: '#7a8450', meaning: 'Greens, natural fibres and rewearing with care.', match: /green|sage|olive|linen|cotton|wool|rewear|repair|rediscover|brown|tan\b|taupe|autumn/, words: ['grounded', 'earthy', 'fresh-rooted'], vibes: ['new-leaf calm', 'wear-it-again wisdom'] },
+ { id: 'playful', name: 'Playful peach', color: '#ffcaab', bright: '#ff7a1a', deep: '#c0673d', meaning: 'Weekends, denim, vintage and sunny colours.', match: /casual|weekend|picnic|vintage|90s|denim|butter|yellow|coral|peach|sneaker|spring/, words: ['playful', 'sunny', 'free-spirited'], vibes: ['weekend sunshine', 'throwback charm'] },
+ { id: 'evening', name: 'Evening orchid', color: '#eeb2e0', bright: '#e5243b', deep: '#7c2e3a', meaning: 'Date nights, satin and rich reds.', match: /date|evening|dinner|satin|\bred\b|burgundy|merlot|crimson|halter|winter/, words: ['magnetic', 'after-dark', 'glowing'], vibes: ['candlelit allure', 'dinner-reservation energy'] },
+ { id: 'calm', name: 'Calm aqua', color: '#ade2df', bright: '#00bcc8', deep: '#4f7f78', meaning: 'Comfort, soft knits, teal and relaxed fits.', match: /comfort|relaxed|easy|breathable|knit|teal|turquoise|aqua|wide-leg|coverage|summer/, words: ['at-ease', 'breezy', 'serene'], vibes: ['sea-glass calm', 'soft-knit comfort'] }
 ];
+
+const tones: { name: AuraTone; match: RegExp }[] = [
+ { name: 'soft pastel', match: /pastel|soft|blush|pink|cream|ivory|white|lilac|lavender|baby|butter|peach|romantic|lace|sheer|minimal|spring/ },
+ { name: 'bright', match: /bright|bold|colou?rful|rainbow|primary|statement|vivid|neon|\bred\b|crimson|cobalt|royal|blue|yellow|orange|coral|fuchsia|emerald|playful|summer|winter/ },
+ { name: 'earthy', match: /earth|natural|neutral|brown|chocolate|olive|sage|\btan\b|camel|khaki|rust|terracotta|mustard|taupe|burgundy|merlot|linen|wool|autumn/ }
+];
+
+// Blends the two strongest shades so each mix of signals gives its own colour.
+function shade(shades: string[], weights: number[]) {
+ const [first, second] = [0, 1, 2].sort((a, b) => weights[b] - weights[a]);
+ const ratio = weights[first] ? weights[second] / (weights[first] + weights[second]) * .7 : 0;
+ const channel = (hex: string, at: number) => parseInt(hex.slice(at, at + 2), 16);
+ const color = '#' + [1, 3, 5].map(at => Math.round(channel(shades[first], at) * (1 - ratio) + channel(shades[second], at) * ratio).toString(16).padStart(2, '0')).join('');
+ return { color, tone: tones[first].name };
+}
 
 const styleFields: (keyof Preferences)[] = ['styles', 'colors', 'patterns', 'textures', 'silhouettes', 'jewelry', 'comfort', 'occasions', 'colorSeason', 'weather', 'sustainability', 'customTags'];
 const styleValues = (preferences: Preferences) => styleFields.flatMap(field => String(preferences[field] ?? '').toLowerCase().split(',').map(value => value.trim()).filter(Boolean));
@@ -26,7 +42,9 @@ const describe = (g: Garment) => `${g.name} ${g.color} ${g.pattern} ${g.texture}
 
 export function styleAura(profile: Profile): Aura {
  const values = styleValues(profile.preferences);
- const loved = Object.entries(profile.outfitFeedback ?? {}).filter(([, rating]) => rating > 0).map(([signature]) => signature.split('|'));
+ const rated = Object.entries(profile.outfitFeedback ?? {});
+ const loved = rated.filter(([, rating]) => rating > 0).map(([signature]) => signature.split('|'));
+ const rejected = rated.filter(([, rating]) => rating < 0).flatMap(([signature]) => signature.split('|'));
  const hasStyle = values.length > 0;
  const hasPieces = profile.saved.length > 0 || loved.length > 0 || (profile.wardrobe.some(g => g.category === 'top') && profile.wardrobe.some(g => g.category === 'bottom'));
  if (!hasStyle || !hasPieces) return { revealed: false, hasStyle, hasPieces };
@@ -37,7 +55,24 @@ export function styleAura(profile: Profile): Aura {
   ...profile.wears.map(wear => ({ ids: wear.items, weight: .75 }))
  ];
  const wardrobe = new Map(profile.wardrobe.map(g => [g.id, describe(g)]));
- const scored = energies.map(({ match, ...energy }) => {
+ const passed = rejected.map(id => wardrobe.get(id) ?? '');
+ const signals = [
+  ...values.map(text => ({ text, weight: 3 })),
+  ...[...wardrobe.values()].map(text => ({ text, weight: 12 / wardrobe.size })),
+  ...looks.flatMap(look => look.ids.map(id => ({ text: wardrobe.get(id) ?? '', weight: look.weight })))
+ ];
+ // "Not a match" softens a signal without ever erasing it.
+ const soften = (total: number, penalty: number) => Math.max(total * .4, total - penalty * .75);
+ const toneMix = (match?: RegExp) => {
+  const totals = tones.map(tone => {
+   const hit = (text: string) => tone.match.test(text) && (!match || match.test(text));
+   return soften(signals.reduce((total, signal) => total + (hit(signal.text) ? signal.weight : 0), 0), passed.filter(hit).length);
+  });
+  const sum = totals.reduce((a, b) => a + b, 0);
+  return totals.map(total => sum ? total / sum : 0);
+ };
+ const overall = toneMix();
+ const scored = energies.map(({ match, bright, deep, ...energy }) => {
   const fromStyle = values.filter(value => match.test(value)).length * 3;
   const fromWardrobe = wardrobe.size ? [...wardrobe.values()].filter(text => match.test(text)).length / wardrobe.size * 12 : 0;
   const fromLooks = looks.reduce((total, look) => total + look.weight * look.ids.filter(id => match.test(wardrobe.get(id) ?? '')).length, 0);
@@ -45,18 +80,20 @@ export function styleAura(profile: Profile): Aura {
   if (fromStyle) sources.push('My Style');
   if (fromWardrobe) sources.push('wardrobe');
   if (fromLooks) sources.push('saved & loved looks');
-  return { ...energy, sources, score: fromStyle + fromWardrobe + fromLooks };
+  const local = toneMix(match);
+  const tint = shade([energy.color, bright, deep], local.map((weight, index) => weight + overall[index]));
+  return { ...energy, ...tint, sources, score: soften(fromStyle + fromWardrobe + fromLooks, passed.filter(text => match.test(text)).length) };
  }).filter(energy => energy.score > 0).sort((a, b) => b.score - a.score);
 
  // Levels never run out; only the halo's look and name settle once it is radiant.
- const points = values.length + profile.wardrobe.length / 2 + looks.length * 3;
+ const points = values.length + profile.wardrobe.length / 2 + looks.length * 3 + rejected.length / 3;
  const level = Math.floor(points / pointsPerLevel) + 1;
  const stage = Math.min(level, auraStages.length);
  const progress = Math.floor(points % pointsPerLevel / pointsPerLevel * 100);
  // Younger auras show fewer colours; custom wording that matches nothing still gets a gentle first glow.
- const shown = (scored.length ? scored : [{ ...energies[1], sources: ['My Style' as AuraSource], score: 1 }]).slice(0, level + 1);
+ const shown = (scored.length ? scored : [{ ...energies[1], tone: 'soft pastel' as AuraTone, sources: ['My Style' as AuraSource], score: 1 }]).slice(0, level + 1);
  const total = shown.reduce((sum, energy) => sum + energy.score, 0);
- return { revealed: true, level, stage, stageName: auraStages[stage - 1], progress, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
+ return { revealed: true, level, stage, stageName: auraStages[stage - 1], progress, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, tone: energy.tone, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
 }
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

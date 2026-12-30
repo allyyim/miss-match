@@ -30,4 +30,16 @@ describe('style aura',()=>{
   expect(after.level).toBeGreaterThan(before.level+100);
   expect(after.stage).toBe(4);
  });
+ it('shades colours by taste and turns down what is not a match',()=>{
+  const read=(styles:string,outfitFeedback={})=>{
+   const profile={...empty(),wardrobe:pieces,outfitFeedback};profile.preferences.styles=styles;
+   const aura=styleAura(profile);
+   if(!aura.revealed)throw new Error('Expected the aura to be revealed');
+   return aura;
+  };
+  const colors=['pastel','bold bright primary','earthy natural'].map(tone=>read(`ruffle, a-line, rose, floral, ruffled, ${tone}`).energies.find(e=>e.id==='romantic')!.color);
+  expect(new Set(colors).size).toBe(3);
+  const signature=pieces[0].id;
+  expect(read('romantic',{[signature]:-1}).energies).not.toEqual(read('romantic').energies);
+ });
 });

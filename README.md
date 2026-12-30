@@ -12,9 +12,11 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 ## Founder story
 
-I'm an environmental science girlie who's also a fashion girlie: nature, earth and green loving. I've been into fashion since I watched Project Runway and made clothes for my dolls in elementary and middle school. I love mixing classic, staple basics, I know my color season and what fits my body type, and I believe in girl math when it means cost per wear.
+I'm an environmental science girlie who's also a fashion girlie: nature, earth and green loving. I've been into fashion since I watched Project Runway and made clothes for my dolls in elementary and middle school. My favorite outfits start with classic staples that I can mix and match. I know my color season and what flatters my body type, and yes, I believe in girl math, especially when it's cost per wear.
 
-Today I'm a software engineer who loves product, creative UI/UX design and entrepreneurial spaces. I care about women in tech, fintech (especially economic empowerment), building tech for good and volunteering. I built Outfit Muse to help us love what we already own, see the value in every wear and pause before a retail therapy spree.
+Now I'm a software engineer who lights up around product, creative UI/UX design and entrepreneurship. Women in tech, economic empowerment through fintech, tech for good and volunteering are all close to my heart.
+
+I built Outfit Muse so we can fall back in love with what we already own, get more out of every piece and take a beat before a retail therapy spree.
 
 ## Contents
 

@@ -3,6 +3,8 @@ import { Check, ChevronDown, Circle, Pause, Play } from 'lucide-react';
 import type { Profile } from './model';
 import { auraSentence, styleAura } from './auraModel';
 
+const capitalTone=(tone:string)=>tone.charAt(0).toUpperCase()+tone.slice(1);
+
 export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile;onStyle:()=>void;onWardrobe:()=>void;onStudio:()=>void}) {
  const aura=styleAura(profile);
  const [turn,setTurn]=useState(()=>Math.floor(Math.random()*12));
@@ -38,10 +40,10 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
   </div><div className="aura-details">
   <section className="aura-legend" aria-labelledby="aura-legend-title"><h2 id="aura-legend-title">Your colour key</h2>
-   <ul id="aura-key-list">{aura.energies.slice(0,shown).map(energy=><li key={energy.id}><details><summary><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><strong>{energy.name}</strong><b>{energy.share}%</b><ChevronDown size={16} aria-hidden="true"/></summary><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></details></li>)}</ul>
-   {aura.energies.length>3 && <button type="button" className="aura-key-toggle" aria-expanded={shown>3} aria-controls="aura-key-list" onClick={()=>setShown(value=>value<aura.energies.length?value+3:3)}>{shown<aura.energies.length?`See ${Math.min(3,aura.energies.length-shown)} more`:'Show less'}</button>}
+   <ul id="aura-key-list">{aura.energies.slice(0,shown).map(energy=><li key={energy.id}><details><summary><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><strong>{energy.name}</strong><b>{energy.share}%</b><ChevronDown size={16} aria-hidden="true"/></summary><p>{energy.meaning}</p><small>{capitalTone(energy.tone)} shade · from {energy.sources.join(', ')}</small></details></li>)}</ul>
+   {aura.energies.length>3 && <button type="button" className="aura-key-toggle" aria-expanded={shown>3} aria-controls="aura-key-list" onClick={()=>setShown(value=>value<aura.energies.length?value+3:3)}>{shown<aura.energies.length?'See more':'Show less'}<ChevronDown size={15} aria-hidden="true"/></button>}
   </section>
-  <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. It never stops learning: every new piece, save, love and wear moves it on, with no final level. It’s a playful reflection, not a rule.</p>
+  <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. Each colour shifts between soft pastel, bright and earthy to match your taste, and Not a match turns down what isn’t you. It never stops learning: every new piece, save, love and wear moves it on, with no final level. It’s a playful reflection, not a rule.</p>
    <label>Level {aura.level} · {aura.progress}% to level {aura.level+1}<progress max={100} value={aura.progress}/></label>
   </section>
   </div>
