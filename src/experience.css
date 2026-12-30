@@ -69,8 +69,10 @@ body:has(dialog[open]){overflow:hidden}
 .garment-reference a{color:#8e1e47;text-decoration:underline;text-underline-offset:2px}
 .mobile-brand{display:none}
 .topbar-actions{display:flex;align-items:center;gap:12px;min-width:0}
-.topbar .help-trigger{display:grid;place-items:center;flex-shrink:0;color:#8e1e47;border-radius:50%;width:44px;height:44px}
-.help-trigger:hover{background:#f5e1e4}
+.topbar .help-trigger{display:grid;place-items:center;flex-shrink:0;color:#fff4e8;border-radius:50%;width:44px;height:44px}
+.help-trigger:hover{background:#fff4e826}
+.topbar .mobile-brand,.topbar .mobile-brand i,.topbar .mobile-brand .brand-icon{color:#fff4e8}
+.topbar .help-trigger:focus-visible,.topbar .mobile-brand:focus-visible,.topbar select:focus-visible{outline-color:#fff4e8}
 .help-dialog{width:420px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:1px solid #e6d6c9;border-radius:18px;background:#fff8ed;color:#49352f;box-shadow:0 20px 70px #21141033;letter-spacing:normal;font-weight:400}
 .help-dialog::backdrop{background:#21141088}
 .help-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
