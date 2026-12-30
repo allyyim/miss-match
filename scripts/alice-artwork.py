@@ -1,6 +1,6 @@
 """Draws Alice's demo pieces on the 240x560 doll canvas, plus a cropped wardrobe thumbnail of each.
 
-The bow jeans come from a photo instead: see cutout_worn.py.
+Some jeans come from photos instead: see cutout_worn.py.
 """
 from pathlib import Path
 
@@ -139,19 +139,6 @@ def light_jeans():
 	return art + line('M96 240 Q120 246 144 240', '#fbfaf7', 4.5) + bow(108, 243, 1.1, '#fbfaf7')
 
 
-def star_jeans():
-	art = trousers('#1b191e', 66) + waistband('#121115', '#77737c') + both(line('M102 290 Q96 400 84 516', '#3b3840', 5))
-	art += p('M70 396 L92 392 L94 436 L68 438Z', '#141317', '#77737c') + line('M70 406 L92 402', '#8c8891', .8)
-	art += star(143, 470, 17, '#4d4a52', '#d8d5dc') + star(96, 488, 11, '#4d4a52', '#d8d5dc') + line('M136 380 l18 -3 M138 387 l17 -2 M135 424 l20 -4', '#c9c6cd', 1.6)
-	art += line('M96 243 Q120 249 144 243', '#17151a', 5) + line('M100 245 Q96 290 108 262 M101 248 Q98 312 114 262', '#c9ccd3', 1.2)
-	return art + star(100, 300, 4.5, '#c9ccd3', '#77737c')
-
-
-def indigo_jeans():
-	art = trousers('#19171c', 74, 512) + waistband('#121115', '#c39a5c') + both(line('M98 340 Q112 346 117 338 L114 470 Q100 476 86 470Z', '#c39a5c', .9))
-	return art + both(p('M73 496 L123 496 L122 514 L72 514Z', '#4a474f') + line('M75 502 L121 502', '#2b2930', .8))
-
-
 def cargo():
 	art = trousers('#f4f1ea', 66) + waistband('#ebe6dc', '#bdb4a4')
 	art += both(p('M70 368 L98 362 L100 412 L68 416Z', '#efeae0', '#a89f90') + p('M69 368 L99 362 L99 376 L69 382Z', '#e6e0d3', '#a89f90'))
@@ -243,7 +230,7 @@ SKIRT, BOOTS = '70 228 100 126', '76 396 88 144'
 PIECES = {
 	'patch-jacket': (patch_jacket, JACKET), 'charcoal-hoodie': (hoodie, JACKET), 'leather-jacket': (leather, JACKET), 'floral-cardigan': (floral_cardigan, JACKET),
 	'lace-corset': (corset, TOP), 'bow-cami': (bow_cami, TOP), 'layer-tee': (layer_tee, TOP), 'lace-crop': (lace_crop, TOP), 'grey-knit': (grey_knit, TOP), 'fuchsia-tee': (fuchsia_tee, TOP),
-	'light-jeans': (light_jeans, BOTTOM), 'star-jeans': (star_jeans, BOTTOM), 'indigo-jeans': (indigo_jeans, BOTTOM),
+	'light-jeans': (light_jeans, BOTTOM), 
 	'white-cargo': (cargo, BOTTOM), 'olive-trousers': (olive, BOTTOM), 'grey-joggers': (joggers, BOTTOM),
 	'merlot-platforms': (platforms, SHOES), 'grey-boots': (grey_boots, SHOES),
 	'black-puff-top': (black_puff_top, TOP), 'black-mini-skirt': (black_mini_skirt, SKIRT), 'laceup-boots': (laceup_boots, BOOTS),
