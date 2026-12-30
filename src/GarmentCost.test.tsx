@@ -17,6 +17,7 @@ describe('GarmentCost', () => {
  it('prefers the actual price, including zero', () => {
   const html = render({wears: 2, price: 40});
   expect(html).toContain('$20.00 / wear');
+  expect(html).toContain('Price $40.00');
   expect(html).not.toContain('Estimated');
   expect(html).not.toContain('drschollsshoes.com');
   expect(render({wears: 2, price: 0})).toContain('$0.00 / wear');

@@ -5,7 +5,19 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 37;
+const SEED_VERSION = 38;
+// Amounts the owner gave earlier and later corrected.
+const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135]};
+// Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
+function syncOwnerPrices(profile: Profile): Profile {
+ if (profile.id !== 'my-profile') return profile;
+ const defaults = demoWardrobe();
+ return {...profile, wardrobe: profile.wardrobe.map(g => {
+  const price = defaults.find(item => item.id === g.id)?.price;
+  const stale = g.price === undefined || g.demoPrice || (g.currency === 'USD' && supersededPrices[g.id]?.includes(g.price));
+  return g.sample && price !== undefined && stale ? {...g, price, currency: 'USD', demoPrice: false, priceSource: undefined} : g;
+ })};
+}
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
@@ -222,7 +234,7 @@ export const ProfileService = {
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
    const refreshed = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7);
    // The owner confirmed one price for every long-sleeve boatneck.
-   const migrated = uniqueSaved({...refreshed, wardrobe: refreshed.wardrobe.map(g => current < 32 && g.sample && /^(brown|pink|white)-boatneck$/.test(g.id) ? {...g, price: 38, currency: 'USD', demoPrice: false, priceSource: undefined} : g)});
+   const migrated = uniqueSaved(syncOwnerPrices({...refreshed, wardrobe: refreshed.wardrobe.map(g => current < 32 && g.sample && /^(brown|pink|white)-boatneck$/.test(g.id) ? {...g, price: 38, currency: 'USD', demoPrice: false, priceSource: undefined} : g)}));
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }

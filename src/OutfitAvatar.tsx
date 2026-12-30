@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { Garment } from './model';
 import { avatarArtwork, avatarCuff } from './garmentArtwork';
 import { AvatarReferenceFootwear } from './AvatarReferenceFootwear';
@@ -105,11 +105,15 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const sneakers = /sneaker|trainer|tennis/.test(shoeDetails);
  const loafers = /loafer/.test(shoeDetails);
  const outline = '#684b49';
+ // Trouser legs sit wider apart than the paired shoes, so each shoe steps out to meet its hem.
+ const underHems = (feet: ReactNode) => !photographic || skirt || shorts ? feet : [-5, 5].map(shift => <g key={shift} className="avatar-stance" transform={`translate(${shift} 0)`}><g clipPath={`url(#${patternId}-${shift < 0 ? 'left' : 'right'}-foot)`}>{feet}</g></g>);
  return <svg className="avatar-illustration" data-photographic={photographic} viewBox="0 0 240 560" role="img" aria-label={`${photographic ? 'Photographic' : 'Illustrated'} outfit: ${top.name}, ${bottom.name}, and ${shoes.name}.`}>
   <defs>
    {armsUnderSleeves&&<mask id={`${patternId}-sleeve-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="560" style={{maskType:'alpha'}}><FittedPhoto item={top}/></mask>}
    <clipPath id={shoeClipId}><rect x="80" y={balletReference?515:506} width="80" height="34"/></clipPath>
    <clipPath id={bootClipId}><rect x="70" y={photographic?508:pantsHem} width="100" height="60"/></clipPath>
+   <clipPath id={`${patternId}-left-foot`}><rect width="120" height="560"/></clipPath>
+   <clipPath id={`${patternId}-right-foot`}><rect x="120" width="120" height="560"/></clipPath>
    <clipPath id={topClipId}><path d={topShape}/></clipPath>
    <clipPath id={topPatternClipId}><path d={`M96 143 L144 143 L148 ${hem} L92 ${hem}Z`}/></clipPath>
    <pattern id={`${patternId}-rib`} width="2.4" height="5" patternUnits="userSpaceOnUse"><path d="M.5 0v5" stroke="#352723" strokeOpacity=".23" strokeWidth=".5"/><path d="M1.3 0v5" stroke="#dfc2a8" strokeOpacity=".2" strokeWidth=".35"/></pattern>
@@ -125,7 +129,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 L166 155 Q150 166 133 157 L120 159 L107 157 Q90 166 74 155Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
   <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#7a4a2e" strokeOpacity=".35" strokeWidth="2"/>
   <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#220f08" strokeWidth="12" strokeLinecap="round"/>
-  {fittedReferenceShoes&&shoeArtwork&&(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
+  {fittedReferenceShoes&&shoeArtwork&&underHems(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
   <g fill={`url(#${skinId})`} stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {(!longSleeves || (topArtwork && /sheer|chiffon/.test(topMetadata))) && <g className="avatar-exposed-arms" fill="#f0c4b8" mask={armsUnderSleeves?`url(#${patternId}-sleeve-mask)`:undefined}>{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path stroke="none" d={armShape}/>{!armsUnderSleeves&&<path className="avatar-arm-contour" fill="none" d={armContour}/>}</g>)}</g>}
    <path className="avatar-body" stroke="none" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
@@ -136,7 +140,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
    {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
    {(skirt || shorts) && <path className="avatar-legs" d={legShape}/>}
-   {!skirt && !shorts && fittedReferenceShoes && <path className="avatar-foot-connection" d={ankles(leftFoot, rightFoot)}/>}
+   {!skirt && !shorts && fittedReferenceShoes && underHems(<path className="avatar-foot-connection" d={ankles(leftFoot, rightFoot)}/>)}
    {!skirt && !shorts && croppedPants && !fittedReferenceShoes && <path className="avatar-ankles" d={shoeArtwork?ankles('L115 506', 'L141 506'):ankles('L98 514 Q84 521 90 529 Q112 527 115 519 L115 506', 'L125 519 Q128 527 150 529 Q156 521 142 514 L141 506')}/>}
    <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L149 80 C149 105 135 120 120 120 C105 120 91 105 91 80Z"/>
   </g>
@@ -173,7 +177,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
     {[109,131].map(x=><g key={x}><ellipse cx={x} cy="180" rx="10" ry="9" fill={`url(#${patternId}-bust-light)`}/><ellipse cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/></g>)}
    </g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
-    {photographic ? <g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g> : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
+    {photographic ? underHems(<g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g>) : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
      <svg x="83" y="494" width="36" height="36" viewBox="20 145 280 130" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
      <svg x="121" y="494" width="36" height="36" viewBox="20 30 280 125" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
     </> : <image href={shoeArtwork.src} x={shoeArtwork.x} y={shoeArtwork.y} width={shoeArtwork.width} height={shoeArtwork.height} preserveAspectRatio="none"/>}

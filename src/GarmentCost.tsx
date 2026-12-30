@@ -47,6 +47,7 @@ export function GarmentCost({ item }: { item: Garment }) {
  const demoSource=item.demoPrice ? priceReference(item) : undefined;
  const converted = !reference && price !== undefined && currency !== 'USD';
  return <div className="garment-cost">
+  {price !== undefined && <p className="cost-price">{reference ? 'Comparable price' : 'Price'} {usd(price)}</p>}
   <p className="cost-summary"><strong>{message(cost)}</strong></p>
   <div className="cost-source">
   {demoSource && <p><small>Sample purchase price: {usd(item.price!)} from <a href={demoSource.url} target="_blank" rel="noreferrer">{demoSource.retailer}</a> ({demoSource.checked}), not a verified purchase.</small></p>}
