@@ -15,6 +15,7 @@ const concepts: {label: string; cues: RegExp; traits: Traits}[] = [
  {label:'dark drama', cues:/\b(?:goth|gothic|vampy|witchy|noir|dark academia)\b/g, traits:{dark:1.8, polished:.6}},
  {label:'sunlit warmth', cues:/\b(?:sunset|golden|sunshine|sun kissed|tropical)\b/g, traits:{warm:1.5, light:.6, bold:.5}},
  {label:'sporty ease', cues:/\b(?:sporty|athletic|athleisure|active|skater|gym|workout|running|hiking)\b/g, traits:{sporty:1.5, minimal:.3}},
+ {label:'office siren', cues:/\boffice siren\b/g, traits:{polished:1.5, dark:.6, minimal:.4}},
  {label:'understated polish', cues:/\b(?:minimalist|minimal|understated|quiet luxury|sleek|clean lines|clean girl|effortless)\b/g, traits:{minimal:1.5, polished:.7}},
  {label:'bold expression', cues:/\b(?:bold|maximalist|vibrant|playful|statement|dramatic|colorful|colourful|festive)\b/g, traits:{bold:1.5}},
  {label:'airy light', cues:/\b(?:angel|angelic|heavenly|celestial|dreamy|clouds?|soft girl)\b/g, traits:{light:1.5, delicate:1, fluid:.8}},
@@ -40,7 +41,8 @@ export function interpretStylingMood(prompt: string, isNegated: (before: string)
   let wanted=0, denied=false;
   for(const match of text.matchAll(concept.cues)){
    const before=text.slice(Math.max(0,match.index-100),match.index);
-   if(isNegated(before))denied=true;else wanted=Math.max(wanted,intensity(before));
+   const accent=/^\s+(?:twist|touch|accent|edge|hint|flair)\b/.test(text.slice(match.index+match[0].length));
+   if(isNegated(before))denied=true;else wanted=Math.max(wanted,accent?.5:intensity(before));
   }
   if(wanted)labels.push(concept.label);
   for(const [trait,weight] of Object.entries(concept.traits) as [Trait,number][]){

@@ -30,7 +30,7 @@ A local-first wardrobe and outfit-styling app that helps you wear more of what y
 | Area | What you can do |
 | --- | --- |
 | **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll or use the arrow keys to change pieces. Type or speak a request. |
-| **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch, and collapse sections grouped by type. |
+| **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch, and collapse sections grouped by type. Within a section, pieces (new ones too) are ordered by style, color from light to dark, then fabric. |
 | **Saved** | Browse bookmarked looks. Duplicate combinations are merged. |
 | **My Style** | Pick styles, colors, patterns, materials, fits and occasions, plus personal notes. |
 | **Settings** | Dropdown sections for profiles, learning, weather and location, data reset, wear history and privacy. |
@@ -50,6 +50,7 @@ A local, rule-based ranker scores every eligible top, bottom and shoe combinatio
 
 - **Your words come first.** Requested and excluded pieces or colors are respected.
 - **Moods are understood.** "Ice princess" favors cool blues, light neutrals and flowing details; "very girly" counts for more than "a little girly".
+- **Layered requests** are split into parts. In "office siren + romantic twist for girls night that shows off upper body gains", office siren leads, romantic is one accent, girls night favors evening pieces and upper body favors sleeveless, fitted tops. Legs and waist work too, as does "cover my arms".
 - **Sweaters** include cardigans, knits and knit tops, henleys, pullovers, jumpers, hoodies, sweatshirts, sweater vests and polo sweaters.
 - **Bodysuits** always count as tops.
 - **Style signals** include color harmony, silhouette, pattern, fabric, occasion, preferences, favorites, feedback and recent wear.

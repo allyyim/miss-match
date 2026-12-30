@@ -18,10 +18,15 @@ describe('wardrobe clothing groups',()=>{
   expect(groupWardrobe([piece('Blouse','top',{notes:'Long sleeves with button cuffs.'})])[0].id).toBe('long-sleeve');
   expect(groupWardrobe([piece('Blouse','top')])[0].id).toBe('other');
  });
- it('hides empty groups, preserves within-group order and never mutates the wardrobe',()=>{
+ it('hides empty groups and never mutates the wardrobe',()=>{
   expect(groupWardrobe([])).toEqual([]);
-  const first=piece('First jeans','bottom'),second=piece('Second jeans','bottom'),items=[first,second];
-  expect(groupWardrobe(items)).toEqual([{id:'jeans',label:'Jeans',items:[first,second]}]);expect(items).toEqual([first,second]);
+  const first=piece('First jeans','bottom'),second=piece('Second jeans','bottom'),items=[second,first];
+  expect(groupWardrobe(items)).toEqual([{id:'jeans',label:'Jeans',items:[first,second]}]);expect(items).toEqual([second,first]);
+ });
+ it('slots each piece by type, then color from light to dark, then fabric',()=>{
+  const top=(name:string,color:string,texture='knit')=>piece(name,'top',{color,texture,material:'',sleeveLength:'long'});
+  const items=[top('Cardigan','white'),top('Black top','black'),top('Blue blouse','navy'),top('Argyle top','gray, red, blue, cream'),top('Silk blouse','white','silk'),top('Cotton blouse','white','cotton'),top('Sky blouse','baby blue')];
+  expect(groupWardrobe(items)[0].items.map(g=>g.name)).toEqual(['Cotton blouse','Silk blouse','Sky blouse','Blue blouse','Black top','Argyle top','Cardigan']);
  });
  it('groups all samples once and updates grouping after a piece is edited',()=>{
   const samples=demoWardrobe(),groups=groupWardrobe(samples);

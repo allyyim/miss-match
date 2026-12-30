@@ -1,3 +1,4 @@
+import { colorFamilies } from './colorFamilies';
 import type { Garment } from './model';
 
 const groups = [
@@ -33,8 +34,30 @@ function groupFor(item:Garment):WardrobeGroup {
  return 'other';
 }
 
+// Matched in order, so a "tank cardigan" is a cardigan and a "sweater vest" is a vest.
+const types:[number,RegExp][]=[
+ [8,/cardigan/],[7,/\bvest\b/],[2,/bodysuit/],[0,/\bblouse|(?<!t[ -])\bshirt\b/],[1,/\btee\b|t[ -]shirt/],
+ [3,/halter/],[4,/\btank\b|camisole/],[6,/sweater|pullover|hoodie|jumper|\bknit\b/],
+ [1,/micro|skort/],[2,/mini/],[3,/midi/],[4,/maxi/]
+];
+const shades=['white','beige','brown','yellow','pink','red','purple','blue','green','gray','black'];
+
+function sortKey(item:Garment):[number,number,number,string]{
+ const name=item.name.toLowerCase(),color=item.color.toLowerCase();
+ const families=colorFamilies(color);
+ // Multicolor pieces follow the solid colors.
+ const hue=families.length&&families.length<3?Math.min(...families.map(family=>shades.indexOf(family))):shades.length;
+ const depth=/\b(?:pale|baby|light|butter)\b/.test(color)?0:/\b(?:dark|deep|navy)\b/.test(color)?2:1;
+ return [types.find(([,pattern])=>pattern.test(name))?.[0]??5,hue,depth,`${item.texture} ${item.material} ${name}`.toLowerCase()];
+}
+
+function byLook(a:Garment,b:Garment){
+ const [typeA,hueA,depthA,fabricA]=sortKey(a),[typeB,hueB,depthB,fabricB]=sortKey(b);
+ return typeA-typeB||hueA-hueB||depthA-depthB||fabricA.localeCompare(fabricB);
+}
+
 export function groupWardrobe(items:Garment[]) {
  const grouped=new Map<WardrobeGroup,Garment[]>();
  for(const item of items){const key=groupFor(item),group=grouped.get(key);if(group)group.push(item);else grouped.set(key,[item]);}
- return groups.flatMap(([id,label])=>{const pieces=grouped.get(id);return pieces?[{id,label,items:pieces}]:[];});
+ return groups.flatMap(([id,label])=>{const pieces=grouped.get(id);return pieces?[{id,label,items:pieces.sort(byLook)}]:[];});
 }
