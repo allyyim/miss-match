@@ -81,7 +81,7 @@ function App() {
  const stopVoice = () => { recognition.current?.stop(); recognition.current=null; };
  useEffect(() => () => { recognition.current?.dispose(); }, []);
  useEffect(()=>{
-  const timer=window.setTimeout(()=>setNotification(current=>current.id===notification.id ? {...current,message:''} : current),2000);
+  const timer=window.setTimeout(()=>setNotification(current=>current.id===notification.id ? {...current,message:''} : current),6000);
   return ()=>window.clearTimeout(timer);
  },[notification.id]);
  const go = (next: Page) => { if (next !== page) { stopVoice(); setStyleDraft(null); } setPage(next); setMessage(''); };
