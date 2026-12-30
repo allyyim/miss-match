@@ -1,0 +1,45 @@
+import { useEffect, useState } from 'react';
+import { Check, Circle, Pause, Play } from 'lucide-react';
+import type { Profile } from './model';
+import { auraSentence, styleAura } from './auraModel';
+
+export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile;onStyle:()=>void;onWardrobe:()=>void;onStudio:()=>void}) {
+ const aura=styleAura(profile);
+ const [turn,setTurn]=useState(()=>Math.floor(Math.random()*12));
+ const [paused,setPaused]=useState(()=>typeof window!=='undefined'&&!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+ useEffect(()=>{
+  if(paused||!aura.revealed)return;
+  const timer=window.setInterval(()=>setTurn(value=>value+1),9000);
+  return ()=>window.clearInterval(timer);
+ },[paused,aura.revealed]);
+
+ const heading=<><div className="eyebrow">YOUR EVOLVING ENERGY</div><h1>Style aura<span className="accent">.</span></h1></>;
+ if(!aura.revealed){
+  const steps=[{done:aura.hasStyle,label:'Choose at least one thing in My Style'},{done:aura.hasPieces,label:'Save or love a look, or add a top and a bottom'}];
+  return <section className="aura-page">{heading}<p className="lead">Your aura hasn’t been revealed yet. Plant two seeds to grow it.</p>
+   <div className="aura-stage is-dormant" aria-hidden="true"><div className="aura-core">Not grown yet</div></div>
+   <ul className="aura-seeds">{steps.map(step=><li key={step.label} className={step.done?'done':''}>{step.done?<Check size={18} aria-hidden="true"/>:<Circle size={18} aria-hidden="true"/>}{step.label}<span className="sr-only">{step.done?' (done)':' (to do)'}</span></li>)}</ul>
+   <div className="actions aura-actions">{!aura.hasStyle&&<button type="button" className="primary" onClick={onStyle}>Set my style</button>}{!aura.hasPieces&&<><button type="button" className="secondary" onClick={onWardrobe}>Add pieces</button><button type="button" className="secondary" onClick={onStudio}>Visit studio</button></>}</div>
+  </section>;
+ }
+
+ let start=0;
+ const stops=aura.energies.map(energy=>{const middle=start+energy.share/2;start+=energy.share;return `${energy.color} ${middle}%`;});
+ const gradient=`conic-gradient(${[...stops,`${aura.energies[0].color} 100%`].join(',')})`;
+ return <section className={`aura-page ${paused?'is-paused':''}`}>{heading}
+  <div className={`aura-stage stage-${aura.stage}`} aria-hidden="true">
+   <div className="aura-glow" style={{background:gradient}}/>
+   <div className="aura-halo" style={{background:gradient}}/>
+   {aura.energies.map((energy,index)=><span key={energy.id} className="aura-orb" style={{background:energy.color,transform:`rotate(${index*360/aura.energies.length}deg)`}}><i style={{background:energy.color}}/></span>)}
+   <div className="aura-core">{aura.stageName}</div>
+  </div>
+  <p className="aura-sentence">{auraSentence(aura,turn)}</p>
+  <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
+  <section className="aura-legend" aria-labelledby="aura-legend-title"><h2 id="aura-legend-title">Your colour key</h2>
+   <ul>{aura.energies.map(energy=><li key={energy.id}><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><div><strong>{energy.name}</strong><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></div><b>{energy.share}%</b></li>)}</ul>
+  </section>
+  <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. The more you add, the more colours and detail it gains. It’s a playful reflection, not a rule.</p>
+   <label>{aura.stage<4?`Stage ${aura.stage} of 4, ${aura.progress}% to the next`:'Stage 4 of 4, fully radiant'}<progress max={100} value={aura.progress}/></label>
+  </section>
+ </section>;
+}

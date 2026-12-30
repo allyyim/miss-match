@@ -124,3 +124,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app button.studio-arrow:active:not(:disabled),.app button.piece-arrow:active:not(:disabled){transform:scale(.94)}
 .app button.studio-arrow:disabled,.app button.piece-arrow:disabled{opacity:.4;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.app button.studio-arrow,.app button.piece-arrow{transition:none}}
+/* Fit the whole doll on screen: its height follows the viewport, at 3 wide to 7 tall. */
+.app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(150px,calc((100svh - 100px) * 3 / 7)))}
+.doll-stage{scroll-margin-top:8px}
+.doll-howto{padding:6px 10px}
+.doll-howto span:not(.sr-only){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app .look-content:has(.result)>.eyebrow,.app .look-content:has(.result)>.lead,.app .look-content .result>.section-heading{display:none}
+.app .look-content:has(.result){padding-top:20px}
+.app .look-content:has(.result)>h1{font-size:1.9rem;margin-bottom:8px}
+.app .look-content:has(.result) .studio-weather{margin-bottom:6px}
+.app .look-content:has(.result) .request-toggle{margin:4px 0 8px}
+.app .look-content .result{padding-top:8px;margin-top:0}
+@media(max-width:767px){
+ /* Leaves room for the score bar, the action pill and the navigation. */
+ .app .result .studio-photo-doll .doll-swipe{width:min(100%,270px,max(150px,calc((100svh - 232px) * 3 / 7)))}
+ .studio-photo-doll .doll-arrows{left:-24px;right:-24px}
+}

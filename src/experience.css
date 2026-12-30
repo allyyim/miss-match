@@ -37,6 +37,9 @@ html,body{overscroll-behavior-y:none}
 .about-clear .about-founder h2{font-size:1.5rem;margin:0 0 10px}
 .about-founder p{font-size:.9rem;margin:0 0 10px}
 .about-founder p:last-child{margin:0}
+.about-founder blockquote{margin:6px 0 20px;padding-left:16px;border-left:3px solid #c73568;font:italic clamp(1.2rem,3.6vw,1.55rem)/1.45 Georgia,serif;color:#812044}
+.about-founder h3{font-size:1.1rem;margin:16px 0 6px;color:#3f6b45}
+.about-founder p.founder-sign{margin-top:16px;font:italic 1.2rem Georgia,serif;color:#8e1e47;text-align:right}
 .about-faq{display:grid;gap:10px}
 .about-faq details{border:1px solid #e6d6c9;border-radius:10px;background:#fffaf4;padding:0 18px}
 .about-faq summary{min-height:54px;padding:15px 0;font-size:.92rem;line-height:1.5}
@@ -191,4 +194,12 @@ html,body{overscroll-behavior-y:none}
  .app .result .outfit-actions .outfit-primary-actions button{flex:1;min-width:0;height:44px;min-height:44px;padding:0 6px;gap:5px;font-size:.76rem;white-space:nowrap}
  .app .result .outfit-actions .feedback-choice{width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}
  .app .result .outfit-actions .feedback-choice svg{width:19px;height:19px}
+}
+
+.app .result .outfit-actions .dock-generate{display:none}
+@media(max-width:767px){
+ .app .result .outfit-actions .outfit-primary-actions .dock-generate{display:flex;background:#f8e4e8;border-color:#e9bcc8;color:#8e1e47}
+ .app .result .outfit-actions .outfit-primary-actions button{flex-direction:column;justify-content:center;gap:2px;height:46px;min-height:46px;padding:0 2px;border-radius:16px;font-size:.66rem;line-height:1.2}
+ .app .result .outfit-actions .outfit-primary-actions button svg{width:17px;height:17px}
+ .studio-unified{scroll-margin-top:12px}
 }

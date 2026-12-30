@@ -3,7 +3,7 @@ import type { Garment } from './model';
 
 const groups = [
  ['short-sleeve','Short-sleeve tops'], ['long-sleeve','Long-sleeve tops'], ['sleeveless','Sleeveless tops'],
- ['jeans','Jeans'], ['trousers','Trousers'], ['skirts','Skirts'],
+ ['jeans','Jeans'], ['trousers','Trousers'], ['shorts','Shorts'], ['skirts','Skirts'],
  ['sneakers','Sneakers'], ['boots','Boots'], ['flats','Flats'],
  ['mary-janes','Mary Janes'], ['loafers','Loafers'], ['sandals','Sandals'],
  ['heels','Heels'], ['other','Other']
@@ -20,6 +20,7 @@ function groupFor(item:Garment):WardrobeGroup {
   if(/\bshort[ -]sleeve|\bt[ -]?shirt\b|\btee\b/.test(sleeves))return 'short-sleeve';
  }else if(item.category==='bottom'){
   if(/\bskirt|\bskorts?\b/.test(details))return 'skirts';
+  if(/\bshorts\b/.test(details))return 'shorts';
   if(/\bjeans?\b|\bdenim\b/.test(details))return 'jeans';
   if(/\btrousers?\b|\bpants?\b|\bslacks?\b/.test(details))return 'trousers';
  }else{

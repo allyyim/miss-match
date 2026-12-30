@@ -18,6 +18,10 @@ describe('wardrobe clothing groups',()=>{
   expect(groupWardrobe([piece('Blouse','top',{notes:'Long sleeves with button cuffs.'})])[0].id).toBe('long-sleeve');
   expect(groupWardrobe([piece('Blouse','top')])[0].id).toBe('other');
  });
+ it('files shorts under their own bottoms section',()=>{
+  expect(groupWardrobe([piece('Pine houndstooth double-belt shorts','bottom',{silhouette:'high-rise A-line shorts'})])[0].id).toBe('shorts');
+  expect(groupWardrobe([piece('Denim shorts','bottom')])[0].id).toBe('shorts');
+ });
  it('hides empty groups and never mutates the wardrobe',()=>{
   expect(groupWardrobe([])).toEqual([]);
   const first=piece('First jeans','bottom'),second=piece('Second jeans','bottom'),items=[second,first];

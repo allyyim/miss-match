@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { initialProfile } from './model';
+import { auraSentence, styleAura } from './auraModel';
+
+const empty=()=>initialProfile('test-user');
+const wardrobe=initialProfile('my-profile').wardrobe;
+const pieces=['top','bottom'].map(category=>wardrobe.find(g=>g.category===category)!);
+
+describe('style aura',()=>{
+ it('stays hidden until there is both a style setting and a look or a top and bottom',()=>{
+  expect(styleAura(empty())).toEqual({revealed:false,hasStyle:false,hasPieces:false});
+  const styled=empty();styled.preferences.styles='romantic';
+  expect(styleAura(styled)).toMatchObject({revealed:false,hasStyle:true});
+  expect(styleAura({...empty(),wardrobe:pieces})).toMatchObject({revealed:false,hasPieces:true});
+ });
+ it('starts as a baby aura and gains colours as more is added',()=>{
+  const profile={...empty(),wardrobe:pieces};profile.preferences.styles='romantic, classic';
+  const baby=styleAura(profile),grown=styleAura(initialProfile('my-profile'));
+  if(!baby.revealed||!grown.revealed)throw new Error('Expected both auras to be revealed');
+  expect(baby.stageName).toBe('Baby aura');
+  expect(grown.stage).toBeGreaterThan(baby.stage);
+  expect(grown.energies.length).toBeGreaterThan(baby.energies.length);
+  expect(auraSentence(baby,0)).not.toBe(auraSentence(baby,1));
+ });
+});
