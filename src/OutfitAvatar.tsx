@@ -126,11 +126,11 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
       <pattern id={`${patternId}-floral`} width="18" height="22" patternUnits="userSpaceOnUse"><path d="m8 10 2 8m-1-3q-6-4-5 0 3 3 5 0m0-2q6-5 5-1-2 3-5 1" fill="#667658" stroke="#667658" strokeWidth=".6"/><g fill="#f2d4d8"><ellipse cx="9" cy="7" rx="2" ry="3"/><ellipse cx="9" cy="11" rx="2" ry="3"/><ellipse cx="7" cy="9" rx="3" ry="2"/><ellipse cx="11" cy="9" rx="3" ry="2"/></g><circle cx="9" cy="9" r="1.2" fill="#e6c77e"/></pattern>
       <pattern id={`${patternId}-houndstooth`} width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h3v2h2V0h2v3L5 5v2H3V5H0l2-2H0ZM5 5h3v2h2v3H8V8H5L3 10H1l4-4Z" fill="#f1e7db"/></pattern>
    <linearGradient id={skinId} x1="0" x2="1" y1="0" y2=".3"><stop stopColor="#e5aaa1"/><stop offset=".42" stopColor="#f8d7cb"/><stop offset="1" stopColor="#e9b5ab"/></linearGradient>
-   <linearGradient id={hairId} x1="0" x2="1" y1="0" y2=".5"><stop stopColor="#1c0c07"/><stop offset=".48" stopColor="#3a1c10"/><stop offset="1" stopColor="#1c0c07"/></linearGradient>
+   <linearGradient id={hairId} gradientUnits="userSpaceOnUse" x1="71" x2="169" y1="0" y2="0"><stop stopColor="#1c0c07"/><stop offset=".48" stopColor="#3a1c10"/><stop offset="1" stopColor="#1c0c07"/></linearGradient>
   </defs>
   <ellipse className="avatar-ground-shadow" cx="120" cy={photographic?531:526} rx="43" ry="2" fill="#ddc7ba"/>
   <g className="avatar-figure">
-  <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C165 100 171 130 169 160 C167 188 148 204 120 204 C92 204 73 188 71 160 C69 130 75 100 79 66Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
+  <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 C165 96 170 121 168.5 146 C166.5 170 148 186 120 186 C92 186 73.5 170 71.5 146 C69.5 121 75 96 79 66Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
   <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#7a4a2e" strokeOpacity=".35" strokeWidth="2"/>
   <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#220f08" strokeWidth="12" strokeLinecap="round"/>
   {fittedReferenceShoes&&shoeArtwork&&underHems(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
@@ -179,7 +179,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
     <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#2b1614" stopOpacity=".07"/><stop offset="1" stopColor="#2b1614" stopOpacity="0"/></radialGradient>
     {[109,131].map(x=><ellipse key={x} cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/>)}
    </g>
-  <g className="avatar-hair-front" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d="M90 92 C86 118 77 138 78 163 C79 181 89 193 103 199 C97 187 94 175 95 159 C96 137 93 116 93 98Z" fill={`url(#${hairId})`}/><path d="M89 112 C86 134 81 148 83 168 Q85 182 94 191" fill="none" stroke="#7a4a2e" strokeOpacity=".4" strokeWidth=".8" strokeLinecap="round"/></g>)}</g>
+  <g className="avatar-hair-front" stroke="none" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d="M90 92 C86 114 77.5 130 78 149 C79 164 87 175 99 181 C95 171 93 160 94 147 C95 128 93 112 93 98Z" fill={`url(#${hairId})`}/></g>)}</g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
     {photographic ? underHems(<g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g>) : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>
      <svg x="83" y="494" width="36" height="36" viewBox="20 145 280 130" preserveAspectRatio="none" overflow="hidden"><image href={shoeArtwork.src} width="320" height="280"/></svg>
@@ -187,6 +187,9 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
     </> : <image href={shoeArtwork.src} x={shoeArtwork.x} y={shoeArtwork.y} width={shoeArtwork.width} height={shoeArtwork.height} preserveAspectRatio="none"/>}
    </g> : <path className="avatar-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined} d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>}
    {bottomArtwork ? (photographic ? <FittedPhoto item={bottom} onError={onPhotoError}/> : <image className={referenceDenimSkirt?'avatar-denim-skirt':'avatar-reference-bottom'} href={bottomArtwork.src} x={bottomArtwork.x} y={bottomArtwork.y} width={bottomArtwork.width} height={bottomArtwork.height} preserveAspectRatio="none"/>) : <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>}
+   {photographic && topArtwork && bottomArtwork && !skirt && !shorts && !/bodysuit|blouse|halter/i.test(`${top.name} ${top.silhouette}`) && <g className="avatar-untucked-hem" clipPath={`url(#${patternId}-untucked)`}>
+    <clipPath id={`${patternId}-untucked`}><rect x="0" y="225" width="240" height="60"/></clipPath><FittedPhoto item={top} onError={onPhotoError}/>
+   </g>}
    {!bottomArtwork && sheerSkirt && <path className="avatar-skirt-lining" d="M94 239 Q120 234 146 239 Q150 280 156 345 L84 345 Q90 280 94 239Z" fill={garmentColor(bottom)} stroke="none"/>}
    {denimBottom && !bottomArtwork && <path className="avatar-denim-texture" d={bottomShape} fill={`url(#${patternId}-denim)`} stroke="none"/>}
    {!bottomArtwork && bottomPatterned && <path className="avatar-bottom-pattern" d={bottomShape} fill={patternFill(bottom.pattern)} stroke="none"/>}

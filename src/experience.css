@@ -142,3 +142,5 @@ html,body{overscroll-behavior-y:none}
  .garment-editor-actions button{font-size:.78rem;padding:9px 10px}
  .admin-dialog{padding:18px}
 }
+.studio-request{margin:0 0 14px;text-align:center;font:italic 1.15rem Georgia,serif;line-height:1.4;color:#49352f;overflow-wrap:anywhere}
+.studio-request span{display:block;margin-bottom:4px;font:700 .65rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#1d6670}
