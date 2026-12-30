@@ -1,11 +1,11 @@
-import { Globe } from 'lucide-react';
+import { Globe, Info } from 'lucide-react';
 import type { Garment } from './model';
 import { formatCarbon, formatWaste, formatWater, planetImpact, WEARS_PER_NEW_ITEM } from './planetImpact';
 
 export function PlanetImpactSummary({items, expanded, onToggle}: {items: Garment[]; expanded: boolean; onToggle: () => void}) {
  const impact = planetImpact(items);
  return <section className="studio-summary planet-summary" aria-label="Planet impact">
-  <div className="studio-summary-row"><Globe className="summary-icon" size={20} aria-hidden="true"/><div><span>Planet impact</span><strong>{impact.rewears ? `Saved over ${impact.rewears} ${impact.rewears === 1 ? 'rewear' : 'rewears'}` : 'Rewear to start saving'}</strong></div><button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="planet-content" onClick={onToggle}><span aria-hidden="true">{expanded ? '−' : '+'}</span><span className="sr-only"> planet impact details</span></button></div>
+  <div className="studio-summary-row"><Globe className="summary-icon" size={20} aria-hidden="true"/><div><span>Planet impact</span><strong>{impact.rewears ? `Saved over ${impact.rewears} ${impact.rewears === 1 ? 'rewear' : 'rewears'}` : 'Rewear to start saving'}</strong></div><button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="planet-content" onClick={onToggle}><Info size={18} aria-hidden="true"/><span className="sr-only"> planet impact details</span></button></div>
   <dl className="planet-stats">
    <div><dt>Carbon (CO₂e)</dt><dd>{formatCarbon(impact.carbonKg)}</dd></div>
    <div><dt>Water</dt><dd>{formatWater(impact.waterL)}</dd></div>

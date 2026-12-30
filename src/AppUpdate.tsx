@@ -28,5 +28,5 @@ export function AppUpdate() {
   document.addEventListener('visibilitychange',onVisible);
   return ()=>{abort.abort();window.clearInterval(timer);window.removeEventListener('focus',onVisible);document.removeEventListener('visibilitychange',onVisible);};
  },[]);
- return ready ? <div className="app-update" role="status"><span>A new Miss Match update is ready.</span><button type="button" className="primary" onClick={()=>window.location.reload()}><RotateCw size={17} aria-hidden="true"/>Refresh to update</button><small>Your saved wardrobe stays in this browser.</small></div> : null;
+ return ready ? <div className="app-update" role="status"><img src="/icon.svg" alt="" width="40" height="40"/><div><strong>A new Miss Match update is ready</strong><small>Your saved wardrobe stays in this browser.</small></div><button type="button" className="primary" onClick={()=>window.location.reload()}><RotateCw size={15} aria-hidden="true"/>Refresh</button></div> : null;
 }
