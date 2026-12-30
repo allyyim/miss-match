@@ -5,13 +5,14 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 35;
+const SEED_VERSION = 36;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
   25: ['pink-boatneck','white-boatneck'],
   27: ['oatmeal-cardigan'],
   30: ['baby-blue-vest'],
+ 36: ['pink-chenille-polo','black-patent-flats','plum-cardigan'],
  // Versions 24 and 25 were already live before these pieces were listed under them.
   33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],
  23: ['navy-tank-cardigan'],
@@ -34,6 +35,12 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
+  // The Franco Sarto pairs have an owner price and end below the knee; edited values are kept.
+  if(g.id==='black-boots'||g.id==='brown-boots'){
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   const black=g.id==='black-boots';
+   return {...g,...ownerPrice,name:g.name===(black?'Black knee-high boots':'Brown knee-high boots')?replacement.name:g.name,silhouette:g.silhouette===(black?'knee-high heeled':'knee-high')?replacement.silhouette:g.silhouette,notes:g.notes===''||g.notes==='Heeled. Knee-high shaft.'?replacement.notes:g.notes,image:g.image===`/images/wardrobe/shoes/${black?'black':'brown'}-knee-boots/illustration.svg`?replacement.image:g.image};
+  }
   // The mocha boatneck was exchanged for black; values the owner edited are kept.
   if(g.id==='brown-boatneck'){
    if(g.name!=='Mocha brown ribbed boatneck long-sleeve top')return g;
@@ -61,6 +68,8 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    return {...g,...ownerPrice,...ownerMaterial,name:renamed?replacement.name:g.name,color:['warm red','ruby red'].includes(g.color)?replacement.color:g.color,texture:g.texture==='knit'?replacement.texture:g.texture,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:g.neckline==='v-neck'?replacement.neckline:g.neckline,notes:g.notes===''?replacement.notes:g.notes};
   }
+  if(g.id==='poolside-cardigan')return g.name==='Poolside Blue crewneck cardigan'?{...g,name:replacement.name}:g;
+  if(g.id==='oatmeal-cardigan')return g.name==='Oatmeal scalloped crewneck cardigan'?{...g,name:replacement.name}:g;
   if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/shoes/nude-ballet-flats/illustration.svg'?replacement.image:g.image};
   if(g.id==='floral-skirt'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
@@ -138,7 +147,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
     else conflicts.push(`${field}: ${JSON.stringify(value)}`);
    }
    if(duplicateBoots.price!==undefined){
-    if(target.price===undefined || (target.demoPrice&&!duplicateBoots.demoPrice))Object.assign(edits,{price:duplicateBoots.price,currency:duplicateBoots.currency,demoPrice:duplicateBoots.demoPrice,priceSource:duplicateBoots.priceSource});
+    if(target.price===undefined || ((target.demoPrice||target.price===blackBoots.price)&&!duplicateBoots.demoPrice))Object.assign(edits,{price:duplicateBoots.price,currency:duplicateBoots.currency,demoPrice:duplicateBoots.demoPrice,priceSource:duplicateBoots.priceSource});
     else if(target.price!==duplicateBoots.price||target.currency!==duplicateBoots.currency)conflicts.push(`Price: ${duplicateBoots.price} ${duplicateBoots.currency}`);
    }
    if(duplicateBoots.material && duplicateBoots.material!==target.material){
@@ -245,7 +254,7 @@ const lexicon: Record<string, string[]> = {
  'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'],
  floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red','crimson'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
  satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters','pullover','pullovers','jumper','jumpers','knitwear'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
- flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
+ flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt','skirts','skort','skorts'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
 };
 export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; hot: boolean; rain: boolean; snow: boolean; wind: boolean; seasons: string[]; temperatureC?: number; temperature?: string; temperatureError?: string; novelty: boolean; monochrome: boolean; spring: boolean; picnic: boolean; cute: boolean; accents: string[] }
 function isNegated(before: string): boolean {
@@ -307,7 +316,7 @@ function personalScore(g: Garment, profile: Profile): number {
 }
 const colorFamilies: Record<string, string[]> = {
  black:['black'], white:['white','ivory','cream'], brown:['brown','chocolate','taupe','beige','oatmeal'], blue:['blue','denim','navy','aqua'],
- red:['red','crimson','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac'], turquoise:['turquoise']
+ red:['red','crimson','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac','plum'], turquoise:['turquoise']
 };
 function colorFamily(color: string): string | undefined {
  const tokens = color.toLowerCase().split(/[^a-z]+/);
@@ -376,10 +385,17 @@ function colorScore([top,bottom,shoes]: Items, monochrome: boolean): number {
  if(!monochrome && hasColorClash([top,bottom,shoes])) score-=10;
  return score;
 }
+// A closed cardigan is worn untucked, so its hem and shape have to work with the bottom's volume.
+function silhouettesClash(top: Garment, bottom: Garment): boolean {
+ const upper = top.silhouette.toLowerCase(), lower = `${bottom.name} ${bottom.silhouette}`.toLowerCase();
+ if (!/cardigan/i.test(top.name) || top.sleeveLength !== 'long' || !/fitted|slim|tailored/.test(upper)) return false;
+ if (/wide[ -]leg|palazzo|baggy/.test(lower)) return true;
+ return /hip[ -]length/.test(upper) && /pleated/.test(lower) && /skirt|skort/.test(lower);
+}
 function silhouetteScore([top,bottom,shoes]: Items): number {
  const upper = top.silhouette.toLowerCase(), lower = bottom.silhouette.toLowerCase();
- const slimTop = /fitted|tailored|cropped/.test(upper), looseTop = /relaxed|oversized|boxy|loose|blouson/.test(upper);
- const fullBottom = /wide|flare|pleated|midi|maxi|full/.test(lower), leanBottom = !fullBottom && /straight|slim|skinny|mini|pencil/.test(lower);
+ const slimTop = /fitted|slim|tailored|cropped/.test(upper), looseTop = /relaxed|oversized|boxy|loose|blouson/.test(upper);
+ const fullBottom = /wide|flare|pleated|midi|maxi|full/.test(lower), leanBottom = !fullBottom && /straight|slim|skinny|mini|micro|skort|pencil/.test(lower);
  let score = 0;
  if (slimTop && fullBottom) score += 3;
  else if (slimTop && leanBottom) score += 2;
@@ -512,12 +528,20 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
    feedback: profile.preferences.learning ? Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)) : 0
   }]));
   const ranked: RankedOutfit[] = [];
-  const clashingPrints = new Set<RankedOutfit>();
+  const clashing = new Set<RankedOutfit>();
   // Boatnecks differ only by colour, so a named colour has to land on the boatneck itself.
   const boatnecks = intent.required.includes('boatneck') ? available.filter(g => intent.required.every(term => matchesGarment(g,term))) : [];
+  // "Red cardigan" means one piece that is both, when the wardrobe has one.
+  const colorTerms = ['black','chocolate','blue','green','red','blush','cream','butter yellow'];
+  const aliasPattern = (term: string) => `(?:${lexicon[term].join('|')})`;
+  const paired = intent.required.filter(term => colorTerms.includes(term)).flatMap(color => intent.required
+   .filter(term => !colorTerms.includes(term) && new RegExp(`\\b${aliasPattern(color)}\\s+${aliasPattern(term)}\\b`, 'i').test(prompt))
+   .map(term => available.filter(g => matchesGarment(g,color) && matchesGarment(g,term))))
+   .filter(matches => matches.length);
   for (const top of groups[0]) for (const bottom of groups[1]) for (const shoes of groups[2]) {
    const items: Items = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matchesGarment(g,term)))) continue;
    if (boatnecks.length && !items.some(g => boatnecks.includes(g))) continue;
+   if (!paired.every(matches => items.some(g => matches.includes(g)))) continue;
    const parts = items.map(g => garmentScores.get(g.id)!);
    const ids: [string,string,string] = [top.id,bottom.id,shoes.id];
    let variety = 0;
@@ -539,17 +563,19 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
 	variety
    };
    ranked.push({rank: 0, items: ids, score: sum(Object.values(dimensions)), dimensions, colorClash: !intent.monochrome && hasColorClash(items)});
-   if (patternsClash(top,bottom)) clashingPrints.add(ranked[ranked.length-1]);
+   if (patternsClash(top,bottom) || silhouettesClash(top,bottom)) clashing.add(ranked[ranked.length-1]);
   }
   if (!ranked.length) return fail('Those requirements cannot be combined with the available pieces. Try relaxing one request.');
   ranked.sort((a, b) => b.score - a.score);
   ranked.forEach((candidate, index) => { candidate.rank = index + 1; });
 
-  // Two prints are offered only when the locked or requested pieces leave no alternative.
-  const complementary = ranked.filter(c => !clashingPrints.has(c));
+  // Clashing prints or shapes are offered only when the locked or requested pieces leave no alternative.
+  const complementary = ranked.filter(c => !clashing.has(c));
   const pool = complementary.length ? complementary : ranked;
   // The random band never trades away the requested occasion, conditions or harmony, or introduces a clash.
-  const best = pool[0];
+  // A mood is anchored to its best match before the repeat penalty, so variety cannot drift away from it.
+  const merit = (c: RankedOutfit) => c.score - c.dimensions.variety;
+  const best = hasMood && !intent.novelty ? pool.reduce((top, c) => merit(c) > merit(top) ? c : top) : pool[0];
   const fit = (c: RankedOutfit) => c.dimensions.request + c.dimensions.weather;
   const moodFit = (c: RankedOutfit) => c.dimensions.mood;
   const harmony = (c: RankedOutfit) => c.dimensions.color + c.dimensions.fabric;

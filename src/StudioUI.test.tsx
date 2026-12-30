@@ -34,7 +34,7 @@ describe('unified photographic Studio', () => {
  it('labels incomplete and complete composition without claiming an overall footprint', () => {
   const pieces = items(); pieces[0] = {...pieces[0], material: ''};
   let html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={true} onToggle={() => {}}/>);
-  expect(html).toContain('Composition incomplete'); expect(html).toContain('not independently verified'); expect(html).toContain('shoes are excluded');
+  expect(html).toContain('Composition incomplete'); expect(html).toContain('not independently verified'); expect(html).toContain('Shoes are excluded');
   pieces[0] = {...pieces[0], material: '100% recycled polyester'}; pieces[1] = {...pieces[1], material: '100% cotton'};
   html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={false} onToggle={() => {}}/>);
   expect(html).toContain('65 / 100 · Good'); expect(html).toContain('recycled polyester'); expect(html).toContain('aria-expanded="false"');

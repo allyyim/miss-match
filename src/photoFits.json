@@ -39,6 +39,10 @@
     "src": "/images/wardrobe/tops/poolside-cardigan/fitted.png",
     "category": "top"
   },
+  "/images/wardrobe/tops/plum-cardigan/cutout.png": {
+    "src": "/images/wardrobe/tops/plum-cardigan/fitted.png",
+    "category": "top"
+  },
   "/images/wardrobe/tops/oatmeal-scallop-cardigan/cutout.png": {
     "src": "/images/wardrobe/tops/oatmeal-scallop-cardigan/fitted.png",
     "category": "top"
@@ -53,6 +57,10 @@
   },
   "/images/wardrobe/tops/red-cardigan/cutout.png": {
     "src": "/images/wardrobe/tops/red-cardigan/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/pink-chenille-polo/cutout.png": {
+    "src": "/images/wardrobe/tops/pink-chenille-polo/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/white-teddy-tee/cutout.png": {
@@ -125,6 +133,10 @@
   },
   "/images/wardrobe/shoes/merlot-mary-janes/cutout.png": {
     "src": "/images/wardrobe/shoes/merlot-mary-janes/fitted.png",
+    "category": "shoes"
+  },
+  "/images/wardrobe/shoes/black-patent-ballet-flats/cutout.png": {
+    "src": "/images/wardrobe/shoes/black-patent-ballet-flats/fitted.png",
     "category": "shoes"
   },
   "/images/wardrobe/shoes/nude-ballet-flats/cutout.png": {

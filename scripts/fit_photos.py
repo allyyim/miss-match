@@ -28,10 +28,12 @@ TOPS = {
 	'tops/cacao-square-neck-bodysuit': (.70, .23, 'long', 250),
 	'tops/yellow-cashmere-tee': (.99, .20, 'short', 254),
 	'tops/poolside-cardigan': (.71, .27, 'long', 254),
+	'tops/plum-cardigan': (.71, .27, 'long', 254),
 	'tops/oatmeal-scallop-cardigan': (.75, .26, 'long', 254),
 	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
 	'tops/red-cardigan': (.74, .25, 'long', 249),
+	'tops/pink-chenille-polo': (.99, .24, 'short', 248),
 	'tops/white-teddy-tee': (.99, .20, 'short', 246),
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
@@ -43,11 +45,12 @@ PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
 		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}
 # Polygons isolate one real shoe from overlapping pairs; its mate uses the mirrored photo.
 SHOES = {
-	'shoes/black-knee-boots': ('boots', [(0, 0), (.52, 0), (.50, .3), (.51, .66), (.56, .8), (.56, 1), (0, 1)], None),
-	'shoes/brown-knee-boots': ('boots', [(0, 0), (.50, 0), (.52, 1), (0, 1)], None),
+	'shoes/black-knee-boots': ('below-knee', [(0, 0), (.52, 0), (.50, .3), (.51, .66), (.56, .8), (.56, 1), (0, 1)], None),
+	'shoes/brown-knee-boots': ('below-knee', [(0, 0), (.50, 0), (.52, 1), (0, 1)], None),
 	'shoes/merlot-knee-boots': ('boots', [(0, 0), (.52, 0), (.52, .74), (.46, .79), (.37, .84), (.32, .9), (.32, 1), (0, 1)], None),
 	'shoes/black-loafers': ('flat', [(0, .13), (.23, .18), (.70, .87), (.70, 1), (.40, 1), (.12, .65), (0, .40)], -33),
 	'shoes/merlot-mary-janes': ('flat', [(0, .06), (.28, .10), (.72, .73), (.70, 1), (.38, 1), (0, .60)], -32),
+	'shoes/black-patent-ballet-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 	'shoes/nude-ballet-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 	'shoes/white-sneakers': ('sneakers', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 }
@@ -151,6 +154,11 @@ def top(stem, settings):
 		body = [(134, 0, 102, 138), (144, h * .14, 85, 155), (174, h * .36, 87, 153), (212, h * .58, 84, 156),
 				(230, h * .68, 88, 152), (242, h * .73, 95, 145), (hem, h * end, 96, 144)]
 	# Long sleeves tuck under the torso, leaving a single seam from shoulder to underarm.
+	if stem == 'tops/pink-poplin-blouse':
+		# The photo is slightly off-centre; follow its real edges so the hem still spans the waist.
+		outer_left, outer_right = rows(image)
+		below = sy > h * .6
+		left, right = np.where(below, outer_left, left), np.where(below, outer_right, right)
 	if sleeve not in ['long', 'elbow']:
 		strip(result, image, body, left, right)
 	for side in ['left', 'right']:
@@ -209,7 +217,7 @@ def open_neck(result, stem):
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
 	else:
 		bounds = (97, 121, 143, 148) if stem.endswith('-boatneck-top') else (103, 119, 137, 150)
-		bounds = {'tops/red-cardigan': (106, 119, 134, 141), 'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
+		bounds = {'tops/pink-chenille-polo': (108, 119, 132, 136), 'tops/red-cardigan': (106, 119, 134, 141), 'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
 		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
 	data = np.array(result)
 	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))
@@ -340,6 +348,9 @@ def footwear(stem, settings):
 	mapping = [(382, 0, 95.5, 118.5), (414, image.height*.24, 96.5, 118),
 			   (488, image.height*.75, 97, 117.5), (512, image.height*.90, 92, 118),
 			   (531, image.height-1, 90, 117.5)] if kind == 'boots' else [
+			   (406, 0, 95.5, 118.5), (434, image.height*.24, 96.5, 118),
+			   (495, image.height*.75, 97, 117.5), (514, image.height*.90, 92, 118),
+			   (531, image.height-1, 90, 117.5)] if kind == 'below-knee' else [
 			   (498, 0, 99, 116), (510, image.height*.38, 95, 117.5),
 			   (526, image.height*.87, 89, 117.5), (532, image.height-1, 91, 117)]
 	strip(result, image, mapping, left, right, shade=False)

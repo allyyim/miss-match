@@ -78,7 +78,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const find = (id: string) => wardrobe.find(g => g.id === id)!;
   const first = renderToStaticMarkup(<OutfitAvatar top={find('chocolate-knit')} bottom={find('blue-jeans')} shoes={find('black-boots')}/>);
   const second = renderToStaticMarkup(<OutfitAvatar top={find('warm-red-fitted-cardigan')} bottom={find('floral-skirt')} shoes={find('merlot-shiny-mary-janes')}/>);
-  expect(first).toContain('Green fine-knit top, Medium-blue straight-leg jeans, and Black knee-high boots');
+  expect(first).toContain('Green fine-knit top, Medium-blue straight-leg jeans, and Black below-knee boots');
   expect(first).toContain('#738d69');
   expect(second).toContain('Crimson wool cashmere cardigan, Black floral twirl midi skirt, and Dark merlot shiny Mary Janes');
   expect(second).toContain('#a9112f');
@@ -169,7 +169,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(straight).not.toContain('avatar-ankles');
   const boots = wardrobe.find(g => g.id === 'black-boots')!;
   const withBoots = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, silhouette:'wide-leg'}} shoes={boots}/>);
-  expect(withBoots).toMatch(/class="avatar-shoes"[^>]+d="M95 382/);
+  expect(withBoots).toMatch(/class="avatar-shoes"[^>]+d="M95 406/);
     expect(withBoots).toMatch(/class="avatar-shoes"[^>]+clip-path="url\(#/);
   expect(withBoots.indexOf('class="avatar-shoes"')).toBeLessThan(withBoots.indexOf('class="avatar-bottom"'));
   expect(straight).toContain('class="avatar-shoes" d="M98 496');
@@ -227,8 +227,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    expect(shorts).toContain('L150 350');
    expect(shorts).toContain('Q125 333 120 333');
    expect(shorts).not.toContain('class="avatar-ankles"');
-   expect(shorts).toContain('M95 382 Q106 380 118 382');
-   expect(shorts).toContain('Q96 432.5 95 382');
+   expect(shorts).toContain('M95 406 Q106 404 118 406');
+   expect(shorts).toContain('Q96 444.5 95 406');
   });
   it('adds a nude camisole to sheer tops without a globally transparent garment',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe;
@@ -283,7 +283,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const geometry=(source:string)=>[...source.matchAll(/\sd="([^"]+)"/g)].map(match=>match[1]);
    const reference=readFileSync('public/images/wardrobe/shoes/black-knee-boots/illustration.svg','utf8');
    for(const id of ['black-boots','brown-boots','merlot-knee-high-block-heel-boots']){
-    const shoes=wardrobe.find(g=>g.id===id)!;expect(shoes.name).toMatch(/^(Black|Brown|Merlot) knee-high boots$/);
+    const shoes=wardrobe.find(g=>g.id===id)!;expect(shoes.name).toMatch(/^(Black below-knee|Brown below-knee|Merlot knee-high) boots$/);
     const html=renderToStaticMarkup(<ReferenceAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='houndstooth-skirt')!} shoes={shoes}/>);
     const artwork=readFileSync(`public${illustrationPath(id)}`,'utf8');
     expect(html).toContain(`href="${illustrationPath(id)}"`);expect(html).not.toContain('class="avatar-shoes"');

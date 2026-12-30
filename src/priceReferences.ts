@@ -17,8 +17,6 @@ const frenchy: PriceReference = {price:98,currency:'USD',product:'Wilfred French
 const croppedBlouse: PriceReference = {price:98, currency:'USD', product:'Wordsworth Poplin Blouse', url:'https://www.aritzia.com/us/en/product/wordsworth-poplin-blouse/125113.html', checked, retailer:'Aritzia'};
 const argyle: PriceReference = {price:128, currency:'USD', product:'Peggy Sweater', url:'https://www.aritzia.com/us/en/product/peggy-sweater/112684.html', checked, retailer:'Aritzia'};
 const floralSkirt: PriceReference = {price:160, currency:'USD', product:'Twirl Pleated Skirt', url:'https://www.aritzia.com/us/en/product/twirl-pleated-skirt/119054.html', checked, retailer:'Aritzia'};
-const blackBoots: PriceReference = {price:139.95, currency:'USD', product:'Aria Black Knee-High Boot', url:'https://www.stevemadden.com/collections/classic-black/products/aria-black', checked, retailer:'Steve Madden'};
-const brownBoots: PriceReference = {price:100, currency:'USD', product:'Franco Flexa Blix Knee High Boot', url:'https://www.francosarto.com/browse/shoes/womens/boots/knee-high-boots', checked, retailer:'Franco Sarto'};
 const maryJanes: PriceReference = {price:99.95, currency:'USD', product:'Lolli Burgundy Patent Mary Jane', url:'https://www.stevemadden.com/products/lolli-burgundy-patent', checked, retailer:'Steve Madden'};
 const whiteSneakers: PriceReference = {price:75, currency:'USD', product:"Dr. Scholl's Time Off Sneaker, White", url:'https://www.drschollsshoes.com/product/dr-scholls-womens-time-off-sneaker-5266458', checked, retailer:"Dr. Scholl's"};
 const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy Street Genesis Loafer, Black', url:'https://www.dsw.com/product/easy-street-genesis-flat/340881', checked:'2026-12-16', retailer:'DSW'};
@@ -28,7 +26,7 @@ const references: Record<string, PriceReference> = {
  'taupe-wide-leg-trousers':trousers, 'medium-denim-a-line-mini-skirt':skirt,
  'black-knit':frenchy, 'blush-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
  'gray-argyle-collared-sweater':argyle, 'floral-skirt':floralSkirt,
- 'black-boots':blackBoots, 'heeled-below-knee-boots':blackBoots, 'brown-boots':brownBoots,
+
  'merlot-shiny-mary-janes':maryJanes,
  'white-sneakers':whiteSneakers, 'white-tennis-sneakers':whiteSneakers, 'black-loafers':flatLoafers,
  'merlot-knee-high-block-heel-boots':merlotBoots
@@ -50,7 +48,7 @@ export function testUserPriceReference(garment:Garment):PriceReference|undefined
  if(garment.category==='bottom' && /\bjeans?\b/.test(details)) return testJeans;
  if(garment.category!=='shoes') return undefined;
  // These two sample pairs have owner-confirmed brands and prices.
- if(garment.sample && ['brown-boots','white-tennis-sneakers'].includes(garment.id)) return undefined;
+ if(garment.sample && ['black-boots','brown-boots','white-tennis-sneakers'].includes(garment.id)) return undefined;
  if(/\bsneakers?\b|\btrainers?\b|\btennis shoes?\b/.test(details)) return testSneakers;
  if(/\bboots?\b|\bbooties?\b/.test(details)) return /\bankle\b|\bbooties?\b/.test(details)?testAnkleBoots:testBoots;
  if(/\bloafers?\b/.test(details)) return testLoafers;

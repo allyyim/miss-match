@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Pink chenille polo sweater</title>
+ <desc id="desc">A pale pink short-sleeve chenille polo sweater with a dark brown collar and cuffs, four pink buttons and a ribbed waist.</desc>
+ <defs>
+  <pattern id="chenille" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".3"/><circle cx="3" cy="3" r=".8" fill="#c98c96" opacity=".25"/></pattern>
+  <path id="body" d="M94 42Q74 44 62 53Q40 68 24 112L56 130L70 101Q74 150 70 205V246Q71 250 76 250H164Q169 250 170 246V205Q166 150 170 101L184 130L216 112Q200 68 178 53Q166 44 146 42Q120 52 94 42Z"/>
+ </defs>
+ <use href="#body" fill="#efc6cc" stroke="#d29da6" stroke-width="1.5"/>
+ <use href="#body" fill="url(#chenille)"/>
+ <path d="M62 53Q72 74 70 101M178 53Q168 74 170 101M70 228H170" fill="none" stroke="#d29da6" stroke-width="1.3"/>
+ <path d="M76 230v18m7-18v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v19m7-19v18" stroke="#d29da6" stroke-width="1.4" opacity=".8"/>
+ <path d="M24 112L56 130L61.5 119L30 101Z M216 112L184 130L178.500 119L210 101Z" fill="#4a2c28"/>
+ <path d="M98 43Q120 40 142 43L120 68Z" fill="#d8a5ae"/>
+ <rect x="113" y="46" width="14" height="8" rx="1" fill="#fbf8f4"/>
+ <path d="M115 68V152M125 68V152Q120 155 115 152" fill="none" stroke="#d29da6" stroke-width="1.2"/>
+ <path d="M94 42Q120 32 146 42L141 48Q120 41 99 48Z M94 42L84 57L103 83L120 66L101 46Z M146 42L156 57L137 83L120 66L139 46Z" fill="#4a2c28" stroke="#351d1a" stroke-width="1" stroke-linejoin="round"/>
+ <g fill="#f6d8dc" stroke="#b97783" stroke-width="1"><circle cx="120" cy="80" r="3.4"/><circle cx="120" cy="101" r="3.4"/><circle cx="120" cy="122" r="3.4"/><circle cx="120" cy="143" r="3.4"/></g>
+</svg>

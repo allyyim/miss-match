@@ -19,7 +19,7 @@ function groupFor(item:Garment):WardrobeGroup {
   if(/\blong[ -]sleeve|\bwrist[ -]length/.test(sleeves))return 'long-sleeve';
   if(/\bshort[ -]sleeve|\bt[ -]?shirt\b|\btee\b/.test(sleeves))return 'short-sleeve';
  }else if(item.category==='bottom'){
-  if(/\bskirt/.test(details))return 'skirts';
+  if(/\bskirt|\bskorts?\b/.test(details))return 'skirts';
   if(/\bjeans?\b|\bdenim\b/.test(details))return 'jeans';
   if(/\btrousers?\b|\bpants?\b|\bslacks?\b/.test(details))return 'trousers';
  }else{
@@ -50,7 +50,7 @@ const lightness:Record<string,number>={
  yellow:75,gold:65,
  sage:65,green:45,olive:35,
  aqua:75,turquoise:60,denim:50,blue:50,teal:40,navy:20,
- lilac:72,lavender:70,purple:40,
+ lilac:72,lavender:70,purple:40,plum:25,
  oatmeal:82,beige:75,nude:72,tan:62,camel:55,taupe:45,
  brown:35,mocha:30,cacao:28,chocolate:22,
  silver:80,grey:55,gray:55,charcoal:25,black:5

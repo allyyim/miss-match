@@ -11,7 +11,7 @@ export function demoPurchasePrices(items: Garment[], profileId:Profile['id']='my
 }
 
 // Replace superseded sample amounts for owner-corrected shoes unless the price was edited.
-const superseded:Record<string,number[]>={'brown-boots':[229.95,200],'white-tennis-sneakers':[69.99,70]};
+const superseded:Record<string,number[]>={'white-tennis-sneakers':[69.99,70]};
 const correctShoePrice=(item:Garment):Garment=>item.demoPrice && item.price!==undefined && superseded[item.id]?.includes(item.price) ? {...item,price:priceReference({...item,priceSource:undefined})?.price??item.price,priceSource:undefined} : item;
 
 export function applyDemoPrices(profile: Profile): Profile {

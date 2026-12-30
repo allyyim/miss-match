@@ -77,3 +77,9 @@ The wardrobe uses supplied JPEG and WebP photographs where available, alongside 
 `tops/baby-blue-croquet-vest/`: Baby blue Croquet sweater vest (`baby-blue-vest`, owner price $88). `photo.jpg` is the owner-supplied flat lay; cutout and fitted layers derive from it.
 
 `tops/red-cardigan/`: Crimson wool cashmere cardigan (`warm-red-fitted-cardigan`, owner price $158). `original.avif` is the owner-supplied flat lay; photo, cutout and fitted layers derive from it.
+
+`tops/pink-chenille-polo/`: Pink chenille polo sweater (`pink-chenille-polo`, owner price $55). Drawn illustration; `photo.png` and the fitted layers are rendered from it, not photographed.
+
+`shoes/black-patent-ballet-flats/`: Black patent ballet flats (`black-patent-flats`, owner price $28). `original.avif` is the owner-supplied single-shoe photo; the pair is a drawn illustration and `photo.png` and the fitted layers are rendered from it.
+
+`shoes/black-knee-boots/` and `shoes/brown-knee-boots/`: Franco Sarto boots, owner price $135 each, fitted to end just below the knee.

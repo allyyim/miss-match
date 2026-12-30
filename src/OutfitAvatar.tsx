@@ -11,7 +11,7 @@ const palette: [RegExp, string][] = [
  [/\b(poolside|aqua)\b/, '#c3dedd'], [/\bblack\b/, '#29252b'], [/\bnavy\b/, '#3b405d'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
  [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\boatmeal\b/, '#e7ded0'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
- [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
+ [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\bplum\b/, '#4e262c'], [/\b(lilac|purple)\b/, '#baacc9']
 ];
 function garmentColor(garment: Garment): string {
  const color = garment.color.toLowerCase();
@@ -47,8 +47,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const croppedPants = /cropped|ankle[\s-]*length/.test(bottomDetails);
  const shoeDetails = `${description(shoes)} ${shoes.notes}`.toLowerCase();
  const boots = /boot/.test(shoeDetails);
- const fittedReferenceShoes=!!shoeArtwork&&(photographic ? !boots : ['black-loafers','nine-west-flats'].includes(shoes.id));
- const balletReference=shoes.id==='nine-west-flats';
+ const fittedReferenceShoes=!!shoeArtwork&&(photographic ? !boots : ['black-loafers','nine-west-flats','black-patent-flats'].includes(shoes.id));
+ const balletReference=['nine-west-flats','black-patent-flats'].includes(shoes.id);
  const leftFoot=balletReference?'L99 506 L98 514 Q104 521 115 516 L115 506':'L99 506 L98 509 Q106 514 115 509 L115 506';
  const rightFoot=balletReference?'L125 506 L125 516 Q136 521 142 514 L141 506':'L125 506 L125 509 Q134 514 142 509 L141 506';
  // Photographed boots cover the ankle, so the legs end inside the shaft to keep skin out of its notches.

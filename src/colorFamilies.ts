@@ -9,7 +9,7 @@ const families = [
  ['yellow', 'Yellow', '#f2d877', /\b(yellow|gold)\b/],
  ['green', 'Green', '#8ba378', /\b(green|sage|olive)\b/],
  ['blue', 'Blue', '#4a6a94', /\b(blue|navy|denim|turquoise|teal|aqua)\b/],
- ['purple', 'Purple', '#a291bd', /\b(purple|lilac|lavender)\b/]
+ ['purple', 'Plum & purple', '#5c2e40', /\b(purple|plum|lilac|lavender)\b/]
 ] as const;
 
 export function colorFamilies(color: string): string[] {

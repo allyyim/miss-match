@@ -14,5 +14,5 @@ export function wardrobeAssetPath(image:string):string {
 }
 
 export function wardrobeCutoutPath(image:string):string {
- return wardrobeAssetPath(image).replace(/^(\/images\/wardrobe\/(?:tops|bottoms|shoes)\/[^/?#]+)\/photo\.(?:jpe?g|webp)(?=$|[?#])/i,'$1/cutout.png');
+ return wardrobeAssetPath(image).replace(/^(\/images\/wardrobe\/(?:tops|bottoms|shoes)\/[^/?#]+)\/photo\.(?:jpe?g|png|webp)(?=$|[?#])/i,'$1/cutout.png');
 }

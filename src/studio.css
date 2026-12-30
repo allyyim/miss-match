@@ -52,6 +52,13 @@
 .outfit-cost-summary .studio-cost-item{font-size:.8rem;color:#6b5851}
 .outfit-cost-summary .studio-cost-item>strong{display:inline;font-size:.82rem;font-weight:600;color:#3f302b}
 .outfit-cost-summary .studio-cost-item small{font-size:.72rem}
+.studio-summary .material-pieces{list-style:none;margin:8px 0;padding:0}
+.material-pieces li{padding:8px 0;border-top:1px solid #eee1d5}
+.material-pieces li>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.material-pieces strong{font-weight:600;color:#3f302b}
+.material-pieces b{flex-shrink:0;color:#215849}
+.studio-summary .material-pieces p{margin:2px 0 0}
+.studio-summary .material-pieces .material-reasons{color:#215849}
 .result .outfit-explanation,.result .outfit-actions{margin-left:auto;margin-right:auto;width:min(100%,520px)}
 .look-content,.outfit-request,.request-body,.prompt-box,.examples{min-width:0;max-width:100%}
 .look-content .request-toggle{display:flex;min-height:44px;margin:12px 0 16px;white-space:normal;text-align:left;line-height:1.5}
@@ -74,3 +81,15 @@
  .look-content .prompt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .look-content .prompt-actions button{justify-content:center;padding:10px 6px}
 }
+:root{--teal:#1d6670;--teal-tint:#e3f0ef;--cocoa:#6b4132}
+h1,h2,h3,.brand{color:var(--cocoa)}
+.eyebrow,h1 em,.text-button,.wardrobe-group-heading h2 button svg{color:var(--teal)}
+.secondary{border-color:var(--teal);color:var(--teal)}
+.secondary:hover{background:var(--teal-tint)}
+.wardrobe-group-heading{border-bottom:2px solid #b9d6d4}
+.wardrobe-group-heading>span{background:var(--teal-tint);color:var(--teal);border-radius:20px;padding:3px 10px}
+.home-panels article:not(.peach){background:var(--teal-tint)}
+.examples button{border-color:#b9d6d4;color:var(--cocoa)}
+.examples button:hover{background:var(--teal-tint)}
+.color-filter em{color:var(--cocoa)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--teal)}

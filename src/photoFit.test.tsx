@@ -13,7 +13,7 @@ const pieces=demoWardrobe();
 const first=(category:Garment['category'])=>pieces.find(g=>g.category===category)!;
 describe('bundled photographic Studio',()=>{
  it('calibrates every sample to an existing transparent full-canvas PNG',()=>{
-  expect(Object.keys(fits)).toHaveLength(34);
+  expect(Object.keys(fits)).toHaveLength(37);
   for(const item of pieces){
    expect(hasPhotoFit(item)).toBe(true);
    const artwork=photoFitArtwork(item), png=readFileSync(`public${artwork.src}`);

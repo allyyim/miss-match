@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(34); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(37); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
    const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });
@@ -30,7 +30,7 @@ describe('local styling', () => {
  });
  it('rotates recently shown pieces without losing explicit requirements', () => {
   const p = initialProfile('my-profile'); const tops = new Set<string>();
-  for (let i=0; i<15; i++) {
+  for (let i=0; i<30; i++) {
    const outfit = OutfitRecommendationService.generate(p,'casual').outfit!;
    expect(outfit).toBeDefined(); tops.add(outfit.items[0]);
    p.history = [outfit.items.join('|'), ...p.history];
@@ -41,6 +41,7 @@ describe('local styling', () => {
   expect(tops.has('chocolate-knit')).toBe(true);
   expect(OutfitRecommendationService.generate(p,'green knit').outfit?.items).toContain('chocolate-knit');
  });
+ it('pairs closed cardigans by shape, unless both pieces are asked for', () => { const p=initialProfile('my-profile'); for(const item of p.wardrobe.filter(g=>g.category==='top'&&/cardigan/i.test(g.name)&&g.sleeveLength==='long'&&/fitted/.test(g.silhouette))){ const {ranked,candidates}=OutfitRecommendationService.recommend(p,'casual',{top:item.id}); expect(ranked.length).toBeGreaterThan(0); expect(candidates.map(c=>c.items[1])).not.toContain('taupe-wide-leg-trousers'); if(/hip-length/.test(item.silhouette)) for(const c of candidates) expect(['floral-skirt','heather-grey-pleated-micro-skirt']).not.toContain(c.items[1]); } expect(OutfitRecommendationService.recommend(p,'casual',{top:'oatmeal-cardigan',bottom:'floral-skirt'}).outfit).toBeDefined(); });
  it('styles or excludes the green knit on request', () => { const p=initialProfile('my-profile'); expect(OutfitRecommendationService.generate(p,'green knit').outfit?.items).toContain('chocolate-knit'); expect(OutfitRecommendationService.generate(p,'without green').outfit?.items).not.toContain('chocolate-knit'); });
  it('respects exclusions and requested garments', () => { const p=initialProfile('my-profile'); const r=OutfitRecommendationService.generate(p,'Style my houndstooth skirt without florals'); expect(r.outfit).toBeDefined(); expect(r.outfit?.items).toContain('houndstooth-skirt'); expect(r.outfit?.items).not.toContain('blush-blouse'); expect(r.outfit?.items).not.toContain('floral-skirt'); });
  it('considers spring picnic context without overriding explicit requests', () => {
