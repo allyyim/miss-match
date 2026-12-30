@@ -70,7 +70,7 @@ export function garmentMoodTraits(g: Garment): Traits {
  if(/\b(?:white|ivory|cream|pearl|pale|pastel|baby|blush|pink|lemonade|lilac|lavender|mint|periwinkle|light|powder|sky|ice)\b/.test(color))traits.light=1;
  else if(/\b(?:blue|turquoise|aqua|silver|grey|gray|beige|nude|sage)\b/.test(color))traits.light=.4;
  if(/\b(?:black|navy|dark|chocolate|merlot|burgundy)\b/.test(color)){traits.dark=1;traits.light=-.8;}
- if(/\b(?:brown|chocolate|taupe|camel|caramel|tan|rust|terracotta|gold|orange|yellow|red|olive|green|mustard|burgundy|merlot)\b/.test(color))traits.warm=1;
+ if(/\b(?:brown|chocolate|taupe|camel|caramel|tan|rust|terracotta|gold|orange|yellow|red|crimson|olive|green|mustard|burgundy|merlot)\b/.test(color))traits.warm=1;
  if(/\b(?:romantic|feminine|lace|chiffon|tulle|silk|satin|floral|ruffles?|scalloped|ballet|mary jane)\b/.test(details))traits.delicate=1;
  else if(/\b(?:fine knit|soft|cashmere)\b/.test(details))traits.delicate=.4;
  if(/\b(?:flowy|flowing|floaty|fluid|draped|drapey|chiffon|tulle|twirl|pleated|full skirt)\b/.test(details))traits.fluid=1;

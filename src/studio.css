@@ -47,6 +47,11 @@
 .studio-cost-item{padding:8px 0;border-top:1px solid #eee1d5}
 .studio-cost-item .garment-cost{margin:3px 0}
 .studio-cost-item .garment-cost strong{display:inline;font-size:.8rem}
+/* Keep the total as the headline; breakdown rows stay at body size. */
+.outfit-cost-summary .studio-summary-row strong{font-size:1.6rem}
+.outfit-cost-summary .studio-cost-item{font-size:.8rem;color:#6b5851}
+.outfit-cost-summary .studio-cost-item>strong{display:inline;font-size:.82rem;font-weight:600;color:#3f302b}
+.outfit-cost-summary .studio-cost-item small{font-size:.72rem}
 .result .outfit-explanation,.result .outfit-actions{margin-left:auto;margin-right:auto;width:min(100%,520px)}
 .look-content,.outfit-request,.request-body,.prompt-box,.examples{min-width:0;max-width:100%}
 .look-content .request-toggle{display:flex;min-height:44px;margin:12px 0 16px;white-space:normal;text-align:left;line-height:1.5}

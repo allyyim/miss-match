@@ -11,7 +11,6 @@ export interface PriceReference {
 const checked = '2026-12-29';
 const trousers: PriceReference = {price:148, currency:'USD', product:'The Effortless Pant', url:'https://www.aritzia.com/us/en/product/the-effortless-pant%E2%84%A2/127522.html', checked, retailer:'Aritzia'};
 const jeans: PriceReference = {price:110, currency:'USD', product:'004 Hi-Rise Straight Jean', url:'https://www.aritzia.com/us/en/product/004-hi-rise-straight-jean/135175.html', checked, retailer:'Aritzia'};
-const cardigan: PriceReference = {price:78, currency:'USD', product:'Joyride Cardigan', url:'https://www.aritzia.com/us/en/product/joyride-cardigan/134123.html', checked, retailer:'Aritzia'};
 const skirt: PriceReference = {price:88, currency:'USD', product:'The Gisele Micro Denim Skirt', url:'https://www.aritzia.com/us/en/product/microjupe-gisele-en-denim/127935.html', checked, retailer:'Aritzia'};
 const blouse: PriceReference = {price:98, currency:'USD', product:'Josephine Blouse', url:'https://www.aritzia.com/us/en/product/josephine-blouse/101653.html', checked, retailer:'Aritzia'};
 const frenchy: PriceReference = {price:98,currency:'USD',product:'Wilfred Frenchy Blouse (regular price)',url:'https://www.aritzia.com/us/en/product/frenchy-blouse/111838.html',checked,retailer:'Aritzia'};
@@ -26,7 +25,7 @@ const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy 
 const merlotBoots: PriceReference = {price:179.99, currency:'USD', product:'ALDO Elyne Boot, Burgundy', url:'https://www.dsw.com/product/aldo-elyne-boot/611698', checked:'2026-12-28', retailer:'DSW'};
 const references: Record<string, PriceReference> = {
  'blue-jeans':jeans, 'chocolate-trousers':trousers,
- 'taupe-wide-leg-trousers':trousers, 'warm-red-fitted-cardigan':cardigan, 'medium-denim-a-line-mini-skirt':skirt,
+ 'taupe-wide-leg-trousers':trousers, 'medium-denim-a-line-mini-skirt':skirt,
  'black-knit':frenchy, 'blush-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
  'gray-argyle-collared-sweater':argyle, 'floral-skirt':floralSkirt,
  'black-boots':blackBoots, 'heeled-below-knee-boots':blackBoots, 'brown-boots':brownBoots,

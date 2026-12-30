@@ -40,20 +40,41 @@ const types:[number,RegExp][]=[
  [3,/halter/],[4,/\btank\b|camisole/],[6,/sweater|pullover|hoodie|jumper|\bknit\b/],
  [1,/micro|skort/],[2,/mini/],[3,/midi/],[4,/maxi/]
 ];
-const shades=['white','beige','brown','yellow','pink','red','purple','blue','green','gray','black'];
+// Whites, then the rainbow, then neutrals.
+const shades=['white','pink','red','yellow','green','blue','purple','beige','brown','gray','black'];
+// Approximate lightness of each color name, used to run one color from lightest to darkest.
+const lightness:Record<string,number>={
+ white:100,cream:99,ivory:98,
+ blush:82,pink:70,rose:60,
+ red:45,crimson:38,ruby:35,merlot:25,burgundy:22,
+ yellow:75,gold:65,
+ sage:65,green:45,olive:35,
+ aqua:75,turquoise:60,denim:50,blue:50,teal:40,navy:20,
+ lilac:72,lavender:70,purple:40,
+ oatmeal:82,beige:75,nude:72,tan:62,camel:55,taupe:45,
+ brown:35,mocha:30,cacao:28,chocolate:22,
+ silver:80,grey:55,gray:55,charcoal:25,black:5
+};
+
+function shadeLightness(color:string){
+ const named=color.split(/[^a-z]+/).flatMap(word=>lightness[word]??[]);
+ const base=named.length?Math.max(...named):50;
+ if(/\bpale\b/.test(color))return base+20;
+ if(/\b(?:baby|light|butter)\b/.test(color))return base+15;
+ return /\b(?:dark|deep)\b/.test(color)?base-15:base;
+}
 
 function sortKey(item:Garment):[number,number,number,string]{
  const name=item.name.toLowerCase(),color=item.color.toLowerCase();
  const families=colorFamilies(color);
  // Multicolor pieces follow the solid colors.
  const hue=families.length&&families.length<3?Math.min(...families.map(family=>shades.indexOf(family))):shades.length;
- const depth=/\b(?:pale|baby|light|butter)\b/.test(color)?0:/\b(?:dark|deep|navy)\b/.test(color)?2:1;
- return [types.find(([,pattern])=>pattern.test(name))?.[0]??5,hue,depth,`${item.texture} ${item.material} ${name}`.toLowerCase()];
+ return [types.find(([,pattern])=>pattern.test(name))?.[0]??5,hue,-shadeLightness(color),`${item.texture} ${item.material} ${name}`.toLowerCase()];
 }
 
 function byLook(a:Garment,b:Garment){
  const [typeA,hueA,depthA,fabricA]=sortKey(a),[typeB,hueB,depthB,fabricB]=sortKey(b);
- return typeA-typeB||hueA-hueB||depthA-depthB||fabricA.localeCompare(fabricB);
+ return hueA-hueB||depthA-depthB||typeA-typeB||fabricA.localeCompare(fabricB);
 }
 
 export function groupWardrobe(items:Garment[]) {

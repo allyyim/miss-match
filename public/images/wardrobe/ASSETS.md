@@ -75,3 +75,5 @@ The wardrobe uses supplied JPEG and WebP photographs where available, alongside 
 `tops/cacao-square-neck-bodysuit/`: the `cream-blouse` piece is now the Cacao nib brown square-neck long-sleeve bodysuit, replacing the Ivory square-neck top. `original.webp` is the owner-supplied image; `photo.jpg` crops its grey side bars.
 
 `tops/baby-blue-croquet-vest/`: Baby blue Croquet sweater vest (`baby-blue-vest`, owner price $88). `photo.jpg` is the owner-supplied flat lay; cutout and fitted layers derive from it.
+
+`tops/red-cardigan/`: Crimson wool cashmere cardigan (`warm-red-fitted-cardigan`, owner price $158). `original.avif` is the owner-supplied flat lay; photo, cutout and fitted layers derive from it.

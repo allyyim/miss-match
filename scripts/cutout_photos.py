@@ -38,7 +38,6 @@ HARDWARE = {
     "bottoms/floral-midi-skirt": ("d65e8a", 195, lambda y, r, g, b: y < 181),
     "tops/green-knit-top": ("3be060", 125, lambda y, r, g, b: (y < 112) & (r > 150) & (g > 140)),
     "tops/pink-poplin-blouse": ("678262", 105, lambda y, r, g, b: (y < 100) & (np.maximum(np.maximum(r, g), b) < 115)),
-    "tops/red-cardigan": ("8bf557", 470, lambda y, r, g, b: (y < 455) & ~((r - g > 25) & (r > 2 * g))),
 }
 
 

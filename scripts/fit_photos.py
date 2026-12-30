@@ -31,7 +31,7 @@ TOPS = {
 	'tops/oatmeal-scallop-cardigan': (.75, .26, 'long', 254),
 	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
-	'tops/red-cardigan': (.84, .24, 'long', 249),
+	'tops/red-cardigan': (.74, .25, 'long', 249),
 	'tops/white-teddy-tee': (.99, .20, 'short', 246),
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
@@ -204,12 +204,12 @@ def open_neck(result, stem):
 		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(107, 119), (133, 119), (133, 134), (120, 145), (107, 134)]], fill=255)
 	elif stem == 'tops/baby-blue-croquet-vest':
 		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(104, 119), (136, 119), (121, 149), (119, 149)]], fill=255)
-	elif stem in ['tops/white-drapey-blouse', 'tops/green-knit-top', 'tops/red-cardigan', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
+	elif stem in ['tops/white-drapey-blouse', 'tops/green-knit-top', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
 		depth = 168 if stem == 'tops/black-sheer-blouse' else 158
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
 	else:
 		bounds = (97, 121, 143, 148) if stem.endswith('-boatneck-top') else (103, 119, 137, 150)
-		bounds = {'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
+		bounds = {'tops/red-cardigan': (106, 119, 134, 141), 'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
 		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
 	data = np.array(result)
 	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))

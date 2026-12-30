@@ -9,7 +9,7 @@ describe('wardrobe color filter', () => {
   expect(colorFamilies('gray turquoise rose butter yellow')).toEqual(['gray','pink','yellow','blue']);
  });
  it('offers only colors in the wardrobe and finds a family for every sample piece', () => {
-  expect(availableColors(['navy','black']).map(c => c.id)).toEqual(['black','blue']);
+  expect(availableColors(['black','navy','ivory']).map(c => c.id)).toEqual(['white','blue','black']);
   expect(demoWardrobe().filter(g => !colorFamilies(g.color).length).map(g => `${g.name}: ${g.color}`)).toEqual([]);
  });
 });

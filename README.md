@@ -30,7 +30,7 @@ A local-first wardrobe and outfit-styling app that helps you wear more of what y
 | Area | What you can do |
 | --- | --- |
 | **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll or use the arrow keys to change pieces. Type or speak a request. |
-| **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch, and collapse sections grouped by type. Within a section, pieces (new ones too) are ordered by style, color from light to dark, then fabric. |
+| **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch, and collapse sections grouped by type. Within a section, pieces (new ones too) are ordered by color (whites, cream and ivory, then the rainbow, then brown, grey and black, with multicolor last), then style and fabric. |
 | **Saved** | Browse bookmarked looks. Duplicate combinations are merged. |
 | **My Style** | Pick styles, colors, patterns, materials, fits and occasions, plus personal notes. |
 | **Settings** | Dropdown sections for profiles, learning, weather and location, data reset, wear history and privacy. |

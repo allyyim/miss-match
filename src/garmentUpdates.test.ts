@@ -13,7 +13,7 @@ describe('owner garment updates',()=>{
   const pieces=demoWardrobe(),find=(id:string)=>pieces.find(piece=>piece.id===id)!;
   expect(find('houndstooth-skirt')).toMatchObject({name:'Black and White Houndstooth Mini Skirt',price:70,currency:'USD',color:'black white',silhouette:'A-line mini'});
   expect(find('houndstooth-skirt').demoPrice).toBeUndefined();
-  expect(find('heather-grey-pleated-micro-skirt')).toMatchObject({name:'Heather grey high-rise pleated micro skirt',price:88,currency:'USD',material:'',color:'heather grey'});
+  expect(find('heather-grey-pleated-micro-skirt')).toMatchObject({name:'Heather grey high-rise pleated micro skirt',price:88,currency:'USD',material:'67% polyester, 29% viscose, 4% elastane',color:'heather grey'});
   expect(find('nine-west-flats')).toMatchObject({name:'Nude ballet flats',price:90});
   expect(find('nine-west-flats').priceSource).toBeUndefined();
   expect(find('floral-skirt')).toMatchObject({name:'Black floral twirl midi skirt',material:'100% polyester',texture:'pleated chiffon'});
@@ -46,7 +46,7 @@ describe('owner garment updates',()=>{
   profile.wardrobe=profile.wardrobe.filter(piece=>!['heather-grey-pleated-micro-skirt','poolside-cardigan'].includes(piece.id));
   ProfileService.save(profile);
   const updated=ProfileService.load('my-profile');
-  expect(updated.seedVersion).toBe(33);
+  expect(updated.seedVersion).toBe(35);
   expect(updated.wardrobe.filter(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toHaveLength(1);
   expect(updated.wardrobe.some(piece=>piece.id==='poolside-cardigan')).toBe(false);
   updated.wardrobe=updated.wardrobe.filter(piece=>piece.id!=='heather-grey-pleated-micro-skirt');ProfileService.save(updated);

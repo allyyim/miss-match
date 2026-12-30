@@ -7,7 +7,7 @@ import { FittedPhoto, photoFitArtwork } from './photoFit';
 type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment; photographic?: boolean; onPhotoError?: (item: Garment) => void };
 
 const palette: [RegExp, string][] = [
- [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bcacao\b/, '#5d4236'], [/\bbrown\b/, '#805843'], [/\bbaby blue\b/, '#c3dcea'],
+ [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bcrimson\b/, '#a9112f'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bcacao\b/, '#5d4236'], [/\bbrown\b/, '#805843'], [/\bbaby blue\b/, '#c3dcea'],
  [/\b(poolside|aqua)\b/, '#c3dedd'], [/\bblack\b/, '#29252b'], [/\bnavy\b/, '#3b405d'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
  [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\boatmeal\b/, '#e7ded0'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],

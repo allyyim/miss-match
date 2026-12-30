@@ -5,7 +5,7 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 33;
+const SEED_VERSION = 35;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
@@ -50,6 +50,16 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.id==='houndstooth-skirt'){
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
    return {...g,...ownerPrice,name:g.name==='Black and ivory houndstooth skirt'?replacement.name:g.name,color:g.color==='black ivory'?replacement.color:g.color,silhouette:g.silhouette==='A-line'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/bottoms/houndstooth-mini-skirt/illustration.svg'?replacement.image:g.image};
+  }
+  if(g.id==='heather-grey-pleated-micro-skirt'){
+   const oldNotes=g.notes===''||g.notes.startsWith('High-rise tailored micro skirt with a wide clean waistband');
+   return {...g,material:g.material.trim()?g.material:replacement.material,notes:oldNotes?replacement.notes:g.notes};
+  }
+  if(g.id==='warm-red-fitted-cardigan'){
+   const renamed=['Warm red fitted cardigan','Ruby red fitted cardigan'].includes(g.name);
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   return {...g,...ownerPrice,...ownerMaterial,name:renamed?replacement.name:g.name,color:['warm red','ruby red'].includes(g.color)?replacement.color:g.color,texture:g.texture==='knit'?replacement.texture:g.texture,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:g.neckline==='v-neck'?replacement.neckline:g.neckline,notes:g.notes===''?replacement.notes:g.notes};
   }
   if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/shoes/nude-ballet-flats/illustration.svg'?replacement.image:g.image};
   if(g.id==='floral-skirt'){
@@ -233,7 +243,7 @@ export const WearHistoryService = {
 const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
 const lexicon: Record<string, string[]> = {
  'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'],
- floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
+ floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red','crimson'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
  satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters','pullover','pullovers','jumper','jumpers','knitwear'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
  flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
 };
@@ -297,7 +307,7 @@ function personalScore(g: Garment, profile: Profile): number {
 }
 const colorFamilies: Record<string, string[]> = {
  black:['black'], white:['white','ivory','cream'], brown:['brown','chocolate','taupe','beige','oatmeal'], blue:['blue','denim','navy','aqua'],
- red:['red','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac'], turquoise:['turquoise']
+ red:['red','crimson','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac'], turquoise:['turquoise']
 };
 function colorFamily(color: string): string | undefined {
  const tokens = color.toLowerCase().split(/[^a-z]+/);

@@ -25,7 +25,7 @@ describe('unified photographic Studio', () => {
   expect(html.match(/class="avatar-illustration"/g)).toHaveLength(1);
   expect(html).not.toContain('piece-switcher'); expect(html).not.toContain('/illustrations/');
   expect(html.indexOf('piece-shoes')).toBeLessThan(html.indexOf('Outfit cost per wear'));
-  expect(html.indexOf('Outfit cost per wear')).toBeLessThan(html.indexOf('Material-only indicator'));
+  expect(html.indexOf('Outfit cost per wear')).toBeLessThan(html.indexOf('Sustainability score'));
   expect(html).not.toContain('View on doll');
   expect(html).toContain('aria-describedby="doll-instructions"');
   expect(html.slice(html.indexOf('piece-top'), html.indexOf('Outfit cost per wear'))).not.toContain('garment-cost');
@@ -34,10 +34,10 @@ describe('unified photographic Studio', () => {
  it('labels incomplete and complete composition without claiming an overall footprint', () => {
   const pieces = items(); pieces[0] = {...pieces[0], material: ''};
   let html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={true} onToggle={() => {}}/>);
-  expect(html).toContain('Composition incomplete'); expect(html).toContain('Overall environmental impact is unavailable'); expect(html).toContain('shoes are excluded');
+  expect(html).toContain('Composition incomplete'); expect(html).toContain('not independently verified'); expect(html).toContain('shoes are excluded');
   pieces[0] = {...pieces[0], material: '100% recycled polyester'}; pieces[1] = {...pieces[1], material: '100% cotton'};
   html = renderToStaticMarkup(<StudioMaterialSummary items={pieces} expanded={false} onToggle={() => {}}/>);
-  expect(html).toContain('50% recycled fiber'); expect(html).toContain('not an overall footprint'); expect(html).toContain('aria-expanded="false"');
+  expect(html).toContain('65 / 100 · Good'); expect(html).toContain('recycled polyester'); expect(html).toContain('aria-expanded="false"');
  });
  it('routes both whole-look buttons through the randomized ranked generation API', () => {
   const p = profile(); const context: RecommendationContext = {weather: {source: 'manual', temperatureC: 4}};
