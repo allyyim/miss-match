@@ -42,7 +42,7 @@ Today I'm a software engineer who loves product, creative UI/UX design and entre
 | --- | --- |
 | **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll, or use the arrow buttons or arrow keys to change pieces. Type or speak a request. |
 | **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces (new ones too) are ordered by color (whites, cream and ivory, then the rainbow, then brown, grey and black, with multicolor last), then style and fabric. |
-| **Saved** | Browse bookmarked looks. Duplicate combinations are merged. |
+| **Saved looks** | A tab inside **Wardrobe** for browsing bookmarked looks. Duplicate combinations are merged. |
 | **Style Aura** | A slowly pulsing pastel halo read from My Style, your wardrobe and saved, loved and worn looks, with a changing sentence and colour key. It appears once something is set in My Style and you have a saved or loved look, or a top and a bottom, and grows more detailed as you add more. |
 | **My Style** | Pick styles, colors, an optional color season (Alison is preset to True Spring), patterns, materials, fits and occasions, plus personal notes. |
 | **About** | The founder story, the app's goals and how it works, one tap from the navigation. |

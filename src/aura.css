@@ -71,3 +71,16 @@
 .aura-growth progress::-webkit-progress-bar{background:#f3ece8}
 .aura-growth progress::-webkit-progress-value{border-radius:999px;background:linear-gradient(90deg,#f4b6c8,#ffcaab,#f2dca6,#bfe0bd,#ade2df,#b9d9f2,#cdc0f1)}
 .aura-growth progress::-moz-progress-bar{border-radius:999px;background:linear-gradient(90deg,#f4b6c8,#f2dca6,#ade2df,#cdc0f1)}
+.closet-tabs{display:flex;gap:4px;width:min(100%,380px);margin:0 0 24px;padding:4px;border:1px solid #ead9d2;border-radius:999px;background:#fff}
+.app .closet-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 10px;border-radius:999px;font-size:.85rem;font-weight:650;color:#66534c;white-space:nowrap}
+.app .closet-tabs button[aria-pressed=true]{background:#8e1e47;color:#fff}
+.closet-tabs span{font-size:.72rem;font-weight:500;opacity:.8}
+.aura-legend li,.is-revealed .aura-legend li{display:block;padding:0}
+.aura-legend summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto 16px;gap:12px;align-items:center;min-height:48px;list-style:none;font-weight:400}
+.aura-legend summary::-webkit-details-marker{display:none}
+.aura-legend summary::before{content:none}
+.aura-legend summary svg{transition:transform .2s ease;color:#78665f}
+.aura-legend details[open] summary svg{transform:rotate(180deg)}
+.aura-legend details p,.aura-legend details small{display:block;margin-left:40px}
+.aura-legend details[open]{padding-bottom:10px}
+.app .aura-key-toggle{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid #ead9d2;border-radius:999px;font-size:.85rem;font-weight:650;color:#7d5a63}

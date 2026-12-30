@@ -3,6 +3,8 @@
 .weather-info summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;list-style:none;cursor:pointer}
 .weather-info summary::-webkit-details-marker{display:none}
 .studio-weather .weather-info summary::before{content:none}
+.weather-actions{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.weather-actions:has(.weather-info[open]){flex-basis:100%;flex-wrap:wrap}
 .weather-info[open]{flex-basis:100%}
 .studio-weather .text-button{min-height:44px;font-size:.8rem}
 .weather-search label{display:block;margin-bottom:6px}

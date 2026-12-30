@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Circle, Pause, Play } from 'lucide-react';
+import { Check, ChevronDown, Circle, Pause, Play } from 'lucide-react';
 import type { Profile } from './model';
 import { auraSentence, styleAura } from './auraModel';
 
@@ -13,6 +13,7 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   return ()=>window.clearInterval(timer);
  },[paused,aura.revealed]);
 
+ const [shown,setShown]=useState(3);
  const heading=<><div className="eyebrow">YOUR EVOLVING ENERGY</div><h1>Style aura<span className="accent">.</span></h1></>;
  if(!aura.revealed){
   const steps=[{done:aura.hasStyle,label:'Choose at least one thing in My Style'},{done:aura.hasPieces,label:'Save or love a look, or add a top and a bottom'}];
@@ -37,7 +38,8 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
   </div><div className="aura-details">
   <section className="aura-legend" aria-labelledby="aura-legend-title"><h2 id="aura-legend-title">Your colour key</h2>
-   <ul>{aura.energies.map(energy=><li key={energy.id}><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><div><strong>{energy.name}</strong><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></div><b>{energy.share}%</b></li>)}</ul>
+   <ul id="aura-key-list">{aura.energies.slice(0,shown).map(energy=><li key={energy.id}><details><summary><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><strong>{energy.name}</strong><b>{energy.share}%</b><ChevronDown size={16} aria-hidden="true"/></summary><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></details></li>)}</ul>
+   {aura.energies.length>3 && <button type="button" className="aura-key-toggle" aria-expanded={shown>3} aria-controls="aura-key-list" onClick={()=>setShown(value=>value<aura.energies.length?value+3:3)}>{shown<aura.energies.length?`See ${Math.min(3,aura.energies.length-shown)} more`:'Show less'}</button>}
   </section>
   <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. It never stops learning: every new piece, save, love and wear moves it on, with no final level. It’s a playful reflection, not a rule.</p>
    <label>Level {aura.level} · {aura.progress}% to level {aura.level+1}<progress max={100} value={aura.progress}/></label>
