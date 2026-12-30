@@ -19,5 +19,9 @@ describe('style preferences',()=>{
   expect(html).toContain('More personal details');
   expect(html).toContain('Add your own');
   expect(html).toContain('type="checkbox"');
+  expect(html).toContain('Tell us about your style');
+  expect(html).toContain('Describe my style');
+  expect(html).toContain('on-device model');
+  expect(html).toContain('id="style-description"');
  });
 });

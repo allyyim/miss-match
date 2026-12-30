@@ -1,0 +1,46 @@
+/* A quiet stage: ink, ballet rose and lake blue on warm paper. */
+:root { --brand-ink:#292c3b; --brand-rose:#823b58; --brand-lake:#31586b; --brand-paper:#fbf9f7; --brand-line:#ded8d9; --brand-soft:#f3e9ec; }
+body { background:var(--brand-paper); color:var(--brand-ink); }
+.app { color:var(--brand-ink); }
+.app .sidebar { background:#f3eef0; border-color:var(--brand-line); }
+.app .sidebar nav button.active, .app .mobile-nav button.active { background:#e9dce2; color:#692d49; font-weight:700; }
+.app .sidebar nav button.active { border-left:3px solid #823b58; }
+.app .topbar, .app .mobile-nav { background:var(--brand-paper); border-color:var(--brand-line); }
+.app h1, .app h2, .app h3, .app .brand { color:var(--brand-ink); }
+.app h1 { letter-spacing:-.035em; }
+.app h1 em, .app .accent, .app .brand i, .app .brand-icon { color:var(--brand-rose); }
+.app .eyebrow, .app .text-button { color:var(--brand-lake); }
+.app .primary, .app .result .outfit-actions .primary:not(:disabled) { background:#78314f; color:#fff; box-shadow:none; }
+.app .primary:hover:not(:disabled), .app .result .outfit-actions .primary:hover:not(:disabled) { background:#5f233e; }
+.app .secondary { color:#284f61; border-color:#31586b; background:#fff; }
+.app .secondary:hover { background:#eaf1f3; }
+.app .result .outfit-actions .outfit-primary-actions .secondary { background:#eaf1f3; color:#284f61; border:1px solid #bed0d8; }
+.app .garment .image, .app .studio-photo-doll { background:#f1edef; border-color:#ded8d9; }
+.app .result .outfit-actions { background:#fff; border:1px solid var(--brand-line); box-shadow:0 12px 32px -28px #292c3b66; }
+.app .welcome-dialog, .app .admin-dialog, .app .garment-editor { background:var(--brand-paper); color:var(--brand-ink); border-color:var(--brand-line); }
+.app .welcome-symbol { background:#eee2e8; color:#78314f; }
+.app .welcome-dialog ul { background:#edf2f4; border-color:#ccdce2; }
+.app .about-founder, .app .about-values section, .app .about-faq details { background:#fff; border-color:var(--brand-line); }
+.app .about-start { background:#edf2f4; }
+.app .about-founder blockquote { border-color:#823b58; color:#692d49; }
+.app .about-founder h3, .app .about-values svg { color:var(--brand-lake); }
+.app .wardrobe-group-heading { border-color:#b9cdd5; }
+.app .wardrobe-group-heading>span { background:#eaf1f3; color:#284f61; }
+.app button:focus-visible, .app input:focus-visible, .app textarea:focus-visible, .app select:focus-visible, .app summary:focus-visible { outline:3px solid #284f61; outline-offset:3px; }
+.style-voice { margin:0 0 28px; padding:clamp(18px,3vw,28px); background:#fff; border:1px solid var(--brand-line); border-top:3px solid var(--brand-rose); border-radius:14px; }
+.style-voice-heading { display:flex; align-items:center; gap:14px; }
+.style-voice-icon { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; color:#692d49; background:#f3e9ec; }
+.style-voice-kicker { color:#31586b; font-size:.72rem; font-weight:700; letter-spacing:.09em; }
+.app .style-voice h2 { margin:3px 0 0; font-size:1.55rem; }
+.style-voice p { max-width:65ch; margin:12px 0; }
+.style-voice .style-voice-privacy { font-size:.82rem; color:#51494b; }
+.style-voice label { display:block; margin-top:16px; }
+.style-voice textarea { display:block; width:100%; min-height:100px; margin:8px 0; padding:12px; border:1px solid #867c80; border-radius:8px; background:#fff; color:#292c3b; resize:vertical; font:inherit; line-height:1.5; }
+.style-voice-status { min-height:1.5em; font-weight:600; }
+.style-voice-review { padding:16px; background:#edf2f4; border:1px solid #b9cdd5; border-radius:10px; }
+.style-voice-review h3 { margin:0; }
+.style-voice-review ul { padding-left:20px; }
+.style-voice-review li { margin:6px 0; }
+.style-voice-review li button { min-height:44px; padding:4px 10px; color:#284f61; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:767px) { .style-voice { padding:18px; } .style-voice .secondary, .style-voice-review .primary { width:100%; } }
+@media (forced-colors:active) { .app .sidebar nav button.active, .app .mobile-nav button.active { outline:2px solid Highlight; } .style-voice { border:2px solid CanvasText; } }

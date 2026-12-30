@@ -1,0 +1,31 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { emptyPreferences } from './model';
+import { applyStyleSuggestions, interpretStyle, validateSuggestions } from './styleInterpretation';
+
+afterEach(() => vi.unstubAllGlobals());
+describe('style interpretation', () => {
+ it('merges suggestions without removing existing values or duplicating case-insensitively', () => {
+  const preferences = {...emptyPreferences(), colors:'Black, cream', styles:'classic'};
+  const updated = applyStyleSuggestions(preferences, {colors:['black','teal'], styles:['romantic']});
+  expect(updated.colors).toBe('Black, cream, teal'); expect(updated.styles).toBe('classic, romantic'); expect(preferences.colors).toBe('Black, cream');
+ });
+ it('rejects invalid data and ignores unknown keys and unsafe comma-separated entries', () => {
+  expect(() => validateSuggestions({colors:'blue'})).toThrow('invalid response');
+  expect(validateSuggestions({colors:['teal','blue, red',''], extra:['ignored']})).toEqual({colors:['teal']});
+ });
+ it('uses the available on-device model with a structured response and releases it', async () => {
+  const destroy = vi.fn(); const prompt = vi.fn().mockResolvedValue(JSON.stringify({colors:['burgundy'], styles:['romantic']}));
+  vi.stubGlobal('window', {LanguageModel:{availability:async () => 'available', create:async () => ({prompt, destroy})}});
+  expect(await interpretStyle('I love burgundy and romantic clothes')).toEqual({colors:['burgundy'], styles:['romantic']});
+  expect(prompt.mock.calls[0][1].responseConstraint.type).toBe('object'); expect(destroy).toHaveBeenCalledOnce();
+ });
+ it('explains when a model is unavailable without calling a remote service', async () => {
+  vi.stubGlobal('window', {});
+  await expect(interpretStyle('hello')).rejects.toThrow('not ready');
+ });
+ it('releases the model if parsing fails', async () => {
+  const destroy = vi.fn();
+  vi.stubGlobal('window', {LanguageModel:{availability:async () => 'available', create:async () => ({prompt:async () => 'not JSON', destroy})}});
+  await expect(interpretStyle('hello')).rejects.toThrow(); expect(destroy).toHaveBeenCalledOnce();
+ });
+});

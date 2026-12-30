@@ -1,0 +1,24 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const luminance = (hex: string) => {
+ const values = [1,3,5].map(index => parseInt(hex.slice(index,index+2),16) / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+ return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722;
+};
+const contrast = (a: string, b: string) => {
+ const [low, high] = [luminance(a), luminance(b)].sort((x,y) => x-y);
+ return (high + 0.05) / (low + 0.05);
+};
+
+describe('brand palette contrast', () => {
+ it('keeps core text colors above WCAG AA normal-text contrast', () => {
+  const css = readFileSync('src/brand.css','utf8');
+  const get = (name: string) => {
+   const value = new RegExp(`--brand-${name}:(#[0-9a-f]{6})`, 'i').exec(css)?.[1];
+   if (!value) throw new Error(`Missing brand token ${name}`);
+   return value;
+  };
+  for (const name of ['ink','rose','lake']) expect(contrast(get(name),get('paper')), name).toBeGreaterThanOrEqual(4.5);
+  expect(contrast('#78314f','#ffffff')).toBeGreaterThanOrEqual(4.5);
+ });
+});
