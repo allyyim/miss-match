@@ -46,7 +46,7 @@ describe('owner garment updates',()=>{
   profile.wardrobe=profile.wardrobe.filter(piece=>!['heather-grey-pleated-micro-skirt','poolside-cardigan'].includes(piece.id));
   ProfileService.save(profile);
   const updated=ProfileService.load('my-profile');
-  expect(updated.seedVersion).toBe(32);
+  expect(updated.seedVersion).toBe(33);
   expect(updated.wardrobe.filter(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toHaveLength(1);
   expect(updated.wardrobe.some(piece=>piece.id==='poolside-cardigan')).toBe(false);
   updated.wardrobe=updated.wardrobe.filter(piece=>piece.id!=='heather-grey-pleated-micro-skirt');ProfileService.save(updated);

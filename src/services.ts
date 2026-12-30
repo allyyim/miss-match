@@ -4,13 +4,15 @@ import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 32;
+const SEED_VERSION = 33;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
   25: ['pink-boatneck','white-boatneck'],
   27: ['oatmeal-cardigan'],
   30: ['baby-blue-vest'],
+ // Versions 24 and 25 were already live before these pieces were listed under them.
+  33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],
  23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
