@@ -127,7 +127,7 @@ def strip(target, image, mapping, left, right, shade=True):
 
 
 # Cut loose on purpose, so they keep their own shape instead of following the waist.
-LOOSE = {'tops/white-teddy-tee', 'tops/white-drapey-blouse', 'tops/blush-bodysuit'}
+LOOSE = {'tops/white-teddy-tee', 'tops/white-drapey-blouse'}
 
 
 def body_strip(target, stem, image, mapping, left, right):
@@ -141,7 +141,7 @@ def snatch(layer):
 	data = np.asarray(layer, dtype=np.float64) / 255
 	data[..., :3] *= data[..., 3:4]
 	ys, xs = np.mgrid[0:data.shape[0], 0:data.shape[1]].astype(np.float64)
-	factor = np.interp(ys / SCALE, [165, 180, 196, 214, 232, 248, 262], [1, .99, .94, .89, .91, .97, 1])
+	factor = np.interp(ys / SCALE, [165, 180, 196, 214, 232, 248, 262], [1, .98, .91, .83, .88, .97, 1])
 	sx = 120 * SCALE + (xs - 120 * SCALE) / factor
 	result = np.stack([ndimage.map_coordinates(data[..., c], [ys, sx], order=1, mode='constant', cval=0)
 					   for c in range(4)], axis=-1)
@@ -277,7 +277,7 @@ def cover_torso(layer):
 		start = gaps[gaps < 120 * SCALE].max() + 1
 		end = gaps[gaps > 120 * SCALE].min() - 1
 		# Left half of the doll's torso outline; the right half mirrors it.
-		edge = np.interp(y / SCALE, [144, 179, 194, 214, 232, 254], [86, 91, 94.5, 97, 96, 93]) - 1.2
+		edge = np.interp(y / SCALE, [144, 179, 194, 214, 232, 254], [86, 91, 95, 98.5, 96.5, 93]) - 1.2
 		left, right = min(start, int(edge * SCALE)), max(end, int((240 - edge) * SCALE))
 		if left < start or right > end:
 			sample = np.linspace(start, end, right - left + 1)
