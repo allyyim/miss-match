@@ -108,7 +108,7 @@ describe('local styling', () => {
   expect(interpret('winter at 30°C')).toMatchObject({seasons:['winter'],hot:true,cold:false,temperatureC:30});
   expect(interpret('windy summer at -5 Celsius')).toMatchObject({seasons:['summer'],wind:true,cold:true,hot:false,temperatureC:-5});
   expect(interpret('no rain, not windy')).toMatchObject({rain:false,wind:false});
-  const p=initialProfile('my-profile');expect(OutfitRecommendationService.generate(p,'20 degrees').error).toContain('Celsius');expect(OutfitRecommendationService.generate(p,'200°C').error).toContain('between');
+  const p=initialProfile('my-profile');expect(interpret('20 degrees')).toMatchObject({temperature:'20°F',cold:true});expect(interpret('75°')).toMatchObject({temperature:'75°F',cold:false});expect(OutfitRecommendationService.generate(p,'200°C').error).toContain('between');
  });
  it('ranks thermal coverage and season metadata but keeps explicit garments mandatory',()=>{
   const p=initialProfile('my-profile');

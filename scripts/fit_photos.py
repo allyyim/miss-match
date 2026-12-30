@@ -37,9 +37,9 @@ PANTS = {'blue jeans': .35, 'flared-black-trousers': .25,
 		 'chocolate trousers': .44, 'tan trousers': .44}
 # Polygons isolate one real shoe from overlapping pairs; its mate uses the mirrored photo.
 SHOES = {
-	'black boots': ('boots', [(0, 0), (.62, 0), (.66, .7), (.63, 1), (.20, 1), (.12, .5)], None),
+	'black boots': ('boots', [(0, 0), (.52, 0), (.50, .3), (.51, .66), (.56, .8), (.56, 1), (0, 1)], None),
 	'brown new boots': ('boots', [(0, 0), (.50, 0), (.52, 1), (0, 1)], None),
-	'merlot boots': ('boots', [(0, 0), (.58, 0), (.56, .72), (.40, .9), (0, 1)], None),
+	'merlot boots': ('boots', [(0, 0), (.52, 0), (.52, .74), (.46, .79), (.37, .84), (.32, .9), (.32, 1), (0, 1)], None),
 	'black loafers': ('flat', [(0, .13), (.23, .18), (.70, .87), (.70, 1), (.40, 1), (.12, .65), (0, .40)], -33),
 	'merlot mary janes': ('flat', [(0, .06), (.28, .10), (.72, .73), (.70, 1), (.38, 1), (0, .60)], -32),
 	'nine-west-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
@@ -62,7 +62,7 @@ def canvas():
 	return Image.new('RGBA', SIZE)
 
 
-def rows(image, side=None):
+def rows(image, side=None, run=False):
 	a = np.array(image.getchannel('A')) > 64
 	if side == 'left':
 		a[:, int(a.shape[1] * .48):] = False
@@ -71,6 +71,11 @@ def rows(image, side=None):
 	left, right = [], []
 	for row in a:
 		x = np.flatnonzero(row)
+		if run and x.size:
+			# Keep only the sleeve: stop at the first see-through gap, so it is not stretched into a white slit.
+			gaps = np.flatnonzero(np.diff(x) > 3)
+			if gaps.size:
+				x = x[:gaps[0] + 1] if side == 'left' else x[gaps[-1] + 1:]
 		left.append(float(x.min()) if x.size else np.nan)
 		right.append(float(x.max()) if x.size else np.nan)
 	axis = np.arange(len(left))
@@ -122,7 +127,7 @@ def top(stem, settings):
 			(191, h * .55, 94, 146), (hem, h * end - 1, 91, 149)]
 	strip(result, image, body, left, right)
 	for side in ['left', 'right']:
-		outer, inner = rows(image, side)
+		outer, inner = rows(image, side, run=True)
 		if side == 'right':
 			outer, inner = inner, outer
 		if sleeve == 'long':
@@ -165,33 +170,58 @@ def top(stem, settings):
 	return Image.fromarray(data)
 
 
+def trim_waist(image):
+	# Start at the first solid waistband row; stretching the ragged rows above it blurs the waist.
+	solid = (np.array(image.getchannel('A')) > 230).sum(axis=1)
+	start = int(np.argmax(solid >= .95 * solid[int(image.height * .12)]))
+	return image.crop((0, start, image.width, image.height))
+
+
 def skirt(stem, hem):
-	image = load(stem)
+	image = trim_waist(load(stem))
 	left, right = rows(image)
 	# Freeze near the hem to retain its real curved edge, instead of widening sparse last rows.
 	for a in [left, right]:
 		a[int(len(a) * .93):] = a[int(len(a) * .93)]
 	result = canvas()
 	width = 60 if hem > 350 else 49
-	strip(result, image, [(237, 0, 93, 147), (264, image.height * .25, 86, 154),
+	strip(result, image, [(237, 0, 93, 147), (250, image.height * .12, 87.5, 152.5), (264, image.height * .25, 84.5, 155.5),
 						  (hem, image.height-1, 120-width, 120+width)], left, right)
 	return result
 
 
 def pants(stem, crotch):
-	image = load(stem)
+	image = trim_waist(load(stem))
 	h = image.height
 	left, right = rows(image)
 	result = canvas()
 	waist = 249 if stem == 'flared-black-trousers' else 237
-	strip(result, image, [(waist, 0, 93, 147), (269, h * .13, 87, 153),
-						  (319, h * crotch, 90, 150)], left, right)
+	strip(result, image, [(waist, 0, 93, 147), (waist+11, h * .06, 87.5, 152.5), (269, h * .13, 84.5, 155.5),
+						  (294, h * (.13 + crotch) / 2, 85.5, 154.5), (319, h * crotch, 90, 150)], left, right)
 	for side in ['left', 'right']:
-		a, b = rows(image, side)
-		# Distinct photo legs are warped independently so the source inseam cannot expose skin.
-		outer, inner = ([90, 90, 90, 88], [120, 119, 119, 119]) if side == 'left' else ([120, 121, 121, 121], [150, 150, 150, 152])
-		strip(result, image, list(zip([318, 350, 425, 510], [h*crotch, h*.52, h*.76, h-1], outer, inner)), a, b)
-	return result
+		a, b = rows(image, side, run=True)
+		# Distinct photo legs are warped independently; they overlap slightly at centre so no slit shows between them.
+		outer, inner = ([90, 90, 90, 88], [120.5, 121, 121, 121]) if side == 'left' else ([119.5, 119, 119, 119], [150, 150, 150, 152])
+		alpha = np.array(image.getchannel('A')) > 128
+		half = alpha[:, :int(image.width * .48)] if side == 'left' else alpha[:, int(image.width * .52):]
+		foot = int(np.flatnonzero(half.any(axis=1))[-1]) - 3
+		strip(result, image, list(zip([318, 350, 425, 510], [h*crotch, h*.52, h*.76, foot], outer, inner)), a, b)
+	return fill_hips(result, waist)
+
+
+def fill_hips(layer, waist):
+	"""Close pinholes in the waist and hips using the nearest fabric pixel."""
+	area = Image.new('L', SIZE)
+	ImageDraw.Draw(area).polygon([(x*SCALE, y*SCALE) for x, y in
+								  [(94, waist+1), (146, waist+1), (151, waist+11), (154, 270), (149, 318), (91, 318), (86, 270), (89, waist+11)]], fill=255)
+	data = np.array(layer)
+	solid = data[..., 3] > 230
+	hole = (np.array(area) > 0) & ~solid
+	if hole.any():
+		y, x = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
+		data[hole] = data[y[hole], x[hole]]
+		data[hole, 3] = 255
+	return Image.fromarray(data)
 
 
 def footwear(stem, settings):
@@ -209,11 +239,12 @@ def footwear(stem, settings):
 		a[:max(1, len(a)//30)] = a[max(1, len(a)//30)]
 		a[int(len(a)*.96):] = a[int(len(a)*.96)]
 	result = canvas()
-	mapping = [(382, 0, 92, 120), (414, image.height*.24, 93, 119),
-			   (488, image.height*.75, 96, 118), (512, image.height*.90, 87, 119),
-			   (531, image.height-1, 87, 119)] if kind == 'boots' else [
-			   (498, 0, 99, 116), (510, image.height*.38, 95, 119),
-			   (526, image.height*.87, 88, 119), (532, image.height-1, 90, 118)]
+	# Left-side targets hug the leg (x 97-117) and stop short of x=120 so the mirrored pair never touches.
+	mapping = [(382, 0, 95.5, 118.5), (414, image.height*.24, 96.5, 118),
+			   (488, image.height*.75, 97, 117.5), (512, image.height*.90, 92, 118),
+			   (531, image.height-1, 90, 117.5)] if kind == 'boots' else [
+			   (498, 0, 99, 116), (510, image.height*.38, 95, 117.5),
+			   (526, image.height*.87, 89, 117.5), (532, image.height-1, 91, 117)]
 	strip(result, image, mapping, left, right, shade=False)
 	result.alpha_composite(result.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
 	return result

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyPreferences, initialProfile, type Category, type Garment } from './model';
 import { interpret, OutfitRecommendationService } from './services';
-import { garmentMoodTraits, stylingMoodScore } from './stylingMood';
+import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 import { getLocalTime } from './weatherContext';
 
 const piece=(id:string,category:Category,extra:Partial<Garment>={}):Garment=>({
@@ -96,5 +96,13 @@ describe('local compositional mood associations',()=>{
   const p={...initialProfile('test-user'),preferences:emptyPreferences(),wardrobe:[piece('a','top'),piece('b','bottom'),piece('c','shoes')]};
   expect(recommend('ice princess vibes',p).outfit?.items).toEqual(['a','b','c']);
   expect(stylingMoodScore({traits:{cool:1},labels:[]},[garmentMoodTraits(p.wardrobe[0])])).toBe(0);
+ });
+ it('scales, reinforces and broadens mood meaning',()=>{
+  const read=(prompt:string)=>interpretStylingMood(prompt,before=>/\bnot\s+$/.test(before)).traits;
+  expect(read('very girly').delicate!).toBeGreaterThan(read('girly').delicate!);
+  expect(read('a little girly').delicate!).toBeLessThan(read('girly').delicate!);
+  expect(read('girly princess').delicate!).toBeGreaterThan(read('girly').delicate!);
+  for(const prompt of ['girlie','dreamy','old money','grunge','cozy','boho'])expect(Object.keys(read(prompt)).length).toBeGreaterThan(0);
+  expect(stylingMoodScore({traits:{cool:1},labels:[]},[{warm:1}])).toBeLessThan(0);
  });
 });

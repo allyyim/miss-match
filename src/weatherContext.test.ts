@@ -30,7 +30,7 @@ describe('weather context', () => {
  });
  it('computes local time and dayparts offline', () => {
   const now = new Date('2026-12-29T22:18:00Z');
-  expect(getLocalTime('America/Los_Angeles', now)).toMatchObject({hour: 14, minute: 18, daypart: 'afternoon', label: '14:18'});
+  expect(getLocalTime('America/Los_Angeles', now)).toMatchObject({hour: 14, minute: 18, daypart: 'afternoon', label: '2:18 PM'});
   expect(getLocalTime('Asia/Tokyo', now).daypart).toBe('morning');
   expect(() => getLocalTime('Nowhere/City', now)).toThrow('Unknown timezone');
   expect([4, 5, 12, 17, 21].map(daypartForHour)).toEqual(['night', 'morning', 'afternoon', 'evening', 'night']);

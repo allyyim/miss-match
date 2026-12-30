@@ -96,7 +96,7 @@ export async function getCurrentWeather(place: Coordinates & {label?: string}, o
 
 export function manualWeather(input: Conditions & {locationLabel?: string}): ManualWeather {
  for (const value of [input.temperatureC, input.apparentTemperatureC]) {
-  if (value !== undefined && (!isNumber(value) || value < -90 || value > 60)) throw new WeatherError('invalid-input', 'Enter a temperature between -90°C and 60°C.');
+  if (value !== undefined && (!isNumber(value) || value < -90 || value > 60)) throw new WeatherError('invalid-input', 'Enter a temperature between -130°F and 140°F.');
  }
  if (input.windKmh !== undefined && (!isNumber(input.windKmh) || input.windKmh < 0)) throw new WeatherError('invalid-input', 'Enter a wind speed of zero or more.');
  return {...input, source: 'manual'};
@@ -116,7 +116,7 @@ export function getLocalTime(timezone: string = deviceTimezone(), now: Date = ne
  } catch { throw new WeatherError('invalid-input', `Unknown timezone “${timezone}”.`); }
  const part = (type: string) => Number(parts.find(p => p.type === type)?.value);
  const hour = part('hour') % 24, minute = part('minute');
- return {timezone, hour, minute, daypart: daypartForHour(hour), label: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`};
+ return {timezone, hour, minute, daypart: daypartForHour(hour), label: `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`};
 }
 
 // Asks the browser for permission; call only from a user action.

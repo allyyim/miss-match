@@ -95,7 +95,7 @@ describe('ranking signals', () => {
   const cold = {context: {weather: manualWeather({temperatureC: 2, rain: true})}};
   const result = first(p, '', cold);
   expect(result.outfit!.items[0]).toBe('warm');
-  expect(result.outfit!.explanation).toContain('Conditions you entered: 2°C, rain.');
+  expect(result.outfit!.explanation).toContain('Conditions you entered: 36°F, rain.');
   expect(result.outfit!.explanation).not.toContain('not live weather');
   expect(first(p, 'hot day', cold).outfit!.items[0]).toBe('light');
   expect(first(p, '30°C', cold).outfit!.items[0]).toBe('light');

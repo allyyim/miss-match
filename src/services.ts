@@ -221,10 +221,12 @@ export function interpret(prompt: string): Intent {
   while((match=re.exec(text))){const before=text.slice(Math.max(0,match.index-100),match.index);if(isNegated(before))excluded.push(term);else if(['date-night','evening','work','casual'].includes(term))occasions.push(term);else if(['romantic','minimalist','preppy','90s minimalism','Scandinavian minimalism'].includes(term))styles.push(term);else required.push(term);}
  }
  const seasons = ['spring','summer','autumn','winter'].filter(season=>hasPositiveCue(text,new RegExp(`\\b${season==='autumn'?'(?:autumn|fall)':season==='spring'?'(?:spring|easter)':season}\\b`,'g')));
- const degrees = [...text.matchAll(/(?:^|[^\w.])(-?\d+(?:\.\d+)?)\s*(?:°\s*|degrees?\s*)?(c(?:elsius)?|f(?:ahrenheit)?)\b/g)].find(match=>!isNegated(text.slice(0,match.index)));
- const unit=degrees?.[2].startsWith('f')?'F':'C';
+ const degrees = [...text.matchAll(/(?:^|[^\w.])(-?\d+(?:\.\d+)?)\s*(?:°\s*|degrees?\s*)?(c(?:elsius)?|f(?:ahrenheit)?)\b/g),
+   ...text.matchAll(/(?:^|[^\w.])(-?\d+(?:\.\d+)?)\s*(?:°|degrees?\b)(?!\s*(?:c(?:elsius)?|f(?:ahrenheit)?)\b)/g)].find(match=>!isNegated(text.slice(0,match.index)));
+  // A temperature without a unit is Fahrenheit.
+  const unit=degrees&&(degrees[2]?.startsWith('c'))?'C':'F';
  const temperatureC=degrees ? unit==='F'?(Number(degrees[1])-32)*5/9:Number(degrees[1]) : undefined;
- const temperatureError=temperatureC!==undefined && (temperatureC < -90 || temperatureC > 60) ? 'Please enter a temperature between -90°C and 60°C (or -130°F and 140°F).' : !degrees && /\b-?\d+(?:\.\d+)?\s*(?:degrees?\b|°)/.test(text) ? 'Please include Celsius (°C) or Fahrenheit (°F) with your temperature.' : undefined;
+ const temperatureError=temperatureC!==undefined && (temperatureC < -90 || temperatureC > 60) ? 'Please enter a temperature between -130°F and 140°F (or -90°C and 60°C).' : undefined;
  const snow=hasPositiveCue(text,/\b(?:snow|snowy|snowing|icy(?![ -]+(?:blue|palette|colou?rs?|mood|vibes?|tones?))|ice(?![ -]+(?:princess|queen|skating|rink|vibes?|blue)))\b/g);
  return {required:[...new Set(required)],excluded:[...new Set(excluded)],styles,occasions,seasons,snow,temperatureC,temperature:degrees?`${Number(degrees[1])}°${unit}`:undefined,temperatureError,
   cold:snow || (temperatureC!==undefined?temperatureC<16:hasPositiveCue(text,/\b(cold|cool|chilly|winter|warm layers)\b/g)),
@@ -416,11 +418,12 @@ function withConditions(intent: Intent, prompt: string, weather?: Conditions): I
   rain: intent.rain || (!!weather.rain && !denied('rain') && !sky.dry),
   wind: intent.wind || ((weather.windKmh ?? 0) >= 30 && !denied('wind') && !sky.calm)};
 }
+const toFahrenheit = (celsius: number) => Math.round(celsius * 9 / 5 + 32);
 function describeWeather(context?: RecommendationContext): string {
  const weather = context?.weather; if (!weather) return '';
  const parts = [
-  weather.temperatureC === undefined ? '' : `${Math.round(weather.temperatureC)}°C`,
-  weather.apparentTemperatureC === undefined ? '' : `feels like ${Math.round(weather.apparentTemperatureC)}°C`,
+  weather.temperatureC === undefined ? '' : `${toFahrenheit(weather.temperatureC)}°F`,
+  weather.apparentTemperatureC === undefined ? '' : `feels like ${toFahrenheit(weather.apparentTemperatureC)}°F`,
   weather.rain ? 'rain' : '', weather.snow ? 'snow' : '', (weather.windKmh ?? 0) >= 30 ? 'windy' : ''
  ].filter(Boolean);
  if (!parts.length) return '';

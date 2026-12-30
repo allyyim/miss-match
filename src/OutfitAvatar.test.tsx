@@ -208,7 +208,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   }
   const skirt = renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...bottom, name: 'Mini skirt', silhouette: 'mini skirt'}} shoes={shoes}/>);
   expect(skirt).toContain('class="avatar-legs"');
-  expect(skirt).toContain('L118 340 L118 255Z M122 255 L122 340');
+  expect(skirt).toContain('118 340 L118 255Z M122 255 L122 340');
   expect(skirt).not.toContain('M94 226 L146 226');
  });
  it('covers the leg junction with skirts or shorts and fits boots around the calf',()=>{

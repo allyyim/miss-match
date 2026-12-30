@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { getCurrentWeather, getLocalTime, searchCities, type City, type CurrentWeather, type RecommendationContext } from './weatherContext';
 import type { Profile } from './model';
+import { CloudSun } from 'lucide-react';
+import { SettingsGroup } from './SettingsGroup';
 
 const STALE_MS = 60 * 60 * 1000;
 const key = (id: Profile['id']) => `outfit-muse-weather-city:${id}`;
@@ -66,7 +68,7 @@ export function WeatherStatus({state}: {state: StudioWeatherState}) {
  const {city, weather, status, stale, context, refresh} = state;
  return <div className="studio-weather" aria-live="polite">
   <span>{context.localTime ? `${context.localTime.label} · ${context.localTime.daypart}${city ? ` in ${city.label}` : ' · device time'}` : 'Local time unavailable'}</span>
-  <span>{!city ? 'No city selected — choose one in Settings for live weather.' : <>{status && `${status} `}{weather ? `${stale ? 'Stale weather (not used)' : 'Live weather'}: ${Math.round(weather.temperatureC)}°C${weather.rain ? ', rain' : ''}${weather.snow ? ', snow' : ''}` : !status ? 'Loading live weather…' : ''}</>}</span>
+  <span>{!city ? 'No city selected — choose one in Settings for live weather.' : <>{status && `${status} `}{weather ? `${stale ? 'Stale weather (not used)' : 'Live weather'}: ${Math.round(weather.temperatureC * 9 / 5 + 32)}°F${weather.rain ? ', rain' : ''}${weather.snow ? ', snow' : ''}` : !status ? 'Loading live weather…' : ''}</>}</span>
   {!city&&status&&<span role="status">{status}</span>}
   {city && <button type="button" className="text-button" onClick={refresh}>Refresh weather</button>}
   <small>Weather by Open-Meteo. Describe weather, temperature or time of day in your request to override it.</small>
@@ -81,10 +83,11 @@ export function WeatherSettings({state}: {state: StudioWeatherState}) {
   try { setResults(await searchCities(query)); } catch (error) { setMessage(error instanceof Error ? error.message : 'City search unavailable.'); }
   finally { setLoading(false); }
  };
- return <section><h2>Weather &amp; location</h2><p>Choose a city for current weather and local time. Your selection stays in this browser for this profile. City searches and forecasts are sent to Open-Meteo; precise device location is not requested.</p>
-  <p>Current city: {state.city?.label ?? 'None selected'}</p><form className="weather-search" onSubmit={search}><label htmlFor="weather-city">Search city</label><div><input id="weather-city" value={query} onChange={event => setQuery(event.target.value)} placeholder="City name"/><button type="submit" className="secondary" disabled={loading}>{loading ? 'Searching…' : 'Search'}</button></div></form>
+ return <SettingsGroup icon={CloudSun} title="Weather & location" hint={state.city?.label ?? 'Choose a city for live weather'} open>
+  <div className="settings-current"><p>Current city: <strong>{state.city?.label ?? 'None selected'}</strong></p>{state.city && <button type="button" className="text-button" onClick={() => state.chooseCity(undefined)}>Clear city</button>}</div>
+  <form className="weather-search" onSubmit={search}><label htmlFor="weather-city">Search city</label><div><input id="weather-city" value={query} onChange={event => setQuery(event.target.value)} placeholder="City name"/><button type="submit" className="secondary" disabled={loading}>{loading ? 'Searching…' : 'Search'}</button></div></form>
   {message && <p role="alert">{message}</p>}{results.length > 0 && <ul className="weather-results">{results.map(city => <li key={`${city.latitude},${city.longitude}`}><button type="button" onClick={() => { if (state.chooseCity(city)) { setResults([]); setQuery(''); } }}>{city.label}</button></li>)}</ul>}
-  {state.city && <button type="button" className="text-button" onClick={() => state.chooseCity(undefined)}>Clear city</button>}
-  <WeatherStatus state={state}/><p>Live weather is free for non-commercial use from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. When unavailable or stale, it is not used; enter conditions in your request instead.</p>
- </section>;
+  <WeatherStatus state={state}/>
+  <p className="settings-note">Your city stays in this browser for this profile. City searches and forecasts are sent to Open-Meteo; precise device location is not requested. Live weather is free for non-commercial use from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. When unavailable or stale, it is not used; enter conditions in your request instead.</p>
+ </SettingsGroup>;
 }

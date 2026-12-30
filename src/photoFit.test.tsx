@@ -31,6 +31,18 @@ describe('bundled photographic Studio',()=>{
    expect(html).toContain('cy="531"');
   }
  });
+ it('shapes a bust over every top photograph',()=>{
+  for(const top of pieces.filter(g=>g.category==='top')){
+   const html=renderToStaticMarkup(<OutfitAvatar photographic top={top} bottom={first('bottom')} shoes={first('shoes')}/>);
+   expect(html.indexOf('class="avatar-bust"')).toBeGreaterThan(html.indexOf(photoFitArtwork(top).src));
+  }
+ });
+ it('mirrors the two legs and ends them inside photographed boots',()=>{
+  const boots=pieces.find(g=>g.id==='brown-boots')!, skirt=pieces.find(g=>g.id==='floral-skirt')!;
+  const html=renderToStaticMarkup(<OutfitAvatar photographic top={first('top')} bottom={skirt} shoes={boots}/>);
+  expect(html).toContain('101.5 470 L114 470');
+  expect(html).toContain('126 470 L138.5 470 C139 462');
+ });
  it('occludes all three boot shafts beneath every full-length trouser photograph',()=>{
   const trousers=pieces.filter(g=>g.category==='bottom'&&!/skirt/i.test(g.name));
   for(const bottom of trousers)for(const shoes of pieces.filter(g=>g.category==='shoes'&&/boots/i.test(g.name))){
