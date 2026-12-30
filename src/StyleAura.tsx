@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, Circle, Pause, Play } from 'lucide-react';
 import type { Profile } from './model';
-import { auraSentence, styleAura } from './auraModel';
+import { auraGradient, auraSentence, styleAura } from './auraModel';
 
 const capitalTone=(tone:string)=>tone.charAt(0).toUpperCase()+tone.slice(1);
 
@@ -26,9 +26,7 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   </section>;
  }
 
- let start=0;
- const stops=aura.energies.map(energy=>{const middle=start+energy.share/2;start+=energy.share;return `${energy.color} ${middle}%`;});
- const gradient=`conic-gradient(${[...stops,`${aura.energies[0].color} 100%`].join(',')})`;
+ const gradient=auraGradient(aura.energies);
  return <section className={`aura-page is-revealed ${paused?'is-paused':''}`}><header className="aura-heading">{heading}</header><div className="aura-visual">
   <div className={`aura-stage stage-${aura.stage}`} aria-hidden="true">
    <div className="aura-glow" style={{background:gradient}}/>

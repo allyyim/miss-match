@@ -132,7 +132,7 @@ def waistband(color, stitch='#d8d2c8'):
 
 
 def bow_jeans():
-	art = trousers('#7895b4', 66) + waistband('#6e8aa9') + both(line('M100 300 Q96 400 80 516 M116 330 Q108 420 104 516', '#a9c0d8', 2))
+	art = trousers('#a9c3dc', 66) + waistband('#9ab6d2', '#f4f7fa') + both(line('M100 300 Q96 400 80 516 M116 330 Q108 420 104 516', '#d3e2f0', 2))
 	for y in (392, 424, 456):
 		art += bow(88 - (y - 392) * .17, y, .75, '#3f536d') + bow(152 + (y - 392) * .17, y, .75, '#3f536d')
 	return art
@@ -144,16 +144,16 @@ def light_jeans():
 
 
 def star_jeans():
-	art = trousers('#3d3a40', 66) + waistband('#2e2b31', '#8c8891') + both(line('M102 290 Q96 400 84 516', '#66636a', 5))
-	art += p('M70 396 L92 392 L94 436 L68 438Z', '#35323a', '#8c8891') + line('M70 406 L92 402', '#8c8891', .8)
+	art = trousers('#1b191e', 66) + waistband('#121115', '#77737c') + both(line('M102 290 Q96 400 84 516', '#3b3840', 5))
+	art += p('M70 396 L92 392 L94 436 L68 438Z', '#141317', '#77737c') + line('M70 406 L92 402', '#8c8891', .8)
 	art += star(143, 470, 17, '#4d4a52', '#d8d5dc') + star(96, 488, 11, '#4d4a52', '#d8d5dc') + line('M136 380 l18 -3 M138 387 l17 -2 M135 424 l20 -4', '#c9c6cd', 1.6)
 	art += line('M96 243 Q120 249 144 243', '#17151a', 5) + line('M100 245 Q96 290 108 262 M101 248 Q98 312 114 262', '#c9ccd3', 1.2)
 	return art + star(100, 300, 4.5, '#c9ccd3', '#77737c')
 
 
 def indigo_jeans():
-	art = trousers('#232c48', 74, 512) + waistband('#1d253d', '#c39a5c') + both(line('M98 340 Q112 346 117 338 L114 470 Q100 476 86 470Z', '#c39a5c', .9))
-	return art + both(p('M73 496 L123 496 L122 514 L72 514Z', '#7f9bbd') + line('M75 502 L121 502', '#5d769a', .8))
+	art = trousers('#19171c', 74, 512) + waistband('#121115', '#c39a5c') + both(line('M98 340 Q112 346 117 338 L114 470 Q100 476 86 470Z', '#c39a5c', .9))
+	return art + both(p('M73 496 L123 496 L122 514 L72 514Z', '#4a474f') + line('M75 502 L121 502', '#2b2930', .8))
 
 
 def cargo():
@@ -211,7 +211,7 @@ def white_tee():
 
 
 def plaid_jeans():
-	art = trousers('#2c4166', 60, 494, 78) + both(line('M100 320 Q92 410 84 492', '#4a628a', 1.6) + line('M61 488 L107 488', '#c39a5c', .7))
+	art = trousers('#1b191e', 60, 494, 78) + both(line('M100 320 Q92 410 84 492', '#46434c', 1.6) + line('M61 488 L107 488', '#c39a5c', .7))
 	shirt = '#47506a'
 	drape = 'M95 237 Q84 280 70 362 L94 374 Q100 318 112 254Z'
 	check = lambda x: ''.join(line(d, '#c9cbd6', .7) for d in (f'M{x} 268 L{x - 16} 362', f'M{x + 9} 270 L{x - 6} 370', 'M87 280 L106 286', 'M80 312 L102 320', 'M74 344 L96 354'))

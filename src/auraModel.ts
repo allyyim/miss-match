@@ -147,3 +147,14 @@ export function auraSentence(aura: Extract<Aura, { revealed: true }>, turn: numb
  ];
  return lines[turn % lines.length];
 }
+
+export function auraGradient(energies: {color:string;share:number}[]): string {
+  let start = 0;
+  const stops = energies.map(energy => { const middle = start + energy.share / 2; start += energy.share; return `${energy.color} ${middle}%`; });
+  return `conic-gradient(${[...stops, `${energies[0].color} 100%`].join(',')})`;
+}
+// The header wheel wears the same colours as the profile's aura once it has grown.
+export function auraWheelStyle(profile: Profile) {
+  const aura = styleAura(profile);
+  return aura.revealed ? {background: auraGradient(aura.energies), boxShadow: `0 0 12px 3px color-mix(in srgb, ${aura.energies[0].color} 70%, transparent)`} : undefined;
+}
