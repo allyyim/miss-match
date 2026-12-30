@@ -5,8 +5,8 @@ import { promptSuggestions } from './suggestions';
 
 const mine = () => initialProfile('my-profile');
 const expectUsable = (profile: Profile, prompts: string[]) => {
- expect(prompts).toHaveLength(4);
- expect(new Set(prompts).size).toBe(4);
+ expect(prompts).toHaveLength(5);
+ expect(new Set(prompts).size).toBe(5);
  for (const prompt of prompts) {
   expect(prompt).not.toMatch(/[.!?]$/);
   expect(interpret(prompt).required.length).toBeLessThanOrEqual(1);
@@ -27,7 +27,7 @@ describe('promptSuggestions', () => {
   const partial = {...empty, wardrobe: mine().wardrobe.filter(g => g.category === 'top')};
   for (const profile of [empty, partial]) {
    const prompts = promptSuggestions(profile);
-   expect(new Set(prompts).size).toBe(4);
+   expect(new Set(prompts).size).toBe(5);
    expect(prompts.flatMap(p => interpret(p).required)).toEqual([]);
   }
  });
@@ -66,6 +66,14 @@ describe('promptSuggestions', () => {
   const prompts=promptSuggestions(p);
   for(const prompt of prompts)expect(prompt).not.toMatch(/rainy|autumn|weather|temperature|50|\u00b0/);
   expectUsable(p,prompts);
+ });
+ it('adds timely ideas from the date and current weather, staying usable all year',()=>{
+  const profile=mine();
+  for(let month=0;month<12;month++)for(let revision=0;revision<8;revision++)expectUsable(profile,promptSuggestions(profile,[],revision,{rain:true,temperatureC:4},new Date(2026,month,20)));
+  const timely=(now:Date)=>Array.from({length:12},(_,revision)=>promptSuggestions(profile,[],revision,undefined,now)[4]).join(' ');
+  expect(timely(new Date(2026,11,29))).toContain('New Year');
+  expect(timely(new Date(2026,6,20))).toContain('summer');
+  expect(timely(new Date(2026,6,20))).toContain('birthday');
  });
  it('never requests removed garments or imports requirements from metadata', () => {
   const profile = mine();

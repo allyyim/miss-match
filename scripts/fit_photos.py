@@ -239,7 +239,8 @@ def top(stem, settings):
 			target_y = [141, 164, 188, 204]
 		else:
 			source_y = [h * .14, h * .24, h * .40]
-			outer_x, inner_x = [85, 74, 73], [95, 94, 86]
+			# The cuff has to wrap slightly beyond the doll's upper arm, or skin edges show beside it.
+			outer_x, inner_x = [85, 72, 69.5], [96, 95, 89]
 			target_y = [142, 157, 176]
 		if side == 'left':
 			edge = np.minimum(inner, np.interp(sy, [0, h * .4, h * end, h - 1], [w * seam, w * seam, w * seam, w * .45]))

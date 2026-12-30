@@ -100,7 +100,7 @@ function App() {
   const confirmAction = (description:string,action:()=>Profile,needsAdmin=true) => { stopVoice();if(needsAdmin){setAdminAction({description,action});return;}if(window.confirm(`${description}\n\nThis only affects ${profile.id==='my-profile'?'Alison':'Test User'}. Continue?`))executeAction(action); };
  const items = outfit?.items.map(id=>profile.wardrobe.find(g=>g.id===id)).filter((g): g is Garment=>!!g) || [];
  const options = useMemo(()=>outfit ? {top:studioPieceOptions(profile,prompt,outfit,'top',weather.context),bottom:studioPieceOptions(profile,prompt,outfit,'bottom',weather.context),shoes:studioPieceOptions(profile,prompt,outfit,'shoes',weather.context)} : undefined,[profile,prompt,outfit,weather.context.weather,weather.context.localTime?.daypart]);
- const examples = useMemo(()=>promptSuggestions(profile,outfit?.items ?? [],suggestionRevision),[profile,outfit,suggestionRevision]);
+ const examples = useMemo(()=>promptSuggestions(profile,outfit?.items ?? [],suggestionRevision,weather.context.weather),[profile,outfit,suggestionRevision,weather.context.weather]);
  const alreadySaved = !!outfit && profile.saved.some(saved=>sameCombination(saved,outfit));
  const rateOutfit=(rating:1|-1)=>{if(!outfit)return;const message=rating===1?'Look loved. Your feedback has been saved.':'Combination marked as not a match. Its pieces remain available.';const rated={...outfit,liked:rating===1};if(update({...OutfitFeedbackService.rate(profile,outfit,rating),currentOutfit:rated},profile.preferences.learning?message:`${message} Turn on recommendation learning in My Style to use this feedback.`)){setOutfit(rated);setSuggestionRevision(revision=>revision+1);}};
  const colors=availableColors(profile.wardrobe.map(g=>g.color));
