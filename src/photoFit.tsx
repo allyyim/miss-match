@@ -8,7 +8,7 @@ export function photoFitArtwork(item: Garment): AvatarArtwork {
  const fit = calibrated[item.image];
  if (fit?.category === item.category) return {src: fit.src, x: 0, y: 0, width: 240, height: 560};
  const placement = item.category === 'top' ? {x: 59, y: 135, width: 122, height: 116}
-  : item.category === 'bottom' ? {x: 86, y: 237, width: 68, height: /skirt|shorts|dress/i.test(`${item.name} ${item.silhouette}`) ? 96 : 273}
+  : item.category === 'bottom' ? {x: 86, y: 237, width: 68, height: /skirt|skort|shorts|dress/i.test(`${item.name} ${item.silhouette}`) ? 96 : 273}
   : {x: 86, y: 495, width: 68, height: 37};
  return {src: item.image, ...placement};
 }

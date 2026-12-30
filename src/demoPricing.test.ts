@@ -45,9 +45,9 @@ describe('demo purchase prices',()=>{
    const test=applyDemoPrices({...initialProfile('test-user'),wardrobe:old,demoPricingVersion:2});
    expect(mine.wardrobe.find(g=>g.id==='blue-jeans')?.price).toBe(110);
    expect(test.wardrobe.find(g=>g.id==='blue-jeans')).toMatchObject({price:98,priceSource:{retailer:"Levi's"}});
-   expect(test.wardrobe.find(g=>g.id==='black-boots')).toMatchObject({price:135});
+   expect(test.wardrobe.find(g=>g.id==='black-boots')).toMatchObject({price:125});
    expect(test.wardrobe.find(g=>g.id==='white-tennis-sneakers')).toMatchObject({price:75});
-   expect(test.wardrobe.find(g=>g.id==='brown-boots')).toMatchObject({price:135});
+   expect(test.wardrobe.find(g=>g.id==='brown-boots')).toMatchObject({price:125});
    const manual={...old.find(g=>g.id==='blue-jeans')!,price:0,demoPrice:false};
    expect(demoPurchasePrices([manual],'test-user')[0]).toMatchObject({price:0,demoPrice:false});
    const entered={...manual,price:43,currency:'CAD',wears:5};

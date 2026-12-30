@@ -5,7 +5,7 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 36;
+const SEED_VERSION = 37;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
@@ -39,6 +39,8 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.id==='black-boots'||g.id==='brown-boots'){
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
    const black=g.id==='black-boots';
+   // $135 was the earlier owner price for both pairs.
+   if(g.price===135&&g.currency==='USD')g={...g,price:replacement.price,notes:g.notes.replace('$135 USD','$125 USD')};
    return {...g,...ownerPrice,name:g.name===(black?'Black knee-high boots':'Brown knee-high boots')?replacement.name:g.name,silhouette:g.silhouette===(black?'knee-high heeled':'knee-high')?replacement.silhouette:g.silhouette,notes:g.notes===''||g.notes==='Heeled. Knee-high shaft.'?replacement.notes:g.notes,image:g.image===`/images/wardrobe/shoes/${black?'black':'brown'}-knee-boots/illustration.svg`?replacement.image:g.image};
   }
   // The mocha boatneck was exchanged for black; values the owner edited are kept.

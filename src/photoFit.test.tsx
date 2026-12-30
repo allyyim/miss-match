@@ -81,4 +81,5 @@ describe('bundled photographic Studio',()=>{
   const assets=addAll.mock.calls[0][0];
   for(const fit of Object.values(fits))expect(assets).toContain(fit.src);
  });
+ it('draws legs and whole boots under a skort',()=>{const all=demoWardrobe(),find=(id:string)=>all.find(g=>g.id===id)!;const html=renderToStaticMarkup(<OutfitAvatar photographic top={find('pink-boatneck')} bottom={find('black-linen-micro-skort')} shoes={find('brown-boots')}/>);expect(html).toContain('class="avatar-legs"');expect(html).not.toContain('avatar-boot-shoes');expect(html).not.toMatch(/clip-path="url\([^)]*boot-hem/);});
 });
