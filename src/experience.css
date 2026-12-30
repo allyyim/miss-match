@@ -11,7 +11,9 @@ html,body{overscroll-behavior-y:none}
 .welcome-dialog .eyebrow{font-size:.64rem;line-height:1.5;margin-bottom:10px}
 .welcome-dialog h2{font-size:2rem;margin:0 0 16px;line-height:1.15}
 .welcome-dialog p,.welcome-dialog li{font-size:.9rem;line-height:1.6}
-.welcome-dialog ul{padding-left:20px;margin:18px 0}
+.welcome-dialog ul{list-style:none;padding:14px 16px;margin:18px 0;border:1px solid #cfe2e0;border-radius:12px;background:#eef6f5}
+.welcome-dialog li{display:flex;align-items:flex-start;gap:10px}
+.welcome-dialog li svg{flex-shrink:0;margin-top:.2em;color:#1d6670}
 .welcome-dialog li+li{margin-top:7px}
 .welcome-progress{display:flex;justify-content:center;gap:2px;margin:14px 0 8px}
 .welcome-progress button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
