@@ -20,7 +20,7 @@ describe('clear first-use and outfit controls',()=>{
   const html=feedback(undefined,false,true);expect(html).toContain('Undo last swap');expect(html).toContain('Restore starting look');expect(html).toContain('Undo reverses your last piece change');expect(html.match(/disabled=""/g)).toHaveLength(1);expect(html).toContain('does not delete your saved outfits');
  });
  it('presents the value proposition and five native About accordions with honest limitations',()=>{
-  const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('financial health');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
+  const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('Smarter spending.');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
  });
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
   vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 4');expect(html).toContain('aria-labelledby="welcome-title"');
@@ -28,17 +28,17 @@ describe('clear first-use and outfit controls',()=>{
  it('opens directly in Studio with no Home tab and links Help and branding',async()=>{
   vi.stubGlobal('window',{});vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{}});
   const {default:App}=await import('./App');const html=renderToStaticMarkup(<App/>);
-  expect(html).toContain('data-page="studio"');expect(html).not.toContain('<span>Home</span>');expect(html).not.toContain('home-panels');expect(html.match(/Outfit Muse — back to Studio/g)).toHaveLength(2);expect(html).toContain('brand mobile-brand');expect(html).toContain('aria-label="Help"');
+  expect(html).toContain('data-page="studio"');expect(html).not.toContain('<span>Home</span>');expect(html).not.toContain('home-panels');expect(html.match(/Miss Match — back to Studio/g)).toHaveLength(2);expect(html).toContain('brand mobile-brand');expect(html).toContain('aria-label="Help"');
  });
  it('uses the same eight-ray vector mark and small tagline on mobile and desktop',()=>{
   for(const mobile of [false,true]){
    const html=renderToStaticMarkup(<Brand mobile={mobile} onClick={()=>{}}/>);
-   expect(html).toContain('<svg');expect(html).toContain('M20 4v32M4 20h32M8.7 8.7l22.6 22.6M8.7 31.3 31.3 8.7');expect(html).toContain('stroke-width="1.5"');expect(html).toContain('<small>YOUR WARDROBE, REIMAGINED</small>');expect(html).toContain('back to Studio');expect(html).not.toContain('✳');
+   expect(html).toContain('<svg');expect(html).toContain('M13 30h14M13 36h14');expect(html).toContain('<small>GIRL MATH, MEET REAL MATH</small>');expect(html).toContain('back to Studio');expect(html).not.toContain('✳');
   }
  });
  it('offers an accessible circular Help trigger with introduction replay and About',()=>{
   const html=renderToStaticMarkup(<Help onOpen={()=>{}} onTour={()=>{}} onAbout={()=>{}}/>);
-  expect(html).toContain('aria-label="Help"');expect(html).toContain('aria-haspopup="dialog"');expect(html).toContain('aria-labelledby="help-title"');expect(html).toContain('Replay introduction');expect(html).toContain('About Outfit Muse');expect(html).toContain('aria-label="Close help"');
+  expect(html).toContain('aria-label="Help"');expect(html).toContain('aria-haspopup="dialog"');expect(html).toContain('aria-labelledby="help-title"');expect(html).toContain('Replay introduction');expect(html).toContain('About Miss Match');expect(html).toContain('aria-label="Close help"');
  });
  it('shows a helpful empty wear-history state without invented wears',()=>{
   const html=renderToStaticMarkup(<WearHistory profile={initialProfile('my-profile')} onRemove={()=>{}}/>);

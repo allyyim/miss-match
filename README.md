@@ -1,10 +1,14 @@
-# Outfit Muse
+<img src="public/icon.svg" alt="Miss Match app icon" width="96" />
 
-**Your wardrobe. Your style. Your muse.**
+# Miss Match
 
-A local-first wardrobe and outfit-styling app that helps you wear more of what you already own.
+**Girl Math, meet real math.**
 
-**[Open Outfit Muse](https://outfit-muse-ha6x.vercel.app/)**
+Your AI-powered visual wardrobe and personal stylist. See your closet differently, discover more ways to wear what you own, and make data-backed fashion decisions that are better for your wallet and the planet.
+
+**More outfits. Less waste. Smarter spending.**
+
+**[Open Miss Match](https://outfit-muse-ha6x.vercel.app/)**
 
 ## Styling baseline and learning
 
@@ -16,7 +20,7 @@ I'm an environmental science girlie who's also a fashion girlie: nature, earth a
 
 Now I'm a software engineer who lights up around product, creative UI/UX design and entrepreneurship. Women in tech, economic empowerment through fintech, tech for good and volunteering are all close to my heart.
 
-I built Outfit Muse so we can fall back in love with what we already own, get more out of every piece and take a beat before a retail therapy spree.
+I built Miss Match so we can fall back in love with what we already own, get more out of every piece and take a beat before a retail therapy spree.
 
 ## Contents
 
@@ -57,11 +61,11 @@ On phones, **Settings** is in the bottom navigation bar.
 
 **Materials:** enter compositions such as `95% cotton, 5% elastane` to see the natural, recycled and other fiber mix. This is not a sustainability score.
 
-**Profiles:** *Alison* (the default demo user, petite, Seattle weather), *Test User* and *Alice* (a second demo admin: True Summer, New York weather, streetwear mixed with coquette, with her own pieces and doll) are stored separately, so you can experiment safely. In Wardrobe, tap a category chip to see just that group. Style Aura also names your aura archetype.
+**Profiles:** *Alison* (the default demo user, petite, Seattle weather) and *Test User* are stored separately, so you can experiment safely. In Wardrobe, tap a category chip to see just that group. Style Aura also names your aura archetype.
 
 ## How recommendations work
 
-A local, rule-based ranker scores every eligible top, bottom and shoe combination. There is no external AI service.
+Styling runs on your device: a local, rule-based ranker scores every eligible top, bottom and shoe combination. No external AI service sees your wardrobe.
 
 - **Your words come first.** Requested and excluded pieces or colors are respected.
 - **Moods are understood.** "Ice princess" favors cool blues, light neutrals and flowing details; "very girly" counts for more than "a little girly".
@@ -78,7 +82,7 @@ A local, rule-based ranker scores every eligible top, bottom and shoe combinatio
 
 - Your wardrobe, looks, history and preferences stay in **this browser's local storage**. There is no account or cloud sync, so clearing browser data removes them.
 - City searches and forecasts go to Open-Meteo. Precise device location is never requested.
-- Voice input uses your browser's speech service, which may need a connection. Outfit Muse does not store audio.
+- Voice input uses your browser's speech service, which may need a connection. Miss Match does not store audio.
 - Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. In the Alison demo profile, adding, editing or deleting wardrobe pieces and saving My style changes also need it; Studio and Saved stay open.
 
 ## FAQ
@@ -125,6 +129,7 @@ The first cutout run downloads public model weights into `.cutout-work/`. Review
 | `src/weatherContext.ts` | Weather and local time |
 | `scripts/` | Image cutout and fitting tools |
 | `public/images/wardrobe/` | One folder per piece: photo, cutout, fitted layer and illustration ([asset notes](public/images/wardrobe/ASSETS.md)) |
+| `public/icon*.{svg,png}`, `public/apple-touch-icon.png` | App icons: a two-tone bow over an equals sign |
 | `api/admin-authorize.ts` | Admin password check |
 
 ## Deployment

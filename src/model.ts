@@ -20,6 +20,8 @@ export interface Outfit { id: string; items: [string, string, string]; prompt: s
 export interface Wear { id: string; items: string[]; date: number }
 export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean; colorSeason?: string }
 export const profileNames = { 'my-profile': 'Alison', 'test-user': 'Test User', alice: 'Alice' } as const;
+// Alice is disabled: her closet stays in the code but cannot be selected.
+export const profileOptions = Object.entries(profileNames).filter(([id]) => id !== 'alice');
 export interface Profile { id: keyof typeof profileNames; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; currentOutfit?: Outfit; wears: Wear[]; feedback: Record<string, number>; outfitFeedback?: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }
 // A bodysuit is worn as a top, whatever category it was saved under.
 export const asTop = (g: Garment): Garment => g.category !== 'top' && /\bbody[\s-]?suits?\b/i.test(g.name) ? {...g, category: 'top'} : g;

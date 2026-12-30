@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Accessibility, ArrowLeft, ArrowRight, Check, Leaf, Orbit, Shirt, Sparkles, Wallet, X } from 'lucide-react';
 
 const slides=[
- {icon:Shirt,kicker:'YOUR CLOTHES. MORE POSSIBILITIES.',title:'A fresh look, already in your wardrobe.',body:'Personal style meets thoughtful technology. Turn the pieces you own into outfits that feel like you, without starting with a shopping basket.',points:['Add your pieces and their real photos','Choose your style, comfort and plans','Generate a look, then make it yours']},
- {icon:Accessibility,kicker:'LESS FRICTION. YOUR WAY.',title:'A little help getting dressed.',body:'Swipe a piece on the doll, see its actual photo, or use labeled buttons and keyboard controls. Speak a new request where your browser supports dictation.',points:['Save the combinations you want to repeat','Love a look or tell Muse it is not a match','Your wardrobe stays in this browser']},
+ {icon:Shirt,kicker:'GIRL MATH, MEET REAL MATH.',title:'More outfits. Less waste. Smarter spending.',body:'Your AI-powered visual wardrobe and personal stylist. See your closet differently and discover more ways to wear what you own.',points:['Add your pieces and their real photos','Choose your style, comfort and plans','Generate a look, then make it yours']},
+ {icon:Accessibility,kicker:'LESS FRICTION. YOUR WAY.',title:'A little help getting dressed.',body:'Swipe a piece on the doll, see its actual photo, or use labeled buttons and keyboard controls. Speak a new request where your browser supports dictation.',points:['Save the combinations you want to repeat','Love a look or tell Miss Match it is not a match','Your wardrobe stays in this browser']},
  {icon:Leaf,kicker:'MORE WEAR. MORE INTENTION.',title:'See the value in every wear.',body:'Notice what you use, reflect on spending and keep clothes in rotation. Small, practical habits, without guilt or pressure to buy.',points:['Cost per wear uses your price and confirmed wears','Rewear, care and repair come first','Material mix is information, not a full footprint rating']},
  {icon:Orbit,kicker:'YOUR EVOLVING ENERGY.',title:'Watch your style aura grow.',body:'A soft, glowing halo reflects the style that is uniquely yours, and it changes as you do.',points:['Set something in My Style to plant it','Save or love a look, or add a top and a bottom','The more you add, the richer it gets']}
 ];
@@ -16,7 +16,7 @@ export function Welcome({demo,onStart}:{demo?:boolean;onStart:(page:'studio'|'wa
  if(!open)return null;
  const slide=slides[step],Icon=slide.icon;
  return <dialog ref={dialog} className="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description" onCancel={event=>{event.preventDefault();finish('studio');}}>
-  <div className="welcome-top"><span><Sparkles size={16} aria-hidden="true"/> outfit muse</span><button className="icon-button" type="button" aria-label="Skip introduction" onClick={()=>finish('studio')}><X size={20} aria-hidden="true"/></button></div>
+  <div className="welcome-top"><span><Sparkles size={16} aria-hidden="true"/> miss match</span><button className="icon-button" type="button" aria-label="Skip introduction" onClick={()=>finish('studio')}><X size={20} aria-hidden="true"/></button></div>
   <div className="welcome-symbol"><Icon size={34} aria-hidden="true"/>{step===2&&<Wallet size={20} aria-hidden="true"/>}</div>
   <div className="eyebrow">{slide.kicker}</div><h2 id="welcome-title">{slide.title}</h2><p id="welcome-description">{slide.body}</p>
   <ul>{slide.points.map(point=><li key={point}><Check size={16} aria-hidden="true"/>{point}</li>)}</ul>
