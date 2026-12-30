@@ -66,3 +66,8 @@
  .app .result .studio-photo-doll figcaption,.app .result .studio-selections{margin-top:8px}
  .app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(180px,calc((100svh - 280px) * 3 / 7)))}
 }
+.aura-core small{display:block;margin-top:2px;font:600 .68rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d5a63}
+.aura-growth progress{appearance:none;border:0;border-radius:999px;overflow:hidden;background:#f3ece8}
+.aura-growth progress::-webkit-progress-bar{background:#f3ece8}
+.aura-growth progress::-webkit-progress-value{border-radius:999px;background:linear-gradient(90deg,#f4b6c8,#ffcaab,#f2dca6,#bfe0bd,#ade2df,#b9d9f2,#cdc0f1)}
+.aura-growth progress::-moz-progress-bar{border-radius:999px;background:linear-gradient(90deg,#f4b6c8,#f2dca6,#ade2df,#cdc0f1)}

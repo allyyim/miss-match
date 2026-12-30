@@ -22,4 +22,12 @@ describe('style aura',()=>{
   expect(grown.energies.length).toBeGreaterThan(baby.energies.length);
   expect(auraSentence(baby,0)).not.toBe(auraSentence(baby,1));
  });
+ it('keeps levelling up with no ceiling',()=>{
+  const profile=initialProfile('my-profile'),before=styleAura(profile);
+  const items=['top','bottom','shoes'].map(category=>profile.wardrobe.find(g=>g.category===category)!.id);
+  const after=styleAura({...profile,wears:Array.from({length:500},(_,index)=>({id:String(index),items,date:index}))});
+  if(!before.revealed||!after.revealed)throw new Error('Expected both auras to be revealed');
+  expect(after.level).toBeGreaterThan(before.level+100);
+  expect(after.stage).toBe(4);
+ });
 });

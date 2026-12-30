@@ -4,10 +4,10 @@ export type AuraSource = 'My Style' | 'wardrobe' | 'saved & loved looks';
 export type AuraEnergy = { id: string; name: string; color: string; meaning: string; share: number; sources: AuraSource[]; words: string[]; vibes: string[] };
 export type Aura =
  | { revealed: false; hasStyle: boolean; hasPieces: boolean }
- | { revealed: true; stage: number; stageName: string; progress: number; energies: AuraEnergy[] };
+ | { revealed: true; level: number; stage: number; stageName: string; progress: number; energies: AuraEnergy[] };
 
 export const auraStages = ['Baby aura', 'Growing aura', 'Blooming aura', 'Radiant aura'];
-const thresholds = [0, 12, 24, 36];
+const pointsPerLevel = 12;
 
 const energies: (Omit<AuraEnergy, 'share' | 'sources'> & { match: RegExp })[] = [
  { id: 'romantic', name: 'Romantic rose', color: '#f4b6c8', meaning: 'Lace, florals, blush and soft shapes.', match: /romantic|lace|floral|ruffle|blush|pink|rose|sheer|a-line/, words: ['romantic', 'soft-hearted', 'petal-soft'], vibes: ['rose-tinted romance', 'garden-party softness'] },
@@ -34,7 +34,7 @@ export function styleAura(profile: Profile): Aura {
  const looks = [
   ...profile.saved.map(look => ({ ids: look.items as string[], weight: look.favorite ? 1.5 : 1 })),
   ...loved.map(ids => ({ ids, weight: 1.5 })),
-  ...profile.wears.slice(-60).map(wear => ({ ids: wear.items, weight: .75 }))
+  ...profile.wears.map(wear => ({ ids: wear.items, weight: .75 }))
  ];
  const wardrobe = new Map(profile.wardrobe.map(g => [g.id, describe(g)]));
  const scored = energies.map(({ match, ...energy }) => {
@@ -48,14 +48,15 @@ export function styleAura(profile: Profile): Aura {
   return { ...energy, sources, score: fromStyle + fromWardrobe + fromLooks };
  }).filter(energy => energy.score > 0).sort((a, b) => b.score - a.score);
 
- const points = Math.min(10, values.length) + Math.min(20, profile.wardrobe.length) / 2 + Math.min(10, looks.length) * 3;
- const stage = thresholds.filter(threshold => points >= threshold).length;
- const next = thresholds[stage];
- const progress = next === undefined ? 100 : Math.round((points - thresholds[stage - 1]) / (next - thresholds[stage - 1]) * 100);
+ // Levels never run out; only the halo's look and name settle once it is radiant.
+ const points = values.length + profile.wardrobe.length / 2 + looks.length * 3;
+ const level = Math.floor(points / pointsPerLevel) + 1;
+ const stage = Math.min(level, auraStages.length);
+ const progress = Math.floor(points % pointsPerLevel / pointsPerLevel * 100);
  // Younger auras show fewer colours; custom wording that matches nothing still gets a gentle first glow.
- const shown = (scored.length ? scored : [{ ...energies[1], sources: ['My Style' as AuraSource], score: 1 }]).slice(0, stage + 1);
+ const shown = (scored.length ? scored : [{ ...energies[1], sources: ['My Style' as AuraSource], score: 1 }]).slice(0, level + 1);
  const total = shown.reduce((sum, energy) => sum + energy.score, 0);
- return { revealed: true, stage, stageName: auraStages[stage - 1], progress, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
+ return { revealed: true, level, stage, stageName: auraStages[stage - 1], progress, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
 }
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

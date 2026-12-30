@@ -31,7 +31,7 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
    <div className="aura-glow" style={{background:gradient}}/>
    <div className="aura-halo" style={{background:gradient}}/>
    {aura.energies.map((energy,index)=><span key={energy.id} className="aura-orb" style={{background:energy.color,transform:`rotate(${index*360/aura.energies.length}deg)`}}><i style={{background:energy.color}}/></span>)}
-   <div className="aura-core">{aura.stageName}</div>
+   <div className="aura-core"><span>{aura.stageName}<small>Level {aura.level}</small></span></div>
   </div>
   <p className="aura-sentence">{auraSentence(aura,turn)}</p>
   <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
@@ -39,8 +39,8 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   <section className="aura-legend" aria-labelledby="aura-legend-title"><h2 id="aura-legend-title">Your colour key</h2>
    <ul>{aura.energies.map(energy=><li key={energy.id}><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><div><strong>{energy.name}</strong><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></div><b>{energy.share}%</b></li>)}</ul>
   </section>
-  <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. The more you add, the more colours and detail it gains. It’s a playful reflection, not a rule.</p>
-   <label>{aura.stage<4?`Stage ${aura.stage} of 4, ${aura.progress}% to the next`:'Stage 4 of 4, fully radiant'}<progress max={100} value={aura.progress}/></label>
+  <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. It never stops learning: every new piece, save, love and wear moves it on, with no final level. It’s a playful reflection, not a rule.</p>
+   <label>Level {aura.level} · {aura.progress}% to level {aura.level+1}<progress max={100} value={aura.progress}/></label>
   </section>
   </div>
  </section>;
