@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
+import { existsSync } from 'node:fs';
 import { archetypes, auraSentence, styleAura } from './auraModel';
 
 const empty=()=>initialProfile('test-user');
@@ -49,9 +50,11 @@ describe('archetypes and the Alice demo',()=>{
   const alice=initialProfile('alice'),mine=styleAura(initialProfile('my-profile')),hers=styleAura(alice);
   if(!mine.revealed||!hers.revealed)throw new Error('Expected both auras to be revealed');
   expect(hers.archetype.name).not.toBe(mine.archetype.name);
+     expect(hers.energies.every(energy=>energy.tone!=='soft pastel'&&!mine.energies.some(other=>other.color===energy.color))).toBe(true);
   expect(hers.energies.map(e=>e.id)).toEqual(expect.arrayContaining(['street','coquette']));
   expect(alice.preferences.colorSeason).toBe('True Summer');
   const owned=new Set(alice.wardrobe.map(g=>g.id));
   expect(alice.saved.flatMap(look=>look.items).filter(id=>!owned.has(id))).toEqual([]);
+   for(const g of alice.wardrobe.filter(g=>g.id.startsWith('alice-'))){expect(existsSync(`public${g.image}`),g.name).toBe(true);expect(existsSync(`public${g.illustration}`),g.name).toBe(true);}
  });
 });

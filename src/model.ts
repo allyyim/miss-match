@@ -93,18 +93,59 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('merlot-knee-high-block-heel-boots','Merlot knee-high boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),notes:'Leather upper. Side zipper. Rounded almond toe. Black block heel.'}),
  ({...item('nine-west-flats','Nude ballet flats','shoes','nude beige','solid','smooth','classic,minimalist,romantic,preppy','work,casual,dinner,date-night','light','rounded almond-toe ballet flat'),price:90,notes:'Nine West. Price entered by the owner: $90 USD. Low-cut upper, softly rounded almond toe and a thin tan sole. Material composition not confirmed.'})
 ];
-const alicePreferences = (): Preferences => ({ ...emptyPreferences(), colorSeason: 'True Summer', styles: 'streetwear, coquette, hyperfeminine, androgynous', colors: 'baby blue, baby pink, navy, grey, plum', patterns: 'argyle, graphic, solid', textures: 'denim, knit, lace', silhouettes: 'baggy, wide-leg, oversized, relaxed', jewelry: 'silver', comfort: 'more coverage, relaxed, easy movement', occasions: 'casual, weekend, picnic', seasons: 'spring, summer, autumn, winter', sustainability: 'rediscover pieces', customTags: 'masculine and feminine mix, bows', onboarded: true });
+const alicePreferences = (): Preferences => ({ ...emptyPreferences(), colorSeason: 'True Summer', styles: 'streetwear, coquette, hyperfeminine, androgynous', colors: 'baby blue, baby pink, navy, grey, plum, fuchsia, cobalt, mint', patterns: 'argyle, stripes, checks', textures: 'denim, knit, lace', silhouettes: 'baggy, wide-leg, oversized, relaxed, fitted tops', jewelry: 'silver', comfort: 'more coverage, relaxed, easy movement', occasions: 'casual, weekend, picnic', seasons: 'spring, summer, autumn, winter', sustainability: 'rediscover pieces', customTags: 'masculine and feminine mix, bows, bright winter accents', onboarded: true });
 const aliceCloset: Record<string, string> = {
  'white-cropped-teddy-tee':'streetwear', 'gray-argyle-collared-sweater':'androgynous', 'navy-tank-cardigan':'androgynous', 'white-boatneck':'',
  'pink-ruffle-tank':'coquette', 'pink-boatneck':'coquette', 'pale-pink-cropped-poplin-blouse':'coquette', 'baby-blue-vest':'coquette', 'pink-chenille-polo':'coquette', 'poolside-cardigan':'', 'plum-cardigan':'',
  'blue-jeans':'streetwear,baggy', 'taupe-wide-leg-trousers':'streetwear,baggy', 'black-trousers':'androgynous', 'heather-grey-pleated-micro-skirt':'coquette', 'floral-skirt':'coquette',
  'white-tennis-sneakers':'streetwear', 'black-loafers':'androgynous', 'black-boots':'streetwear', 'merlot-shiny-mary-janes':'coquette', 'nine-west-flats':'coquette'
 };
+// Original artwork drawn by scripts/alice-artwork.py.
+type AlicePiece = [string, string, Category, string, string, string, string, string, Garment['sleeveLength']?];
+const alicePieces: AlicePiece[] = [
+  ['patch-jacket','Pink patchwork star jacket','top','pink cream','graphic','quilted cotton','streetwear,coquette,hyperfeminine','relaxed oversized','long'],
+  ['charcoal-hoodie','Washed charcoal zip hoodie','top','charcoal gray','solid','washed cotton','streetwear,androgynous','oversized','long'],
+  ['leather-jacket','Black leather zip jacket','top','black','solid','leather','androgynous,streetwear','oversized','long'],
+  ['floral-cardigan','Cream ditsy floral tie cardigan','top','cream','floral','fine knit','coquette,romantic','fitted','long'],
+  ['lace-corset','White lace corset puff-sleeve top','top','white','solid','lace','coquette,hyperfeminine,romantic','fitted','short'],
+  ['bow-cami','White ribbon-bow graphic cami','top','white','graphic','ribbed knit','coquette,streetwear','fitted cropped','sleeveless'],
+  ['layer-tee','Burgundy layered off-shoulder tee','top','burgundy','graphic','sheer knit','streetwear,coquette','relaxed layered','long'],
+  ['lace-crop','White puff-sleeve lace crop top','top','white','solid','lace','coquette,hyperfeminine','fitted cropped','long'],
+  ['grey-knit','Heather grey relaxed knit sweater','top','gray','solid','knit','androgynous,streetwear','relaxed','long'],
+  ['fuchsia-tee','Fuchsia star baby tee','top','fuchsia','graphic','cotton','coquette,streetwear','fitted cropped','short'],
+  ['bow-jeans','Bow-tie baggy flare jeans','bottom','blue denim','solid','denim','streetwear,coquette,baggy','baggy wide-leg'],
+  ['light-jeans','Light-wash baggy jeans with white bow','bottom','light blue denim','solid','denim','coquette,streetwear,baggy','baggy wide-leg'],
+  ['star-jeans','Washed black star-patch cargo jeans','bottom','black','graphic','denim','streetwear,androgynous,baggy','baggy wide-leg'],
+  ['indigo-jeans','Dark indigo cuffed carpenter jeans','bottom','navy denim','solid','denim','androgynous,streetwear,baggy','baggy straight'],
+  ['white-cargo','White baggy cargo pants','bottom','white','solid','cotton','streetwear,hyperfeminine,baggy','baggy wide-leg'],
+  ['olive-trousers','Olive brown baggy drawstring trousers','bottom','olive brown','solid','cotton twill','androgynous,streetwear,baggy','baggy wide-leg'],
+  ['grey-joggers','Heather grey knit jogger pants','bottom','gray','solid','knit','streetwear,androgynous','relaxed tapered'],
+  ['merlot-platforms','Merlot chunky platform loafers','shoes','merlot','solid','patent leather','androgynous,coquette','platform'],
+  ['grey-boots','Grey suede ankle boots','shoes','gray','solid','suede','streetwear,androgynous','ankle']
+];
+const aliceFolder = '/images/wardrobe/alice/';
+const aliceGarments = (): Garment[] => alicePieces.map(([key,name,category,color,pattern,texture,styles,silhouette,sleeveLength]) => ({
+  ...item(`alice-${key}`,name,category,color,pattern,texture,styles,'casual,weekend,dinner','medium',silhouette),
+  image: `${aliceFolder}${key}/fitted.svg`, illustration: `${aliceFolder}${key}/illustration.svg`, ...(sleeveLength ? {sleeveLength} : {})
+}));
 function aliceProfile(): Profile {
- const wardrobe = demoWardrobe().filter(g => g.id in aliceCloset).map(g => ({...g, styles: [...g.styles, ...aliceCloset[g.id].split(',').filter(Boolean)]}));
- const looks: [string, string, string][] = [['white-cropped-teddy-tee','blue-jeans','white-tennis-sneakers'], ['pink-ruffle-tank','heather-grey-pleated-micro-skirt','merlot-shiny-mary-janes'], ['baby-blue-vest','taupe-wide-leg-trousers','black-loafers']];
- const saved: Outfit[] = looks.map((items, index) => ({id: `alice-look-${index + 1}`, items, prompt: '', explanation: 'A favorite from Alice’s demo closet.', favorite: index === 0, created: 0}));
- // Seeded at the latest version so owner-closet migrations never rewrite this demo.
- return {id: 'alice', wardrobe, preferences: alicePreferences(), saved, currentOutfit: saved[0], wears: [], feedback: {}, outfitFeedback: {'white-boatneck|black-trousers|black-loafers': -1}, history: [], seedVersion: 42};
+  const wardrobe = [...aliceGarments(), ...demoWardrobe().filter(g => g.id in aliceCloset).map(g => ({...g, styles: [...g.styles, ...aliceCloset[g.id].split(',').filter(Boolean)]}))];
+  const looks: [string, string, string][] = [
+    ['alice-patch-jacket','alice-bow-jeans','white-tennis-sneakers'], ['alice-layer-tee','alice-light-jeans','black-boots'],
+    ['alice-lace-corset','alice-white-cargo','white-tennis-sneakers'], ['alice-charcoal-hoodie','alice-star-jeans','white-tennis-sneakers'],
+    ['alice-leather-jacket','alice-indigo-jeans','black-boots'], ['alice-floral-cardigan','alice-olive-trousers','alice-merlot-platforms'],
+    ['alice-lace-crop','alice-light-jeans','white-tennis-sneakers'], ['alice-grey-knit','alice-grey-joggers','alice-grey-boots']
+  ];
+  const saved: Outfit[] = looks.map((items, index) => ({id: `alice-look-${index + 1}`, items, prompt: '', explanation: 'A favorite from Alice’s demo closet.', favorite: index === 0, created: 0}));
+  // Seeded at the latest version so owner-closet migrations never rewrite this demo.
+  return {id: 'alice', wardrobe, preferences: alicePreferences(), saved, currentOutfit: saved[0], wears: [], feedback: {}, outfitFeedback: {'white-boatneck|black-trousers|black-loafers': -1}, history: [], seedVersion: 42};
+}
+// Brings an earlier stored Alice demo up to date without dropping anything added since.
+export function refreshAlice(stored: Profile): Profile {
+  if (stored.wardrobe.some(g => g.id === 'alice-patch-jacket')) return stored;
+  const fresh = aliceProfile();
+  return {...stored, preferences: fresh.preferences, currentOutfit: fresh.currentOutfit,
+    wardrobe: [...fresh.wardrobe, ...stored.wardrobe.filter(g => !fresh.wardrobe.some(other => other.id === g.id))],
+    saved: [...fresh.saved, ...stored.saved.filter(look => !look.id.startsWith('alice-look-'))]};
 }
 export function initialProfile(id: Profile['id']): Profile { if (id === 'alice') return aliceProfile(); return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 26}; }

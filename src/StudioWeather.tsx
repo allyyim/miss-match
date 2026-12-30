@@ -12,10 +12,12 @@ function isCity(value:unknown):value is City {
  return 'name' in value&&typeof value.name==='string'&&'label' in value&&typeof value.label==='string'&&'timezone' in value&&typeof value.timezone==='string'&&'latitude' in value&&typeof value.latitude==='number'&&Number.isFinite(value.latitude)&&Math.abs(value.latitude)<=90&&'longitude' in value&&typeof value.longitude==='number'&&Number.isFinite(value.longitude)&&Math.abs(value.longitude)<=180&&(!('region' in value)||value.region===undefined||typeof value.region==='string')&&(!('country' in value)||value.country===undefined||typeof value.country==='string');
 }
 const seattle: City = {name:'Seattle',region:'Washington',country:'United States',label:'Seattle, Washington, United States',timezone:'America/Los_Angeles',latitude:47.6062,longitude:-122.3321};
+const newYork: City = {name:'New York',region:'New York',country:'United States',label:'New York, New York, United States',timezone:'America/New_York',latitude:40.7128,longitude:-74.006};
+const defaultCities: Partial<Record<Profile['id'],City>> = {'my-profile':seattle,alice:newYork};
 function storedCity(id: Profile['id']):CitySelection {
  try {
   const raw=localStorage.getItem(key(id));
-  if(!raw)return id==='my-profile'?{id,city:seattle}:{id};
+  if(!raw)return {id,city:defaultCities[id]};
   if(raw==='null')return {id};
   const city:unknown=JSON.parse(raw);
   if(!isCity(city))return {id,error:'The saved city is invalid. Choose your city again in Settings.'};

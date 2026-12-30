@@ -90,10 +90,6 @@
 .aura-archetype small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7d5a63}
 .aura-archetype strong{font:600 1.35rem Georgia,serif;color:#5a2333}
 .aura-archetype span{font-size:.85rem;color:#6b5851}
-.aura-archetypes summary{min-height:44px;cursor:pointer;font-weight:650;color:#7d2444}
-.aura-archetypes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:0;margin:8px 0;list-style:none}
-.aura-archetypes li{display:grid;gap:2px;padding:10px 12px;border:1px solid #ead9d2;border-radius:12px;font-size:.8rem}
-.aura-archetypes li[aria-current=true]{border-color:#8e1e47;background:#fdeef2}
 .section-chips{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px 0;background:#fff8ef}
 .app .section-chips button{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:40px;padding:0 14px;border:1px solid #e3cfc7;border-radius:999px;background:#fffdfb;font-size:.82rem;font-weight:600;color:#5a3a40}
 .app .section-chips button[aria-pressed=true]{background:#8e1e47;border-color:#8e1e47;color:#fff8f5}

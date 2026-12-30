@@ -57,7 +57,7 @@ On phones, **Settings** is in the bottom navigation bar.
 
 **Materials:** enter compositions such as `95% cotton, 5% elastane` to see the natural, recycled and other fiber mix. This is not a sustainability score.
 
-**Profiles:** *Alison* (the default demo user, Seattle weather), *Test User* and *Alice* (a second demo admin: True Summer, streetwear mixed with coquette) are stored separately, so you can experiment safely. In Wardrobe, tap a category chip to see just that group. Style Aura also names one of 20 aura archetypes.
+**Profiles:** *Alison* (the default demo user, petite, Seattle weather), *Test User* and *Alice* (a second demo admin: True Summer, New York weather, streetwear mixed with coquette, with her own pieces and doll) are stored separately, so you can experiment safely. In Wardrobe, tap a category chip to see just that group. Style Aura also names your aura archetype.
 
 ## How recommendations work
 

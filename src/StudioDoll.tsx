@@ -10,9 +10,10 @@ type Props = {
  options: Record<Category, Garment[]>;
  onChange: (category: Category, direction: -1 | 1) => void;
  badges?: ReactNode;
+ persona?: 'petite' | 'alice';
 };
 
-export function StudioDoll({items, options, onChange, badges}: Props) {
+export function StudioDoll({items, options, onChange, badges, persona}: Props) {
  const [active, setActive] = useState<Category>('top');
  const [failures, setFailures] = useState<Record<string, string>>({});
  const unavailable = items.filter(item => !item.image || failures[item.id] === item.image);
@@ -22,7 +23,7 @@ export function StudioDoll({items, options, onChange, badges}: Props) {
   <div className="doll-stage">
   {badges}
   <div className="doll-swipe">
-   <OutfitAvatar photographic top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>
+   <OutfitAvatar photographic persona={persona} top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>
    <DollControls active={active} counts={{top: options.top.length, bottom: options.bottom.length, shoes: options.shoes.length}} onSelect={setActive} onChange={(category, direction) => { setActive(category); onChange(category, direction); }}/>
   </div>
   </div>

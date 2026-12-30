@@ -121,7 +121,8 @@ export function styleAura(profile: Profile): Aura {
 
  const strength = (id: string) => scored.find(energy => energy.id === id)?.score ?? 0;
  const fit = ({pair}: Archetype) => strength(pair[0]) * strength(pair[1]) * 1000 + strength(pair[0]) + strength(pair[1]);
- const archetype = [...archetypes].sort((a, b) => fit(b) - fit(a))[0];
+ // The founder's archetype is set by her; everyone else's is read from their closet.
+ const archetype = profile.id === 'my-profile' ? archetypes[0] : [...archetypes].sort((a, b) => fit(b) - fit(a))[0];
  // Levels never run out; only the halo's look and name settle once it is radiant.
  const points = values.length + profile.wardrobe.length / 2 + looks.length * 3 + rejected.length / 3;
  const level = Math.floor(points / pointsPerLevel) + 1;

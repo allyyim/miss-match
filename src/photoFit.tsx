@@ -4,15 +4,17 @@ import type { AvatarArtwork } from './garmentArtwork';
 import fits from './photoFits.json';
 
 const calibrated: Record<string, {src: string; category: string}> = fits;
+// Alice's artwork is drawn on the doll canvas, so it needs no per-image calibration.
+const fitFor = (item: Garment) => item.image.startsWith('/images/wardrobe/alice/') ? {src: item.image, category: item.category} : calibrated[item.image];
 export function photoFitArtwork(item: Garment): AvatarArtwork {
- const fit = calibrated[item.image];
+ const fit = fitFor(item);
  if (fit?.category === item.category) return {src: fit.src, x: 0, y: 0, width: 240, height: 560};
  const placement = item.category === 'top' ? {x: 59, y: 135, width: 122, height: 116}
   : item.category === 'bottom' ? {x: 86, y: 237, width: 68, height: /skirt|skort|shorts|dress/i.test(`${item.name} ${item.silhouette}`) ? 96 : 273}
   : {x: 86, y: 495, width: 68, height: 37};
  return {src: item.image, ...placement};
 }
-export function hasPhotoFit(item: Garment): boolean { return calibrated[item.image]?.category === item.category; }
+export function hasPhotoFit(item: Garment): boolean { return fitFor(item)?.category === item.category; }
 
 export function FittedPhoto({item, onError, standIn}: {item: Garment; onError?: (item: Garment) => void; standIn?: ReactNode}) {
  const artwork = photoFitArtwork(item);
