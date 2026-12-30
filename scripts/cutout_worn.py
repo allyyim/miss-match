@@ -25,7 +25,8 @@ WAIST, HEM = 238, 521
 # (source file, worn by a model, reference width, (row, centre line, doll units per pixel) at that width)
 PIECES = {
     "bow-jeans": ("original.avif", True, 768, [(70, 462, .180), (250, 468, .188), (500, 432, .196), (750, 402, .205), (1000, 388, .212)]),
-    "indigo-jeans": ("original.avif", True, 768, [(80, 418, .167), (250, 415, .186), (500, 402, .210), (750, 390, .235), (1000, 377, .250)]),
+    "indigo-jeans": ("original.avif", False, 768, [(70, 383, .262), (250, 385, .235), (600, 388, .230), (890, 385, .220)]),
+    "plaid-jeans": ("original.avif", False, 768, [(50, 383, .270), (250, 383, .240), (500, 384, .230), (905, 385, .220)]),
     "star-jeans": ("original.webp", False, 500, [(80, 251, .200), (250, 251, .215), (450, 250, .200), (700, 250, .220), (975, 252, .230)]),
 }
 
