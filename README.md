@@ -47,6 +47,7 @@ I built Miss Match so we can fall back in love with what we already own, get mor
 | Area | What you can do |
 | --- | --- |
 | **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll, or use the arrow buttons or arrow keys to change pieces. Type or speak a request. |
+| **Planet impact** | See the estimated carbon, water and waste saved by rewearing the pieces in your outfit. |
 | **Wardrobe** | Add, edit, search and favorite pieces. Filter by category (including Sweaters & knits) or color swatch. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces (new ones too) are ordered by color (whites, cream and ivory, then the rainbow, then brown, grey and black, with multicolor last), then style and fabric. |
 | **Saved looks** | A tab inside **Wardrobe** for browsing bookmarked looks. Duplicate combinations are merged. |
 | **Style Aura** | A slowly pulsing pastel halo read from My Style, your wardrobe and saved, loved and worn looks, with a changing sentence and colour key. It appears once something is set in My Style and you have a saved or loved look, or a top and a bottom, and grows more detailed as you add more. |
@@ -58,6 +59,16 @@ I built Miss Match so we can fall back in love with what we already own, get mor
 On phones, **Settings** is in the bottom navigation bar.
 
 **Cost per wear** is purchase price divided by confirmed wears. Generating, liking or saving never counts as a wear. Prices show in USD; retailer-sourced sample prices are dated references, not your actual spending.
+
+**Planet impact:** each logged wear after a piece’s first counts as 1/30 of a new item you did not need to buy.
+
+| Per new item | Carbon (CO₂e) | Water | Waste |
+| --- | --- | --- | --- |
+| Top | 7 kg | 2,700 L | 0.2 kg |
+| Bottom | 33.4 kg | 3,781 L | 0.6 kg |
+| Shoes | 14 kg | 4,000 L | 0.8 kg |
+
+These are rounded estimates, not measurements of your garments. Water for tops follows [WWF](https://www.worldwildlife.org/stories/the-impact-of-a-cotton-t-shirt), bottoms follow [Levi’s jeans life-cycle study](https://levistrauss.com/wp-content/uploads/2015/03/Full-LCA-Results-Deck-FINAL.pdf) and shoe carbon follows [MIT](https://news.mit.edu/2013/footwear-carbon-footprint-0522). The other figures are assumptions.
 
 **Materials:** enter compositions such as `95% cotton, 5% elastane` to see the natural, recycled and other fiber mix. This is not a sustainability score.
 

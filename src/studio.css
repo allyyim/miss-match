@@ -142,3 +142,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  .app .result .studio-photo-doll .doll-swipe{width:min(100%,270px,max(150px,calc((100svh - 232px) * 3 / 7)))}
  .studio-photo-doll .doll-arrows{left:-24px;right:-24px}
 }
+/* Outfit score cards: raspberry for money, green for fibers, ocean blue for the planet. */
+.studio-summary.outfit-cost-summary,.studio-summary{--ink:#8e1e47;--tint:#fbeef0;--edge:#efd0d8;margin:0 0 10px;padding:14px 16px;background:var(--tint);border:1px solid var(--edge);border-radius:16px}
+.studio-summary.material-summary{--ink:#215849;--tint:#eaf3ed;--edge:#c8dfd0}
+.studio-summary.planet-summary{--ink:#1f5877;--tint:#e8f1f7;--edge:#c6dbe8}
+.studio-summary-row{justify-content:flex-start}
+.studio-summary-row>div{flex:1}
+.studio-summary-row .summary-icon{flex-shrink:0;box-sizing:content-box;padding:10px;border-radius:50%;background:#fff;color:var(--ink)}
+.app .studio-summary-row span{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.app .studio-summary-row strong{margin-top:2px;color:var(--ink);font-size:1.15rem}
+.app .outfit-cost-summary .studio-summary-row strong{font-size:1.4rem}
+.app .studio-summary-row p{color:#55453f}
+.app .studio-summary .cost-details-toggle{justify-content:center;width:40px;min-height:40px;border:1px solid var(--edge);border-radius:50%;background:#fff;color:var(--ink);font-size:1.15rem}
+.app .studio-summary .cost-details-toggle span{display:inline;font-size:1.15rem;letter-spacing:0;color:var(--ink)}
+.app .studio-summary .cost-details-toggle span.sr-only{position:absolute}
+.studio-summary [id$=content]{margin-top:10px;padding:2px 12px;background:#fffdfb;border-radius:10px}
+.studio-summary [id$=content][hidden]{display:none}
+.studio-summary [id$=content] a{color:var(--ink)}
+.planet-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.planet-stats div{display:flex;flex-direction:column-reverse;gap:2px;padding:8px 4px;background:#fff;border-radius:10px;text-align:center}
+.planet-stats dt{font-size:.72rem;color:#55453f}
+.planet-stats dd{margin:0;font-size:1.05rem;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.score-badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+.score-badges .score-cost strong{color:#8e1e47}
+.score-badges .score-green strong{color:#215849}
+.score-badges .score-planet strong{color:#1f5877}
+.score-badges .score-cost{background:#fbeef0}
+.score-badges .score-green{background:#eaf3ed}
+.score-badges .score-planet{background:#e8f1f7}
+.score-badges button:hover{filter:brightness(.97)}

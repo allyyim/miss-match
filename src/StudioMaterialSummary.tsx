@@ -1,3 +1,4 @@
+import { Leaf } from 'lucide-react';
 import type { Garment } from './model';
 import { pieceSustainability, sustainabilityLabel } from './sustainability';
 
@@ -6,8 +7,8 @@ export function StudioMaterialSummary({items, expanded, onToggle}: {items: Garme
  const rated = clothing.map(item => ({item, rating: pieceSustainability(item)}));
  const complete = rated.length === 2 && rated.every(entry => entry.rating !== undefined);
  const score = complete ? Math.round(rated.reduce((sum, entry) => sum + entry.rating!.score, 0) / 2) : undefined;
- return <section className="studio-summary" aria-label="Sustainability score">
-  <div className="studio-summary-row"><div><span>Sustainability score</span><strong>{score === undefined ? 'Composition incomplete' : `${score} / 100 · ${sustainabilityLabel(score)}`}</strong><p>Estimate for top + bottom</p></div><button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="material-content" onClick={onToggle}><span aria-hidden="true">{expanded ? '−' : '+'}</span><span className="sr-only"> sustainability details</span></button></div>
+ return <section className="studio-summary material-summary" aria-label="Sustainability score">
+  <div className="studio-summary-row"><Leaf className="summary-icon" size={20} aria-hidden="true"/><div><span>Sustainability score</span><strong>{score === undefined ? 'Composition incomplete' : `${score} / 100 · ${sustainabilityLabel(score)}`}</strong><p>Estimate for top + bottom</p></div><button type="button" className="cost-details-toggle" aria-expanded={expanded} aria-controls="material-content" onClick={onToggle}><span aria-hidden="true">{expanded ? '−' : '+'}</span><span className="sr-only"> sustainability details</span></button></div>
   <div id="material-content" hidden={!expanded}>
    <ul className="material-pieces">{rated.map(({item, rating}) => <li key={item.id}>
     <div><strong>{item.name}</strong>{rating && <b>{rating.score} / 100</b>}</div>
