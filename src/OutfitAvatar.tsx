@@ -146,10 +146,10 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    <path className="avatar-body" stroke="none" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
    {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 133 Q110 140 102 142.5 Q94 143.5 86 147 L91 179 C94 193 98.5 203 98.5 215 C98.5 229 94.5 241 93 254 L147 254 C145.5 241 141.5 229 141.5 215 C141.5 203 146 193 149 179 L154 147 Q146 143.5 138 142.5 Q130 140 130 133 L130 128Z"/>}
    <path className="avatar-neck-contour" fill="none" d="M110 119 L110 133 Q110 140 102 142.5 Q96 143.5 91 144 M130 119 L130 133 Q130 140 138 142.5 Q144 143.5 149 144"/>
-   {photographic && <path className="avatar-modesty-bodice" fill={nude} stroke="none" d="M101 176 Q120 182 139 176 L145 254 H95Z"/>}
+   {photographic && !(cropped && topArtwork) && <path className="avatar-modesty-bodice" fill={nude} stroke="none" d="M101 176 Q120 182 139 176 L145 254 H95Z"/>}
    {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d={`${lowRise?'M93 250 Q120 247 147 250':'M94 239 Q120 234 146 239'} Q159 268 149 306 H122 L120 295 L118 306 H91 Q81 268 ${lowRise?'93 250':'94 239'}Z`}/>}
-   {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
-   {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
+   {lowRise && (!topArtwork || skirt || shorts) && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
+   {cropped && !topArtwork && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
    {(skirt || shorts) && <path className="avatar-legs" d={legShape}/>}
    {!skirt && !shorts && fittedReferenceShoes && underHems(<path className="avatar-foot-connection" d={ankles(leftFoot, rightFoot)}/>)}
    {!skirt && !shorts && croppedPants && !fittedReferenceShoes && <path className="avatar-ankles" d={shoeArtwork?ankles('L115 506', 'L141 506'):ankles('L98 514 Q84 521 90 529 Q112 527 115 519 L115 506', 'L125 519 Q128 527 150 529 Q156 521 142 514 L141 506')}/>}

@@ -184,13 +184,75 @@ def grey_boots():
 	return both(boot)
 
 
+def black_puff_top():
+	fill = '#211d22'
+	art = both(p('M99 141 Q82 132 73 148 Q67 166 75 176 Q86 182 95 171 L100 152Z', fill, '#6a626c') + line('M76 174 q5 3 9 -1 q5 2 9 -4 M80 146 q-4 12 -1 24 M89 143 q-6 12 -4 28', '#6a626c', .8))
+	art += p('M98 143 L106 143 Q108 160 120 162 Q132 160 134 143 L142 143 L146 178 Q141 200 143 222 L148 248 L92 248 L97 222 Q99 200 94 178Z', fill, '#6a626c')
+	art += line('M106 160 l3 7 m4 -5 l2 8 m5 -8 v9 m5 -9 l-2 8 m7 -10 l-3 7', '#6a626c', .8) + line('M97 206 Q120 210 143 206 M97 216 Q120 220 143 216', '#8a828c', 1.1)
+	return art + bow(120, 212, .7, '#453f48')
+
+
+def black_mini_skirt():
+	art = p('M96 236 L144 236 Q159 264 160 345 Q120 350 80 345 Q81 264 96 236Z', '#211d22', '#6a626c')
+	return art + line('M96 244 Q120 248 144 244 M112 250 Q106 300 100 344 M132 250 Q138 300 146 343', '#544e57', .9)
+
+
+def laceup_boots():
+	boot = p('M96.5 402 L117.5 402 Q118 440 115 466 Q114 484 116.5 500 L117.5 524 Q117 531 108 531 Q87 531 87 523 Q89 515 98 509 Q101 486 98 460 Q95 430 96.5 402Z', '#1d1a1d', '#6b656b')
+	boot += p('M87 524 Q95 530 108 529 Q116 529 117.5 524 L117.5 535 L88 534Z', '#0f0d0f')
+	boot += ''.join(line(f'M102 {y} l10 7 m0 -7 l-10 7', '#a9a3a9', .9) for y in range(408, 500, 9))
+	return both(boot + line('M97 408 L117 408', '#6b656b', 1.4))
+
+
+def white_tee():
+	fill = '#fdfdfb'
+	art = both(p('M92 143 L79 156 L74 172 L86 176 L97 162Z', fill, '#8f8a90'))
+	return art + body(fill, 248) + line('M108 137 Q120 151 132 137', '#b9b5bb', 2.2)
+
+
+def plaid_jeans():
+	art = trousers('#2c4166', 60, 494, 78) + both(line('M100 320 Q92 410 84 492', '#4a628a', 1.6) + line('M61 488 L107 488', '#c39a5c', .7))
+	shirt = '#47506a'
+	drape = 'M95 237 Q84 280 70 362 L94 374 Q100 318 112 254Z'
+	check = lambda x: ''.join(line(d, '#c9cbd6', .7) for d in (f'M{x} 268 L{x - 16} 362', f'M{x + 9} 270 L{x - 6} 370', 'M87 280 L106 286', 'M80 312 L102 320', 'M74 344 L96 354'))
+	art += both(p(drape, shirt, '#23283a') + check(95))
+	art += p('M93 235 Q120 241 147 235 L148 251 Q120 258 92 251Z', shirt, '#23283a') + line('M94 243 Q120 249 146 243', '#c9cbd6', .8)
+	art += p('M113 248 L107 302 L120 306 L124 252Z', '#3d4560', '#23283a') + p('M122 250 L131 294 L142 289 L129 248Z', shirt, '#23283a')
+	return art + p('M111 243 Q120 237 130 244 Q131 255 121 256 Q110 255 111 243Z', '#525b77', '#23283a') + line('M110 270 L122 273 M126 270 L136 266', '#c9cbd6', .8)
+
+
+def strappy_sandals():
+	foot = p('M98 503 L115.5 503 L115 520 Q114 527 102 528 Q89 529 89 523 Q91 517 98 512Z', '#c4946c', '#8d6248', .6)
+	sole = p('M87 524 Q95 530 107 529 Q117 529 117 524 L117 534 L88 534Z', '#1b181b')
+	straps = line('M98 505 L116 505 M97 510 L115 517 M115 509 L98 515 M92 519 Q103 516 115 522 M105 505 L103 527', '#1b181b', 2.6)
+	toes = ''.join(f'<circle cx="{x}" cy="525" r="1.2" fill="#b3263c"/>' for x in (92, 96, 100, 104))
+	return both(foot + sole + straps + toes)
+
+
+def check_vest():
+	check = '<defs><pattern id="check" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#a99782"/><path d="M0 0h2v2h-2zM2 2h2v2h-2z" fill="#8d7a66"/></pattern></defs>'
+	art = p('M100 141 L110 138 L120 180 L130 138 L140 141 Q137 164 148 180 Q143 210 149 250 L133 262 L120 248 L107 262 L91 250 Q97 210 92 180 Q103 164 100 141Z', 'url(#check)', '#5f5044')
+	art += line('M110 138 L120 180 L130 138 M120 180 L120 248 M99 226 L110 224 M130 224 L141 226', '#5f5044', 1)
+	art += ''.join(f'<circle cx="120" cy="{y}" r="2.3" fill="#2c2420"/>' for y in (188, 206, 224, 241))
+	return check + art + line('M110 131 Q120 160 130 131', '#c9ccd3', 3, 'stroke-dasharray="1 3.4"')
+
+
+def cream_trousers():
+	art = trousers('#ecdfc4', 66, 520, 82) + waistband('#e3d4b5', '#b9a680')
+	return art + both(line('M102 290 Q98 400 90 516', '#cdbb95', 1.3) + line('M80 380 Q94 420 92 470', '#cdbb95', .9))
+
+
 TOP, JACKET, BOTTOM, SHOES = '40 122 160 148', '40 122 160 150', '58 228 124 304', '82 484 76 56'
+SKIRT, BOOTS = '70 228 100 126', '76 396 88 144'
 PIECES = {
 	'patch-jacket': (patch_jacket, JACKET), 'charcoal-hoodie': (hoodie, JACKET), 'leather-jacket': (leather, JACKET), 'floral-cardigan': (floral_cardigan, JACKET),
 	'lace-corset': (corset, TOP), 'bow-cami': (bow_cami, TOP), 'layer-tee': (layer_tee, TOP), 'lace-crop': (lace_crop, TOP), 'grey-knit': (grey_knit, TOP), 'fuchsia-tee': (fuchsia_tee, TOP),
 	'bow-jeans': (bow_jeans, BOTTOM), 'light-jeans': (light_jeans, BOTTOM), 'star-jeans': (star_jeans, BOTTOM), 'indigo-jeans': (indigo_jeans, BOTTOM),
 	'white-cargo': (cargo, BOTTOM), 'olive-trousers': (olive, BOTTOM), 'grey-joggers': (joggers, BOTTOM),
 	'merlot-platforms': (platforms, SHOES), 'grey-boots': (grey_boots, SHOES),
+	'black-puff-top': (black_puff_top, TOP), 'black-mini-skirt': (black_mini_skirt, SKIRT), 'laceup-boots': (laceup_boots, BOOTS),
+	'white-tee': (white_tee, TOP), 'plaid-jeans': (plaid_jeans, BOTTOM), 'strappy-sandals': (strappy_sandals, SHOES),
+	'check-vest': (check_vest, TOP), 'cream-trousers': (cream_trousers, BOTTOM),
 }
 
 for name, (draw, crop) in PIECES.items():
