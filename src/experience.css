@@ -106,12 +106,15 @@ html,body{overscroll-behavior-y:none}
 .wardrobe-group{min-width:0}
 .wardrobe-group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e6d6c9}
 .wardrobe-group-heading h2{margin:0;font-size:1.45rem;flex:1;min-height:52px;align-content:center}
-.wardrobe-group-heading h2 button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;font:inherit;text-align:left}
-.wardrobe-group-heading h2 button:disabled{cursor:default;color:inherit}
-.wardrobe-toggle-icon{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:1px solid #cbb8aa;border-radius:50%;color:#9f244f;font:1.1rem system-ui}
 .wardrobe-group-heading>span{font-size:.76rem;color:#78665f;white-space:nowrap}
 .wardrobe-group .wardrobe-grid{margin:18px 0}
-.wardrobe-group .wardrobe-grid[hidden]{display:none}
+.wardrobe-grid.is-clipped>.garment:nth-child(n+9){display:none}
+.see-more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0 auto 12px;padding:0 26px;border:1px solid #b9d6d4;border-radius:100px;background:#fffdf9;color:#1d6670;font-size:.85rem;font-weight:700}
+.see-more:hover{background:#e3f0ef}
+.see-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.see-more.phone-only,.see-more.below-desktop{display:none}
+@media(max-width:1024px){.wardrobe-grid.is-clipped>.garment:nth-child(n+7){display:none}.see-more.below-desktop{display:flex}}
+@media(max-width:767px){.wardrobe-grid.is-clipped>.garment:nth-child(n+5){display:none}.see-more.phone-only{display:flex}}
 @media(max-width:767px){
  .topbar>span{display:none}
  .topbar{padding:0 12px;gap:8px}

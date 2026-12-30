@@ -43,13 +43,15 @@ SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 4
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
 PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
 		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}
+# Front waist line as (top y, centre dip, half width) for photos that show the inside of the back.
+LINING = {'bottoms/black-linen-micro-skort': (247, 5.5, 27), 'bottoms/denim-mini-skirt': (238, 5.5, 25), 'bottoms/black-flared-trousers': (249, 3.5, 27)}
 # Polygons isolate one real shoe from overlapping pairs; its mate uses the mirrored photo.
 SHOES = {
 	'shoes/black-knee-boots': ('below-knee', [(0, 0), (.52, 0), (.50, .3), (.51, .66), (.56, .8), (.56, 1), (0, 1)], None),
 	'shoes/brown-knee-boots': ('below-knee', [(0, 0), (.50, 0), (.52, 1), (0, 1)], None),
 	'shoes/merlot-knee-boots': ('boots', [(0, 0), (.52, 0), (.52, .74), (.46, .79), (.37, .84), (.32, .9), (.32, 1), (0, 1)], None),
 	'shoes/black-loafers': ('flat', [(0, .13), (.23, .18), (.70, .87), (.70, 1), (.40, 1), (.12, .65), (0, .40)], -33),
-	'shoes/merlot-mary-janes': ('flat', [(0, .06), (.28, .10), (.72, .73), (.70, 1), (.38, 1), (0, .60)], -32),
+	'shoes/brown-mary-janes': ('flat', [(.03, .17), (.13, .20), (.22, .29), (.32, .41), (.42, .45), (.52, .44), (.62, .48), (.76, .54), (.91, .58), (1, .68), (1, .84), (.80, .96), (.42, .96), (.34, .82), (.16, .86), (0, .80), (0, .30)], -75),
 	'shoes/black-patent-ballet-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 	'shoes/nude-ballet-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 	'shoes/white-sneakers': ('sneakers', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
@@ -148,11 +150,19 @@ def top(stem, settings):
 		# Slim, waist-length tee that follows the body.
 		body = [(134, 0, 102, 138), (143, h * .14, 86, 154), (169, h * .35, 91, 149), (200, h * .62, 96, 144), (hem, h * end - 1, 93, 147)]
 	if stem == 'tops/cacao-square-neck-bodysuit':
-		body = [(134, 0, 102, 138), (151, h * .215, 85, 155), (171, h * .34, 90, 150), (200, h * .50, 96, 144), (hem, h * end - 1, 92, 148)]
+		body = [(134, 0, 102, 138), (151, h * .215, 85, 155), (171, h * .34, 90, 150), (200, h * .50, 96, 144),
+				(230, h * .62, 94, 146), (242, h * .66, 93, 147), (hem, h * end - 1, 93, 147)]
+		# This photo is off-centre; follow its real torso edges so neither side is pinched or cut off.
+		torso = h * np.array([0, .1, .2, .35, .65, .8, 1])
+		left = np.interp(sy, torso, w * np.array([.22, .20, .26, .28, .31, .29, .27]))
+		right = np.interp(sy, torso, w * np.array([.86, .90, .90, .91, .89, .91, .93]))
+	if stem == 'tops/blush-bodysuit':
+		body = [(134, 0, 102, 138), (143, h * .14, 85, 155), (169, h * .35, 89, 151), (200, h * .55, 95, 145),
+				(230, h * .64, 94, 146), (242, h * .66, 93, 147), (hem, h * end - 1, 93, 147)]
 	if sleeve == 'elbow':
 		# Tucked blouse: soft fullness above the waist, then gathered in under the waistband.
-		body = [(134, 0, 102, 138), (144, h * .14, 85, 155), (174, h * .36, 87, 153), (212, h * .58, 84, 156),
-				(230, h * .68, 88, 152), (242, h * .73, 95, 145), (hem, h * end, 96, 144)]
+		body = [(134, 0, 102, 138), (144, h * .14, 85, 155), (174, h * .36, 87, 153), (212, h * .58, 86, 154),
+				(230, h * .68, 90, 150), (242, h * .73, 93, 147), (hem, h * end, 93, 147)]
 	# Long sleeves tuck under the torso, leaving a single seam from shoulder to underarm.
 	if stem == 'tops/pink-poplin-blouse':
 		# The photo is slightly off-centre; follow its real edges so the hem still spans the waist.
@@ -243,9 +253,25 @@ def skirt(stem, hem):
 			   (hem, image.height-1, 120-width, 120+width)]
 	if stem == 'bottoms/black-linen-micro-skort':
 		# Low-rise: the waistband sits on the hips, below the natural waist.
-		mapping = [(247, 0, 90, 150), (264, image.height * .2, 84.5, 155.5), (hem, image.height-1, 75, 165)]
+		mapping = [(247, 0, 92.5, 147.5), (256, image.height * .1, 89, 151), (264, image.height * .2, 84.5, 155.5), (hem, image.height-1, 75, 165)]
 	strip(result, image, mapping, left, right)
+	if stem in LINING:
+		result = hide_lining(result, *LINING[stem])
 	return result
+
+
+def hide_lining(layer, waist, dip, half):
+	"""Cover the inner back waistband and label, which show above the front waist in a flat lay."""
+	data = np.array(layer)
+	out = data.copy()
+	for x in range(int((120 - half) * SCALE), int((120 + half) * SCALE)):
+		edge = int((waist + dip * (1 - ((x / SCALE - 120) / half) ** 2)) * SCALE)
+		top = int((waist - 2) * SCALE)
+		for y in range(top, edge):
+			if data[y, x, 3]:
+				# Mirror the front waistband fabric upward.
+				out[y, x, :3] = data[min(2 * edge - y, data.shape[0] - 1), x, :3]
+	return Image.fromarray(out)
 
 
 def pants(stem, crotch):
@@ -269,10 +295,10 @@ def pants(stem, crotch):
 		if side == 'left':
 			sources = left, centre * (1 - split) + b * split
 			# The legs part below the crotch and flare slightly, so they never read as one tube.
-			outer, inner = [93, 87.5, 84.5, 85.5, 89, 88.5, 86.5, 84], [120.5, 120.5, 120.5, 120.5, 120.5, 118.5, 116.5, 114.5]
+			outer, inner = [93, 87.5, 86, 86, 87.5, 88.5, 86.5, 84], [120.5, 120.5, 120.5, 120.5, 120.5, 118.5, 116.5, 114.5]
 		else:
 			sources = centre * (1 - split) + a * split, right
-			outer, inner = [119.5, 119.5, 119.5, 119.5, 119.5, 121.5, 123.5, 125.5], [147, 152.5, 155.5, 154.5, 151, 151.5, 153.5, 156]
+			outer, inner = [119.5, 119.5, 119.5, 119.5, 119.5, 121.5, 123.5, 125.5], [147, 152.5, 154, 154, 152.5, 151.5, 153.5, 156]
 		mapping = list(zip([waist, waist+11, 269, 294, 319, 350, 425, 510],
 						   [0, h*.06, h*.13, h*(.13+crotch)/2, h*crotch, h*.52, h*.76, foot], outer, inner))
 		strip(result, image, mapping, *sources)
@@ -280,6 +306,8 @@ def pants(stem, crotch):
 	upper = (0, 0, result.width, 318 * SCALE)
 	result.paste(seal(result, despeckle=False).crop(upper), upper)
 	result = fill_hips(result, waist)
+	if stem in LINING:
+		result = hide_lining(result, *LINING[stem])
 	return even_light(result) if stem == 'bottoms/chocolate-trousers' else result
 
 
@@ -299,7 +327,7 @@ def fill_hips(layer, waist):
 	"""Close pinholes in the waist and hips using the nearest fabric pixel."""
 	area = Image.new('L', SIZE)
 	ImageDraw.Draw(area).polygon([(x*SCALE, y*SCALE) for x, y in
-								  [(94, waist+1), (146, waist+1), (151, waist+11), (154, 270), (149, 318), (91, 318), (86, 270), (89, waist+11)]], fill=255)
+								  [(94, waist+1), (146, waist+1), (151, waist+11), (153, 270), (149, 318), (91, 318), (87, 270), (89, waist+11)]], fill=255)
 	data = np.array(layer)
 	solid = data[..., 3] > 230
 	hole = (np.array(area) > 0) & ~solid

@@ -14,7 +14,7 @@ describe('USD outfit impact', () => {
  it('shows labeled estimates, conversion date and an estimated average', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const top = {...wardrobe.find(g=>g.id === 'ivory-shirt')!, price:153.21, currency:'CAD', wears:2};
-  const bottom = {...wardrobe.find(g=>g.id === 'blue-jeans')!, wears:2};
+  const bottom = {...wardrobe.find(g=>g.id === 'blue-jeans')!, wears:2, price:undefined, priceSource:{price:110, currency:'USD' as const, product:'501 Original Fit', retailer:"Levi's" as const, url:'https://www.levi.com', checked:'2026-12-28'}};
   const shoes = {...wardrobe.find(g=>g.id === 'black-boots')!, price:100, currency:'USD', wears:2};
   const html = renderToStaticMarkup(<OutfitImpact items={[top,bottom,shoes]}/>);
   expect(html).toContain('$53.39 / wear');

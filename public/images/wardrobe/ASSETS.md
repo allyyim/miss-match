@@ -83,3 +83,5 @@ The wardrobe uses supplied JPEG and WebP photographs where available, alongside 
 `shoes/black-patent-ballet-flats/`: Black patent ballet flats (`black-patent-flats`, owner price $28). `original.avif` is the owner-supplied single-shoe photo; the pair is a drawn illustration and `photo.png` and the fitted layers are rendered from it.
 
 `shoes/black-knee-boots/` and `shoes/brown-knee-boots/`: Franco Sarto boots, owner price $135 each, fitted to end just below the knee.
+
+`shoes/brown-mary-janes` holds the supplied `brown mary jane.webp` photo, its cutout, doll fit and SVG. These brown patent Mary Janes replace the former dark merlot pair under the same stable item ID.

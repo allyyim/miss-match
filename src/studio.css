@@ -93,3 +93,10 @@ h1,h2,h3,.brand{color:var(--cocoa)}
 .examples button:hover{background:var(--teal-tint)}
 .color-filter em{color:var(--cocoa)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--teal)}
+/* Refined round arrows with a fine chevron. */
+.app button.studio-arrow,.app button.piece-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #ead9d2;background:linear-gradient(180deg,#fffdfb,#fbf1ee);box-shadow:0 1px 2px #5a23331a,0 6px 14px -8px #5a233359;color:#7d2444;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.app button.studio-arrow svg,.app button.piece-arrow svg{width:19px;height:19px;stroke-width:1.4}
+.app button.studio-arrow:hover:not(:disabled),.app button.piece-arrow:hover:not(:disabled){background:#8e1e47;border-color:#8e1e47;color:#fff8f5;box-shadow:0 8px 18px -8px #8e1e4799;transform:translateY(-1px)}
+.app button.studio-arrow:active:not(:disabled),.app button.piece-arrow:active:not(:disabled){transform:scale(.94)}
+.app button.studio-arrow:disabled,.app button.piece-arrow:disabled{opacity:.4;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.app button.studio-arrow,.app button.piece-arrow{transition:none}}

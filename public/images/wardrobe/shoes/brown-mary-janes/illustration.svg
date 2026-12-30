@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-labelledby="title desc">
+ <title id="title">Brown patent Mary Jane flats</title>
+ <desc id="desc">A pair of glossy brown round-toe Mary Janes with a stitched grosgrain topline, slim instep strap, gold buckle and low block heel.</desc>
+ <defs>
+  <linearGradient id="patent" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a4a33"/><stop offset=".45" stop-color="#57301f"/><stop offset=".72" stop-color="#6b3d29"/><stop offset="1" stop-color="#3a1f14"/></linearGradient>
+  <g id="shoe">
+   <path d="M20 140 L22 172 L58 176 L60 142Z" fill="#4a281a" stroke="#2b160e" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M17 82 C38 82 58 104 96 113 C126 119 154 108 181 107 C213 110 246 124 252 139 C257 153 228 165 194 168 C162 171 130 160 101 149 L58 143 L20 140 C13 122 12 98 17 82Z" fill="url(#patent)" stroke="#2b160e" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M20 84 C40 85 58 105 96 114 C126 120 154 109 180 108 C158 119 122 128 92 123 C60 117 36 100 20 84Z" fill="#3b2118"/>
+   <path d="M17 82 C36 84 56 110 94 121 C126 130 158 120 181 107" fill="none" stroke="#6e4634" stroke-width="4.5" stroke-linecap="round"/>
+   <path d="M19 88 C38 92 58 115 94 126 C126 135 160 124 183 112" fill="none" stroke="#c59a83" stroke-width=".9" stroke-dasharray="3 3"/>
+   <path d="M58 142 L101 148 C132 159 164 170 195 167 C225 165 250 156 252 144" fill="none" stroke="#2b160e" stroke-width="3"/>
+   <path d="M55 137 L68 108 C84 103 102 96 116 96 Q124 100 117 108" fill="none" stroke="#2b160e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M55 137 L68 108 C84 103 102 96 116 96 Q124 100 117 108" fill="none" stroke="#6b3b27" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <rect x="58" y="108" width="14" height="18" rx="4" fill="none" stroke="#d6ae62" stroke-width="3" transform="rotate(24 65 117)"/>
+   <path d="M63 115 L71 119" stroke="#f1d69a" stroke-width="2" stroke-linecap="round"/>
+   <path d="M196 123 C218 125 238 133 242 142" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+   <path d="M22 101 Q21 117 27 130" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+   <path d="M112 141 C140 150 168 154 196 150" fill="none" stroke="#e9cdbd" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+  </g>
+ </defs>
+ <use href="#shoe" transform="translate(62 -8) scale(.94)"/>
+ <use href="#shoe" transform="translate(6 70)"/>
+</svg>

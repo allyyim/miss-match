@@ -79,7 +79,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const sleeveDetails = `${topDetails} ${top.notes}`.toLowerCase();
  const sleeveNotes = top.notes.toLowerCase();
  const sleeveless = top.sleeveLength ? top.sleeveLength === 'sleeveless' : /\bsleeveless\b|\btank\b|\bcami(?:sole)?\b/.test(sleeveDetails) && !/\blong[\s-]*sleeves?\b/.test(sleeveNotes);
- const shortSleeves = /\b(?:short[\s-]*sleeves?|sleeveless)\b/.test(sleeveNotes) || (!/\blong[\s-]*sleeves?\b/.test(sleeveNotes) && /\b(?:short[\s-]*sleeves?|sleeveless|tank|cami|t[\s-]*shirt|tee)\b/.test(topDetails));
+ const shortSleeves = /\b(?:(?:short|elbow)[\s-]*sleeves?|sleeveless)\b/.test(sleeveNotes) || (!/\blong[\s-]*sleeves?\b/.test(sleeveNotes) && /\b(?:short[\s-]*sleeves?|sleeveless|tank|cami|t[\s-]*shirt|tee)\b/.test(topDetails));
  const longSleeves = top.sleeveLength ? top.sleeveLength === 'long' : !shortSleeves && /\b(?:long[\s-]*sleeves?|sweater|cardigan|knit|balloon|blouse|button[\s-]*down|shirt)\b/.test(sleeveDetails);
  const cuff=topArtwork&&longSleeves?(photographic ? {outerX:60,outerY:238,innerX:73,innerY:244,x:66.5,y:241,rotation:0,transform:undefined} : avatarCuff(top,topArtwork)):undefined;
  const armsUnderSleeves=photographic&&!!topArtwork&&longSleeves;
@@ -136,7 +136,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    <path className="avatar-neck-contour" fill="none" d="M110 119 L110 134 Q110 140 103 145 M130 119 L130 134 Q130 140 137 145"/>
    {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 134 Q108 139 103 140 Q95 140 86 144 L91 179 Q98 207 96 254 L144 254 Q142 207 149 179 L154 144 Q145 140 137 140 Q132 139 130 134 L130 128Z"/>}
    {photographic && <path className="avatar-modesty-bodice" fill="#d5aea1" stroke="none" d="M103 153 Q120 164 137 153 L145 254 H95Z"/>}
-   {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d="M94 239 Q120 234 146 239 Q159 268 149 306 H122 L120 295 L118 306 H91 Q81 268 94 239Z"/>}
+   {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d={`${lowRise?'M93 250 Q120 247 147 250':'M94 239 Q120 234 146 239'} Q159 268 149 306 H122 L120 295 L118 306 H91 Q81 268 ${lowRise?'93 250':'94 239'}Z`}/>}
    {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
    {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}
    {(skirt || shorts) && <path className="avatar-legs" d={legShape}/>}
@@ -145,8 +145,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L149 80 C149 105 135 120 120 120 C105 120 91 105 91 80Z"/>
   </g>
   <path d="M89 65 Q84 30 109 25 Q138 18 151 38 Q156 49 151 67 Q135 59 120 43 Q111 57 89 65Z" fill={`url(#${hairId})`}/>
-  <g className="avatar-headband"><path d="M80.5 61 Q82 26 120 24.5 Q158 26 160.5 61 L156.5 60 Q150 34.5 120 33.5 Q90 34.5 84.5 60Z" fill="#121011"/><path d="M87 43 Q98 28 120 28 Q142 28 153 43" fill="none" stroke="#5d5456" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round"/></g>
-  <path className="avatar-brows" d="M96 72 Q104 66 113 70 M127 70 Q136 66 144 72" fill="none" stroke="#4a3f3c" strokeWidth="3.6" strokeLinecap="round"/>
+  <g className="avatar-headband"><linearGradient id={`${patternId}-velvet`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#4a343c"/><stop offset=".3" stopColor="#1c1216"/><stop offset="1" stopColor="#0b0709"/></linearGradient><path d="M79.5 61 C79 34 96 21 120 21 C144 21 161 34 160.5 61 Q158 65.5 155 61.5 C153 43 140 32.5 120 32.5 C100 32.5 87 43 85 61.5 Q82 65.5 79.5 61Z" fill={`url(#${patternId}-velvet)`} stroke="#050304" strokeWidth=".9" strokeLinejoin="round"/><path d="M84 46 C90 31 104 25 120 25 C136 25 150 31 156 46" fill="none" stroke="#9a7682" strokeOpacity=".5" strokeWidth="2.6" strokeLinecap="round"/><path d="M93 31 Q105 23.8 120 23.8 Q135 23.8 147 31" fill="none" stroke="#e3c3cd" strokeOpacity=".45" strokeWidth=".9" strokeLinecap="round"/></g>
+  <g className="avatar-brows">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d="M113.6 69.8 C110 68 106 65.9 102 66.1 C99 66.4 96.8 68.8 94.8 72.3 C98 70.6 100 69.6 102.5 69.5 C106 69.6 109.5 71.2 112.8 72.7 Q115.2 71.8 113.6 69.8Z" fill="#453a37" fillOpacity=".92"/><path d="M112.8 72.2l-.7-4.6 M110.4 71l-1.4-4.4 M107.8 70l-1.9-4.3 M105 69.4l-2.3-3.9 M102.2 69.3l-2.6-3.1 M99.6 70l-2.7-2" fill="none" stroke="#332926" strokeOpacity=".8" strokeWidth=".65" strokeLinecap="round"/></g>)}</g>
   <g className="avatar-eyes"><path d="M96.5 78 Q104 72.5 114 80 Q106 84.5 96.5 78Z M126 80 Q136 72.5 143.5 78 Q134 84.5 126 80Z" fill="#fffaf7" stroke="#684b49" strokeWidth=".8"/><ellipse cx="106" cy="78.8" rx="3.3" ry="3.1" fill="#5a3b35"/><ellipse cx="134" cy="78.8" rx="3.3" ry="3.1" fill="#5a3b35"/><circle cx="107" cy="77.8" r=".9" fill="white"/><circle cx="135" cy="77.8" r=".9" fill="white"/><path d="M94.5 76.2 L96.5 78 Q104 72.5 114 80 M126 80 Q136 72.5 143.5 78 L145.5 76.2" fill="none" stroke="#3d2930" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></g>
   <path d="M118 83 Q116 90 120 90" fill="none" stroke="#ca928b" strokeWidth="1.2" strokeLinecap="round"/>
   <ellipse cx="100" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/><ellipse cx="140" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/>
@@ -170,11 +170,10 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    {/wrap/.test(topDetails) && <path d={`M104 145 Q119 171 143 182 M136 145 Q123 172 97 187`} fill="none" stroke={outline} strokeOpacity=".5"/>}
    {collared && <path className="avatar-collar" d="M103 137 L108 156 L120 148 L132 156 L137 137 M108 156 103 151m29 5 5-5" fill={/argyle/i.test(top.pattern)?'#5d5b60':top.sample && top.id==='chocolate-knit'?'#93a885':garmentColor(top)} stroke={outline} strokeWidth=".9"/>}
    </>}
-   {/* Soft light and under-shadow give any top a small, natural bust shape. */}
+   {/* A soft under-shadow gives any top a small, natural bust shape. */}
    <g className="avatar-bust" stroke="none" pointerEvents="none">
-    <radialGradient id={`${patternId}-bust-light`}><stop stopColor="#fff" stopOpacity=".09"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
     <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#2b1614" stopOpacity=".07"/><stop offset="1" stopColor="#2b1614" stopOpacity="0"/></radialGradient>
-    {[109,131].map(x=><g key={x}><ellipse cx={x} cy="180" rx="10" ry="9" fill={`url(#${patternId}-bust-light)`}/><ellipse cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/></g>)}
+    {[109,131].map(x=><ellipse key={x} cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/>)}
    </g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
     {photographic ? underHems(<g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g>) : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>

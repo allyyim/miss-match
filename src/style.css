@@ -1,7 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-.wardrobe-grid>.garment{display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}.wardrobe-grid .garment-cost{display:contents}.wardrobe-grid .cost-source{margin-bottom:12px}.wardrobe-grid .actions{align-self:end;flex-wrap:nowrap;justify-content:space-between;gap:6px}.wardrobe-grid .actions .text-button{white-space:nowrap;font-size:.75rem}@media(max-width:390px){.wardrobe-grid .actions .text-button{font-size:.7rem}}
+.wardrobe-grid>.garment{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:0}.wardrobe-grid .garment-cost{display:contents}.wardrobe-grid .cost-source{margin-bottom:12px}.wardrobe-grid .actions{align-self:end;flex-wrap:nowrap;justify-content:space-between;gap:6px}.wardrobe-grid .actions .text-button{white-space:nowrap;font-size:.75rem}@media(max-width:390px){.wardrobe-grid .actions .text-button{font-size:.7rem}}
 .preference-chips button{text-transform:none}.example-chips button{text-transform:none;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:left}
 summary{list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:'+';display:inline-block;width:1em;margin-right:6px;color:#8e1e47;font-weight:700}details[open]>summary::before{content:'\2212'}
 .material-score{display:flex;align-items:baseline;gap:8px;margin:12px 0 6px}.material-score strong{font-size:1.75rem;color:#13564c}.material-score span{font-size:.8rem}.material-impact meter{width:100%;height:10px;accent-color:#28715e}.impact-overview .material-impact{padding:20px}.impact-overview .material-method{margin-bottom:0}

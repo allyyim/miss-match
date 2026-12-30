@@ -40,10 +40,10 @@ describe('demo purchase prices',()=>{
    expect(testUserPriceReference({...base,name:'Boot print tee',category:'top'})).toBeUndefined();
   });
   it('updates old automatic Test User prices but never changes manual prices or My Profile sources',()=>{
-   const old=demoPurchasePrices(demoWardrobe());
+   const old=demoPurchasePrices(demoWardrobe().map(g=>g.id==='blue-jeans'?{...g,price:undefined}:g));
    const mine=applyDemoPrices({...initialProfile('my-profile'),wardrobe:old,demoPricingVersion:2});
    const test=applyDemoPrices({...initialProfile('test-user'),wardrobe:old,demoPricingVersion:2});
-   expect(mine.wardrobe.find(g=>g.id==='blue-jeans')?.price).toBe(110);
+   expect(mine.wardrobe.find(g=>g.id==='blue-jeans')?.price).toBeUndefined();
    expect(test.wardrobe.find(g=>g.id==='blue-jeans')).toMatchObject({price:98,priceSource:{retailer:"Levi's"}});
    expect(test.wardrobe.find(g=>g.id==='black-boots')).toMatchObject({price:125});
    expect(test.wardrobe.find(g=>g.id==='white-tennis-sneakers')).toMatchObject({price:75});

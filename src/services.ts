@@ -5,7 +5,7 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 38;
+const SEED_VERSION = 39;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -47,6 +47,13 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
+  // The owner swapped the dark merlot pair for brown patent Mary Janes; the ID keeps saved looks and wears.
+  if(g.id==='merlot-shiny-mary-janes'&&/merlot/i.test(g.color)){
+   const ownPhoto=!/merlot[- ](?:shiny[- ])?mary[- ]janes/i.test(g.image);
+   if(ownPhoto)return g;
+   const ownPrice=g.price!==undefined&&!g.demoPrice;
+   return {...g,name:replacement.name,color:replacement.color,texture:replacement.texture,image:replacement.image,notes:g.notes===''?replacement.notes:g.notes,...(ownPrice?{}:{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined})};
+  }
   // The Franco Sarto pairs have an owner price and end below the knee; edited values are kept.
   if(g.id==='black-boots'||g.id==='brown-boots'){
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
@@ -193,6 +200,10 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    name: jeans ? 'High-rise medium-wash straight-leg jeans' : 'Dark merlot shiny Mary Janes (second pair)',
    color: jeans ? 'medium blue' : replacement.color, silhouette: jeans ? 'high-rise straight' : replacement.silhouette,
    favorite: duplicate.favorite, wears: duplicate.wears};
+  // The stored second pair predates the brown Mary Janes, so compare it with the merlot sample it was.
+  delete original.price;
+  original.notes = '';
+  if (!jeans) Object.assign(original, {color: 'dark merlot', texture: 'shiny'});
   // Preserve personalized duplicate entries rather than discarding conflicting details.
   if ((Object.keys(original) as (keyof Garment)[]).some(field => JSON.stringify(duplicate[field]) !== JSON.stringify(original[field])) || duplicate.price !== undefined) continue;
   if (target) {

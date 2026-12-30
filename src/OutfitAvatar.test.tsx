@@ -80,7 +80,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const second = renderToStaticMarkup(<OutfitAvatar top={find('warm-red-fitted-cardigan')} bottom={find('floral-skirt')} shoes={find('merlot-shiny-mary-janes')}/>);
   expect(first).toContain('Green fine-knit top, Medium-blue straight-leg jeans, and Black below-knee boots');
   expect(first).toContain('#738d69');
-  expect(second).toContain('Crimson wool cashmere cardigan, Black floral twirl midi skirt, and Dark merlot shiny Mary Janes');
+  expect(second).toContain('Crimson wool cashmere cardigan, Black floral twirl midi skirt, and Brown patent Mary Jane flats');
   expect(second).toContain('#a9112f');
   expect(second).toContain('url(#');
   expect(first).toContain('avatar-figure');
