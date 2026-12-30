@@ -1,8 +1,8 @@
 import { useId, type ReactNode } from 'react';
-import type { Garment } from './model';
+import { demoWardrobe, type Garment } from './model';
 import { avatarArtwork, avatarCuff } from './garmentArtwork';
 import { AvatarReferenceFootwear } from './AvatarReferenceFootwear';
-import { FittedPhoto, photoFitArtwork } from './photoFit';
+import { FittedPhoto, hasPhotoFit, photoFitArtwork } from './photoFit';
 
 type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment; photographic?: boolean; onPhotoError?: (item: Garment) => void };
 
@@ -80,16 +80,18 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const sleeveNotes = top.notes.toLowerCase();
  const sleeveless = top.sleeveLength ? top.sleeveLength === 'sleeveless' : /\bsleeveless\b|\btank\b|\bcami(?:sole)?\b/.test(sleeveDetails) && !/\blong[\s-]*sleeves?\b/.test(sleeveNotes);
  const shortSleeves = /\b(?:(?:short|elbow)[\s-]*sleeves?|sleeveless)\b/.test(sleeveNotes) || (!/\blong[\s-]*sleeves?\b/.test(sleeveNotes) && /\b(?:short[\s-]*sleeves?|sleeveless|tank|cami|t[\s-]*shirt|tee)\b/.test(topDetails));
- const longSleeves = top.sleeveLength ? top.sleeveLength === 'long' : !shortSleeves && /\b(?:long[\s-]*sleeves?|sweater|cardigan|knit|balloon|blouse|button[\s-]*down|shirt)\b/.test(sleeveDetails);
+ // A fitted sample photo has fixed sleeves, so saved metadata cannot hide the arms beneath a shorter one.
+ const fittedSleeve = photographic && hasPhotoFit(top) ? demoWardrobe().find(g => g.id === top.id)?.sleeveLength : undefined;
+ const longSleeves = fittedSleeve ? fittedSleeve === 'long' : top.sleeveLength ? top.sleeveLength === 'long' : !shortSleeves && /\b(?:long[\s-]*sleeves?|sweater|cardigan|knit|balloon|blouse|button[\s-]*down|shirt)\b/.test(sleeveDetails);
  const cuff=topArtwork&&longSleeves?(photographic ? {outerX:60,outerY:238,innerX:73,innerY:244,x:66.5,y:241,rotation:0,transform:undefined} : avatarCuff(top,topArtwork)):undefined;
  const armsUnderSleeves=photographic&&!!topArtwork&&longSleeves;
  const armOuter=cuff?`${cuff.outerX} ${cuff.outerY}`:'60 239',armInner=cuff?`${cuff.innerX} ${cuff.innerY}`:'73 245';
  // Slim, toned arm: soft shoulder and bicep, narrow elbow and wrist.
- const forearm='C72.2 188 72.5 192 71 197 C68.5 201 65.5 206 65 213 C64.6 221 63.5 230 62 239 L71.5 243.5 C72.5 233 76.5 222 78.5 213 C80 207 79 202 79.5 198';
- const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C83 142.5 76.5 148 76 157 C75.7 162 76.5 166 76.8 169 C75 173 72.5 178 72.3 184 ${forearm} C80.5 192 84 190 86 186 C88 181 90.5 178 95 174Z`:puff?`M72.5 169 C72.5 175 72.3 180 72.3 184 ${forearm} C80.5 192 82 184 83.5 178Z`:`M75.8 163 C76.3 166 76.8 167 76.8 169 C75 173 72.5 178 72.3 184 ${forearm} C80.5 192 82.5 181 84.5 171Z`;
- const wristUp='C63.5 230 64.6 221 65 213 C65.5 206 68.5 201 71 197 C72.5 192 72.2 188 72.3 184';
- const innerDown='C79 202 80 207 78.5 213 C76.5 222 72.5 233 71.5 243.5';
- const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C72.5 178 75 173 76.8 169 C76.5 166 75.7 162 76 157 C76.5 148 83 142.5 91 142 M95 174 C90.5 178 88 181 86 186 C84 190 80.5 192 79.5 198 ${innerDown}`:puff?`M62 239 ${wristUp} C72.3 180 72.5 175 72.5 169 L83.5 178 C82 184 80.5 192 79.5 198 ${innerDown}`:`M62 239 ${wristUp} C72.5 178 75 173 76.8 169 C76.8 167 76.3 166 75.8 163 L84.5 171 C82.5 181 80.5 192 79.5 198 ${innerDown}`;
+ const forearm='C70.5 208 65 226 62 239 L71.5 243.5 C73.5 231 77.5 214 79 200';
+ const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C83.5 143 78 149 77 158 C76 170 74.5 183 72.5 195 ${forearm} C81 189 86 181 95 174Z`:puff?`M72.5 169 C74 178 73.5 187 72.5 195 ${forearm} C80 192 82 184 83.5 178Z`:`M75.8 163 C76 174 74.5 184 72.5 195 ${forearm} C80.5 190 82.5 181 84.5 171Z`;
+ const wristUp='C65 226 70.5 208 72.5 195';
+ const innerDown='C77.5 214 73.5 231 71.5 243.5';
+ const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C74.5 183 76 170 77 158 C78 149 83.5 143 91 142 M95 174 C86 181 81 189 79 200 ${innerDown}`:puff?`M62 239 ${wristUp} C73.5 187 74 178 72.5 169 L83.5 178 C82 184 80 192 79 200 ${innerDown}`:`M62 239 ${wristUp} C74.5 184 76 174 75.8 163 L84.5 171 C82.5 181 80.5 190 79 200 ${innerDown}`;
  const sleeveLeft = sleeveless ? 'Q90 159 95 174' : longSleeves ? (puff ? 'Q69 179 60 237 L73 244 L91 179' : 'L60 238 L73 244 L91 179') : (puff ? 'Q69 151 72 169 L84 178 L92 163' : 'L75 163 L85 171 L92 159');
  const sleeveRight = sleeveless ? 'L145 174 Q150 159 154 143' : longSleeves ? (puff ? 'L167 244 L180 237 Q171 179 154 143' : 'L167 244 L180 238 L154 143') : (puff ? 'L156 178 L168 169 Q171 151 154 143' : 'L155 171 L165 163 L154 143');
  const waistLeft = relaxed ? 89 : 95;
@@ -137,8 +139,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   <g fill={`url(#${skinId})`} stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {(!longSleeves || (topArtwork && /sheer|chiffon/.test(topMetadata))) && <g className="avatar-exposed-arms" fill="#f0c4b8" mask={armsUnderSleeves?`url(#${patternId}-sleeve-mask)`:undefined}>{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path stroke="none" d={armShape}/>{!armsUnderSleeves&&<path className="avatar-arm-contour" fill="none" strokeWidth=".85" d={armContour}/>}</g>)}</g>}
    <path className="avatar-body" stroke="none" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
-   <path className="avatar-neck-contour" fill="none" d="M110 119 L110 134 Q110 140 103 145 M130 119 L130 134 Q130 140 137 145"/>
-   {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 134 Q108 139 103 140 Q95 140 86 144 L91 179 Q98 207 96 254 L144 254 Q142 207 149 179 L154 144 Q145 140 137 140 Q132 139 130 134 L130 128Z"/>}
+   {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 133 Q110 140 102 142.5 Q94 143.5 86 147 L91 179 C94 193 98.5 203 98.5 215 C98.5 229 94.5 241 93 254 L147 254 C145.5 241 141.5 229 141.5 215 C141.5 203 146 193 149 179 L154 147 Q146 143.5 138 142.5 Q130 140 130 133 L130 128Z"/>}
+   <path className="avatar-neck-contour" fill="none" d="M110 119 L110 133 Q110 140 102 142.5 Q96 143.5 91 144 M130 119 L130 133 Q130 140 138 142.5 Q144 143.5 149 144"/>
    {photographic && <path className="avatar-modesty-bodice" fill="#d5aea1" stroke="none" d="M103 153 Q120 164 137 153 L145 254 H95Z"/>}
    {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d={`${lowRise?'M93 250 Q120 247 147 250':'M94 239 Q120 234 146 239'} Q159 268 149 306 H122 L120 295 L118 306 H91 Q81 268 ${lowRise?'93 250':'94 239'}Z`}/>}
    {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
@@ -176,8 +178,9 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    </>}
    {/* A soft under-shadow gives any top a small, natural bust shape. */}
    <g className="avatar-bust" stroke="none" pointerEvents="none">
-    <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#2b1614" stopOpacity=".07"/><stop offset="1" stopColor="#2b1614" stopOpacity="0"/></radialGradient>
-    {[109,131].map(x=><ellipse key={x} cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/>)}
+    <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#1f0f0e" stopOpacity=".2"/><stop offset=".6" stopColor="#1f0f0e" stopOpacity=".09"/><stop offset="1" stopColor="#1f0f0e" stopOpacity="0"/></radialGradient>
+    {[108.5,131.5].map(x=><ellipse key={x} cx={x} cy="190" rx="12" ry="7" fill={`url(#${patternId}-bust-shade)`}/>)}
+    <path d="M99.5 184 Q101 192 108.5 192.5 Q115.5 192.5 118.500 187 M140.5 184 Q139 192 131.5 192.5 Q124.500 192.500 121.500 187" fill="none" stroke="#1f0f0e" strokeOpacity=".16" strokeWidth="1.6" strokeLinecap="round"/>
    </g>
   <g className="avatar-hair-front" stroke="none" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d="M90 92 C86 114 77.5 130 78 149 C79 164 87 175 99 181 C95 171 93 160 94 147 C95 128 93 112 93 98Z" fill={`url(#${hairId})`}/></g>)}</g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>

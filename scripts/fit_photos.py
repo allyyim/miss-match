@@ -125,10 +125,41 @@ def strip(target, image, mapping, left, right, shade=True):
 	target.alpha_composite(layer, (0, int(y0 * SCALE)))
 
 
+# Cut loose on purpose, so they keep their own shape instead of following the waist.
+LOOSE = {'tops/white-teddy-tee', 'tops/white-drapey-blouse', 'tops/blush-bodysuit'}
+
+
+def body_strip(target, stem, image, mapping, left, right):
+	layer = canvas()
+	strip(layer, image, mapping, left, right)
+	target.alpha_composite(layer if stem in LOOSE else snatch(layer))
+
+
+def snatch(layer):
+	"""Draw the torso in at the waist for an hourglass line; sleeves are placed separately."""
+	data = np.asarray(layer, dtype=np.float64) / 255
+	data[..., :3] *= data[..., 3:4]
+	ys, xs = np.mgrid[0:data.shape[0], 0:data.shape[1]].astype(np.float64)
+	factor = np.interp(ys / SCALE, [165, 180, 196, 214, 232, 248, 262], [1, .99, .94, .89, .91, .97, 1])
+	sx = 120 * SCALE + (xs - 120 * SCALE) / factor
+	result = np.stack([ndimage.map_coordinates(data[..., c], [ys, sx], order=1, mode='constant', cval=0)
+					   for c in range(4)], axis=-1)
+	result[..., :3] /= np.maximum(result[..., 3:4], 1 / 255)
+	return Image.fromarray(np.uint8(np.clip(result, 0, 1) * 255 + .5))
+
+
+def edges(image):
+	# Ease out small bumps in the outline; following each one row by row ripples ruffles and seams.
+	return tuple(ndimage.gaussian_filter1d(side, image.height * .035, mode='nearest') for side in rows(image))
+
+
 def top(stem, settings):
 	end, seam, sleeve, hem = settings
 	hem = max(hem, 254)
 	image = load(stem)
+	if stem == 'tops/pink-ruffle-tank':
+		# The mannequin leaves a ragged strip below the hem.
+		image = image.crop((0, 0, image.width, int(image.height * .955)))
 	w, h = image.size
 	result = canvas()
 	sy = np.arange(h)
@@ -140,13 +171,13 @@ def top(stem, settings):
 		upper[backdrop, 3] = 0
 		image = Image.fromarray(data)
 		# Start below the neck tie so the straps disappear behind the doll's neck.
-		strip(result, image, [(133, h * .19, 108, 132), (153, h * .39, 95, 145), (174, h * .51, 90, 150),
+		body_strip(result, stem, image, [(133, h * .19, 108, 132), (153, h * .39, 95, 145), (174, h * .51, 90, 150),
 							  (196, h * .66, 93, 147), (216, h * .75, 94.5, 145.5), (hem, h - 1 - h * .01, 93.5, 146.5)], *rows(image))
 		return result
 	if sleeve == 'sleeveless':
 		# No sleeves to pose: the whole silhouette, cap shoulders included, maps onto the torso.
-		strip(result, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),
-							  (176, h * .50, 90, 150), (200, h * .66, 95, 145), (hem, h - 1 - h * .03, 93, 147)], *rows(image))
+		body_strip(result, stem, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),
+							  (176, h * .50, 90, 150), (200, h * .66, 95, 145), (hem, h - 1 - h * .03, 93, 147)], *edges(image))
 		return open_neck(cover_torso(result), stem)
 	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
 	right = w - left
@@ -177,7 +208,7 @@ def top(stem, settings):
 		below = sy > h * .6
 		left, right = np.where(below, outer_left, left), np.where(below, outer_right, right)
 	if sleeve not in ['long', 'elbow']:
-		strip(result, image, body, left, right)
+		body_strip(result, stem, image, body, left, right)
 	for side in ['left', 'right']:
 		outer, inner = rows(image, side, run=True)
 		if side == 'right':
@@ -214,7 +245,7 @@ def top(stem, settings):
 				edge[sy > h * end] = inner[sy > h * end]
 			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
 	if sleeve in ['long', 'elbow']:
-		strip(result, image, body, left, right)
+		body_strip(result, stem, image, body, left, right)
 	return open_neck(cover_torso(result), stem)
 
 
@@ -229,7 +260,7 @@ def cover_torso(layer):
 		start = gaps[gaps < 120 * SCALE].max() + 1
 		end = gaps[gaps > 120 * SCALE].min() - 1
 		# Left half of the doll's torso outline; the right half mirrors it.
-		edge = np.interp(y / SCALE, [144, 179, 194, 212, 232, 254], [86, 91, 93.9, 95.7, 96.4, 96]) - 1.2
+		edge = np.interp(y / SCALE, [144, 179, 194, 214, 232, 254], [86, 91, 94.5, 97, 96, 93]) - 1.2
 		left, right = min(start, int(edge * SCALE)), max(end, int((240 - edge) * SCALE))
 		if left < start or right > end:
 			sample = np.linspace(start, end, right - left + 1)
@@ -243,7 +274,7 @@ def open_neck(result, stem):
 	opening = Image.new('L', SIZE)
 	draw = ImageDraw.Draw(opening)
 	if stem == 'tops/cacao-square-neck-bodysuit':
-		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 150)), fill=255)
+		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 165)), fill=255)
 	elif stem == 'tops/argyle-sweater':
 		# Back collar and label only; the buttoned placket below stays.
 		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(107, 119), (133, 119), (133, 134), (120, 145), (107, 134)]], fill=255)
@@ -322,10 +353,10 @@ def pants(stem, crotch):
 		if side == 'left':
 			sources = left, centre * (1 - split) + b * split
 			# The legs part below the crotch and flare slightly, so they never read as one tube.
-			outer, inner = [93, 87.5, 86, 86, 87.5, 88.5, 86.5, 84], [120.5, 120.5, 120.5, 120.5, 120.5, 118.5, 116.5, 114.5]
+			outer, inner = [93, 89.5, 89, 89, 89.5, 89.5, 87.5, 85], [120.5, 120.5, 120.5, 120.5, 120.5, 118.5, 116.5, 114.5]
 		else:
 			sources = centre * (1 - split) + a * split, right
-			outer, inner = [119.5, 119.5, 119.5, 119.5, 119.5, 121.5, 123.5, 125.5], [147, 152.5, 154, 154, 152.5, 151.5, 153.5, 156]
+			outer, inner = [119.5, 119.5, 119.5, 119.5, 119.5, 121.5, 123.5, 125.5], [147, 150.5, 151, 151, 150.5, 150.5, 152.5, 155]
 		mapping = list(zip([waist, waist+11, 269, 294, 319, 350, 425, 510],
 						   [0, h*.06, h*.13, h*(.13+crotch)/2, h*crotch, h*.52, h*.76, foot], outer, inner))
 		strip(result, image, mapping, *sources)

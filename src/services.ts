@@ -7,7 +7,7 @@ import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './sty
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
 const SEED_VERSION = 40;
 // Amounts the owner gave earlier and later corrected.
-const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135]};
+const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135], 'blue-jeans': [70]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
 function syncOwnerPrices(profile: Profile): Profile {
  if (profile.id !== 'my-profile') return profile;
