@@ -86,12 +86,12 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const cuff=topArtwork&&longSleeves?(photographic ? {outerX:60,outerY:238,innerX:73,innerY:244,x:66.5,y:241,rotation:0,transform:undefined} : avatarCuff(top,topArtwork)):undefined;
  const armsUnderSleeves=photographic&&!!topArtwork&&longSleeves;
  const armOuter=cuff?`${cuff.outerX} ${cuff.outerY}`:'60 239',armInner=cuff?`${cuff.innerX} ${cuff.innerY}`:'73 245';
- // Slim, toned arm: soft shoulder and bicep, narrow elbow and wrist.
- const forearm='C70.5 208 65 226 62 239 L71.5 243.5 C73.5 231 77.5 214 79 200';
- const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C83.5 143 78 149 77 158 C76 170 74.5 183 72.5 195 ${forearm} C81 189 86 181 95 174Z`:puff?`M72.5 169 C74 178 73.5 187 72.5 195 ${forearm} C80 192 82 184 83.5 178Z`:`M75.8 163 C76 174 74.5 184 72.5 195 ${forearm} C80.5 190 82.5 181 84.5 171Z`;
+ // Slim, toned arm: softly rounded upper arm, narrow elbow and wrist.
+ const forearm='C70.5 208 65 226 62 239 L71.5 243.5 C73.5 231 78 214 80 200';
+ const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C81.5 143 75 149 73.5 159 C72 171 71.5 183 72.5 195 ${forearm} C82 189 89 182 96 173Z`:puff?`M70.5 169 C70.5 178 71.5 187 72.5 195 ${forearm} C81.5 192 84.5 184 86 178Z`:`M72.5 163 C71 174 71.5 185 72.5 195 ${forearm} C82 190 85.5 181 87.5 171Z`;
  const wristUp='C65 226 70.5 208 72.5 195';
- const innerDown='C77.5 214 73.5 231 71.5 243.5';
- const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C74.5 183 76 170 77 158 C78 149 83.5 143 91 142 M95 174 C86 181 81 189 79 200 ${innerDown}`:puff?`M62 239 ${wristUp} C73.5 187 74 178 72.5 169 L83.5 178 C82 184 80 192 79 200 ${innerDown}`:`M62 239 ${wristUp} C74.5 184 76 174 75.8 163 L84.5 171 C82.5 181 80.5 190 79 200 ${innerDown}`;
+ const innerDown='C78 214 73.5 231 71.5 243.5';
+ const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C71.5 183 72 171 73.5 159 C75 149 81.5 143 91 142 M96 173 C89 182 82 189 80 200 ${innerDown}`:puff?`M62 239 ${wristUp} C71.5 187 70.5 178 70.5 169 L86 178 C84.5 184 81.5 192 80 200 ${innerDown}`:`M62 239 ${wristUp} C71.5 185 71 174 72.5 163 L87.5 171 C85.5 181 82 190 80 200 ${innerDown}`;
  const sleeveLeft = sleeveless ? 'Q90 159 95 174' : longSleeves ? (puff ? 'Q69 179 60 237 L73 244 L91 179' : 'L60 238 L73 244 L91 179') : (puff ? 'Q69 151 72 169 L84 178 L92 163' : 'L75 163 L85 171 L92 159');
  const sleeveRight = sleeveless ? 'L145 174 Q150 159 154 143' : longSleeves ? (puff ? 'L167 244 L180 237 Q171 179 154 143' : 'L167 244 L180 238 L154 143') : (puff ? 'L156 178 L168 169 Q171 151 154 143' : 'L155 171 L165 163 L154 143');
  const waistLeft = relaxed ? 89 : 95;
@@ -178,9 +178,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    </>}
    {/* A soft under-shadow gives any top a small, natural bust shape. */}
    <g className="avatar-bust" stroke="none" pointerEvents="none">
-    <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#1f0f0e" stopOpacity=".2"/><stop offset=".6" stopColor="#1f0f0e" stopOpacity=".09"/><stop offset="1" stopColor="#1f0f0e" stopOpacity="0"/></radialGradient>
-    {[108.5,131.5].map(x=><ellipse key={x} cx={x} cy="190" rx="12" ry="7" fill={`url(#${patternId}-bust-shade)`}/>)}
-    <path d="M99.5 184 Q101 192 108.5 192.5 Q115.5 192.5 118.500 187 M140.5 184 Q139 192 131.5 192.5 Q124.500 192.500 121.500 187" fill="none" stroke="#1f0f0e" strokeOpacity=".16" strokeWidth="1.6" strokeLinecap="round"/>
+    <filter id={`${patternId}-bust-blur`} x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <g fill="#1f0f0e" fillOpacity=".13" filter={`url(#${patternId}-bust-blur)`}><path d="M101 188 Q109 194 118 189 Q116 195 109 195 Q103 194.500 101 188Z"/><path d="M139 188 Q131 194 122 189 Q124 195 131 195 Q137 194.500 139 188Z"/></g>
    </g>
   <g className="avatar-hair-front" stroke="none" pointerEvents="none">{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path d="M90 92 C86 114 77.5 130 78 149 C79 164 87 175 99 181 C95 171 93 160 94 147 C95 128 93 112 93 98Z" fill={`url(#${hairId})`}/></g>)}</g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
@@ -190,7 +189,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
     </> : <image href={shoeArtwork.src} x={shoeArtwork.x} y={shoeArtwork.y} width={shoeArtwork.width} height={shoeArtwork.height} preserveAspectRatio="none"/>}
    </g> : <path className="avatar-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined} d={boots ? `M95 ${bootTop} Q106 ${bootTop-2} 118 ${bootTop} L116 490 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514 L98 483 Q96 ${(bootTop+483)/2} 95 ${bootTop}Z M122 ${bootTop} Q134 ${bootTop-2} 145 ${bootTop} Q144 ${(bootTop+483)/2} 142 483 L142 514 L151 521 Q157 527 150 529 Q128 527 125 519 L124 490Z` : 'M98 496 L115 496 L115 519 Q112 527 90 529 Q84 527 90 521 L98 514Z M125 496 L143 496 L143 514 L151 521 Q157 527 150 529 Q128 527 125 519Z'} fill={garmentColor(shoes)}/>}
    {bottomArtwork ? (photographic ? <FittedPhoto item={bottom} onError={onPhotoError}/> : <image className={referenceDenimSkirt?'avatar-denim-skirt':'avatar-reference-bottom'} href={bottomArtwork.src} x={bottomArtwork.x} y={bottomArtwork.y} width={bottomArtwork.width} height={bottomArtwork.height} preserveAspectRatio="none"/>) : <path className="avatar-bottom" d={bottomShape} fill={garmentColor(bottom)} fillOpacity={sheerSkirt?.45:undefined}/>}
-   {photographic && topArtwork && bottomArtwork && !skirt && !shorts && !/bodysuit|blouse|halter/i.test(`${top.name} ${top.silhouette}`) && <g className="avatar-untucked-hem" clipPath={`url(#${patternId}-untucked)`}>
+   {photographic && topArtwork && bottomArtwork && !skirt && !shorts && /cardigan|boxy|oversized|relaxed/i.test(`${top.name} ${top.silhouette}`) && !/bodysuit|blouse|tucked/i.test(`${top.name} ${top.silhouette}`) && <g className="avatar-untucked-hem" clipPath={`url(#${patternId}-untucked)`}>
     <clipPath id={`${patternId}-untucked`}><rect x="0" y="225" width="240" height="60"/></clipPath><FittedPhoto item={top} onError={onPhotoError}/>
    </g>}
    {!bottomArtwork && sheerSkirt && <path className="avatar-skirt-lining" d="M94 239 Q120 234 146 239 Q150 280 156 345 L84 345 Q90 280 94 239Z" fill={garmentColor(bottom)} stroke="none"/>}

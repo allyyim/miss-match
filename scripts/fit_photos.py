@@ -160,6 +160,11 @@ def top(stem, settings):
 	if stem == 'tops/pink-ruffle-tank':
 		# The mannequin leaves a ragged strip below the hem.
 		image = image.crop((0, 0, image.width, int(image.height * .955)))
+	if stem == 'tops/cacao-square-neck-bodysuit':
+		# Remove the inside back and its label, leaving the real square front neckline.
+		alpha = image.getchannel('A')
+		ImageDraw.Draw(alpha).polygon([(198, 0), (560, 0), (546, 90), (524, 150), (520, 212), (236, 212), (222, 160), (198, 100)], fill=0)
+		image.putalpha(alpha)
 	w, h = image.size
 	result = canvas()
 	sy = np.arange(h)
@@ -209,7 +214,9 @@ def top(stem, settings):
 		left, right = np.where(below, outer_left, left), np.where(below, outer_right, right)
 	if sleeve not in ['long', 'elbow']:
 		body_strip(result, stem, image, body, left, right)
-	for side in ['left', 'right']:
+	# The bodysuit's right sleeve is mostly folded out of frame, so its left one is mirrored.
+	mirrored = stem == 'tops/cacao-square-neck-bodysuit'
+	for side in ['left'] if mirrored else ['left', 'right']:
 		outer, inner = rows(image, side, run=True)
 		if side == 'right':
 			outer, inner = inner, outer
@@ -244,6 +251,8 @@ def top(stem, settings):
 			if sleeve == 'long':
 				edge[sy > h * end] = inner[sy > h * end]
 			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
+	if mirrored:
+		result.alpha_composite(result.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
 	if sleeve in ['long', 'elbow']:
 		body_strip(result, stem, image, body, left, right)
 	return open_neck(cover_torso(result), stem)
@@ -274,7 +283,7 @@ def open_neck(result, stem):
 	opening = Image.new('L', SIZE)
 	draw = ImageDraw.Draw(opening)
 	if stem == 'tops/cacao-square-neck-bodysuit':
-		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 165)), fill=255)
+		return result
 	elif stem == 'tops/argyle-sweater':
 		# Back collar and label only; the buttoned placket below stays.
 		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(107, 119), (133, 119), (133, 134), (120, 145), (107, 134)]], fill=255)
@@ -283,9 +292,12 @@ def open_neck(result, stem):
 	elif stem in ['tops/white-drapey-blouse', 'tops/green-knit-top', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
 		depth = 168 if stem == 'tops/black-sheer-blouse' else 158
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
+	elif stem == 'tops/pink-chenille-polo':
+		# Back collar, label and inside back; the front collar leaves stay.
+		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(108, 126), (132, 126), (131.5, 142), (127, 147.5), (120, 149.5), (113, 147.5), (108.5, 142)]], fill=255)
 	else:
 		bounds = (97, 121, 143, 148) if stem.endswith('-boatneck-top') else (103, 119, 137, 150)
-		bounds = {'tops/pink-chenille-polo': (108, 119, 132, 136), 'tops/red-cardigan': (106, 119, 134, 141), 'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
+		bounds = {'tops/red-cardigan': (106, 119, 134, 141), 'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
 		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
 	data = np.array(result)
 	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))
