@@ -185,14 +185,14 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const render = (silhouette:string) => renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...midi, name:'Skirt', silhouette}} shoes={shoes}/>);
   const markup = render('midi');
   expect(markup).toContain('class="avatar-top"'); expect(markup).not.toContain('#bd555b');
-  expect(markup).toContain('class="avatar-tabby"');
+  expect(markup).toContain('class="avatar-teddy"');
   expect(markup).toContain('165 400 L75 400');
   expect(render('mini')).toContain('165 310 L75 310');
   expect(render('maxi')).toContain('165 486 L75 486');
   expect(markup).toContain('class="avatar-shoes" d="M95 382');
   expect(renderToStaticMarkup(<OutfitAvatar top={top} bottom={midi} shoes={{...shoes, name:'Below-knee boots', silhouette:'below-knee'}}/>)).toContain('class="avatar-shoes" d="M95 406');
   expect(renderToStaticMarkup(<OutfitAvatar top={top} bottom={midi} shoes={{...shoes, name:'Ankle boots', silhouette:'ankle'}}/>)).toContain('class="avatar-shoes" d="M95 472');
-  expect(renderToStaticMarkup(<OutfitAvatar top={{...top, name:'Plain tee', notes:'', pattern:'solid'}} bottom={midi} shoes={shoes}/>)).not.toContain('avatar-tabby');
+  expect(renderToStaticMarkup(<OutfitAvatar top={{...top, name:'Plain tee', notes:'', pattern:'solid'}} bottom={midi} shoes={shoes}/>)).not.toContain('avatar-teddy');
  });
  it('keeps underlying skin out of trouser gaps and aligns patterned bottoms', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;

@@ -1,28 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="icon-title icon-description">
- <title id="icon-title">Little Ribbed Icon crewneck T-Shirt</title>
- <desc id="icon-description">Reference-matched white fitted short-sleeve crewneck tee with fine vertical ribs, slim sides, a waist-length hem, narrow stitched sleeve edges and a small embroidered tabby cat at the upper center chest. Main fabric: 57% cotton, 38% polyester, 5% elastane, exclusive of ornamentation, as supplied by the owner.</desc>
+ <title id="icon-title">Little Icon Airbrush crewneck T-Shirt</title>
+ <desc id="icon-description">White boxy short-sleeve crewneck tee in smooth, thick Airbrush jersey cotton, with straight sides, a waist-length hem and a small embroidered sailor teddy bear in the middle of the chest.</desc>
  <defs>
-  <path id="icon-cut" d="M90 29 Q93 54 120 55 Q147 54 150 29 L176 40 Q188 44 197 59 L213 91 L190 104 L175 83 L163 122 Q154 154 163 197 L165 214 Q120 223 75 214 L77 197 Q86 154 77 122 L65 83 L50 104 L27 91 L43 59 Q52 44 64 40Z"/>
-  <clipPath id="icon-clip"><use href="#icon-cut"/></clipPath>
-  <linearGradient id="icon-cotton" x1="0" x2="1" y2=".12"><stop stop-color="#e9e7e3"/><stop offset=".24" stop-color="#fbfaf8"/><stop offset=".5" stop-color="#f7f6f3"/><stop offset=".77" stop-color="#fbfaf8"/><stop offset="1" stop-color="#e3e1dc"/></linearGradient>
-  <pattern id="icon-rib" width="1.7" height="6" patternUnits="userSpaceOnUse"><path d="M.35 0v6" stroke="#bdbab3" stroke-opacity=".25" stroke-width=".35"/><path d="M1 0v6" stroke="#ffffff" stroke-opacity=".24" stroke-width=".35"/></pattern>
-  <linearGradient id="icon-fold" x1="0" x2="1"><stop stop-color="#a5a29b" stop-opacity="0"/><stop offset=".5" stop-color="#a5a29b" stop-opacity=".15"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient>
+  <path id="icon-cut" d="M92 40Q95 63 120 64Q145 63 148 40L184 52Q194 56 200 68L222 119L188 134L176 108L177 226Q120 233 63 226L64 108L52 134L18 119L40 68Q46 56 56 52Z"/>
+  <linearGradient id="icon-cotton" x1="0" x2="1" y2=".1"><stop stop-color="#e8e6e1"/><stop offset=".25" stop-color="#fcfbf9"/><stop offset=".75" stop-color="#fbfaf7"/><stop offset="1" stop-color="#e4e2dd"/></linearGradient>
  </defs>
- <use href="#icon-cut" fill="url(#icon-cotton)" stroke="#bcb9b2" stroke-width=".9"/>
- <g clip-path="url(#icon-clip)">
-  <use href="#icon-cut" fill="url(#icon-rib)"/>
-  <path d="M70 86 Q83 108 80 130 L87 165 L80 207 L86 215 Q96 180 90 150 L83 89Z M170 87 Q158 114 163 145 L155 192 L157 214 L164 213 Q162 196 168 172 L171 136Z" fill="url(#icon-fold)"/>
-  <path d="M59 46 Q63 66 57 87 M181 46 Q177 66 183 87 M82 180 Q80 198 80 210 M157 182 Q161 198 160 211" fill="none" stroke="#aaa69f" stroke-opacity=".25" stroke-width=".75"/>
- </g>
- <path d="M90 29 Q93 54 120 55 Q147 54 150 29 L146 31 Q143 50 120 51 Q97 50 94 31Z" fill="#eeece8" stroke="#c6c3bc" stroke-width=".7"/>
- <path d="M94 32 Q97 50 120 51 Q143 50 146 32 M30 90 L51 101 M189 101 L210 90 M77 210 Q120 219 163 210" fill="none" stroke="#c6c3bc" stroke-opacity=".7" stroke-width=".7"/>
- <g aria-label="Small embroidered tabby cat" transform="translate(120 82)" fill="#b9936b" stroke="#6b4a32" stroke-width=".45" stroke-linejoin="round">
-  <path d="M4 7Q11 7 9 1" fill="none" stroke="#b9936b" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cy="5" rx="4.6" ry="5"/>
-  <path d="M-5-3L-5-10L-1.6-7.4H1.6L5-10L5-3Q4.6 1.4 0 1.4Q-4.6 1.4-5-3Z"/>
-  <path d="M-1.6-7v2.2M0-7.3v2.8M1.6-7v2.2M-5-2h2M5-2h-2M-4.4 4h2.4M4.4 4h-2.4M-4 6.6h2M4 6.6h-2" fill="none"/>
-  <ellipse cy="-.6" rx="2.2" ry="1.6" fill="#f2e6d4" stroke="none"/>
-  <circle cx="-2" cy="-2.8" r=".6" fill="#3d2c20" stroke="none"/><circle cx="2" cy="-2.8" r=".6" fill="#3d2c20" stroke="none"/><path d="M-.6-1.4h1.2L0-.6Z" fill="#c4746a" stroke="none"/>
-  <ellipse cx="-1.8" cy="9.6" rx="1.6" ry="1.1" fill="#f2e6d4"/><ellipse cx="1.8" cy="9.6" rx="1.6" ry="1.1" fill="#f2e6d4"/>
+ <use href="#icon-cut" fill="url(#icon-cotton)" stroke="#bcb9b2" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M64 108Q66 82 56 52M176 108Q174 82 184 52" fill="none" stroke="#cfccc5" stroke-width="1"/>
+ <path d="M92 40Q95 63 120 64Q145 63 148 40L142 41Q139 56 120 57Q101 56 98 41Z" fill="#f0eee9" stroke="#c2bfb8" stroke-width=".9"/>
+ <path d="M21 113L54 128M219 113L186 128M63 219Q120 226 177 219" fill="none" stroke="#c6c3bc" stroke-width=".9"/>
+ <g aria-label="Small embroidered sailor teddy bear" transform="translate(120 118)" stroke="#6b4a32" stroke-width=".7" stroke-linejoin="round">
+  <g fill="#b98a5e">
+   <circle cx="-8.500" cy="-15" r="4.500"/><circle cx="8.500" cy="-15" r="4.500"/>
+   <ellipse cx="-10" cy="6" rx="4" ry="6.500" transform="rotate(35 -10 6)"/><ellipse cx="10" cy="6" rx="4" ry="6.500" transform="rotate(-35 10 6)"/>
+   <ellipse cx="-7" cy="18" rx="5.500" ry="4.500"/><ellipse cx="7" cy="18" rx="5.500" ry="4.500"/>
+   <ellipse cy="9" rx="9" ry="10"/><circle cy="-7" r="11"/>
+  </g>
+  <path d="M-9 4Q0 1 9 4L8 15Q0 18-8 15Z" fill="#fff" stroke="#34466b"/>
+  <path d="M-9 4L0 11L9 4" fill="none" stroke="#34466b" stroke-width="1.8"/>
+  <circle cy="11" r="1.600" fill="#b0454b" stroke="none"/>
+  <ellipse cy="-3.500" rx="5" ry="3.800" fill="#f2e1c8" stroke="none"/>
+  <g fill="#35231a" stroke="none"><circle cx="-4" cy="-9" r="1.100"/><circle cx="4" cy="-9" r="1.100"/><ellipse cy="-5" rx="1.800" ry="1.200"/></g>
+  <path d="M0-4v2q-1.500 1.500-3 0M0-2q1.500 1.500 3 0" fill="none"/>
  </g>
 </svg>

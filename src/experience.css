@@ -108,13 +108,9 @@ html,body{overscroll-behavior-y:none}
 .wardrobe-group-heading h2{margin:0;font-size:1.45rem;flex:1;min-height:52px;align-content:center}
 .wardrobe-group-heading>span{font-size:.76rem;color:#78665f;white-space:nowrap}
 .wardrobe-group .wardrobe-grid{margin:18px 0}
-.wardrobe-grid.is-clipped>.garment:nth-child(n+9){display:none}
 .see-more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0 auto 12px;padding:0 26px;border:1px solid #b9d6d4;border-radius:100px;background:#fffdf9;color:#1d6670;font-size:.85rem;font-weight:700}
 .see-more:hover{background:#e3f0ef}
 .see-more[aria-expanded=true] svg{transform:rotate(180deg)}
-.see-more.phone-only,.see-more.below-desktop{display:none}
-@media(max-width:1024px){.wardrobe-grid.is-clipped>.garment:nth-child(n+7){display:none}.see-more.below-desktop{display:flex}}
-@media(max-width:767px){.wardrobe-grid.is-clipped>.garment:nth-child(n+5){display:none}.see-more.phone-only{display:flex}}
 @media(max-width:767px){
  .topbar>span{display:none}
  .topbar{padding:0 12px;gap:8px}

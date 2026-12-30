@@ -21,7 +21,8 @@ TOPS = {
 	'tops/white-drapey-blouse': (.80, .22, 'elbow', 256),
 	'tops/blush-bodysuit': (.69, .25, 'long', 254),
 	'tops/black-sheer-blouse': (.84, .26, 'long', 249),
-	'tops/green-knit-top': (.70, .25, 'long', 246),
+	'tops/pink-ruffle-tank': (.99, .2, 'sleeveless', 250),
+	'tops/green-knit-top': (.648, .25, 'long', 246),
 	'tops/black-boatneck-top': (.80, .23, 'long', 250),
 	'tops/pink-boatneck-top': (.80, .23, 'long', 250),
 	'tops/white-boatneck-top': (.80, .23, 'long', 250),
@@ -29,7 +30,7 @@ TOPS = {
 	'tops/yellow-cashmere-tee': (.99, .20, 'short', 254),
 	'tops/poolside-cardigan': (.71, .27, 'long', 254),
 	'tops/plum-cardigan': (.71, .27, 'long', 254),
-	'tops/oatmeal-scallop-cardigan': (.75, .26, 'long', 254),
+	'tops/oatmeal-scallop-cardigan': (.88, .26, 'long', 254),
 	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
 	'tops/red-cardigan': (.74, .25, 'long', 249),
@@ -153,8 +154,8 @@ def top(stem, settings):
 	body = [(134, 0, 102, 138), (143, h * shoulder_source, 85, 155), (169, h * .35, 89, 151),
 			(191, h * .55, 94, 146), (hem, h * end - 1, 91, 149)]
 	if stem == 'tops/white-teddy-tee':
-		# Slim, waist-length tee that follows the body.
-		body = [(134, 0, 102, 138), (143, h * .14, 86, 154), (169, h * .35, 91, 149), (200, h * .62, 96, 144), (hem, h * end - 1, 93, 147)]
+		# Boxy tee: straight sides from the chest to the waist.
+		body = [(134, 0, 102, 138), (143, h * .14, 85, 155), (169, h * .35, 86, 154), (200, h * .62, 87, 153), (hem, h * end - 1, 87, 153)]
 	if stem == 'tops/cacao-square-neck-bodysuit':
 		body = [(134, 0, 102, 138), (151, h * .215, 85, 155), (171, h * .34, 90, 150), (200, h * .50, 96, 144),
 				(230, h * .62, 94, 146), (242, h * .66, 93, 147), (hem, h * end - 1, 93, 147)]

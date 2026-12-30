@@ -5,7 +5,7 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 39;
+const SEED_VERSION = 40;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -24,6 +24,7 @@ const seedAdditions: Record<number, string[]> = {
   25: ['pink-boatneck','white-boatneck'],
   27: ['oatmeal-cardigan'],
   30: ['baby-blue-vest'],
+ 40: ['pink-ruffle-tank'],
  36: ['pink-chenille-polo','black-patent-flats','plum-cardigan'],
  // Versions 24 and 25 were already live before these pieces were listed under them.
   33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],
@@ -97,11 +98,11 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    return {...g,...ownerMaterial,name:['Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:g.color==='cream'?replacement.color:g.color,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/bottoms/floral-midi-skirt/illustration.svg'?replacement.image:g.image};
   }
   if(g.id==='white-cropped-teddy-tee'){
-   const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear'];
-   const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes)||g.notes.startsWith('Short sleeves. Fitted through the hip');
+   const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear','Little Ribbed Icon crewneck T-Shirt'];
+   const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes)||g.notes.startsWith('Short sleeves. Fitted through the hip')||g.notes.startsWith('Crewneck tee with a slim fit');
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)||(g.material==='100% cotton'&&oldNotes)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:['muted bright white','red'].includes(g.color)?replacement.color:g.color,silhouette:['cropped','hip-hugging fitted'].includes(g.silhouette)?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:['muted bright white','red'].includes(g.color)?replacement.color:g.color,silhouette:['cropped','hip-hugging fitted','slim waist-length'].includes(g.silhouette)?replacement.silhouette:g.silhouette,texture:['cotton','ribbed cotton blend'].includes(g.texture)?replacement.texture:g.texture,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
   }
   if(g.id==='black-trousers'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
@@ -147,7 +148,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    notes:g.notes===''?replacement.notes:g.notes};
   return {...g, ...construction, image: g.image === illustrationPath(g.id) ? replacement.image : g.image,
    texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && ['knit','cashmere knit'].includes(g.texture)) || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
-   name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') || (g.id === 'warm-red-fitted-cardigan' && g.name === 'Warm red fitted cardigan') ? replacement.name : g.name,
+   name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Little Ribbed Icon crewneck T-Shirt'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') || (g.id === 'warm-red-fitted-cardigan' && g.name === 'Warm red fitted cardigan') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && ['muted bright white','red'].includes(g.color)) || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') || (g.id === 'oatmeal-cardigan' && g.color === 'oatmeal beige') || (g.id === 'poolside-cardigan' && g.color === 'poolside blue') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray red blue cream') || (g.id === 'warm-red-fitted-cardigan' && g.color === 'warm red') ? replacement.color : g.color,
    silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
    notes: (g.id==='white-tennis-sneakers' && (g.notes==='Veja-style reference.' || g.notes.startsWith('All-white Adidas Superstar-style'))) || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
