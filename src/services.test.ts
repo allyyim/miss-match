@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(32); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(33); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
    const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });

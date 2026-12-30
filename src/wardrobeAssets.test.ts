@@ -18,7 +18,7 @@ describe('organized wardrobe assets',()=>{
  it('derives cutouts without changing source SVGs or remote images',()=>{
   expect(wardrobeCutoutPath('/images/wardrobe/white sneakers.webp')).toBe('/images/wardrobe/shoes/white-sneakers/cutout.png');
   expect(wardrobeCutoutPath('/images/wardrobe/tops/blush-bodysuit/photo.jpg?v=2')).toBe('/images/wardrobe/tops/blush-bodysuit/cutout.png?v=2');
-  expect(wardrobeCutoutPath('/images/wardrobe/yellow-knit.svg')).toBe('/images/wardrobe/tops/lemonade-cardigan/illustration.svg');
+  expect(wardrobeCutoutPath('/images/wardrobe/yellow-knit.svg')).toBe('/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg');
   expect(wardrobeCutoutPath('https://example.com/photo.jpg')).toBe('https://example.com/photo.jpg');
  });
  it('migrates only known sample sources to cutouts, preserving user images',()=>{

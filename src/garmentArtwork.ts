@@ -34,7 +34,7 @@ export function avatarArtwork(item:Garment):AvatarArtwork|undefined {
 
 export function avatarCuff(item:Garment,artwork:AvatarArtwork) {
  const cuffs:Record<string,[number,number,number,number,number]>={
-  'brown-boatneck':[23,231,49,236,280], 'cream-blouse':[20,226,44,233,280],
+  'brown-boatneck':[23,231,49,236,280], 'oatmeal-cardigan':[27,238,50,243,280], 'cream-blouse':[20,226,44,233,280],
   'gray-argyle-collared-sweater':[20,226,44,232,280], 'chocolate-knit':[20,222,44,230,280],
   'warm-red-fitted-cardigan':[20,226,44,232,280], 'ivory-shirt':[20,246,46,252,280],
   'poolside-cardigan':[33,263,59,264,280], 'blush-blouse':[6,242,29,253,320],

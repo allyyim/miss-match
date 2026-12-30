@@ -10,7 +10,7 @@ const palette: [RegExp, string][] = [
  [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
  [/\bpoolside\b/, '#c3dedd'], [/\bblack\b/, '#29252b'], [/\bnavy\b/, '#3b405d'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
- [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
+ [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\boatmeal\b/, '#e7ded0'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
  [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
 ];
 function garmentColor(garment: Garment): string {
@@ -142,8 +142,8 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   </g>
   <path d="M89 65 Q84 30 109 25 Q138 18 151 38 Q156 49 151 67 Q135 59 120 43 Q111 57 89 65Z" fill={`url(#${hairId})`}/>
   <g className="avatar-headband"><path d="M80.5 61 Q82 26 120 24.5 Q158 26 160.5 61 L156.5 60 Q150 34.5 120 33.5 Q90 34.5 84.5 60Z" fill="#121011"/><path d="M87 43 Q98 28 120 28 Q142 28 153 43" fill="none" stroke="#5d5456" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round"/></g>
-  <path d="M96 72 Q104 66 113 70 M127 70 Q136 66 144 72" fill="none" stroke="#4a281a" strokeWidth="2.4" strokeLinecap="round"/>
-  <g className="avatar-eyes"><path d="M97 79 Q105 71 114 78 Q109 87 101 84Z M126 78 Q135 71 143 79 L139 84 Q131 87 126 78Z" fill="#fffaf7" stroke="#684b49" strokeWidth="1"/><ellipse cx="106" cy="79" rx="3.4" ry="4.3" fill="#5a3b35"/><ellipse cx="134" cy="79" rx="3.4" ry="4.3" fill="#5a3b35"/><circle cx="107" cy="77.5" r="1.1" fill="white"/><circle cx="135" cy="77.5" r="1.1" fill="white"/><path d="M97 78 Q105 71 114 77 M126 77 Q135 71 143 78" fill="none" stroke="#3d2930" strokeWidth="2" strokeLinecap="round"/></g>
+  <path className="avatar-brows" d="M96 72 Q104 66 113 70 M127 70 Q136 66 144 72" fill="none" stroke="#4a3f3c" strokeWidth="3.6" strokeLinecap="round"/>
+  <g className="avatar-eyes"><path d="M96.5 78 Q104 72.5 114 80 Q106 84.5 96.5 78Z M126 80 Q136 72.5 143.5 78 Q134 84.5 126 80Z" fill="#fffaf7" stroke="#684b49" strokeWidth=".8"/><ellipse cx="106" cy="78.8" rx="3.3" ry="3.1" fill="#5a3b35"/><ellipse cx="134" cy="78.8" rx="3.3" ry="3.1" fill="#5a3b35"/><circle cx="107" cy="77.8" r=".9" fill="white"/><circle cx="135" cy="77.8" r=".9" fill="white"/><path d="M94.5 76.2 L96.5 78 Q104 72.5 114 80 M126 80 Q136 72.5 143.5 78 L145.5 76.2" fill="none" stroke="#3d2930" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></g>
   <path d="M118 83 Q116 90 120 90" fill="none" stroke="#ca928b" strokeWidth="1.2" strokeLinecap="round"/>
   <ellipse cx="100" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/><ellipse cx="140" cy="91" rx="6" ry="3" fill="#d8848a" fillOpacity=".25"/>
   <path d="M111 98 Q120 103 129 98 Q125 108 120 108 Q115 108 111 98Z" fill="#b75d68"/><path d="M114 99 Q120 101 126 99" fill="none" stroke="#fff0e9" strokeWidth="1.6" strokeLinecap="round"/>

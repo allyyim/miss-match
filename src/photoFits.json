@@ -31,12 +31,16 @@
     "src": "/images/wardrobe/tops/ivory-square-neck-top/fitted.png",
     "category": "top"
   },
-  "/images/wardrobe/tops/lemonade-cardigan/cutout.png": {
-    "src": "/images/wardrobe/tops/lemonade-cardigan/fitted.png",
+  "/images/wardrobe/tops/yellow-cashmere-tee/cutout.png": {
+    "src": "/images/wardrobe/tops/yellow-cashmere-tee/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/poolside-cardigan/cutout.png": {
     "src": "/images/wardrobe/tops/poolside-cardigan/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/oatmeal-scallop-cardigan/cutout.png": {
+    "src": "/images/wardrobe/tops/oatmeal-scallop-cardigan/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/argyle-sweater/cutout.png": {

@@ -17,8 +17,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='nine-west-flats')!}/>);
   expect(top).toMatchObject({name:'Blush bodysuit',neckline:'round',sleeveLength:'long'});expect(html).toContain('Blush bodysuit');expect(html).toContain('class="avatar-camisole"');expect(html).not.toContain('class="avatar-midriff"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).not.toContain('L137 157 L103 157');
  });
- it('matches the lemonade cardigan SVG to the supplied crewneck reference',()=>{
-  const asset=readFileSync('public/images/wardrobe/tops/lemonade-cardigan/illustration.svg','utf8');for(const detail of ['Lemonade knit crewneck cardigan','short cap sleeves','round crew neckline','scalloped button-through placket','wide ribbed waist hem','fine-knit','#f2edaa'])expect(asset).toContain(detail);expect((asset.match(/<circle cx="120"/g)??[])).toHaveLength(13);
+ it('matches the cashmere tee SVG to the supplied reference',()=>{
+  const asset=readFileSync('public/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg','utf8');for(const detail of ['Yellow Short Sleeve Cashmere T-Shirt','ribbed round neck','visible shoulder seams','wide ribbed cuffs','Butter-yellow'])expect(asset).toContain(detail);
  });
  it('uses the shell-toe white sneaker construction in standalone artwork and on the doll',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe,shoes=wardrobe.find(g=>g.id==='white-tennis-sneakers')!;
@@ -142,8 +142,8 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const yellowMarkup = renderToStaticMarkup(<OutfitAvatar top={yellow} bottom={bottom} shoes={shoes}/>);
   expect(yellowMarkup).toContain('class="avatar-top"');
   expect(yellowMarkup).toContain('L75 163 L85 171');
-  expect(yellowMarkup).toContain('fill="#f2edaa"');
-  expect(yellowMarkup).toContain('class="avatar-button-front"');expect(yellowMarkup).not.toContain('class="avatar-boatneck"');
+  expect(yellowMarkup).toContain('fill="#ecd89d"');
+  expect(yellowMarkup).not.toContain('class="avatar-button-front"');expect(yellowMarkup).not.toContain('class="avatar-boatneck"');
  });
  it('reflects trouser fit and cropped length from descriptions', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;

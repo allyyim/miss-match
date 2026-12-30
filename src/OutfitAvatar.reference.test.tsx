@@ -113,14 +113,12 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   }
  });
 
- it('makes the cardigan exactly 10% wider about its center while preserving its length and button count',()=>{
-  const svg=readFileSync('public/images/wardrobe/tops/lemonade-cardigan/illustration.svg','utf8');
+ it('draws the cashmere tee artwork with ribbed trim and no button front',()=>{
+  const svg=readFileSync('public/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg','utf8');
   expect(svg).toContain('viewBox="0 0 240 280"');
-  expect(svg).toContain('transform="translate(-12 0) scale(1.1 1)"');
-  expect(-12+120*1.1).toBe(120);
-  expect(svg.match(/<circle cx="120"/g)).toHaveLength(13);
-  expect(svg).toContain('fill="url(#fine-knit)"');
-  expect(svg).toContain('fill="url(#hem-rib)"');
+  expect(svg).toContain('fill="url(#cashmere)"');
+  expect(svg).toContain('fill="url(#rib)"');
+  expect(svg).not.toContain('<circle');
   expect(render()).toContain(`href="${garmentArtwork(find('yellow-knit'))}"`);
  });
 });

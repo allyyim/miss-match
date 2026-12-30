@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Oatmeal scalloped crewneck cardigan</title>
+ <desc id="desc">Light oatmeal-beige fine-knit cardigan with a ribbed crew neckline, a scalloped button-through placket with tonal buttons, long sleeves and a slim straight hem.</desc>
+ <defs>
+  <path id="body" d="M96 34 Q120 42 144 34 L168 43 Q181 49 185 66 L198 140 L213 238 L190 243 L173 160 L164 104 Q161 130 160 160 Q162 196 167 246 Q120 251 73 246 Q78 196 80 160 Q79 130 76 104 L67 160 L50 243 L27 238 L42 140 L55 66 Q59 49 72 43Z"/>
+  <clipPath id="body-clip"><use href="#body"/></clipPath>
+  <linearGradient id="oatmeal" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#d9cfbf"/><stop offset=".25" stop-color="#ebe3d5"/><stop offset=".55" stop-color="#e7ded0"/><stop offset=".8" stop-color="#eee7da"/><stop offset="1" stop-color="#d6ccbc"/></linearGradient>
+  <pattern id="knit" width="2" height="2.4" patternUnits="userSpaceOnUse"><path d="m.3 .4.7.9.7-.9" fill="none" stroke="#a99c86" stroke-opacity=".17" stroke-width=".22"/></pattern>
+ </defs>
+ <use href="#body" fill="url(#oatmeal)" stroke="#c9bda9" stroke-width=".9"/>
+ <g clip-path="url(#body-clip)">
+  <use href="#body" fill="url(#knit)"/>
+  <path d="M72 43 Q80 70 76 104 M168 43 Q160 70 164 104" fill="none" stroke="#c6b9a4" stroke-width=".9"/>
+  <path d="M25 230 L52 235 M215 230 L188 235 M72 238 Q120 243 168 238" fill="none" stroke="#cabeaa" stroke-width=".8"/>
+  <path d="M90 118 Q94 166 87 216 M151 122 Q146 168 154 220" fill="none" stroke="#fbf6ec" stroke-opacity=".65" stroke-width="1.6"/>
+ </g>
+ <path d="M96 34 Q98 52 120 54 Q142 52 144 34 Q120 42 96 34Z" fill="#d3c8b5"/>
+ <path d="M111 40h18v7h-18Z" fill="#f8f5ee" stroke="#cfc5b3" stroke-width=".5"/>
+ <path d="M96 34 Q98 56 120 58 Q142 56 144 34" fill="none" stroke="#e2d8c8" stroke-width="5"/>
+ <path d="M93.5 34 Q95 58.5 120 60.5 Q145 58.5 146.5 34 M98.5 34 Q101 53.5 120 55.5 Q139 53.5 141.5 34" fill="none" stroke="#c6b9a4" stroke-width=".6"/>
+ <path d="M115 58q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13q-5 6.5 0 13L125 240q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13q5 -6.5 0 -13Z" fill="#eae2d4" stroke="#c2b49d" stroke-width=".9"/>
+ <g fill="#f4eee2" stroke="#b9aa91" stroke-width=".6"><circle cx="120" cy="66" r="2.5"/><circle cx="120" cy="79" r="2.5"/><circle cx="120" cy="92" r="2.5"/><circle cx="120" cy="105" r="2.5"/><circle cx="120" cy="118" r="2.5"/><circle cx="120" cy="131" r="2.5"/><circle cx="120" cy="144" r="2.5"/><circle cx="120" cy="157" r="2.5"/><circle cx="120" cy="170" r="2.5"/><circle cx="120" cy="183" r="2.5"/><circle cx="120" cy="196" r="2.5"/><circle cx="120" cy="209" r="2.5"/><circle cx="120" cy="222" r="2.5"/><circle cx="120" cy="235" r="2.5"/></g>
+</svg>

@@ -26,8 +26,9 @@ TOPS = {
 	'tops/pink-boatneck-top': (.80, .23, 'long', 250),
 	'tops/white-boatneck-top': (.80, .23, 'long', 250),
 	'tops/ivory-square-neck-top': (.78, .27, 'long', 248),
-	'tops/lemonade-cardigan': (.99, .19, 'short', 244),
+	'tops/yellow-cashmere-tee': (.99, .20, 'short', 254),
 	'tops/poolside-cardigan': (.71, .27, 'long', 254),
+	'tops/oatmeal-scallop-cardigan': (.75, .26, 'long', 254),
 	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
 	'tops/red-cardigan': (.84, .24, 'long', 249),
@@ -157,7 +158,7 @@ def top(stem, settings):
 			outer_x, inner_x = [84, 76, 67, 59], [101, 98, 85, 74]
 			target_y = [141, 169, 208, 244]
 		else:
-			source_y = [h * .14, h * .24, h * (.40 if stem != 'tops/lemonade-cardigan' else .32)]
+			source_y = [h * .14, h * .24, h * .40]
 			outer_x, inner_x = [85, 74, 73], [95, 94, 86]
 			target_y = [142, 157, 176]
 		if side == 'left':
@@ -189,6 +190,7 @@ def open_neck(result, stem):
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
 	else:
 		bounds = (97, 121, 143, 148) if stem.endswith('-boatneck-top') else (103, 119, 137, 150)
+		bounds = {'tops/oatmeal-scallop-cardigan': (106, 119, 134, 141), 'tops/yellow-cashmere-tee': (106, 119, 134, 140)}.get(stem, bounds)
 		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
 	data = np.array(result)
 	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))

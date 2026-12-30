@@ -25,11 +25,11 @@
   "/images/wardrobe/cutouts/cream blouse.png": "/images/wardrobe/tops/ivory-square-neck-top/cutout.png",
   "/images/wardrobe/fitted/cream blouse.png": "/images/wardrobe/tops/ivory-square-neck-top/fitted.png",
   "/images/wardrobe/illustrations/cream-blouse.svg": "/images/wardrobe/tops/ivory-square-neck-top/illustration.svg",
-  "/images/wardrobe/photos/lemonade-crewneck-cardigan.jpg": "/images/wardrobe/tops/lemonade-cardigan/photo.jpg",
-  "/images/wardrobe/cutouts/lemonade-crewneck-cardigan.png": "/images/wardrobe/tops/lemonade-cardigan/cutout.png",
-  "/images/wardrobe/fitted/lemonade-crewneck-cardigan.png": "/images/wardrobe/tops/lemonade-cardigan/fitted.png",
-  "/images/wardrobe/illustrations/yellow-knit.svg": "/images/wardrobe/tops/lemonade-cardigan/illustration.svg",
-  "/images/wardrobe/originals/crewneck yellow.avif": "/images/wardrobe/tops/lemonade-cardigan/original.avif",
+  "/images/wardrobe/photos/lemonade-crewneck-cardigan.jpg": "/images/wardrobe/tops/yellow-cashmere-tee/photo.jpg",
+  "/images/wardrobe/cutouts/lemonade-crewneck-cardigan.png": "/images/wardrobe/tops/yellow-cashmere-tee/cutout.png",
+  "/images/wardrobe/fitted/lemonade-crewneck-cardigan.png": "/images/wardrobe/tops/yellow-cashmere-tee/fitted.png",
+  "/images/wardrobe/illustrations/yellow-knit.svg": "/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg",
+  "/images/wardrobe/originals/crewneck yellow.avif": "/images/wardrobe/tops/yellow-cashmere-tee/original.avif",
   "/images/wardrobe/photos/poolside-cardigan.jpg": "/images/wardrobe/tops/poolside-cardigan/photo.jpg",
   "/images/wardrobe/cutouts/poolside-cardigan.png": "/images/wardrobe/tops/poolside-cardigan/cutout.png",
   "/images/wardrobe/fitted/poolside-cardigan.png": "/images/wardrobe/tops/poolside-cardigan/fitted.png",
@@ -141,5 +141,10 @@
   "/images/wardrobe/tops/red-teddy-tee/photo.webp": "/images/wardrobe/tops/white-teddy-tee/photo.jpg",
   "/images/wardrobe/tops/red-teddy-tee/cutout.png": "/images/wardrobe/tops/white-teddy-tee/cutout.png",
   "/images/wardrobe/tops/red-teddy-tee/fitted.png": "/images/wardrobe/tops/white-teddy-tee/fitted.png",
-  "/images/wardrobe/tops/red-teddy-tee/illustration.svg": "/images/wardrobe/tops/white-teddy-tee/illustration.svg"
+  "/images/wardrobe/tops/red-teddy-tee/illustration.svg": "/images/wardrobe/tops/white-teddy-tee/illustration.svg",
+  "/images/wardrobe/tops/lemonade-cardigan/photo.jpg": "/images/wardrobe/tops/yellow-cashmere-tee/photo.jpg",
+  "/images/wardrobe/tops/lemonade-cardigan/cutout.png": "/images/wardrobe/tops/yellow-cashmere-tee/cutout.png",
+  "/images/wardrobe/tops/lemonade-cardigan/fitted.png": "/images/wardrobe/tops/yellow-cashmere-tee/fitted.png",
+  "/images/wardrobe/tops/lemonade-cardigan/illustration.svg": "/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg",
+  "/images/wardrobe/tops/lemonade-cardigan/original.avif": "/images/wardrobe/tops/yellow-cashmere-tee/original.avif"
 }

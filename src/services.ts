@@ -4,11 +4,12 @@ import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 26;
+const SEED_VERSION = 28;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
   25: ['pink-boatneck','white-boatneck'],
+  27: ['oatmeal-cardigan'],
  23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
@@ -65,7 +66,10 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    return {...g,...ownerMaterial,...ownerPrice,name:g.name==='Black tailored trousers'?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,silhouette:g.silhouette==='straight'?replacement.silhouette:g.silhouette,texture:g.texture==='tailoring'?replacement.texture:g.texture,notes:g.notes===''?replacement.notes:g.notes};
   }
   if(g.id==='yellow-knit'){
-   const oldPhoto=['/images/wardrobe/tops/lemonade-cardigan/illustration.svg','/images/wardrobe/photos/yellow tshirt.jpg'].includes(g.image);
+   // Swap the untouched cardigan sample for the cashmere tee, keeping any personal edits.
+   const was=<K extends keyof Garment>(key:K,value:Garment[K])=>g[key]===value?replacement[key]:g[key];
+   if(g.name==='Lemonade knit crewneck cardigan') g={...g,name:replacement.name,color:was('color','lemonade yellow'),silhouette:was('silhouette','fitted waist-length'),texture:was('texture','fine knit'),material:was('material','60% viscose, 40% polyester'),image:/lemonade-cardigan|yellow-cashmere-tee|yellow-knit|lemonade-crewneck/.test(g.image)?replacement.image:g.image,notes:g.notes.startsWith('Short cap sleeves. Round crew neckline')?replacement.notes:g.notes};
+   const oldPhoto=['/images/wardrobe/tops/yellow-cashmere-tee/illustration.svg','/images/wardrobe/photos/yellow tshirt.jpg'].includes(g.image);
    const oldNotes=g.notes===''||g.notes==='Short sleeves.';
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};

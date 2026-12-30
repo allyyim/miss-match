@@ -40,7 +40,7 @@ A local-first wardrobe and outfit-styling app that helps you wear more of what y
 
 **Materials:** enter compositions such as `95% cotton, 5% elastane` to see the natural, recycled and other fiber mix. This is not a sustainability score.
 
-**Profiles:** *My Profile* and *Test User* are stored separately, so you can experiment safely.
+**Profiles:** *Alison* (the default demo user) and *Test User* are stored separately, so you can experiment safely.
 
 ## How recommendations work
 
