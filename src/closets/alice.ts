@@ -20,7 +20,7 @@ const alicePieces: AlicePiece[] = [
   ['lace-crop','White puff-sleeve lace crop top','top','white','solid','lace','coquette,hyperfeminine','fitted cropped','long'],
   ['grey-knit','Heather grey relaxed knit sweater','top','gray','solid','knit','androgynous,streetwear','relaxed','long'],
   ['fuchsia-tee','Fuchsia star baby tee','top','fuchsia','graphic','cotton','coquette,streetwear','fitted cropped','short'],
-  ['bow-jeans','Light-wash bow-tie baggy flare jeans','bottom','light blue denim','solid','denim','streetwear,coquette,baggy','baggy wide-leg'],
+  ['bow-jeans','Light blue low-rise baggy bow jeans','bottom','light blue denim','solid','denim','streetwear,coquette,baggy','low-rise baggy wide-leg'],
   ['light-jeans','Light-wash baggy jeans with white bow','bottom','light blue denim','solid','denim','coquette,streetwear,baggy','baggy wide-leg'],
   ['star-jeans','Black star-patch cargo jeans','bottom','black','graphic','denim','streetwear,androgynous,baggy','baggy wide-leg'],
   ['indigo-jeans','Black cuffed carpenter jeans','bottom','black denim','solid','denim','androgynous,streetwear,baggy','baggy straight'],
@@ -39,9 +39,11 @@ const alicePieces: AlicePiece[] = [
   ['cream-trousers','Cream wide-leg trousers','bottom','cream','solid','cotton twill','androgynous,streetwear','wide-leg relaxed']
 ];
 const aliceFolder = '/images/wardrobe/alice/';
+const bowJeans = {price: 24, material: '100% cotton', notes: 'Low rise waist. Baggy fit. Bow detailing. Rigid denim fabric. Owner-provided price: $24 USD.'};
 const aliceGarments = (): Garment[] => alicePieces.map(([key,name,category,color,pattern,texture,styles,silhouette,sleeveLength]) => ({
   ...item(`alice-${key}`,name,category,color,pattern,texture,styles,'casual,weekend,dinner','medium',silhouette),
-  image: `${aliceFolder}${key}/fitted.svg`, illustration: `${aliceFolder}${key}/illustration.svg`, ...(sleeveLength ? {sleeveLength} : {})
+  image: `${aliceFolder}${key}/fitted.svg`, illustration: `${aliceFolder}${key}/illustration.svg`, ...(sleeveLength ? {sleeveLength} : {}),
+  ...(key === 'bow-jeans' ? bowJeans : {})
 }));
 export function aliceProfile(): Profile {
   const wardrobe = [...aliceGarments(), ...demoWardrobe().filter(g => g.id in aliceCloset).map(g => ({...g, styles: [...g.styles, ...aliceCloset[g.id].split(',').filter(Boolean)]}))];
@@ -73,6 +75,9 @@ function withoutRemoved(stored: Profile, fresh: Profile): Profile {
 export function refreshAlice(stored: Profile): Profile {
   const fresh = aliceProfile();
   stored = withoutRemoved(stored, fresh);
+  const jeans = fresh.wardrobe.find(g => g.id === 'alice-bow-jeans')!;
+  stored = {...stored, wardrobe: stored.wardrobe.map(g => g.id === jeans.id && g.price === undefined && !g.material
+    ? {...g, name: jeans.name, color: jeans.color, silhouette: jeans.silhouette, ...bowJeans} : g)};
   const renamed = fresh.wardrobe.filter(g => oldDenim[g.id] && stored.wardrobe.some(old => old.id === g.id && old.name === oldDenim[g.id]));
   if (renamed.length) stored = {...stored, wardrobe: stored.wardrobe.map(old => { const next = renamed.find(g => g.id === old.id); return next ? {...old, name: next.name, color: next.color} : old; })};
   if (!stored.wardrobe.some(g => g.id === 'alice-patch-jacket')) return {...stored, preferences: fresh.preferences, currentOutfit: fresh.currentOutfit,

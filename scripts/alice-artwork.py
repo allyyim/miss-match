@@ -1,4 +1,7 @@
-"""Draws Alice's demo pieces on the 240x560 doll canvas, plus a cropped wardrobe thumbnail of each."""
+"""Draws Alice's demo pieces on the 240x560 doll canvas, plus a cropped wardrobe thumbnail of each.
+
+The bow jeans come from a photo instead: see cutout_worn.py.
+"""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'public' / 'images' / 'wardrobe' / 'alice'
@@ -131,13 +134,6 @@ def waistband(color, stitch='#d8d2c8'):
 	return p('M96 236 Q120 240 144 236 L145 246 Q120 250 95 246Z', color) + line('M120 248 L120 292 Q117 300 110 300', stitch, .7) + both(line('M97 252 Q106 260 107 272', stitch, .7))
 
 
-def bow_jeans():
-	art = trousers('#a9c3dc', 66) + waistband('#9ab6d2', '#f4f7fa') + both(line('M100 300 Q96 400 80 516 M116 330 Q108 420 104 516', '#d3e2f0', 2))
-	for y in (392, 424, 456):
-		art += bow(88 - (y - 392) * .17, y, .75, '#3f536d') + bow(152 + (y - 392) * .17, y, .75, '#3f536d')
-	return art
-
-
 def light_jeans():
 	art = trousers('#a9c3dc', 70) + waistband('#9ab6d2', '#f4f7fa') + both(line('M102 290 Q96 400 90 516', '#d3e2f0', 4))
 	return art + line('M96 240 Q120 246 144 240', '#fbfaf7', 4.5) + bow(108, 243, 1.1, '#fbfaf7')
@@ -247,7 +243,7 @@ SKIRT, BOOTS = '70 228 100 126', '76 396 88 144'
 PIECES = {
 	'patch-jacket': (patch_jacket, JACKET), 'charcoal-hoodie': (hoodie, JACKET), 'leather-jacket': (leather, JACKET), 'floral-cardigan': (floral_cardigan, JACKET),
 	'lace-corset': (corset, TOP), 'bow-cami': (bow_cami, TOP), 'layer-tee': (layer_tee, TOP), 'lace-crop': (lace_crop, TOP), 'grey-knit': (grey_knit, TOP), 'fuchsia-tee': (fuchsia_tee, TOP),
-	'bow-jeans': (bow_jeans, BOTTOM), 'light-jeans': (light_jeans, BOTTOM), 'star-jeans': (star_jeans, BOTTOM), 'indigo-jeans': (indigo_jeans, BOTTOM),
+	'light-jeans': (light_jeans, BOTTOM), 'star-jeans': (star_jeans, BOTTOM), 'indigo-jeans': (indigo_jeans, BOTTOM),
 	'white-cargo': (cargo, BOTTOM), 'olive-trousers': (olive, BOTTOM), 'grey-joggers': (joggers, BOTTOM),
 	'merlot-platforms': (platforms, SHOES), 'grey-boots': (grey_boots, SHOES),
 	'black-puff-top': (black_puff_top, TOP), 'black-mini-skirt': (black_mini_skirt, SKIRT), 'laceup-boots': (laceup_boots, BOOTS),
