@@ -183,3 +183,10 @@ html,body{overscroll-behavior-y:none}
 }
 .studio-request{margin:0 0 14px;text-align:center;font:italic 1.15rem Georgia,serif;line-height:1.4;color:#49352f;overflow-wrap:anywhere}
 .studio-request span{display:block;margin-bottom:4px;font:700 .65rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#1d6670}
+
+/* The reasoning stays one clearly labelled tap away, on every screen size. */
+.app .result .outfit-explanation{margin-top:12px}
+.app .result .outfit-explanation .explanation-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1px solid #d9c8b9;border-radius:999px;background:transparent;color:#6b3b47;font-size:.82rem;font-weight:600}
+.app .result .outfit-explanation .explanation-toggle:hover{background:#f8eee9}
+.app .result .outfit-explanation ul{margin:8px 0 0;padding-left:20px;font-size:.88rem;line-height:1.6;color:#4d3d37}
+.app .result .outfit-explanation li+li{margin-top:4px}
