@@ -93,6 +93,10 @@
  .studio-selections small{grid-column:2}
  .look-content .prompt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .look-content .prompt-actions button{justify-content:center;padding:10px 6px}
+ .content .examples{margin:12px 0 20px}
+ .content .examples-heading{margin-bottom:2px}
+ .look-content .example-chips{flex-wrap:nowrap;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
+ .look-content .examples .example-chips button{flex:0 0 min(68%,230px);scroll-snap-align:start;padding:8px 12px;border-radius:14px;font-size:.78rem;line-height:1.4}
 }
 .studio-side{width:min(100%,520px);min-width:0;margin:0 auto}
 @media(min-width:1000px){

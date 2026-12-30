@@ -54,6 +54,26 @@ html,body{overscroll-behavior-y:none}
 .look-options>p,.look-options>small{font-size:.76rem;line-height:1.5;color:#6b5851;margin:4px 0 10px}
 .look-options>small{display:block}
 
+.app .toast-region{width:min(420px,calc(100% - 24px));grid-template-columns:36px minmax(0,1fr) 44px;gap:12px;padding:8px 8px 8px 14px;border:1px solid #ffffff26;border-radius:18px;background:linear-gradient(135deg,#8e1e47,#5f132f);box-shadow:0 18px 40px -16px #3d0d1f99;color:#fff8f2}
+.app .toast-badge{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff3ea;color:#8e1e47}
+.app .toast-brand{display:block;font:italic .82rem/1.2 Georgia,serif;color:#f6c9bd}
+.app .toast-message p{margin:1px 0 0;text-align:left;font-size:.88rem;font-weight:550;line-height:1.4}
+.app .toast-dismiss{color:#f6c9bd;border-radius:50%}
+.app .toast-dismiss:hover{background:#ffffff1f;color:#fff}
+.app .toast-dismiss:focus-visible{outline-color:#fff3ea;outline-offset:-3px}
+
+/* Phones: keep the four look actions docked above the navigation, so none need scrolling. */
+@media(max-width:767px){
+ .look-content[data-page=studio]{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+ .app .result .outfit-actions{padding:0;background:transparent;box-shadow:none}
+ .app .result .outfit-actions .outfit-primary-actions,.app .result .outfit-actions .look-feedback{position:fixed;bottom:calc(61px + env(safe-area-inset-bottom));z-index:4;width:50%;height:66px;margin:0;padding:6px 3px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#fff;border:0;border-top:1px solid #ead9d2}
+ .app .result .outfit-actions .outfit-primary-actions{left:0;padding-left:8px}
+ .app .result .outfit-actions .look-feedback{right:0;padding-right:8px}
+ .app .result .outfit-actions .look-feedback>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .app .result .outfit-actions .feedback-choices{display:contents}
+ .app .result .outfit-actions .outfit-primary-actions button,.app .result .outfit-actions .feedback-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0;height:100%;padding:2px;border-radius:14px;font-size:.68rem;line-height:1.2;white-space:nowrap}
+}
+
 /* Look actions: one strong button, soft chips and a quiet options link. */
 .app .result .outfit-actions{border:0;border-radius:20px;background:#fff;padding:16px;box-shadow:0 1px 2px #5a233314,0 12px 32px -18px #5a233359}
 .app .result .outfit-actions .outfit-primary-actions button{min-height:50px;border-radius:999px;font-weight:650}
