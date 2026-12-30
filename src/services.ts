@@ -1,11 +1,12 @@
-import {asTop,  demoWardrobe, illustrationPath, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
+import {asTop,  demoWardrobe, illustrationPath, initialProfile, myPreferences, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
+import { learnTaste } from './tasteLearning';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 41;
+const SEED_VERSION = 42;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135], 'blue-jeans': [70]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -26,6 +27,7 @@ const seedAdditions: Record<number, string[]> = {
   30: ['baby-blue-vest'],
  40: ['pink-ruffle-tank'],
  41: ['buttercream-linen-top'],
+ 42: ['pine-houndstooth-belt-shorts'],
  36: ['pink-chenille-polo','black-patent-flats','plum-cardigan'],
  // Versions 24 and 25 were already live before these pieces were listed under them.
   33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],
@@ -248,6 +250,14 @@ export const ProfileService = {
    const refreshed = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7);
    // The owner confirmed one price for every long-sleeve boatneck.
    const migrated = uniqueSaved(syncOwnerPrices({...refreshed, wardrobe: refreshed.wardrobe.map(g => current < 32 && g.sample && /^(brown|pink|white)-boatneck$/.test(g.id) ? {...g, price: 38, currency: 'USD', demoPrice: false, priceSource: undefined} : g)}));
+   // The owner is a True Spring (warm, clear colors) and no longer favors these prints.
+   if (current < 42 && id === 'my-profile' && migrated.preferences) {
+    const kept = migrated.preferences.patterns.split(',').map(v => v.trim()).filter(v => v && !/^(stripe[sd]?|argyle|houndstooth)$/i.test(v));
+    const colors = migrated.preferences.colors.split(',').map(v => v.trim()).filter(Boolean);
+    const warm = colors.filter(v => !/^(black|baby blue|blush|lilac|muted turquoise|navy|burgundy)$/i.test(v));
+    migrated.preferences = {...migrated.preferences, patterns: [...new Set(['solid', ...kept])].join(', ')};
+    if (warm.length < colors.length) migrated.preferences.colors = [...new Set([...myPreferences().colors.split(', '), ...warm])].join(', ');
+   }
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }
@@ -399,11 +409,22 @@ function hasColorClash(items: Items): boolean {
 }
 // Small chest graphics read as solid; any other print on both halves competes.
 const boldPrint = (g: Garment) => !!g.pattern && !/^(solid|plain|graphic)$/i.test(g.pattern.trim());
-export const patternsClash = (top: Garment, bottom: Garment) => boldPrint(top) && boldPrint(bottom);
+// Two prints can share a look when they differ, one is quiet and their colors coordinate.
+const quietPrint = (g: Garment) => /stripe|micro|tonal|delicate|subtle|dot/i.test(g.pattern);
+function printsComplement(top: Garment, bottom: Garment): boolean {
+ const upper = colorFamily(top.color), lower = colorFamily(bottom.color);
+ const coordinated = upper === lower || [upper, lower].some(family => !!family && neutralFamilies.includes(family));
+ return top.pattern.trim().toLowerCase() !== bottom.pattern.trim().toLowerCase() && (quietPrint(top) || quietPrint(bottom)) && coordinated;
+}
+export const patternsClash = (top: Garment, bottom: Garment) => boldPrint(top) && boldPrint(bottom) && !printsComplement(top, bottom);
+// Neighbouring shades that read as matching rather than contrasting.
+const harmoniousColors = ['blue|turquoise','blue|purple','pink|purple','green|yellow','green|turquoise','blue|green'];
 function colorScore([top,bottom,shoes]: Items, monochrome: boolean): number {
  const colors = [top,bottom,shoes].map(g => colorFamily(g.color));
  let score = 0;
- if (colors[0] && colors[1]) score += colors[0] === colors[1] ? (monochrome ? 7 : -4) : (monochrome ? -3 : 3);
+ if (colors[0] && colors[1]) score += colors[0] === colors[1] ? (monochrome ? 7 : -1) : (monochrome ? -3 : 3);
+ const upper = accentFamily(top), lower = accentFamily(bottom);
+ if (!monochrome && upper && lower && upper !== lower && !harmoniousColors.includes(`${upper}|${lower}`) && !harmoniousColors.includes(`${lower}|${upper}`)) score -= 4;
  if (colors[2] && colors[0] && colors[1]) {
   const coordinates = colors[2] === colors[0] || colors[2] === colors[1];
   score += monochrome ? (colors[2] === colors[0] && colors[2] === colors[1] ? 4 : -2) : (coordinates ? 1 : 0);
@@ -415,6 +436,8 @@ function colorScore([top,bottom,shoes]: Items, monochrome: boolean): number {
 // A closed cardigan is worn untucked, so its hem and shape have to work with the bottom's volume.
 function silhouettesClash(top: Garment, bottom: Garment): boolean {
  const upper = top.silhouette.toLowerCase(), lower = `${bottom.name} ${bottom.silhouette}`.toLowerCase();
+ // Volume on both halves swamps the shape.
+ if (/oversized|boxy|loose|blouson/.test(upper) && /wide[ -]leg|palazzo|baggy|maxi/.test(lower)) return true;
  if (!/cardigan/i.test(top.name) || top.sleeveLength !== 'long' || !/fitted|slim|tailored/.test(upper)) return false;
  if (/wide[ -]leg|palazzo|baggy/.test(lower)) return true;
  return /hip[ -]length/.test(upper) && /pleated/.test(lower) && /skirt|skort/.test(lower);
@@ -454,10 +477,12 @@ function fabricScore(items: Items): number {
  const [top,bottom] = items;
  let score = 0;
  const patterned = items.filter(g => g.pattern && !/^(solid|plain)$/i.test(g.pattern));
- if (patterned.includes(top) && patterned.includes(bottom)) score -= 12;
+ if (patterned.includes(top) && patterned.includes(bottom)) score -= printsComplement(top, bottom) ? 3 : 12;
  else if (patterned.length > 1) score -= 4;
  const upper = `${top.texture} ${top.material}`.toLowerCase(), lower = `${bottom.texture} ${bottom.material}`.toLowerCase();
  if (/sheer|chiffon|lace/.test(upper) && /sheer|chiffon|lace/.test(lower)) score -= 3;
+ if ([/satin/, /leather/, /denim/].some(fabric => fabric.test(upper) && fabric.test(lower))) score -= 2;
+ if (/velvet/.test(`${upper} ${lower}`) && /linen/.test(`${upper} ${lower}`)) score -= 2;
  const heavy = /cashmere|wool|fleece|tweed/, airy = /linen|chiffon|sheer/;
  if ((heavy.test(upper) && airy.test(lower)) || (airy.test(upper) && heavy.test(lower))) score -= 2;
  if (/knit|satin|poplin|chiffon/.test(upper) && /denim|tailor|twill/.test(lower)) score += 1;
@@ -471,6 +496,28 @@ function timeScore(items: Items, daypart: Daypart, occasions: string[]): number 
   if (late) return total + (eveningPiece ? 1.5 : 0) - (formality(g) === 0 && !occasions.includes('casual') ? 1 : 0);
   return total + (dayPiece ? 1 : 0) - (eveningPiece && !dayPiece && !occasions.length ? 2 : 0);
  }, 0);
+}
+const shapeOf = (g: Garment) => g.silhouette.toLowerCase().match(/oversized|boxy|relaxed|fitted|tailored|cropped|wide|flare|pleated|straight|slim|a-line|mini|midi/)?.[0] ?? 'other';
+const fabricOf = (g: Garment) => `${g.material} ${g.texture}`.toLowerCase().match(/denim|linen|cashmere|wool|satin|lace|sheer|chiffon|leather|velvet|knit|cotton|polyester|viscose/)?.[0] ?? 'other';
+function outfitTraits(wardrobe: Garment[]) {
+ const byId = new Map(wardrobe.map(g => [g.id, g]));
+ const cache = new Map<string, string[]>();
+ return (ids: string[]): string[] => {
+  const pair = `${ids[0]}|${ids[1]}`;
+  let traits = cache.get(pair);
+  if (!traits) {
+   const top = byId.get(ids[0]), bottom = byId.get(ids[1]);
+   traits = top && bottom ? [
+    `color:${colorFamily(top.color)}+${colorFamily(bottom.color)}`,
+    `shape:${shapeOf(top)}+${shapeOf(bottom)}`,
+    `print:${boldPrint(top)}+${boldPrint(bottom)}`,
+    `fabric:${fabricOf(top)}+${fabricOf(bottom)}`,
+    ...top.styles.filter(style => bottom.styles.includes(style)).map(style => `style:${style}`)
+   ] : [];
+   cache.set(pair, traits);
+  }
+  return traits;
+ };
 }
 function learnedOutfitScore(items:[Garment,Garment,Garment],profile:Profile):number {
  if(!profile.preferences.learning) return 0;
@@ -554,6 +601,7 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
    personal: personalScore(g, profile) + (profile.preferences.cpw && intent.novelty ? 1 / (1 + g.wears) : 0),
    feedback: profile.preferences.learning ? Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)) : 0
   }]));
+  const taste = learnTaste(profile, outfitTraits(profile.wardrobe));
   const ranked: RankedOutfit[] = [];
   const clashing = new Set<RankedOutfit>();
   // Boatnecks differ only by colour, so a named colour has to land on the boatneck itself.
@@ -582,7 +630,7 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
 	weather: sum(parts.map(p => p.weather)) - (intent.rain && /sneaker|tennis/.test(shoes.name.toLowerCase()) ? 1 : 0),
 	timeOfDay: daypart ? timeScore(items, daypart, intent.occasions) : 0,
 	personal: sum(parts.map(p => p.personal)),
-	feedback: sum(parts.map(p => p.feedback)) + learnedOutfitScore(items,profile),
+	feedback: sum(parts.map(p => p.feedback)) + learnedOutfitScore(items,profile) + taste(ids),
 	color: colorScore(items, intent.monochrome),
 	silhouette: silhouetteScore(items),
 	style: styleScore(items, intent.picnic || intent.occasions.includes('casual')),

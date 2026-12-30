@@ -6,8 +6,19 @@ A local-first wardrobe and outfit-styling app that helps you wear more of what y
 
 **[Open Outfit Muse](https://outfit-muse-ha6x.vercel.app/)**
 
+## Styling baseline and learning
+
+Every profile, browser and device starts from the same rules: colors match or complement, prints on top and bottom work together, and shapes and materials balance. Liked, saved and worn looks then tune suggestions on that device only; learned taste does not sync.
+
+## Founder story
+
+I'm an environmental science girlie who's also a fashion girlie: nature, earth and green loving. I've been into fashion since I watched Project Runway and made clothes for my dolls in elementary and middle school. I love mixing classic, staple basics, I know my color season and what fits my body type, and I believe in girl math when it means cost per wear.
+
+Today I'm a software engineer who loves product, creative UI/UX design and entrepreneurial spaces. I care about women in tech, fintech (especially economic empowerment), building tech for good and volunteering. I built Outfit Muse to help us love what we already own, see the value in every wear and pause before a retail therapy spree.
+
 ## Contents
 
+- [Founder story](#founder-story)
 - [Quick start](#quick-start)
 - [Features](#features)
 - [How recommendations work](#how-recommendations-work)

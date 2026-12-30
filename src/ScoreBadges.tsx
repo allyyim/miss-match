@@ -1,0 +1,14 @@
+import type { Garment } from './model';
+import { garmentCost } from './GarmentCost';
+import { pieceSustainability } from './sustainability';
+
+export function ScoreBadges({items,onCost,onMaterial}:{items:Garment[];onCost:()=>void;onMaterial:()=>void}) {
+ const costs=items.map(item=>garmentCost(item).cpw);
+ const total=costs.every(cost=>cost!==undefined)?costs.reduce<number>((sum,cost)=>sum+cost!,0):undefined;
+ const ratings=items.filter(item=>item.category!=='shoes').map(item=>pieceSustainability(item)?.score);
+ const score=ratings.length===2&&ratings.every(rating=>rating!==undefined)?Math.round((ratings[0]!+ratings[1]!)/2):undefined;
+ return <div className="score-badges" role="group" aria-label="Outfit scores">
+  <button type="button" className="score-cost" onClick={onCost}><strong>{total===undefined?'–':`$${total.toFixed(2)}`}</strong><span>per wear</span><small>Details ›</small></button>
+  <button type="button" className="score-green" onClick={onMaterial}><strong>{score===undefined?'–':`${score}/100`}</strong><span>sustainability</span><small>Details ›</small></button>
+ </div>;
+}

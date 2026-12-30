@@ -41,7 +41,7 @@ TOPS = {
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
 }
-SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329,
+SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
 PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
 		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}
@@ -189,7 +189,8 @@ def top(stem, settings):
 		# No sleeves to pose: the whole silhouette, cap shoulders included, maps onto the torso.
 		body_strip(result, stem, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),
 							  (176, h * .50, 90, 150), (200, h * .66, 95, 145), (hem, h - 1 - h * .03, 93, 147)], *edges(image))
-		return open_neck(cover_torso(result), stem)
+		result = open_neck(cover_torso(result), stem)
+		return clean_neckline(result) if stem == 'tops/pink-ruffle-tank' else result
 	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
 	right = w - left
 	shoulder_source = .28 if stem == 'tops/cacao-square-neck-bodysuit' else .14
@@ -241,12 +242,12 @@ def top(stem, settings):
 			columns = support[:, :int(w * .16)] if side == 'left' else support[:, int(w * .84):]
 			cuff_y = np.flatnonzero(columns.any(axis=1))[-1]
 			source_y = [h * .12, h * .26, h * .44, cuff_y - 1]
-			outer_x, inner_x = [85, 73, 68, 66], [101, 99, 91, 84]
+			outer_x, inner_x = [85, 73.5, 70.5, 68.5], [101, 98, 89, 83]
 			target_y = [141, 164, 188, 204]
 		else:
 			source_y = [h * .14, h * .24, h * .40]
 			# The cuff has to wrap slightly beyond the doll's upper arm, or skin edges show beside it.
-			outer_x, inner_x = [85, 72, 69.5], [96, 95, 89]
+			outer_x, inner_x = [85, 73, 71.5], [96, 94.5, 87.5]
 			target_y = [142, 157, 176]
 		if side == 'left':
 			edge = np.minimum(inner, np.interp(sy, [0, h * .4, h * end, h - 1], [w * seam, w * seam, w * seam, w * .45]))
@@ -282,6 +283,19 @@ def cover_torso(layer):
 			sample = np.linspace(start, end, right - left + 1)
 			row = data[y, start:end + 1].astype(np.float64)
 			data[y, left:right + 1] = np.stack([np.interp(sample, np.arange(start, end + 1), row[:, c]) for c in range(4)], axis=-1).round()
+	return Image.fromarray(data)
+
+
+def clean_neckline(layer):
+	"""Recolor the dark backdrop specks left in the lace along the neckline."""
+	data = np.array(layer)
+	solid = data[..., 3] > 60
+	dark = solid & (data[..., :3].sum(axis=-1, dtype=int) < 300)
+	near_edge = ndimage.distance_transform_edt(solid) <= 3 * SCALE
+	specks = dark & near_edge
+	specks[172 * SCALE:] = False
+	_, (rows_, columns) = ndimage.distance_transform_edt(~(solid & ~dark), return_indices=True)
+	data[specks, :3] = data[rows_[specks], columns[specks], :3]
 	return Image.fromarray(data)
 
 
@@ -331,6 +345,10 @@ def skirt(stem, hem):
 	if stem == 'bottoms/black-linen-micro-skort':
 		# Low-rise: the waistband sits on the hips, below the natural waist.
 		mapping = [(247, 0, 92.5, 147.5), (256, image.height * .1, 89, 151), (264, image.height * .2, 84.5, 155.5), (hem, image.height-1, 75, 165)]
+	if stem == 'bottoms/pine-houndstooth-belt-shorts':
+		# High-rise: the double belt sits at the natural waist, above a short A-line leg.
+		mapping = [(228, 0, 93, 147), (242, image.height * .18, 93.5, 146.5), (264, image.height * .37, 85, 155),
+				   (284, image.height * .53, 82.5, 157.5), (hem, image.height-1, 80, 160)]
 	strip(result, image, mapping, left, right)
 	if stem in LINING:
 		result = hide_lining(result, *LINING[stem])

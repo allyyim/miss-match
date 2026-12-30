@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Category, Garment } from './model';
 import { OutfitAvatar } from './OutfitAvatar';
 import { DollControls } from './DollControls';
@@ -8,19 +9,24 @@ type Props = {
  items: [Garment, Garment, Garment];
  options: Record<Category, Garment[]>;
  onChange: (category: Category, direction: -1 | 1) => void;
+ badges?: ReactNode;
 };
 
-export function StudioDoll({items, options, onChange}: Props) {
+export function StudioDoll({items, options, onChange, badges}: Props) {
  const [active, setActive] = useState<Category>('top');
  const [failures, setFailures] = useState<Record<string, string>>({});
  const unavailable = items.filter(item => !item.image || failures[item.id] === item.image);
  const uncalibrated = items.filter(item => !hasPhotoFit(item));
  return <figure className="studio-photo-doll" aria-label="Swipeable photographic outfit">
+  <p className="doll-howto" id="doll-instructions"><strong>Swipe to mix &amp; match</strong><span>Swipe the top, bottom or shoes left or right, or tap the arrows.</span><span className="sr-only"> With a keyboard, focus a piece and press Left or Right.</span></p>
+  <div className="doll-stage">
+  {badges}
   <div className="doll-swipe">
    <OutfitAvatar photographic top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>
    <DollControls active={active} counts={{top: options.top.length, bottom: options.bottom.length, shoes: options.shoes.length}} onSelect={setActive} onChange={(category, direction) => { setActive(category); onChange(category, direction); }}/>
   </div>
-  <figcaption id="doll-instructions">Swipe a clothing region, use its arrows, or focus it and press Left / Right. Photo-based styling preview, not size-accurate try-on.</figcaption>
+  </div>
+  <figcaption>Photo-based styling preview, not size-accurate try-on.</figcaption>
   <ul className="studio-selections" aria-label="Selected garments" aria-live="polite" aria-atomic="true">
    {items.map(item => <li id={`piece-${item.category}`} key={item.category} data-active={active === item.category}><span>{item.category}</span><strong>{item.name}</strong><small>{options[item.category].length > 1 ? `${Math.max(0, options[item.category].findIndex(candidate => candidate.id === item.id)) + 1} of ${options[item.category].length}` : 'Only matching piece'}</small></li>)}
   </ul>

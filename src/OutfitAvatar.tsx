@@ -88,10 +88,10 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
  const armOuter=cuff?`${cuff.outerX} ${cuff.outerY}`:'60 239',armInner=cuff?`${cuff.innerX} ${cuff.innerY}`:'73 245';
  // Slim, toned arm: softly rounded upper arm, narrow elbow and wrist.
  const forearm='C70.5 208 65 226 62 239 L71.5 243.5 C73.5 231 78 214 80 200';
- const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C81.5 143 75 149 73.5 159 C72 171 71.5 183 72.5 195 ${forearm} C82 189 89 182 96 173Z`:puff?`M70.5 169 C70.5 178 71.5 187 72.5 195 ${forearm} C81.5 192 84.5 184 86 178Z`:`M72.5 163 C71 174 71.5 185 72.5 195 ${forearm} C82 190 85.5 181 87.5 171Z`;
- const wristUp='C65 226 70.5 208 72.5 195';
+ const armShape=longSleeves?`M91 142 Q83 145 79 158 L${armOuter} L${armInner} L95 174Z`:sleeveless?`M91 142 C82.5 143 76.5 149 75 159 C73.5 171 73 183 73.5 195 ${forearm} C81.5 189 87.5 182 95 173Z`:puff?`M72 169 C72 178 72.5 187 73.5 195 ${forearm} C81 192 83.5 184 85 178Z`:`M74 163 C72.5 174 72.5 185 73.5 195 ${forearm} C81.5 190 84.5 181 86 171Z`;
+ const wristUp='C65 226 70.5 208 73.5 195';
  const innerDown='C78 214 73.5 231 71.5 243.5';
- const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C71.5 183 72 171 73.5 159 C75 149 81.5 143 91 142 M96 173 C89 182 82 189 80 200 ${innerDown}`:puff?`M62 239 ${wristUp} C71.5 187 70.5 178 70.5 169 L86 178 C84.5 184 81.5 192 80 200 ${innerDown}`:`M62 239 ${wristUp} C71.5 185 71 174 72.5 163 L87.5 171 C85.5 181 82 190 80 200 ${innerDown}`;
+ const armContour=longSleeves?`M${armOuter} L79 158 Q83 145 91 142 L95 174 L${armInner}`:sleeveless?`M62 239 ${wristUp} C73 183 73.5 171 75 159 C76.5 149 82.5 143 91 142 M95 173 C87.5 182 81.5 189 80 200 ${innerDown}`:puff?`M62 239 ${wristUp} C72.5 187 72 178 72 169 L85 178 C83.5 184 81 192 80 200 ${innerDown}`:`M62 239 ${wristUp} C72.5 185 72.5 174 74 163 L86 171 C84.5 181 81.5 190 80 200 ${innerDown}`;
  const sleeveLeft = sleeveless ? 'Q90 159 95 174' : longSleeves ? (puff ? 'Q69 179 60 237 L73 244 L91 179' : 'L60 238 L73 244 L91 179') : (puff ? 'Q69 151 72 169 L84 178 L92 163' : 'L75 163 L85 171 L92 159');
  const sleeveRight = sleeveless ? 'L145 174 Q150 159 154 143' : longSleeves ? (puff ? 'L167 244 L180 237 Q171 179 154 143' : 'L167 244 L180 238 L154 143') : (puff ? 'L156 178 L168 169 Q171 151 154 143' : 'L155 171 L165 163 L154 143');
  const waistLeft = relaxed ? 89 : 95;
@@ -141,7 +141,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    <path className="avatar-body" stroke="none" d="M110 117 L110 134 Q110 140 103 145 L107 179 Q120 184 133 179 L137 145 Q130 140 130 134 L130 117Z"/>
    {topArtwork && <path className="avatar-reference-torso" stroke="none" d="M110 128 L110 133 Q110 140 102 142.5 Q94 143.5 86 147 L91 179 C94 193 98.5 203 98.5 215 C98.5 229 94.5 241 93 254 L147 254 C145.5 241 141.5 229 141.5 215 C141.5 203 146 193 149 179 L154 147 Q146 143.5 138 142.5 Q130 140 130 133 L130 128Z"/>}
    <path className="avatar-neck-contour" fill="none" d="M110 119 L110 133 Q110 140 102 142.5 Q96 143.5 91 144 M130 119 L130 133 Q130 140 138 142.5 Q144 143.5 149 144"/>
-   {photographic && <path className="avatar-modesty-bodice" fill="#d5aea1" stroke="none" d="M103 153 Q120 164 137 153 L145 254 H95Z"/>}
+   {photographic && <path className="avatar-modesty-bodice" fill="#d5aea1" stroke="none" d="M101 176 Q120 182 139 176 L145 254 H95Z"/>}
    {(skirt || shorts) && <path className="avatar-modesty-shorts" fill={photographic?'#68534f':garmentColor(bottom)} stroke="none" d={`${lowRise?'M93 250 Q120 247 147 250':'M94 239 Q120 234 146 239'} Q159 268 149 306 H122 L120 295 L118 306 H91 Q81 268 ${lowRise?'93 250':'94 239'}Z`}/>}
    {lowRise && <path className="avatar-low-rise-midriff" d="M96 238 Q120 242 144 238 L142 252 Q120 256 98 252Z"/>}
    {cropped && <path className="avatar-midriff" d={`M99 ${hem-1} Q120 ${hem+2} 141 ${hem-1} L144 242 Q120 247 96 242Z`}/>}

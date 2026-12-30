@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(39); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(40); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
    const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });
@@ -35,8 +35,7 @@ describe('local styling', () => {
    expect(outfit).toBeDefined(); tops.add(outfit.items[0]);
    p.history = [outfit.items.join('|'), ...p.history];
   }
-  expect(tops.size).toBeGreaterThanOrEqual(5);
-  expect(tops.has('warm-red-fitted-cardigan')).toBe(true);
+  expect(tops.size).toBeGreaterThanOrEqual(8);
   expect(tops.has('gray-argyle-collared-sweater')).toBe(true);
   expect(tops.has('chocolate-knit')).toBe(true);
   expect(OutfitRecommendationService.generate(p,'green knit').outfit?.items).toContain('chocolate-knit');

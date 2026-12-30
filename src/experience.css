@@ -31,6 +31,10 @@ html,body{overscroll-behavior-y:none}
 .about-start{padding:22px;border-radius:12px;background:#f4e3df;margin:22px 0}
 .about-clear .about-start h2{font-size:1.5rem;margin:0 0 10px}
 .about-start p{font-size:.9rem}
+.about-founder{padding:22px;border:1px solid #e6d6c9;border-radius:12px;background:#fffaf4;margin:22px 0}
+.about-clear .about-founder h2{font-size:1.5rem;margin:0 0 10px}
+.about-founder p{font-size:.9rem;margin:0 0 10px}
+.about-founder p:last-child{margin:0}
 .about-faq{display:grid;gap:10px}
 .about-faq details{border:1px solid #e6d6c9;border-radius:10px;background:#fffaf4;padding:0 18px}
 .about-faq summary{min-height:54px;padding:15px 0;font-size:.92rem;line-height:1.5}

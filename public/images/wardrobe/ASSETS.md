@@ -86,3 +86,4 @@ The wardrobe uses supplied JPEG and WebP photographs where available, alongside 
 `shoes/black-knee-boots/` and `shoes/brown-knee-boots/`: Franco Sarto boots, owner price $135 each, fitted to end just below the knee.
 
 `shoes/brown-mary-janes` holds the supplied `brown mary jane.webp` photo, its cutout, doll fit and SVG. These brown patent Mary Janes replace the former dark merlot pair under the same stable item ID.
+- **Pine houndstooth double-belt shorts** (`bottoms/pine-houndstooth-belt-shorts/`): `original.avif` is the owner-supplied product shot (`houndstooth shorts.avif`); `photo.jpg`, cutout and fitted layer are derived from it, with a matching drawn illustration. Owner price $40 USD.

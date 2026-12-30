@@ -5,7 +5,7 @@ import type { Preferences } from './model';
 type ChoiceField = 'styles' | 'colors' | 'patterns' | 'textures' | 'silhouettes' | 'occasions';
 const groups: {key:ChoiceField; title:string; options:string[]}[] = [
  {key:'styles',title:'Your style',options:['90s minimalism','romantic','Scandinavian minimalism','preppy','office siren','classic','minimalist','casual','vintage']},
- {key:'colors',title:'Colors you reach for',options:['black','chocolate','cream','white','baby blue','blush','lilac','butter yellow','muted turquoise','green','burgundy']},
+ {key:'colors',title:'Colors you reach for',options:['black','chocolate','cream','white','baby blue','blush','lilac','butter yellow','muted turquoise','green','burgundy','warm teal','pastel teal','coral','peach','camel','leaf green','warm red']},
  {key:'patterns',title:'Patterns',options:['solid','houndstooth','argyle','delicate floral','stripes','checks']},
  {key:'textures',title:'Textures & materials',options:['fine knit','cotton','poplin','satin','lace','sheer','denim','linen','wool']},
  {key:'silhouettes',title:'Favorite fits',options:['fitted','tailored','straight','A-line','relaxed','cropped','wide-leg']},

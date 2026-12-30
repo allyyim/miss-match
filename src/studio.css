@@ -28,6 +28,19 @@
 .studio-photo-doll .doll-arrows-bottom{top:61%}
 .studio-photo-doll .doll-arrows-shoes{top:87%;bottom:auto}
 .studio-photo-doll .studio-arrow{width:44px;height:44px;background:#fffaf4e8;border:1px solid #e5d6c9}
+.doll-stage{position:relative}
+.score-badges{position:absolute;top:0;right:0;z-index:2;width:78px;display:grid;background:#fffdfbf2;border:1.5px solid var(--teal);border-radius:10px;overflow:hidden}
+.score-badges button{display:grid;justify-items:center;min-height:56px;padding:6px 3px;border:0;background:transparent;line-height:1.25;cursor:pointer}
+.score-badges button+button{border-top:1px solid #b9d6d4}
+.score-badges button:hover{background:#e3f0ef}
+.score-badges strong{font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.score-badges span,.score-badges small{font-size:.62rem;color:#4d3d37}
+.score-badges small{color:var(--teal)}
+.score-cost strong{color:#b4472f}
+.score-green strong{color:#1d6b52}
+.doll-howto{display:grid;gap:2px;margin:0 0 10px;padding:10px 12px;background:#e3f0ef;border-radius:8px;text-align:center;line-height:1.45}
+.doll-howto strong{font-size:.95rem;color:#1d6670}
+.doll-howto span{font-size:.8rem;color:#4d3d37}
 .studio-photo-doll figcaption{font-size:.75rem;line-height:1.6;color:#604c44;margin:8px auto 12px;max-width:42ch;text-align:center;overflow-wrap:anywhere}
 .studio-selections{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .studio-selections li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:8px;border-left:3px solid transparent;min-width:0}
