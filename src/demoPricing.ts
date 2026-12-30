@@ -10,6 +10,10 @@ export function demoPurchasePrices(items: Garment[], profileId:Profile['id']='my
  });
 }
 
+// The brown boots are Franco Sarto; refresh the earlier sample amount unless it was edited.
+const correctBrownBoots=(item:Garment):Garment=>item.id==='brown-boots' && item.demoPrice && item.price===229.95 ? {...item,price:priceReference({...item,priceSource:undefined})?.price??item.price} : item;
+
 export function applyDemoPrices(profile: Profile): Profile {
- return (profile.demoPricingVersion??0)<5 ? {...profile,wardrobe:demoPurchasePrices(profile.wardrobe,profile.id),demoPricingVersion:5} : profile;
+ const current=profile.wardrobe.some(item=>correctBrownBoots(item)!==item) ? {...profile,wardrobe:profile.wardrobe.map(correctBrownBoots)} : profile;
+ return (current.demoPricingVersion??0)<5 ? {...current,wardrobe:demoPurchasePrices(current.wardrobe,current.id),demoPricingVersion:5} : current;
 }

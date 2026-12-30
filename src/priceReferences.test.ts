@@ -33,7 +33,7 @@ describe('comparable prices', () => {
   expect(references.length).toBeGreaterThan(wardrobe.length / 2);
   for (const reference of references) {
    expect(reference.price).toBeGreaterThan(0);
-   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : reference.retailer === 'DSW' ? 'www.dsw.com' : 'www.stevemadden.com');
+   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : reference.retailer === 'DSW' ? 'www.dsw.com' : reference.retailer === 'Franco Sarto' ? 'www.francosarto.com' : 'www.stevemadden.com');
   }
  });
 });

@@ -37,16 +37,16 @@ describe('outfit controls', () => {
  });
  it.each(['my-profile','test-user'] as const)('uses the denim SVG in Wardrobe and real photo in Studio and Saved for %s',id=>{
   const profile={...initialProfile(id),wardrobe:demoWardrobe()},item=profile.wardrobe.find(g=>g.id==='medium-denim-a-line-mini-skirt')!;
-  expect(item.image).toBe('/images/wardrobe/cutouts/medium-denim-a-line-mini-skirt.png');expect(garmentArtwork(item)).toBe('/images/wardrobe/illustrations/medium-denim-a-line-mini-skirt.svg');
+  expect(item.image).toBe('/images/wardrobe/bottoms/denim-mini-skirt/cutout.png');expect(garmentArtwork(item)).toBe('/images/wardrobe/bottoms/denim-mini-skirt/illustration.svg');
   for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${item.image}"`);
   profile.saved=[{id:'denim-look',items:['ivory-shirt',item.id,'brown-boots'],prompt:'Denim skirt',explanation:'Saved',created:1,favorite:false}];
   const html=renderToStaticMarkup(<SavedLooks profile={profile} onOpen={()=>{}} onFavorite={()=>{}} onRemove={()=>{}}/>);expect(html).toContain(`src="${item.image}"`);expect(html).not.toContain('medium-denim-a-line-mini-skirt.svg');
  });
  it.each(['my-profile','test-user'] as const)('keeps Wardrobe artwork but shows real Magnolia and trouser photos in Studio for %s',id=>{
   const profile={...initialProfile(id),wardrobe:demoWardrobe()};
-  for(const [itemId,file] of [['ivory-shirt','magnolia-poplin-shirt.svg'],['black-trousers','black-trousers.svg']]){
+  for(const [itemId,file] of [['ivory-shirt','tops/magnolia-poplin-shirt'],['black-trousers','bottoms/black-flared-trousers']]){
    const item=profile.wardrobe.find(g=>g.id===itemId)!;
-   expect(garmentArtwork(item)).toBe(`/images/wardrobe/illustrations/${file}`);
+   expect(garmentArtwork(item)).toBe(`/images/wardrobe/${file}/illustration.svg`);
    for(const active of [true,false])expect(renderToStaticMarkup(<PieceSwitcher item={item} active={active} index={0} count={2} onChange={()=>{}}/>)).toContain(`src="${item.image}"`);
    const uploaded={...item,image:'data:image/custom'};expect(garmentArtwork(uploaded)).toBe(uploaded.image);expect(renderToStaticMarkup(<PieceSwitcher item={uploaded} index={0} count={2} onChange={()=>{}}/>)).toContain('src="data:image/custom"');
    expect(item.image).toMatch(/\.png$/);

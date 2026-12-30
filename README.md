@@ -105,7 +105,7 @@ The first cutout run downloads public model weights into `.cutout-work/`. Review
 | `src/services.ts`, `src/stylingMood.ts` | Recommendations and mood matching |
 | `src/weatherContext.ts` | Weather and local time |
 | `scripts/` | Image cutout and fitting tools |
-| `public/images/wardrobe/` | Photos, illustrations, cutouts and fitted layers ([asset notes](public/images/wardrobe/ASSETS.md)) |
+| `public/images/wardrobe/` | One folder per piece: photo, cutout, fitted layer and illustration ([asset notes](public/images/wardrobe/ASSETS.md)) |
 | `api/admin-authorize.ts` | Admin password check |
 
 ## Deployment

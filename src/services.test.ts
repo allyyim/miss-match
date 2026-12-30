@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(28); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(30); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
    const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });
@@ -89,6 +89,18 @@ describe('local styling', () => {
   p.wardrobe = [plain, patterned, p.wardrobe.find(g=>g.id === 'blue-jeans')!, p.wardrobe.find(g=>g.id === 'black-boots')!];
   p.preferences.styles=''; p.preferences.colors=''; p.preferences.patterns='argyle'; p.preferences.textures='knit'; p.preferences.silhouettes='';
   expect(OutfitRecommendationService.generate(p,'').outfit?.items[0]).toBe('patterned');
+ });
+ it('pairs a print with a solid unless both prints are the only option',()=>{
+  const p = initialProfile('my-profile');
+  const find = (id: string) => p.wardrobe.find(g => g.id === id)!;
+  const top = {...find('ivory-shirt'), id:'argyle-top', pattern:'argyle'};
+  const solid = {...find('blue-jeans'), id:'solid-bottom', pattern:'solid'};
+  const printed = {...find('blue-jeans'), id:'printed-bottom', pattern:'houndstooth'};
+  p.wardrobe = [top, printed, solid, find('black-boots')];
+  p.preferences.patterns = 'houndstooth, argyle';
+  expect(OutfitRecommendationService.generate(p,'').outfit?.items[1]).toBe('solid-bottom');
+  p.wardrobe = [top, printed, find('black-boots')];
+  expect(OutfitRecommendationService.generate(p,'').outfit?.items[1]).toBe('printed-bottom');
  });
  it('uses sentence case for sample names inside explanations without renaming pieces',()=>{
   const p=initialProfile('my-profile');const locked={top:'yellow-knit',bottom:'houndstooth-skirt',shoes:'merlot-knee-high-block-heel-boots'};

@@ -118,13 +118,13 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
       <pattern id={`${patternId}-floral`} width="18" height="22" patternUnits="userSpaceOnUse"><path d="m8 10 2 8m-1-3q-6-4-5 0 3 3 5 0m0-2q6-5 5-1-2 3-5 1" fill="#667658" stroke="#667658" strokeWidth=".6"/><g fill="#f2d4d8"><ellipse cx="9" cy="7" rx="2" ry="3"/><ellipse cx="9" cy="11" rx="2" ry="3"/><ellipse cx="7" cy="9" rx="3" ry="2"/><ellipse cx="11" cy="9" rx="3" ry="2"/></g><circle cx="9" cy="9" r="1.2" fill="#e6c77e"/></pattern>
       <pattern id={`${patternId}-houndstooth`} width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h3v2h2V0h2v3L5 5v2H3V5H0l2-2H0ZM5 5h3v2h2v3H8V8H5L3 10H1l4-4Z" fill="#f1e7db"/></pattern>
    <linearGradient id={skinId} x1="0" x2="1" y1="0" y2=".3"><stop stopColor="#e5aaa1"/><stop offset=".42" stopColor="#f8d7cb"/><stop offset="1" stopColor="#e9b5ab"/></linearGradient>
-   <linearGradient id={hairId} x1="0" x2="1" y1="0" y2=".5"><stop stopColor="#2b140c"/><stop offset=".48" stopColor="#5a2f1c"/><stop offset="1" stopColor="#2b140c"/></linearGradient>
+   <linearGradient id={hairId} x1="0" x2="1" y1="0" y2=".5"><stop stopColor="#1c0c07"/><stop offset=".48" stopColor="#3a1c10"/><stop offset="1" stopColor="#1c0c07"/></linearGradient>
   </defs>
   <ellipse className="avatar-ground-shadow" cx="120" cy={photographic?531:526} rx="43" ry="2" fill="#ddc7ba"/>
   <g className="avatar-figure">
-  <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 L166 155 Q150 166 133 157 L120 159 L107 157 Q90 166 74 155Z" fill={`url(#${hairId})`} stroke="#3f2115" strokeWidth="2"/>
-  <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#a4673f" strokeOpacity=".35" strokeWidth="2"/>
-  <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#35190f" strokeWidth="12" strokeLinecap="round"/>
+  <path d="M79 66 Q72 27 101 19 Q116 8 139 19 Q169 25 162 67 L166 155 Q150 166 133 157 L120 159 L107 157 Q90 166 74 155Z" fill={`url(#${hairId})`} stroke="#2a140b" strokeWidth="2"/>
+  <path d="M85 65 Q83 112 81 148 M154 61 Q160 109 159 146" fill="none" stroke="#7a4a2e" strokeOpacity=".35" strokeWidth="2"/>
+  <path d="M88 60 Q84 98 85 143 M152 60 Q156 98 155 143" fill="none" stroke="#220f08" strokeWidth="12" strokeLinecap="round"/>
   {fittedReferenceShoes&&shoeArtwork&&(photographic ? <g className="avatar-photo-footwear-back"><FittedPhoto item={shoes} onError={onPhotoError}/></g> : <AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="back"/>)}
   <g fill={`url(#${skinId})`} stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {(!longSleeves || (topArtwork && /sheer|chiffon/.test(topMetadata))) && <g className="avatar-exposed-arms" fill="#f0c4b8" mask={armsUnderSleeves?`url(#${patternId}-sleeve-mask)`:undefined}>{[false,true].map(mirrored=><g key={String(mirrored)} transform={mirrored?'translate(240 0) scale(-1 1)':undefined}><path stroke="none" d={armShape}/>{!armsUnderSleeves&&<path className="avatar-arm-contour" fill="none" d={armContour}/>}</g>)}</g>}
@@ -141,7 +141,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L148 84 Q146 109 120 121 Q94 109 92 84Z"/>
   </g>
   <path d="M89 65 Q84 30 109 25 Q138 18 151 38 Q156 49 151 67 Q135 59 120 43 Q111 57 89 65Z" fill={`url(#${hairId})`}/>
-  <path d="M94 51 Q102 30 122 29 Q141 29 148 51" fill="none" stroke="#b5764a" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round"/>
+  <g className="avatar-headband" fill="none" strokeLinecap="round"><path d="M84 55 Q90 27 120 27 Q150 27 156 55" stroke="#69402d" strokeWidth="7"/><path d="M86 52 Q93 29.5 120 29.5 Q147 29.5 154 52" stroke="#4e2d20" strokeOpacity=".7" strokeWidth="1.8"/><path d="M87 46 Q97 25.5 120 25.5 Q143 25.5 153 46" stroke="#a9785c" strokeOpacity=".5" strokeWidth="1.6"/></g>
   <path d="M96 72 Q104 66 113 70 M127 70 Q136 66 144 72" fill="none" stroke="#4a281a" strokeWidth="2.4" strokeLinecap="round"/>
   <g className="avatar-eyes"><path d="M97 79 Q105 71 114 78 Q109 87 101 84Z M126 78 Q135 71 143 79 L139 84 Q131 87 126 78Z" fill="#fffaf7" stroke="#684b49" strokeWidth="1"/><ellipse cx="106" cy="79" rx="3.4" ry="4.3" fill="#5a3b35"/><ellipse cx="134" cy="79" rx="3.4" ry="4.3" fill="#5a3b35"/><circle cx="107" cy="77.5" r="1.1" fill="white"/><circle cx="135" cy="77.5" r="1.1" fill="white"/><path d="M97 78 Q105 71 114 77 M126 77 Q135 71 143 78" fill="none" stroke="#3d2930" strokeWidth="2" strokeLinecap="round"/></g>
   <path d="M118 83 Q116 90 120 90" fill="none" stroke="#ca928b" strokeWidth="1.2" strokeLinecap="round"/>
@@ -168,9 +168,9 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    </>}
    {/* Soft light and under-shadow give any top a small, natural bust shape. */}
    <g className="avatar-bust" stroke="none" pointerEvents="none">
-    <radialGradient id={`${patternId}-bust-light`}><stop stopColor="#fff" stopOpacity=".17"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
-    <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#2b1614" stopOpacity=".24"/><stop offset="1" stopColor="#2b1614" stopOpacity="0"/></radialGradient>
-    {[109,131].map(x=><g key={x}><ellipse cx={x} cy="180" rx="10" ry="9" fill={`url(#${patternId}-bust-light)`}/><ellipse cx={x} cy="192" rx="11.5" ry="5.5" fill={`url(#${patternId}-bust-shade)`}/></g>)}
+    <radialGradient id={`${patternId}-bust-light`}><stop stopColor="#fff" stopOpacity=".09"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+    <radialGradient id={`${patternId}-bust-shade`}><stop stopColor="#2b1614" stopOpacity=".07"/><stop offset="1" stopColor="#2b1614" stopOpacity="0"/></radialGradient>
+    {[109,131].map(x=><g key={x}><ellipse cx={x} cy="180" rx="10" ry="9" fill={`url(#${patternId}-bust-light)`}/><ellipse cx={x} cy="191" rx="15" ry="9" fill={`url(#${patternId}-bust-shade)`}/></g>)}
    </g>
    {shoeArtwork ? <g className="avatar-reference-shoes" clipPath={boots&&!skirt&&!shorts?`url(#${bootClipId})`:undefined}>
     {photographic ? <g clipPath={fittedReferenceShoes?`url(#${shoeClipId})`:undefined}><FittedPhoto item={shoes} onError={onPhotoError}/></g> : fittedReferenceShoes?<AvatarReferenceFootwear artwork={shoeArtwork} ballet={balletReference} layer="front"/>:shoes.id==='white-tennis-sneakers' ? <>

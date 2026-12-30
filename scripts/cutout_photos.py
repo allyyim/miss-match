@@ -18,8 +18,12 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 WARDROBE = ROOT / "public" / "images" / "wardrobe"
-PHOTOS = WARDROBE / "photos"
-CUTOUTS = WARDROBE / "cutouts"
+
+
+def name_of(photo):
+    return photo.parent.relative_to(WARDROBE).as_posix()
+
+
 MATTE_MODEL = "birefnet-general"
 PARSER_REPO = "mattmdjaga/segformer_b2_clothes"
 PARSER_REVISION = "584abc1e1d260e23c0fc627c5217a09b2b461046"
@@ -29,14 +33,13 @@ EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 # Hangers and neck forms that the matting model keeps as foreground. Each entry holds the
 # photo's SHA-256 prefix, the lowest affected row, and the pixels to erase.
 HARDWARE = {
-    "argyle sweater": ("aaf21b", 85, lambda y, r, g, b: (y < 48) | ((y < 80) & (r - b > 35))),
-    "black sheer blouse": ("5b9dc0", 210, lambda y, r, g, b: y < 196),
-    "blush blouse": ("3e4c92", 135, lambda y, r, g, b: (y < 125) & ~((r - g > 12) & (r > 100))),
-    "floral skirt": ("d65e8a", 195, lambda y, r, g, b: y < 181),
-    "green knit": ("3be060", 125, lambda y, r, g, b: (y < 112) & (r > 150) & (g > 140)),
-    "houndstooth": ("95618d", 55, lambda y, r, g, b: y < 43),
-    "Pale pink cropped poplin blouse": ("678262", 105, lambda y, r, g, b: (y < 100) & (np.maximum(np.maximum(r, g), b) < 115)),
-    "red cardigan": ("bfe378", 470, lambda y, r, g, b: (y < 455) & ((r > 110) | ((y < 440) & (r < 50)))),
+    "tops/argyle-sweater": ("aaf21b", 85, lambda y, r, g, b: (y < 48) | ((y < 80) & (r - b > 35))),
+    "tops/black-sheer-blouse": ("5b9dc0", 210, lambda y, r, g, b: y < 196),
+    "tops/blush-bodysuit": ("3e4c92", 135, lambda y, r, g, b: (y < 125) & ~((r - g > 12) & (r > 100))),
+    "bottoms/floral-midi-skirt": ("d65e8a", 195, lambda y, r, g, b: y < 181),
+    "tops/green-knit-top": ("3be060", 125, lambda y, r, g, b: (y < 112) & (r > 150) & (g > 140)),
+    "tops/pink-poplin-blouse": ("678262", 105, lambda y, r, g, b: (y < 100) & (np.maximum(np.maximum(r, g), b) < 115)),
+    "tops/red-cardigan": ("bfe378", 470, lambda y, r, g, b: (y < 455) & ((r > 110) | ((y < 440) & (r < 50)))),
 }
 
 
@@ -50,9 +53,9 @@ def load_rgb(path):
 
 
 def photo_list():
-    photos = sorted((p for p in PHOTOS.iterdir() if p.suffix.lower() in EXTENSIONS), key=lambda p: p.name.lower())
-    if len({p.stem.lower() for p in photos}) != len(photos):
-        sys.exit("Two photos share a stem, so their cutouts would overwrite each other.")
+    photos = sorted((p for p in WARDROBE.glob("*/*/photo.*") if p.suffix.lower() in EXTENSIONS), key=name_of)
+    if len({p.parent for p in photos}) != len(photos):
+        sys.exit("A piece folder has two photos, so their cutouts would overwrite each other.")
     return photos
 
 
@@ -94,7 +97,7 @@ def build_alpha(photo, rgb, matte, labels):
         raise ValueError(f"{photo.name}: a person appears to be in frame ({skin:.1%} skin); "
                          "use a garment-only photo")
 
-    rule = HARDWARE.get(photo.stem)
+    rule = HARDWARE.get(name_of(photo))
     if rule and not digest(photo).startswith(rule[0]):
         print(f"WARNING {photo.name}: photo changed, hanger rule skipped; review this cutout")
         rule = None
@@ -162,7 +165,7 @@ def locate(source, crop, solid):
 
 def validate(photo):
     """Return (errors, measurements) for the saved cutout of one photo."""
-    path = CUTOUTS / f"{photo.stem}.png"
+    path = photo.parent / "cutout.png"
     if not path.exists():
         return ["missing PNG"], ""
     with Image.open(path) as image:
@@ -212,20 +215,19 @@ def main():
     parser.add_argument("--work", type=Path, default=ROOT / ".cutout-work", help="model and mask cache folder")
     parser.add_argument("--check", action="store_true", help="validate existing cutouts without any models")
     parser.add_argument("--fresh", action="store_true", help="ignore cached model predictions")
-    parser.add_argument("--only", nargs="+", help="photo stems to process")
+    parser.add_argument("--only", nargs="+", help="piece folders to process, such as tops/black-halter-top")
     args = parser.parse_args()
 
     photos = photo_list()
     if args.only:
-        unknown = sorted(set(args.only) - {p.stem for p in photos})
+        unknown = sorted(set(args.only) - {name_of(p) for p in photos})
         if unknown:
-            sys.exit(f"Unknown photo stems: {', '.join(unknown)}")
-        photos = [p for p in photos if p.stem in args.only]
+            sys.exit(f"Unknown pieces: {', '.join(unknown)}")
+        photos = [p for p in photos if name_of(p) in args.only]
     if not photos:
         sys.exit("No matching photos.")
 
     if not args.check:
-        CUTOUTS.mkdir(exist_ok=True)
         cache = args.work / "raw"
         cache.mkdir(parents=True, exist_ok=True)
         (args.work / ".gitignore").write_text("*\n")
@@ -233,7 +235,7 @@ def main():
         for photo in photos:
             image = load_rgb(photo)
             key = f"{digest(photo)} {MATTE_MODEL} {PARSER_REVISION}"
-            saved = cache / f"{photo.stem}.npz"
+            saved = cache / f"{photo.parent.name}.npz"
             prediction = None
             if saved.exists() and not args.fresh:
                 with np.load(saved) as stored:
@@ -243,16 +245,16 @@ def main():
                 models = models or Models(args.work)
                 prediction = models.predict(image)
                 np.savez_compressed(saved, sal=prediction[0], lab=prediction[1], key=key)
-            cut_out(photo, np.array(image), *prediction).save(CUTOUTS / f"{photo.stem}.png", optimize=True)
-            print(f"wrote {photo.stem}.png", flush=True)
+            cut_out(photo, np.array(image), *prediction).save(photo.parent / "cutout.png", optimize=True)
+            print(f"wrote {name_of(photo)}/cutout.png", flush=True)
 
     failed = 0
     for photo in photos:
         errors, info = validate(photo)
         failed += bool(errors)
-        print(f"{'FAIL' if errors else 'PASS'} {photo.name} -> cutouts/{photo.stem}.png {info} {'; '.join(errors)}")
+        print(f"{'FAIL' if errors else 'PASS'} {name_of(photo)} {info} {'; '.join(errors)}")
     if not args.only:
-        extra = sorted({p.name for p in CUTOUTS.glob("*.png")} - {f"{p.stem}.png" for p in photos})
+        extra = sorted({name_of(p) for p in WARDROBE.glob("*/*/cutout.png")} - {name_of(p) for p in photos})
         if extra:
             print(f"FAIL cutouts without a photo: {', '.join(extra)}")
             failed += 1

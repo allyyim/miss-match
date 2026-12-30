@@ -1,11 +1,12 @@
-import { demoWardrobe, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
+import { demoWardrobe, illustrationPath, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 24;
+const SEED_VERSION = 25;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
+ 24: ['black-halter-top','black-linen-micro-skort'],
  23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
@@ -24,21 +25,19 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   const image=wardrobeAssetPath(g.image);
   if(image!==g.image)g={...g,image};
   if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
-  if(g.sample&&g.id==='brown-boots'&&['/images/wardrobe/photos/brown boots.jpg','/images/wardrobe/cutouts/brown boots.png'].includes(g.image))g={...g,image:wardrobeCutoutPath(sourcePhotoPath(g.id)!)};
-  if(g.sample&&g.id==='houndstooth-skirt'&&['/images/wardrobe/photos/houndstooth.jpg','/images/wardrobe/cutouts/houndstooth.png'].includes(g.image))g={...g,image:wardrobeCutoutPath(sourcePhotoPath(g.id)!)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
-  const defaultImage = g.image === replacement.image || g.image === `/images/wardrobe/illustrations/${g.id}.svg`;
+  const defaultImage = g.image === replacement.image || g.image === illustrationPath(g.id);
   const construction = defaultNotes && defaultImage ? {sleeveLength:g.sleeveLength ?? replacement.sleeveLength,neckline:g.neckline ?? replacement.neckline} : {};
   if(g.id==='houndstooth-skirt'){
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   return {...g,...ownerPrice,name:g.name==='Black and ivory houndstooth skirt'?replacement.name:g.name,color:g.color==='black ivory'?replacement.color:g.color,silhouette:g.silhouette==='A-line'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/houndstooth-skirt.svg'?replacement.image:g.image};
+   return {...g,...ownerPrice,name:g.name==='Black and ivory houndstooth skirt'?replacement.name:g.name,color:g.color==='black ivory'?replacement.color:g.color,silhouette:g.silhouette==='A-line'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/bottoms/houndstooth-mini-skirt/illustration.svg'?replacement.image:g.image};
   }
-  if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/nine-west-flats.svg'?replacement.image:g.image};
+  if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/shoes/nude-ballet-flats/illustration.svg'?replacement.image:g.image};
   if(g.id==='floral-skirt'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
-   return {...g,...ownerMaterial,name:['Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:g.color==='cream'?replacement.color:g.color,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/floral-skirt.svg'?replacement.image:g.image};
+   return {...g,...ownerMaterial,name:['Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:g.color==='cream'?replacement.color:g.color,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/bottoms/floral-midi-skirt/illustration.svg'?replacement.image:g.image};
   }
   if(g.id==='white-cropped-teddy-tee'){
    const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear'];
@@ -50,22 +49,22 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.id==='black-trousers'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   const oldPhoto=['/images/wardrobe/photos/black-trousers.jpg','/images/wardrobe/illustrations/black-trousers.svg'].includes(g.image);
+   const oldPhoto=['/images/wardrobe/bottoms/black-flared-trousers/photo.jpg','/images/wardrobe/bottoms/black-flared-trousers/illustration.svg'].includes(g.image);
    return {...g,...ownerMaterial,...ownerPrice,name:g.name==='Black tailored trousers'?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,silhouette:g.silhouette==='straight'?replacement.silhouette:g.silhouette,texture:g.texture==='tailoring'?replacement.texture:g.texture,notes:g.notes===''?replacement.notes:g.notes};
   }
   if(g.id==='yellow-knit'){
-   const oldPhoto=['/images/wardrobe/illustrations/yellow-knit.svg','/images/wardrobe/photos/yellow tshirt.jpg'].includes(g.image);
+   const oldPhoto=['/images/wardrobe/tops/lemonade-cardigan/illustration.svg','/images/wardrobe/photos/yellow tshirt.jpg'].includes(g.image);
    const oldNotes=g.notes===''||g.notes==='Short sleeves.';
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
    return {...g,...construction,...ownerMaterial,...ownerPrice,name:['Butter-yellow boatneck knit','Butter-yellow boatneck knit T-shirt'].includes(g.name)?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,color:g.color==='butter yellow'?replacement.color:g.color,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:oldPhoto&&oldNotes&&g.neckline==='boatneck'?replacement.neckline:construction.neckline??g.neckline,notes:oldNotes?replacement.notes:g.notes};
   }
-  if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/heeled-below-knee-boots.svg'?replacement.image:g.image};
-  if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/merlot-knee-high-block-heel-boots.svg'?replacement.image:g.image};
-  if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/illustrations/blush-blouse.svg'?replacement.image:g.image};
-  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/illustrations/ivory-shirt.svg'||g.image==='/images/wardrobe/illustrations/magnolia-poplin-shirt.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
+  if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/black-knee-boots/illustration.svg'?replacement.image:g.image};
+  if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/merlot-knee-boots/illustration.svg'?replacement.image:g.image};
+  if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/tops/blush-bodysuit/illustration.svg'?replacement.image:g.image};
+  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/illustrations/ivory-shirt.svg'||g.image==='/images/wardrobe/tops/magnolia-poplin-shirt/illustration.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
   if(g.id==='cream-blouse') return {...g, ...construction,
-   image:g.image==='/images/wardrobe/illustrations/cream-blouse.svg'?replacement.image:g.image,
+   image:g.image==='/images/wardrobe/tops/ivory-square-neck-top/illustration.svg'?replacement.image:g.image,
    name:g.name==='Cream puff-sleeve blouse'?replacement.name:g.name,
    color:g.color==='cream'?replacement.color:g.color,
    silhouette:g.silhouette==='soft'?replacement.silhouette:g.silhouette,
@@ -77,9 +76,9 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    silhouette:g.silhouette==='cropped wrap'?replacement.silhouette:g.silhouette,
    warmth:g.warmth==='medium'?replacement.warmth:g.warmth,
    notes:g.notes===''?replacement.notes:g.notes};
-  return {...g, ...construction, image: g.image === `/images/wardrobe/illustrations/${g.id}.svg` ? replacement.image : g.image,
-   texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && g.texture==='knit') || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
-   name: (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
+  return {...g, ...construction, image: g.image === illustrationPath(g.id) ? replacement.image : g.image,
+   texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && ['knit','cashmere knit'].includes(g.texture)) || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
+   name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
    color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
    silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
    notes: (g.id==='white-tennis-sneakers' && g.notes==='Veja-style reference.') || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
@@ -128,7 +127,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if (!duplicate) continue;
   const replacement = defaults.find(g => g.id === targetId)!;
   const jeans = duplicateId === 'high-rise-straight-jeans';
-  const original = {...replacement, id: duplicateId, image: `/images/wardrobe/illustrations/${duplicateId}.svg`,
+  const original = {...replacement, id: duplicateId, image: illustrationPath(duplicateId),
    name: jeans ? 'High-rise medium-wash straight-leg jeans' : 'Dark merlot shiny Mary Janes (second pair)',
    color: jeans ? 'medium blue' : replacement.color, silhouette: jeans ? 'high-rise straight' : replacement.silhouette,
    favorite: duplicate.favorite, wears: duplicate.wears};
@@ -311,6 +310,9 @@ function hasColorClash(items: Items): boolean {
  const accents = items.map(accentFamily);
  return accents.some((a, i) => accents.slice(i + 1).some(b => a && b && (clashingColors.includes(`${a}|${b}`) || clashingColors.includes(`${b}|${a}`))));
 }
+// Small chest graphics read as solid; any other print on both halves competes.
+const boldPrint = (g: Garment) => !!g.pattern && !/^(solid|plain|graphic)$/i.test(g.pattern.trim());
+export const patternsClash = (top: Garment, bottom: Garment) => boldPrint(top) && boldPrint(bottom);
 function colorScore([top,bottom,shoes]: Items, monochrome: boolean): number {
  const colors = [top,bottom,shoes].map(g => colorFamily(g.color));
  let score = 0;
@@ -456,6 +458,7 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
    feedback: profile.preferences.learning ? Math.max(-2,Math.min(2,profile.feedback[g.id] || 0)) : 0
   }]));
   const ranked: RankedOutfit[] = [];
+  const clashingPrints = new Set<RankedOutfit>();
   for (const top of groups[0]) for (const bottom of groups[1]) for (const shoes of groups[2]) {
    const items: Items = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matchesGarment(g,term)))) continue;
    const parts = items.map(g => garmentScores.get(g.id)!);
@@ -479,17 +482,21 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
 	variety
    };
    ranked.push({rank: 0, items: ids, score: sum(Object.values(dimensions)), dimensions, colorClash: !intent.monochrome && hasColorClash(items)});
+   if (patternsClash(top,bottom)) clashingPrints.add(ranked[ranked.length-1]);
   }
   if (!ranked.length) return fail('Those requirements cannot be combined with the available pieces. Try relaxing one request.');
   ranked.sort((a, b) => b.score - a.score);
   ranked.forEach((candidate, index) => { candidate.rank = index + 1; });
 
+  // Two prints are offered only when the locked or requested pieces leave no alternative.
+  const complementary = ranked.filter(c => !clashingPrints.has(c));
+  const pool = complementary.length ? complementary : ranked;
   // The random band never trades away the requested occasion, conditions or harmony, or introduces a clash.
-  const best = ranked[0];
+  const best = pool[0];
   const fit = (c: RankedOutfit) => c.dimensions.request + c.dimensions.weather;
   const moodFit = (c: RankedOutfit) => c.dimensions.mood;
   const harmony = (c: RankedOutfit) => c.dimensions.color + c.dimensions.fabric;
-  const candidates = ranked.filter(c => c.score >= best.score - 12 && fit(c) >= fit(best) - 2 && moodFit(c) >= moodFit(best) - 2 && harmony(c) >= harmony(best) - 5 && (best.colorClash || !c.colorClash)).slice(0, 5);
+  const candidates = pool.filter(c => c.score >= best.score - 12 && fit(c) >= fit(best) - 2 && moodFit(c) >= moodFit(best) - 2 && harmony(c) >= harmony(best) - 5 && (best.colorClash || !c.colorClash)).slice(0, 5);
   const roll = options.random ? options.random() : Math.random();
   const selected = candidates[Math.max(0, Math.min(candidates.length - 1, Math.floor(roll * candidates.length) || 0))];
 

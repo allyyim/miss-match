@@ -2,13 +2,15 @@
 
 ## Organized local assets
 
-- `illustrations/`: original SVG illustrations, including explicitly retained compatibility artwork.
-- `photos/`: supplied JPEG/WebP references and compatible JPEG derivatives of AVIF uploads.
-- `originals/`: unchanged AVIF uploads.
-- `cutouts/`: transparent garment-only PNG derivatives, named after the source photo stem. Originals are never overwritten.
-- `fitted/`: 28 full-canvas 720 x 1680 transparent photographic layers, calibrated to the shared Studio doll by `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
+Each piece has its own folder under `tops/`, `bottoms/` or `shoes/`:
 
-The 28-piece sample collection uses stable garment IDs. Vite development/preview, Vercel rewrites and the service worker preserve old flat photo/SVG URLs. Seed 21 adds Poolside; seed 22 adds the later grey micro skirt. Seed 23 migrates known old brown-boot and houndstooth image references to their replacements without adding pieces. Seed 24 adds the navy sleeveless cardigan. Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
+- `photo.jpg` or `photo.webp`: supplied reference (AVIF uploads get a compatible JPEG).
+- `original.avif`: unchanged AVIF upload.
+- `cutout.png`: transparent garment-only derivative from `scripts/cutout_photos.py`.
+- `fitted.png`: 720 x 1680 transparent layer from `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
+- `illustration.svg`: Wardrobe artwork.
+
+The 30-piece sample collection uses stable garment IDs. `src/legacyWardrobePaths.json` maps earlier by-file-type URLs to these folders; saved data, Vercel rewrites and the service worker use the same mapping. File names mentioned in the history below are the earlier names. Seed 24 adds the navy sleeveless cardigan; seed 25 adds the black halter top ($48 USD) and black linen micro skort ($98 USD). Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
 
 ## Latest supplied pieces
 

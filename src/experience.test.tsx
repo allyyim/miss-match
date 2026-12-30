@@ -49,7 +49,7 @@ describe('clear first-use and outfit controls',()=>{
  it('keeps history newest-first and compact with dates, artwork and removed-piece fallback',()=>{
   const profile=initialProfile('my-profile');profile.wears=Array.from({length:7},(_,i)=>({id:`wear-${i}`,date:Date.UTC(2026,11,i+1),items:['ivory-shirt','black-trousers',`removed-${i}`]}));
   const html=renderToStaticMarkup(<WearHistory profile={profile} onRemove={()=>{}}/>);
-  expect(html).toContain('7 looks logged');expect(html.match(/class="wear-entry-heading"/g)).toHaveLength(5);expect(html.indexOf('2026-12-07')).toBeLessThan(html.indexOf('2026-12-06'));expect(html).not.toContain('2026-12-02');expect(html).toContain('Show 2 more');expect(html).toContain('Magnolia poplin shirt');expect(html).toContain('magnolia-poplin-shirt.svg');expect(html).toContain('Removed piece');expect(html.match(/aria-label="Remove wear logged/g)).toHaveLength(5);
+  expect(html).toContain('7 looks logged');expect(html.match(/class="wear-entry-heading"/g)).toHaveLength(5);expect(html.indexOf('2026-12-07')).toBeLessThan(html.indexOf('2026-12-06'));expect(html).not.toContain('2026-12-02');expect(html).toContain('Show 2 more');expect(html).toContain('Magnolia poplin shirt');expect(html).toContain('magnolia-poplin-shirt/illustration.svg');expect(html).toContain('Removed piece');expect(html.match(/aria-label="Remove wear logged/g)).toHaveLength(5);
   expect(profile.wears[0].id).toBe('wear-0');
  });
  it('labels an invalid historical date explicitly without crashing Settings or dropping its entry',()=>{

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <title>Black square-neck halter top with neck tie</title>
+  <defs>
+	<linearGradient id="body" x1="0" x2="1" y1="0" y2="0">
+	  <stop stop-color="#151518"/><stop offset=".28" stop-color="#2b2b30"/><stop offset=".52" stop-color="#323238"/><stop offset=".76" stop-color="#27272c"/><stop offset="1" stop-color="#141417"/>
+	</linearGradient>
+  </defs>
+  <g fill="url(#body)" stroke="#0e0e11" stroke-width=".8" stroke-linejoin="round">
+	<path d="M77 126 Q72 108 80 92 L96 40 L108 42 L95 92 Q91 108 92 118Z"/>
+	<path d="M163 126 Q168 108 160 92 L144 40 L132 42 L145 92 Q149 108 148 118Z"/>
+	<path d="M97 43 Q89 46 75 58 Q81 57 84 59 L104 47Z M143 43 Q151 46 165 58 Q159 57 156 59 L136 47Z"/>
+	<path d="M119 31 Q103 24 95 34 Q94 46 106 45 Q114 42 119 37Z M121 31 Q137 24 145 34 Q146 46 134 45 Q126 42 121 37Z"/>
+	<rect x="114" y="28" width="12" height="12" rx="4"/>
+	<path d="M77 119 Q98 121 120 121 Q142 121 163 119 Q166 148 157 172 Q151 188 156 206 Q165 232 169 256 Q145 264 120 264 Q95 264 71 256 Q75 232 84 206 Q89 188 83 172 Q74 148 77 119Z"/>
+  </g>
+  <g fill="none" stroke="#55555e" stroke-linecap="round">
+	<path d="M80 123 Q120 127 160 123" stroke-width=".8"/>
+	<path d="M73 253 Q120 265 167 253" stroke-width=".6" stroke-dasharray="2 1.5"/>
+	<path d="M82 124 Q84 152 90 172 Q93 188 87 210 M158 124 Q156 152 150 172 Q147 188 153 210" stroke-width=".6" stroke-opacity=".6"/>
+	<path d="M82 90 L97 44 M158 90 L143 44" stroke-width=".7" stroke-opacity=".7"/>
+	<path d="M112 36 Q105 31 99 35 M128 36 Q135 31 141 35" stroke-width=".7"/>
+  </g>
+</svg>

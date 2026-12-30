@@ -46,7 +46,7 @@ describe('shared Wardrobe and doll reference artwork',()=>{
   if(id==='white-tennis-sneakers'){
    expect(html).toContain('viewBox="20 145 280 130"');
    expect(html).toContain('viewBox="20 30 280 125"');
-   expect(html.match(/href="\/images\/wardrobe\/illustrations\/white-tennis-sneakers.svg"/g)).toHaveLength(2);
+   expect(html.match(/href="\/images\/wardrobe\/shoes\/white-sneakers\/illustration.svg"/g)).toHaveLength(2);
   }
  });
 
@@ -114,7 +114,7 @@ describe('shared Wardrobe and doll reference artwork',()=>{
  });
 
  it('makes the cardigan exactly 10% wider about its center while preserving its length and button count',()=>{
-  const svg=readFileSync('public/images/wardrobe/illustrations/yellow-knit.svg','utf8');
+  const svg=readFileSync('public/images/wardrobe/tops/lemonade-cardigan/illustration.svg','utf8');
   expect(svg).toContain('viewBox="0 0 240 280"');
   expect(svg).toContain('transform="translate(-12 0) scale(1.1 1)"');
   expect(-12+120*1.1).toBe(120);
