@@ -18,8 +18,8 @@ const energies: (Omit<AuraEnergy, 'share' | 'sources' | 'tone'> & { bright: stri
  { id: 'earthy', name: 'Earthy sage', color: '#bfe0bd', bright: '#1fb45a', deep: '#7a8450', meaning: 'Greens, natural fibres and rewearing with care.', match: /green|sage|olive|linen|cotton|wool|rewear|repair|rediscover|brown|tan\b|taupe|autumn/, words: ['grounded', 'earthy', 'fresh-rooted'], vibes: ['new-leaf calm', 'wear-it-again wisdom'] },
  { id: 'playful', name: 'Playful peach', color: '#ffcaab', bright: '#ff7a1a', deep: '#c0673d', meaning: 'Weekends, denim, vintage and sunny colours.', match: /casual|weekend|picnic|vintage|90s|denim|butter|yellow|coral|peach|sneaker|spring/, words: ['playful', 'sunny', 'free-spirited'], vibes: ['weekend sunshine', 'throwback charm'] },
  { id: 'evening', name: 'Evening orchid', color: '#eeb2e0', bright: '#e5243b', deep: '#7c2e3a', meaning: 'Date nights, satin and rich reds.', match: /date|evening|dinner|satin|\bred\b|burgundy|merlot|crimson|halter|winter/, words: ['magnetic', 'after-dark', 'glowing'], vibes: ['candlelit allure', 'dinner-reservation energy'] },
- { id: 'street', name: 'Streetwear slate', color: '#b9c2d6', bright: '#2f3fd6', deep: '#3f4a5c', meaning: 'Baggy shapes, denim and menswear-inspired layers.', match: /streetwear|baggy|oversized|androgyn|masculine/, words: ['off-duty', 'boundary-blurring', 'cool-headed'], vibes: ['city-sidewalk swagger', 'borrowed-from-the-boys ease'] },
- { id: 'coquette', name: 'Coquette ballet', color: '#ffd3e6', bright: '#ff2e93', deep: '#b5657f', meaning: 'Bows, ruffles and unapologetically girly details.', match: /coquette|hyperfeminine|girly|ribbon|\bbows?\b/, words: ['coquettish', 'hyperfeminine', 'sugar-sweet'], vibes: ['ribbon-tied charm', 'ballet-slipper sweetness'] },
+ { id: 'street', name: 'Streetwear slate', color: '#b9c2d6', bright: '#2f3fd6', deep: '#3f4a5c', meaning: 'Baggy shapes, denim and roomy layers.', match: /streetwear|baggy|oversized|androgyn|masculine/, words: ['off-duty', 'boundary-blurring', 'cool-headed'], vibes: ['city-sidewalk swagger', 'easy, roomy confidence'] },
+ { id: 'coquette', name: 'Coquette ballet', color: '#ffd3e6', bright: '#ff2e93', deep: '#b5657f', meaning: 'Bows, ruffles and unapologetically sweet details.', match: /coquette|hyperfeminine|girly|ribbon|\bbows?\b/, words: ['coquettish', 'frilly', 'sugar-sweet'], vibes: ['ribbon-tied charm', 'ballet-slipper sweetness'] },
  { id: 'calm', name: 'Calm aqua', color: '#ade2df', bright: '#00bcc8', deep: '#4f7f78', meaning: 'Comfort, soft knits, teal and relaxed fits.', match: /comfort|relaxed|easy|breathable|knit|teal|turquoise|aqua|wide-leg|coverage|summer/, words: ['at-ease', 'breezy', 'serene'], vibes: ['sea-glass calm', 'soft-knit comfort'] }
 ];
 
@@ -28,6 +28,12 @@ const tones: { name: AuraTone; match: RegExp }[] = [
  { name: 'bright', match: /bright|bold|colou?rful|rainbow|primary|statement|vivid|neon|\bred\b|crimson|cobalt|royal|blue|yellow|orange|coral|fuchsia|emerald|playful|(bright|deep|true) winter/ },
  { name: 'earthy', match: /earth|natural|neutral|brown|chocolate|olive|sage|\btan\b|camel|khaki|rust|terracotta|mustard|taupe|burgundy|merlot|linen|wool|autumn/ }
 ];
+
+// Alice's demo aura skips pastels: [saturated, dark earthy] for each energy.
+const alicePalette: Record<string, [string, string]> = {
+ romantic: ['#c2185b','#7b2d43'], classic: ['#c98a00','#6e4c16'], minimal: ['#1f5fbf','#34495a'], polished: ['#6a1fd0','#432a62'], earthy: ['#0f8a3c','#45561f'],
+ playful: ['#e25500','#8a3a19'], evening: ['#b0002a','#56101e'], street: ['#2430b8','#232b42'], coquette: ['#d6007a','#7c1c4c'], calm: ['#007f8c','#1c4a46']
+};
 
 // Blends the two strongest shades so each mix of signals gives its own colour.
 function shade(shades: string[], weights: number[]) {
@@ -40,9 +46,9 @@ function shade(shades: string[], weights: number[]) {
 
 export const archetypes: { name: string; pair: [string, string]; line: string }[] = ([
  ['The Garden Romantic','romantic','earthy','Florals with your feet on the ground.'],
- ['The Heritage Muse','classic','romantic','Heirloom polish with a soft heart.'],
+ ['The Heritage Curator','classic','romantic','Heirloom polish with a soft heart.'],
  ['The Quiet Luxe Minimalist','minimal','classic','Fewer, finer, forever.'],
- ['The Boardroom Siren','polished','evening','Sharp by day, magnetic by night.'],
+ ['The Boardroom Magnet','polished','evening','Sharp by day, magnetic by night.'],
  ['The Clean Line Executive','polished','minimal','Crisp tailoring and zero fuss.'],
  ['The Ivy Scholar','classic','polished','Preppy layers with a library-card soul.'],
  ['The Earth Keeper','earthy','classic','Timeless pieces, worn again and again.'],
@@ -50,15 +56,15 @@ export const archetypes: { name: string; pair: [string, string]; line: string }[
  ['The Cozy Naturalist','earthy','calm','Soft knits, greens and slow mornings.'],
  ['The Market Wanderer','playful','earthy','Sunny finds with a thrifted spirit.'],
  ['The Retro Sunshine','playful','classic','Vintage cheer on classic bones.'],
- ['The Candlelight Heroine','evening','romantic','Satin, lace and a little drama.'],
+ ['The Candlelight Dramatist','evening','romantic','Satin, lace and a little drama.'],
  ['The Midnight Minimalist','evening','minimal','One black piece says it all.'],
- ['The Soft Ballerina','coquette','romantic','Ribbons, blush and graceful shapes.'],
+ ['The Soft Dancer','coquette','romantic','Ribbons, blush and graceful shapes.'],
  ['The Coquette Rebel','coquette','street','Bows on top, baggy on the bottom.'],
- ['The Downtown Tomboy','street','minimal','Relaxed menswear ease, nothing extra.'],
+ ['The Downtown Drifter','street','minimal','Relaxed, roomy ease, nothing extra.'],
  ['The Skate Park Prep','street','classic','Argyle and denim with an easy slouch.'],
  ['The Off-Duty Model','street','calm','Oversized comfort that still looks intentional.'],
  ['The Bubblegum Icon','coquette','playful','Sweet, bright and a little nostalgic.'],
- ['The After-Hours Doll','coquette','evening','Girly glamour once the sun goes down.']
+ ['The After-Hours Star','coquette','evening','Sweet sparkle once the sun goes down.']
 ] as const).map(([name, first, second, line]) => ({name, line, pair: [first, second]}));
 export type Archetype = (typeof archetypes)[number];
 
@@ -107,7 +113,9 @@ export function styleAura(profile: Profile): Aura {
   if (fromWardrobe) sources.push('wardrobe');
   if (fromLooks) sources.push('saved & loved looks');
   const local = toneMix(match);
-  const tint = shade([energy.color, bright, deep], local.map((weight, index) => weight + overall[index]));
+  const mix = local.map((weight, index) => weight + overall[index]);
+  const tint: { color: string; tone: AuraTone } = profile.id !== 'alice' ? shade([energy.color, bright, deep], mix)
+   : mix[1] >= mix[2] ? { color: alicePalette[energy.id][0], tone: 'bright' } : { color: alicePalette[energy.id][1], tone: 'earthy' };
   return { ...energy, ...tint, sources, score: soften(fromStyle + fromWardrobe + fromLooks, passed.filter(text => match.test(text)).length) };
  }).filter(energy => energy.score > 0).sort((a, b) => b.score - a.score);
 
