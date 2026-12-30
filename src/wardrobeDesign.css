@@ -1,0 +1,58 @@
+/* Collection and preference surfaces share the same quiet, editorial palette. */
+.wardrobe-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:34px 0 16px; }
+.wardrobe-intro h1 { margin:8px 0 10px; }
+.wardrobe-kicker { margin:0; color:#31586b; font-size:.72rem; font-weight:700; letter-spacing:.13em; }
+.wardrobe-subtitle { margin:0; color:#534b50; font-size:1rem; }
+.wardrobe-add { flex-shrink:0; min-height:48px; padding:10px 20px; border-radius:8px; }
+.wardrobe-demo-note { margin:0 0 24px; max-width:76ch; color:#554d51; font-size:.85rem; }
+.wardrobe-filters { margin:0 0 34px; padding:clamp(18px,3vw,26px); background:#fff; border:1px solid #ded8d9; border-radius:14px; }
+.wardrobe-filters-heading, .wardrobe-filters-heading>div { display:flex; align-items:center; gap:10px; }
+.wardrobe-filters-heading { justify-content:space-between; margin-bottom:18px; }
+.wardrobe-filters-heading>div { color:#31586b; }
+.app .wardrobe-filters-heading h2 { margin:0; font-size:1.35rem; }
+.wardrobe-clear { min-height:44px; padding:8px; color:#31586b; font-size:.85rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.wardrobe-search { display:block; margin-bottom:7px; color:#292c3b; font-size:.85rem; }
+.wardrobe-search-field { display:flex; align-items:center; gap:10px; width:min(100%,520px); padding:0 14px; border:1px solid #8e858b; border-radius:8px; color:#31586b; }
+.wardrobe-search-field:focus-within { outline:3px solid #284f61; outline-offset:3px; }
+.wardrobe-search-field input { width:100%; min-width:0; min-height:48px; padding:10px 0; border:0; outline:0; background:transparent; color:#292c3b; font-size:1rem; }
+.app .wardrobe-search-field input:focus-visible { outline:0; }
+.wardrobe-search-field input::placeholder { color:#625a60; opacity:1; }
+.wardrobe-filter-group { min-width:0; margin:20px 0 0; padding:0; border:0; }
+.wardrobe-filter-group legend { margin-bottom:9px; color:#292c3b; font-size:.85rem; font-weight:700; }
+.wardrobe-category-list, .wardrobe-color-list { display:flex; flex-wrap:wrap; gap:8px; }
+.app .wardrobe-category-list button, .app .wardrobe-color-list button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; max-width:100%; padding:8px 12px; border:1px solid #857a80; border-radius:8px; background:#fff; color:#292c3b; font-size:.83rem; font-weight:600; line-height:1.3; text-align:left; }
+.app .wardrobe-category-list button:hover, .app .wardrobe-color-list button:hover { background:#f6f1f3; border-color:#78314f; }
+.app .wardrobe-category-list button[aria-pressed=true], .app .wardrobe-color-list button[aria-pressed=true] { border:2px solid #78314f; padding:7px 11px; background:#f6eaf0; color:#692d49; }
+.wardrobe-count { font-size:.75rem; font-weight:700; }
+.wardrobe-swatch { flex:none; width:17px; height:17px; border:1px solid #777; border-radius:50%; }
+.wardrobe-result-count { margin:20px 0 0; color:#51494b; font-size:.85rem; font-weight:600; }
+.app .wardrobe-group-heading { border-bottom:1px solid #b9cdd5; }
+.app .wardrobe-group-heading h2 { font-size:1.3rem; }
+.app .wardrobe-group .garment .image { border-radius:10px; }
+
+/* Preference cards do not stretch to match the height of a neighboring card. */
+.app .preference-grid { align-items:start; gap:16px; }
+.app .preference-group, .app .style-more { background:#fff; border:1px solid #ded8d9; border-radius:12px; }
+.app .preference-group { padding:18px; }
+.app .preference-group legend { padding:0 7px; color:#292c3b; font-size:1.16rem; }
+.app .preference-chips button { min-height:44px; border-color:#857a80; border-radius:8px; background:#fff; color:#292c3b; font-weight:600; }
+.app .preference-chips button[aria-pressed=true] { border:2px solid #78314f; padding:7px 11px; background:#f6eaf0; color:#692d49; }
+.app .preference-custom summary, .app .season-info summary { min-height:44px; padding:10px 0; color:#31586b; font-size:.85rem; }
+.app .style-save-bar { background:#fff; border-color:#b9cdd5; }
+.app .settings-group { background:#fff; border-color:#ded8d9; }
+.app .settings-group>summary { color:#31586b; }
+.app .settings-group>summary h2 { color:#292c3b; }
+.app .settings-group>summary small { color:#51494b; }
+.app .settings-group[open]>summary, .app .settings-current { background:#edf2f4; }
+.app .settings-body { border-color:#ded8d9; }
+@media (max-width:767px) {
+ .wardrobe-intro { align-items:flex-start; flex-direction:column; gap:16px; margin-top:24px; }
+ .wardrobe-intro h1 { font-size:2.4rem; }
+ .wardrobe-add { align-self:flex-start; }
+ .wardrobe-filters { padding:18px; }
+ .wardrobe-category-list, .wardrobe-color-list { gap:7px; }
+}
+@media (forced-colors:active) {
+ .app .wardrobe-category-list button[aria-pressed=true], .app .wardrobe-color-list button[aria-pressed=true], .app .preference-chips button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px; }
+ .wardrobe-swatch { forced-color-adjust:none; border-color:CanvasText; }
+}

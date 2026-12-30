@@ -21,4 +21,10 @@ describe('brand palette contrast', () => {
   for (const name of ['ink','rose','lake']) expect(contrast(get(name),get('paper')), name).toBeGreaterThanOrEqual(4.5);
   expect(contrast('#78314f','#ffffff')).toBeGreaterThanOrEqual(4.5);
  });
+ it('keeps wardrobe and style selection colors legible', () => {
+  const css = readFileSync('src/wardrobeDesign.css','utf8');
+  expect(css).toContain('#857a80');
+  expect(contrast('#857a80','#ffffff')).toBeGreaterThanOrEqual(3);
+  expect(contrast('#692d49','#f6eaf0')).toBeGreaterThanOrEqual(4.5);
+ });
 });

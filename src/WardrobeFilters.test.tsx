@@ -1,0 +1,36 @@
+import { describe, expect, it, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { availableColors } from './colorFamilies';
+import { initialProfile } from './model';
+import { groupWardrobe } from './wardrobeGroups';
+import { WardrobeFilters } from './WardrobeFilters';
+
+const wardrobe = initialProfile('my-profile').wardrobe;
+const sections = groupWardrobe(wardrobe);
+const colors = availableColors(wardrobe.map(item => item.color));
+const props = {owner:'Alison', demo:true, query:'', onQueryChange:vi.fn(), sections, activeSection:'all', onSectionChange:vi.fn(), colors, activeColor:'all', onColorChange:vi.fn(), onClear:vi.fn(), onAdd:vi.fn()};
+
+describe('wardrobe filters', () => {
+ it('labels search, category and color and shows the total', () => {
+  const html = renderToStaticMarkup(<WardrobeFilters {...props}/>);
+  expect(html).toContain('for="wardrobe-search"');
+  expect(html).toContain('<legend>Category</legend>');
+  expect(html).toContain('<legend>Color</legend>');
+  expect(html).toContain('White &amp; cream');
+  expect(html).toContain(`${wardrobe.length} pieces found`);
+  expect(html).toContain('aria-pressed="true"');
+  expect(html).not.toContain('Clear filters');
+ });
+ it('reports the selected category count and offers a reset', () => {
+  const section = sections[0];
+  const html = renderToStaticMarkup(<WardrobeFilters {...props} activeSection={section.id}/>);
+  expect(html).toContain(`${section.items.length} ${section.items.length === 1 ? 'piece' : 'pieces'} found`);
+  expect(html).toContain('Clear filters');
+ });
+ it('keeps search and reset accessible when there are no matches', () => {
+  const html = renderToStaticMarkup(<WardrobeFilters {...props} query="no match" sections={[]}/>);
+  expect(html).toContain('0 pieces found');
+  expect(html).toContain('Clear filters');
+  expect(html).toContain('type="search"');
+ });
+});
