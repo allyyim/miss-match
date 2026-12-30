@@ -86,3 +86,22 @@
 .app button.aura-key-toggle{display:flex;align-items:center;justify-content:center;gap:6px;min-width:160px;min-height:44px;margin:12px auto 0;padding:0 22px;border:1px solid #dcc2ba;border-radius:999px;background:linear-gradient(180deg,#fffdfb,#fbf1ee);box-shadow:0 1px 2px #5a23331a,0 6px 14px -8px #5a233359;font-size:.85rem;font-weight:650;color:#7d2444}
 .aura-key-toggle svg{transition:transform .2s ease}
 .aura-key-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.aura-archetype{display:grid;gap:2px;justify-items:center;margin:10px 0 0;text-align:center}
+.aura-archetype small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7d5a63}
+.aura-archetype strong{font:600 1.35rem Georgia,serif;color:#5a2333}
+.aura-archetype span{font-size:.85rem;color:#6b5851}
+.aura-archetypes summary{min-height:44px;cursor:pointer;font-weight:650;color:#7d2444}
+.aura-archetypes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;padding:0;margin:8px 0;list-style:none}
+.aura-archetypes li{display:grid;gap:2px;padding:10px 12px;border:1px solid #ead9d2;border-radius:12px;font-size:.8rem}
+.aura-archetypes li[aria-current=true]{border-color:#8e1e47;background:#fdeef2}
+.section-chips{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px 0;background:#fff8ef}
+.app .section-chips button{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:40px;padding:0 14px;border:1px solid #e3cfc7;border-radius:999px;background:#fffdfb;font-size:.82rem;font-weight:600;color:#5a3a40}
+.app .section-chips button[aria-pressed=true]{background:#8e1e47;border-color:#8e1e47;color:#fff8f5}
+.section-chips small{font-size:.72rem;opacity:.7}
+@media(max-width:700px){.section-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+.app button.aura-key-jump{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:0 auto 14px;padding:0 20px;border:1px solid #dcc2ba;border-radius:999px;background:#fff;box-shadow:0 6px 14px -8px #5a233366;font-size:.88rem;font-weight:650;color:#7d2444}
+.aura-key-jump span{display:flex}
+.aura-key-jump i{width:16px;height:16px;border:2px solid #fff;border-radius:50%}
+.aura-key-jump i+i{margin-left:-5px}
+.aura-legend{scroll-margin-top:12px}
+@media(min-width:1000px){.app button.aura-key-jump{display:none}}

@@ -9,8 +9,8 @@ export function About({onWardrobe,onStyle}:{onWardrobe:()=>void;onStyle:()=>void
    <div className="eyebrow">THE GIRL BEHIND THE CLOSET</div><h2 id="founder-heading">Founder story</h2>
    <blockquote>“I’m an environmental science girlie who’s also a fashion girlie: nature, earth and green loving.”</blockquote>
    <div className="founder-story">
-    <div><h3>It started with doll clothes</h3><p>I’ve been into fashion since I watched Project Runway and made clothes for my dolls in elementary and middle school.</p></div>
-    <div><h3>How I get dressed</h3><p>My favorite outfits start with classic staples that I can mix and match. I know my color season and what flatters my body type, and yes, I believe in girl math, especially when it’s cost per wear.</p></div>
+    <div><div><h3>It started with doll clothes</h3><p>I’ve been into fashion since I watched Project Runway and made clothes for my dolls in elementary and middle school.</p></div>
+    <div><h3>How I get dressed</h3><p>I love building outfits around classic basics I can mix and match. Knowing my color season and body type helps me pick what actually looks good on me. And yes, I’m a girl math believer, especially when it comes to cost per wear.</p></div></div>
     <div><h3>Why I built Outfit Muse</h3><p>Now I’m a software engineer who lights up around product, creative UI/UX design and entrepreneurship. Women in tech, economic empowerment through fintech, tech for good and volunteering are all close to my heart.</p><p>I built Outfit Muse so we can fall back in love with what we already own, get more out of every piece and take a beat before a retail therapy spree.</p></div>
    </div>
    <p className="founder-sign">Alison, founder</p>

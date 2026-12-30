@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
-import { auraSentence, styleAura } from './auraModel';
+import { archetypes, auraSentence, styleAura } from './auraModel';
 
 const empty=()=>initialProfile('test-user');
 const wardrobe=initialProfile('my-profile').wardrobe;
@@ -41,5 +41,17 @@ describe('style aura',()=>{
   expect(new Set(colors).size).toBe(3);
   const signature=pieces[0].id;
   expect(read('romantic',{[signature]:-1}).energies).not.toEqual(read('romantic').energies);
+ });
+});
+describe('archetypes and the Alice demo',()=>{
+ it('offers 20 distinct archetypes and gives Alice an aura unlike Alison\u2019s',()=>{
+  expect(new Set(archetypes.map(a=>a.name)).size).toBe(20);
+  const alice=initialProfile('alice'),mine=styleAura(initialProfile('my-profile')),hers=styleAura(alice);
+  if(!mine.revealed||!hers.revealed)throw new Error('Expected both auras to be revealed');
+  expect(hers.archetype.name).not.toBe(mine.archetype.name);
+  expect(hers.energies.map(e=>e.id)).toEqual(expect.arrayContaining(['street','coquette']));
+  expect(alice.preferences.colorSeason).toBe('True Summer');
+  const owned=new Set(alice.wardrobe.map(g=>g.id));
+  expect(alice.saved.flatMap(look=>look.items).filter(id=>!owned.has(id))).toEqual([]);
  });
 });

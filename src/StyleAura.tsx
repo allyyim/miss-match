@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, Circle, Pause, Play } from 'lucide-react';
 import type { Profile } from './model';
-import { auraSentence, styleAura } from './auraModel';
+import { archetypes, auraSentence, styleAura } from './auraModel';
 
 const capitalTone=(tone:string)=>tone.charAt(0).toUpperCase()+tone.slice(1);
 
@@ -36,6 +36,8 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
    {aura.energies.map((energy,index)=><span key={energy.id} className="aura-orb" style={{background:energy.color,transform:`rotate(${index*360/aura.energies.length}deg)`}}><i style={{background:energy.color}}/></span>)}
    <div className="aura-core"><span>{aura.stageName}<small>Level {aura.level}</small></span></div>
   </div>
+  <button type="button" className="aura-key-jump" onClick={()=>document.getElementById('aura-legend-title')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}><span aria-hidden="true">{aura.energies.slice(0,5).map(energy=><i key={energy.id} style={{background:energy.color}}/>)}</span>See your colour key<ChevronDown size={16} aria-hidden="true"/></button>
+  <p className="aura-archetype"><small>Your archetype</small><strong>{aura.archetype.name}</strong><span>{aura.archetype.line}</span></p>
   <p className="aura-sentence">{auraSentence(aura,turn)}</p>
   <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
   </div><div className="aura-details">
@@ -46,6 +48,7 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. Each colour shifts between soft pastel, bright and earthy to match your taste, and Not a match turns down what isn’t you. It never stops learning: every new piece, save, love and wear moves it on, with no final level. It’s a playful reflection, not a rule.</p>
    <label>Level {aura.level} · {aura.progress}% to level {aura.level+1}<progress max={100} value={aura.progress}/></label>
   </section>
+  <details className="aura-archetypes"><summary>All {archetypes.length} aura archetypes</summary><ul>{archetypes.map(item=><li key={item.name} aria-current={item.name===aura.archetype.name?'true':undefined}><strong>{item.name}</strong><span>{item.line}</span></li>)}</ul></details>
   </div>
  </section>;
 }

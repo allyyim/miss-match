@@ -5,7 +5,7 @@ export type AuraTone = 'soft pastel' | 'bright' | 'earthy';
 export type AuraEnergy = { id: string; name: string; color: string; tone: AuraTone; meaning: string; share: number; sources: AuraSource[]; words: string[]; vibes: string[] };
 export type Aura =
  | { revealed: false; hasStyle: boolean; hasPieces: boolean }
- | { revealed: true; level: number; stage: number; stageName: string; progress: number; energies: AuraEnergy[] };
+ | { revealed: true; level: number; stage: number; stageName: string; progress: number; archetype: Archetype; energies: AuraEnergy[] };
 
 export const auraStages = ['Baby aura', 'Growing aura', 'Blooming aura', 'Radiant aura'];
 const pointsPerLevel = 12;
@@ -18,12 +18,14 @@ const energies: (Omit<AuraEnergy, 'share' | 'sources' | 'tone'> & { bright: stri
  { id: 'earthy', name: 'Earthy sage', color: '#bfe0bd', bright: '#1fb45a', deep: '#7a8450', meaning: 'Greens, natural fibres and rewearing with care.', match: /green|sage|olive|linen|cotton|wool|rewear|repair|rediscover|brown|tan\b|taupe|autumn/, words: ['grounded', 'earthy', 'fresh-rooted'], vibes: ['new-leaf calm', 'wear-it-again wisdom'] },
  { id: 'playful', name: 'Playful peach', color: '#ffcaab', bright: '#ff7a1a', deep: '#c0673d', meaning: 'Weekends, denim, vintage and sunny colours.', match: /casual|weekend|picnic|vintage|90s|denim|butter|yellow|coral|peach|sneaker|spring/, words: ['playful', 'sunny', 'free-spirited'], vibes: ['weekend sunshine', 'throwback charm'] },
  { id: 'evening', name: 'Evening orchid', color: '#eeb2e0', bright: '#e5243b', deep: '#7c2e3a', meaning: 'Date nights, satin and rich reds.', match: /date|evening|dinner|satin|\bred\b|burgundy|merlot|crimson|halter|winter/, words: ['magnetic', 'after-dark', 'glowing'], vibes: ['candlelit allure', 'dinner-reservation energy'] },
+ { id: 'street', name: 'Streetwear slate', color: '#b9c2d6', bright: '#2f3fd6', deep: '#3f4a5c', meaning: 'Baggy shapes, denim and menswear-inspired layers.', match: /streetwear|baggy|oversized|androgyn|masculine/, words: ['off-duty', 'boundary-blurring', 'cool-headed'], vibes: ['city-sidewalk swagger', 'borrowed-from-the-boys ease'] },
+ { id: 'coquette', name: 'Coquette ballet', color: '#ffd3e6', bright: '#ff2e93', deep: '#b5657f', meaning: 'Bows, ruffles and unapologetically girly details.', match: /coquette|hyperfeminine|girly|ribbon|\bbows?\b/, words: ['coquettish', 'hyperfeminine', 'sugar-sweet'], vibes: ['ribbon-tied charm', 'ballet-slipper sweetness'] },
  { id: 'calm', name: 'Calm aqua', color: '#ade2df', bright: '#00bcc8', deep: '#4f7f78', meaning: 'Comfort, soft knits, teal and relaxed fits.', match: /comfort|relaxed|easy|breathable|knit|teal|turquoise|aqua|wide-leg|coverage|summer/, words: ['at-ease', 'breezy', 'serene'], vibes: ['sea-glass calm', 'soft-knit comfort'] }
 ];
 
 const tones: { name: AuraTone; match: RegExp }[] = [
- { name: 'soft pastel', match: /pastel|soft|blush|pink|cream|ivory|white|lilac|lavender|baby|butter|peach|romantic|lace|sheer|minimal|spring/ },
- { name: 'bright', match: /bright|bold|colou?rful|rainbow|primary|statement|vivid|neon|\bred\b|crimson|cobalt|royal|blue|yellow|orange|coral|fuchsia|emerald|playful|summer|winter/ },
+ { name: 'soft pastel', match: /pastel|soft|summer|blush|pink|cream|ivory|white|lilac|lavender|baby|butter|peach|romantic|lace|sheer|minimal|spring/ },
+ { name: 'bright', match: /bright|bold|colou?rful|rainbow|primary|statement|vivid|neon|\bred\b|crimson|cobalt|royal|blue|yellow|orange|coral|fuchsia|emerald|playful|(bright|deep|true) winter/ },
  { name: 'earthy', match: /earth|natural|neutral|brown|chocolate|olive|sage|\btan\b|camel|khaki|rust|terracotta|mustard|taupe|burgundy|merlot|linen|wool|autumn/ }
 ];
 
@@ -35,6 +37,30 @@ function shade(shades: string[], weights: number[]) {
  const color = '#' + [1, 3, 5].map(at => Math.round(channel(shades[first], at) * (1 - ratio) + channel(shades[second], at) * ratio).toString(16).padStart(2, '0')).join('');
  return { color, tone: tones[first].name };
 }
+
+export const archetypes: { name: string; pair: [string, string]; line: string }[] = ([
+ ['The Garden Romantic','romantic','earthy','Florals with your feet on the ground.'],
+ ['The Heritage Muse','classic','romantic','Heirloom polish with a soft heart.'],
+ ['The Quiet Luxe Minimalist','minimal','classic','Fewer, finer, forever.'],
+ ['The Boardroom Siren','polished','evening','Sharp by day, magnetic by night.'],
+ ['The Clean Line Executive','polished','minimal','Crisp tailoring and zero fuss.'],
+ ['The Ivy Scholar','classic','polished','Preppy layers with a library-card soul.'],
+ ['The Earth Keeper','earthy','classic','Timeless pieces, worn again and again.'],
+ ['The Coastal Dreamer','calm','minimal','Sea-glass calm and easy lines.'],
+ ['The Cozy Naturalist','earthy','calm','Soft knits, greens and slow mornings.'],
+ ['The Market Wanderer','playful','earthy','Sunny finds with a thrifted spirit.'],
+ ['The Retro Sunshine','playful','classic','Vintage cheer on classic bones.'],
+ ['The Candlelight Heroine','evening','romantic','Satin, lace and a little drama.'],
+ ['The Midnight Minimalist','evening','minimal','One black piece says it all.'],
+ ['The Soft Ballerina','coquette','romantic','Ribbons, blush and graceful shapes.'],
+ ['The Coquette Rebel','coquette','street','Bows on top, baggy on the bottom.'],
+ ['The Downtown Tomboy','street','minimal','Relaxed menswear ease, nothing extra.'],
+ ['The Skate Park Prep','street','classic','Argyle and denim with an easy slouch.'],
+ ['The Off-Duty Model','street','calm','Oversized comfort that still looks intentional.'],
+ ['The Bubblegum Icon','coquette','playful','Sweet, bright and a little nostalgic.'],
+ ['The After-Hours Doll','coquette','evening','Girly glamour once the sun goes down.']
+] as const).map(([name, first, second, line]) => ({name, line, pair: [first, second]}));
+export type Archetype = (typeof archetypes)[number];
 
 const styleFields: (keyof Preferences)[] = ['styles', 'colors', 'patterns', 'textures', 'silhouettes', 'jewelry', 'comfort', 'occasions', 'colorSeason', 'weather', 'sustainability', 'customTags'];
 const styleValues = (preferences: Preferences) => styleFields.flatMap(field => String(preferences[field] ?? '').toLowerCase().split(',').map(value => value.trim()).filter(Boolean));
@@ -85,6 +111,9 @@ export function styleAura(profile: Profile): Aura {
   return { ...energy, ...tint, sources, score: soften(fromStyle + fromWardrobe + fromLooks, passed.filter(text => match.test(text)).length) };
  }).filter(energy => energy.score > 0).sort((a, b) => b.score - a.score);
 
+ const strength = (id: string) => scored.find(energy => energy.id === id)?.score ?? 0;
+ const fit = ({pair}: Archetype) => strength(pair[0]) * strength(pair[1]) * 1000 + strength(pair[0]) + strength(pair[1]);
+ const archetype = [...archetypes].sort((a, b) => fit(b) - fit(a))[0];
  // Levels never run out; only the halo's look and name settle once it is radiant.
  const points = values.length + profile.wardrobe.length / 2 + looks.length * 3 + rejected.length / 3;
  const level = Math.floor(points / pointsPerLevel) + 1;
@@ -93,7 +122,7 @@ export function styleAura(profile: Profile): Aura {
  // Younger auras show fewer colours; custom wording that matches nothing still gets a gentle first glow.
  const shown = (scored.length ? scored : [{ ...energies[1], tone: 'soft pastel' as AuraTone, sources: ['My Style' as AuraSource], score: 1 }]).slice(0, level + 1);
  const total = shown.reduce((sum, energy) => sum + energy.score, 0);
- return { revealed: true, level, stage, stageName: auraStages[stage - 1], progress, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, tone: energy.tone, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
+ return { revealed: true, level, stage, stageName: auraStages[stage - 1], progress, archetype, energies: shown.map(({ score, ...energy }) => ({ id: energy.id, name: energy.name, color: energy.color, tone: energy.tone, meaning: energy.meaning, words: energy.words, vibes: energy.vibes, sources: energy.sources, share: Math.round(score / total * 100) })) };
 }
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);

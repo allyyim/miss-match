@@ -217,5 +217,6 @@ html,body{overscroll-behavior-y:none}
  .app .about-clear h1 br{display:none}
  .app .about-clear h1 em{margin-left:.3em}
  .app .about-clear>.lead{margin:0 0 8px}
- .founder-story{grid-template-columns:1fr 1fr 1.6fr;gap:22px}
+ .founder-story{grid-template-columns:1fr 1fr;gap:32px}
+ .founder-story>div:first-child{display:grid;align-content:start;gap:12px}
 }

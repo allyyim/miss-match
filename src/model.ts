@@ -12,7 +12,8 @@ export interface Garment {
 export interface Outfit { id: string; items: [string, string, string]; prompt: string; explanation: string; favorite: boolean; liked?: boolean; created: number }
 export interface Wear { id: string; items: string[]; date: number }
 export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean; colorSeason?: string }
-export interface Profile { id: 'my-profile' | 'test-user'; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; currentOutfit?: Outfit; wears: Wear[]; feedback: Record<string, number>; outfitFeedback?: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }
+export const profileNames = { 'my-profile': 'Alison', 'test-user': 'Test User', alice: 'Alice' } as const;
+export interface Profile { id: keyof typeof profileNames; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; currentOutfit?: Outfit; wears: Wear[]; feedback: Record<string, number>; outfitFeedback?: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }
 export const emptyPreferences = (): Preferences => ({ colorSeason: '', styles: '', colors: '', patterns: '', textures: '', silhouettes: '', jewelry: '', comfort: '', occasions: '', seasons: '', weather: '', sustainability: '', customTags: '', learning: true, cpw: true, showImpact: true, onboarded: false });
 export const myPreferences = (): Preferences => ({ ...emptyPreferences(), colorSeason: 'True Spring', styles: '90s minimalism, romantic, Scandinavian minimalism, preppy, office siren, date-night', colors: 'warm teal, pastel teal, warm red, coral, peach, butter yellow, leaf green, cream, camel, chocolate', patterns: 'solid, delicate floral', textures: 'fine knit, satin, lace, sheer', silhouettes: 'fitted, tailored, straight, A-line', jewelry: 'gold', comfort: 'classy, comfortable, understated', occasions: 'work, casual, dinner, evening', seasons: 'spring, summer, autumn, winter', sustainability: 'rewear and care', onboarded: true });
 const photos: Record<string, string> = {
@@ -92,4 +93,18 @@ export const demoWardrobe = (): Garment[] => [
  ({...item('merlot-knee-high-block-heel-boots','Merlot knee-high boots','shoes','merlot','solid','smooth','classic,office siren,preppy','work,dinner,date-night,evening','warm','knee-high block heel'),notes:'Leather upper. Side zipper. Rounded almond toe. Black block heel.'}),
  ({...item('nine-west-flats','Nude ballet flats','shoes','nude beige','solid','smooth','classic,minimalist,romantic,preppy','work,casual,dinner,date-night','light','rounded almond-toe ballet flat'),price:90,notes:'Nine West. Price entered by the owner: $90 USD. Low-cut upper, softly rounded almond toe and a thin tan sole. Material composition not confirmed.'})
 ];
-export function initialProfile(id: Profile['id']): Profile { return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 26}; }
+const alicePreferences = (): Preferences => ({ ...emptyPreferences(), colorSeason: 'True Summer', styles: 'streetwear, coquette, hyperfeminine, androgynous', colors: 'baby blue, baby pink, navy, grey, plum', patterns: 'argyle, graphic, solid', textures: 'denim, knit, lace', silhouettes: 'baggy, wide-leg, oversized, relaxed', jewelry: 'silver', comfort: 'more coverage, relaxed, easy movement', occasions: 'casual, weekend, picnic', seasons: 'spring, summer, autumn, winter', sustainability: 'rediscover pieces', customTags: 'masculine and feminine mix, bows', onboarded: true });
+const aliceCloset: Record<string, string> = {
+ 'white-cropped-teddy-tee':'streetwear', 'gray-argyle-collared-sweater':'androgynous', 'navy-tank-cardigan':'androgynous', 'white-boatneck':'',
+ 'pink-ruffle-tank':'coquette', 'pink-boatneck':'coquette', 'pale-pink-cropped-poplin-blouse':'coquette', 'baby-blue-vest':'coquette', 'pink-chenille-polo':'coquette', 'poolside-cardigan':'', 'plum-cardigan':'',
+ 'blue-jeans':'streetwear,baggy', 'taupe-wide-leg-trousers':'streetwear,baggy', 'black-trousers':'androgynous', 'heather-grey-pleated-micro-skirt':'coquette', 'floral-skirt':'coquette',
+ 'white-tennis-sneakers':'streetwear', 'black-loafers':'androgynous', 'black-boots':'streetwear', 'merlot-shiny-mary-janes':'coquette', 'nine-west-flats':'coquette'
+};
+function aliceProfile(): Profile {
+ const wardrobe = demoWardrobe().filter(g => g.id in aliceCloset).map(g => ({...g, styles: [...g.styles, ...aliceCloset[g.id].split(',').filter(Boolean)]}));
+ const looks: [string, string, string][] = [['white-cropped-teddy-tee','blue-jeans','white-tennis-sneakers'], ['pink-ruffle-tank','heather-grey-pleated-micro-skirt','merlot-shiny-mary-janes'], ['baby-blue-vest','taupe-wide-leg-trousers','black-loafers']];
+ const saved: Outfit[] = looks.map((items, index) => ({id: `alice-look-${index + 1}`, items, prompt: '', explanation: 'A favorite from Alice’s demo closet.', favorite: index === 0, created: 0}));
+ // Seeded at the latest version so owner-closet migrations never rewrite this demo.
+ return {id: 'alice', wardrobe, preferences: alicePreferences(), saved, currentOutfit: saved[0], wears: [], feedback: {}, outfitFeedback: {'white-boatneck|black-trousers|black-loafers': -1}, history: [], seedVersion: 42};
+}
+export function initialProfile(id: Profile['id']): Profile { if (id === 'alice') return aliceProfile(); return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 26}; }

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode} from 'react';
 import type { Garment } from './model';
 import type { AvatarArtwork } from './garmentArtwork';
 import fits from './photoFits.json';
@@ -14,14 +14,17 @@ export function photoFitArtwork(item: Garment): AvatarArtwork {
 }
 export function hasPhotoFit(item: Garment): boolean { return calibrated[item.image]?.category === item.category; }
 
-export function FittedPhoto({item, onError}: {item: Garment; onError?: (item: Garment) => void}) {
+export function FittedPhoto({item, onError, standIn}: {item: Garment; onError?: (item: Garment) => void; standIn?: ReactNode}) {
  const artwork = photoFitArtwork(item);
  const [failed, setFailed] = useState<string>();
+ const [loaded, setLoaded] = useState<string>();
+ const [retry, setRetry] = useState({src: '', count: 0});
+ const attempt = retry.src === artwork.src ? retry.count : 0;
  const collar = useId().replace(/:/g, '');
- if (!artwork.src || failed === artwork.src) return <g role="img" aria-label={`${item.name}: photo unavailable`}><title>{item.name}: photo unavailable</title></g>;
+ if (!artwork.src || failed === artwork.src) return <g role="img" aria-label={`${item.name}: photo unavailable`}><title>{item.name}: photo unavailable</title>{standIn}</g>;
  // Flat-lay uploads show the inside back collar and its label; on a body they sit behind the neck.
  const hideCollar = item.category === 'top' && !hasPhotoFit(item);
- const photo = <image className={`avatar-photo-${item.category}`} href={artwork.src} x={artwork.x} y={artwork.y} width={artwork.width} height={artwork.height} preserveAspectRatio="none" mask={hideCollar ? `url(#${collar})` : undefined} onError={() => { setFailed(artwork.src); onError?.(item); }}><title>{item.name} — {hasPhotoFit(item) ? 'fitted garment photograph' : 'uncalibrated photo placement'}</title></image>;
- if (!hideCollar) return photo;
+ const photo = <image className={`avatar-photo-${item.category}`} href={attempt ? `${artwork.src}?retry=${attempt}` : artwork.src} onLoad={() => setLoaded(artwork.src)} x={artwork.x} y={artwork.y} width={artwork.width} height={artwork.height} preserveAspectRatio="none" mask={hideCollar ? `url(#${collar})` : undefined} onError={() => { if (artwork.src!.startsWith('/') && attempt < 2) setRetry({src: artwork.src!, count: attempt + 1}); else { setFailed(artwork.src); onError?.(item); } }}><title>{item.name} — {hasPhotoFit(item) ? 'fitted garment photograph' : 'uncalibrated photo placement'}</title></image>;
+ if (!hideCollar) return standIn && loaded !== artwork.src ? <>{standIn}{photo}</> : photo;
  return <><mask id={collar} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="560"><rect width="240" height="560" fill="#fff"/><ellipse className="avatar-collar-opening" cx={artwork.x + artwork.width / 2} cy={artwork.y} rx={artwork.width * .11} ry={artwork.height * .1} fill="#000"/></mask>{photo}</>;
 }
