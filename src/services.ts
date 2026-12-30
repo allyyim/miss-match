@@ -5,7 +5,7 @@ import type { Conditions, Daypart, RecommendationContext } from './weatherContex
 import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 40;
+const SEED_VERSION = 41;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135], 'blue-jeans': [70]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -25,6 +25,7 @@ const seedAdditions: Record<number, string[]> = {
   27: ['oatmeal-cardigan'],
   30: ['baby-blue-vest'],
  40: ['pink-ruffle-tank'],
+ 41: ['buttercream-linen-top'],
  36: ['pink-chenille-polo','black-patent-flats','plum-cardigan'],
  // Versions 24 and 25 were already live before these pieces were listed under them.
   33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],
@@ -278,7 +279,7 @@ export const WearHistoryService = {
 const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
 const lexicon: Record<string, string[]> = {
  'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'],
- floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red','crimson'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
+ floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red','crimson'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','buttercream','yellow','lemonade'], poolside:['poolside'],
  satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters','pullover','pullovers','jumper','jumpers','knitwear'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
  flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt','skirts','skort','skorts'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
 };

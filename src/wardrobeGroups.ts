@@ -60,7 +60,7 @@ function shadeLightness(color:string){
  const named=color.split(/[^a-z]+/).flatMap(word=>lightness[word]??[]);
  const base=named.length?Math.max(...named):50;
  if(/\bpale\b/.test(color))return base+20;
- if(/\b(?:baby|light|butter)\b/.test(color))return base+15;
+ if(/\b(?:baby|light|butter|buttercream)\b/.test(color))return base+15;
  return /\b(?:dark|deep)\b/.test(color)?base-15:base;
 }
 

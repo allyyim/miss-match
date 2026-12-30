@@ -22,6 +22,7 @@ TOPS = {
 	'tops/blush-bodysuit': (.69, .25, 'long', 254),
 	'tops/black-sheer-blouse': (.84, .26, 'long', 249),
 	'tops/pink-ruffle-tank': (.99, .2, 'sleeveless', 250),
+	'tops/buttercream-linen-top': (.99, .08, 'sleeveless', 254),
 	'tops/green-knit-top': (.648, .25, 'long', 246),
 	'tops/black-boatneck-top': (.80, .23, 'long', 250),
 	'tops/pink-boatneck-top': (.80, .23, 'long', 250),
@@ -179,6 +180,11 @@ def top(stem, settings):
 		body_strip(result, stem, image, [(133, h * .19, 108, 132), (153, h * .39, 95, 145), (174, h * .51, 90, 150),
 							  (196, h * .66, 93, 147), (216, h * .75, 94.5, 145.5), (hem, h - 1 - h * .01, 93.5, 146.5)], *rows(image))
 		return result
+	if stem == 'tops/buttercream-linen-top':
+		# Narrow straps sit on the shoulders and the split hem flares over the hips.
+		body_strip(result, stem, image, [(140, 0, 86, 154), (159, h * .13, 86, 154), (178, h * .30, 89, 151), (214, h * .60, 93, 147),
+							  (hem, h - 1, 90, 150)], *edges(image))
+		return cover_torso(result)
 	if sleeve == 'sleeveless':
 		# No sleeves to pose: the whole silhouette, cap shoulders included, maps onto the torso.
 		body_strip(result, stem, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),

@@ -6,7 +6,7 @@ const families = [
  ['gray', 'Grey', '#9a9896', /\b(gray|grey|silver)\b/],
  ['red', 'Red & burgundy', '#8f2436', /\b(red|crimson|merlot|burgundy)\b/],
  ['pink', 'Pink', '#eeb6c0', /\b(pink|blush|rose)\b/],
- ['yellow', 'Yellow', '#f2d877', /\b(yellow|gold)\b/],
+ ['yellow', 'Yellow', '#f2d877', /\b(yellow|buttercream|gold)\b/],
  ['green', 'Green', '#8ba378', /\b(green|sage|olive)\b/],
  ['blue', 'Blue', '#4a6a94', /\b(blue|navy|denim|turquoise|teal|aqua)\b/],
  ['purple', 'Plum & purple', '#5c2e40', /\b(purple|plum|lilac|lavender)\b/]

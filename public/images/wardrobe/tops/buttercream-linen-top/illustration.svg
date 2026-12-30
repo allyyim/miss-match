@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Buttercream linen sleeveless top</title>
+ <desc id="desc">A fitted buttercream linen top with wide straps, a sweetheart collar, white lace trim, buttons and a split hem.</desc>
+ <path d="M70 34L90 30Q90 72 96 92L120 108L144 92Q150 72 150 30L170 34Q168 82 178 100Q166 140 164 164Q168 204 186 248L132 254L120 214L108 254L54 248Q72 204 76 164Q74 140 62 100Q72 82 70 34Z" fill="#f4e9cd" stroke="#c9b78e" stroke-width="1.4" stroke-linejoin="round"/>
+ <path d="M90 30Q90 72 96 92L120 108L144 92Q150 72 150 30M54 248L108 254L120 214L132 254L186 248" fill="none" stroke="#fffdf6" stroke-width="4" stroke-dasharray="1 4" stroke-linecap="round"/>
+ <path d="M96 92L104 124L120 110L136 124L144 92L120 108Z" fill="#fbf3dc" stroke="#c9b78e" stroke-linejoin="round"/>
+ <path d="M84 100Q100 160 86 250M156 100Q140 160 154 250M120 110V214" fill="none" stroke="#c9b78e" stroke-width=".8"/>
+ <g fill="#fbf6e8" stroke="#b8a57a" stroke-width=".8"><circle cx="120" cy="122" r="3"/><circle cx="120" cy="138" r="3"/><circle cx="120" cy="154" r="3"/><circle cx="120" cy="170" r="3"/><circle cx="120" cy="186" r="3"/><circle cx="120" cy="202" r="3"/></g>
+</svg>
