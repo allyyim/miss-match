@@ -1,4 +1,5 @@
 body:has(dialog[open]){overflow:hidden}
+html,body{overscroll-behavior-y:none}
 @media(hover:none) and (pointer:coarse){html{touch-action:pan-x pan-y;overflow-x:clip}body{overflow-x:clip}}
 .welcome-dialog,.admin-dialog,.garment-editor{color:#49352f;border:1px solid #e6d6c9;border-radius:18px;background:#fff8ed;box-shadow:0 20px 70px #21141033;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
 .welcome-dialog::backdrop,.admin-dialog::backdrop,.garment-editor::backdrop{background:#21141088}

@@ -22,13 +22,13 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
  });
  it('uses the shell-toe white sneaker construction in standalone artwork and on the doll',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe,shoes=wardrobe.find(g=>g.id==='white-tennis-sneakers')!;
-  const asset=readFileSync('public/images/wardrobe/shoes/white-sneakers/illustration.svg','utf8');for(const detail of ['Superstar-style','shell toes','tonal side panels','perforations','white laces','cupsoles'])expect(asset).toContain(detail);
-  const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={shoes}/>);expect(html).toContain('class="avatar-shell-toe"');expect(shoes.image).toBe('/images/wardrobe/shoes/white-sneakers/cutout.png');
+  const asset=readFileSync('public/images/wardrobe/shoes/white-sneakers/illustration.svg','utf8');for(const detail of ['Time Off','retro toe cap','white laces','sporty sole'])expect(asset).toContain(detail);
+  const html=renderToStaticMarkup(<OutfitAvatar top={wardrobe[0]} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={shoes}/>);expect(html).not.toContain('avatar-shell-toe');expect(shoes.image).toBe('/images/wardrobe/shoes/white-sneakers/cutout.png');
  });
- it('renders the mocha cotton boatneck with long sleeves and fine ribbing',()=>{
+ it('renders the cotton boatneck with long sleeves and fine ribbing',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe,top=wardrobe.find(g=>g.id==='brown-boatneck')!;
   const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='black-loafers')!}/>);
-  expect(top).toMatchObject({material:'100% cotton',neckline:'boatneck',sleeveLength:'long',texture:'ribbed cotton'});expect(html).toContain('class="avatar-boatneck"');expect(html).toContain('class="avatar-ribbed-texture"');expect(html).toContain('fill="#71584e"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);
+  expect(top).toMatchObject({material:'94% cotton, 6% elastane',neckline:'boatneck',sleeveLength:'long',texture:'ribbed cotton'});expect(html).toContain('class="avatar-boatneck"');expect(html).toContain('class="avatar-ribbed-texture"');expect(html).not.toContain('class="avatar-exposed-arms"');expect(html).toMatch(/class="avatar-top"[^>]+ 252 /);
  });
  it('matches the trouser and pink poplin SVGs to the supplied photo construction',()=>{
   const trousers=readFileSync('public/images/wardrobe/bottoms/tan-wide-leg-trousers/illustration.svg','utf8'),blouse=readFileSync('public/images/wardrobe/tops/pink-poplin-blouse/illustration.svg','utf8');
@@ -175,14 +175,14 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   expect(croppedBoots).toContain('class="avatar-ankles"');
   expect(croppedBoots.indexOf('class="avatar-shoes"')).toBeLessThan(croppedBoots.indexOf('class="avatar-bottom"'));
  });
- it('uses the red teddy tee and metadata-based skirt lengths', () => {
+ it('uses the white teddy tee and metadata-based skirt lengths', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
   const top = wardrobe.find(g => g.id === 'white-cropped-teddy-tee')!;
   const midi = wardrobe.find(g => g.id === 'floral-skirt')!;
   const shoes = wardrobe.find(g => g.id === 'merlot-knee-high-block-heel-boots')!;
   const render = (silhouette:string) => renderToStaticMarkup(<OutfitAvatar top={top} bottom={{...midi, name:'Skirt', silhouette}} shoes={shoes}/>);
   const markup = render('midi');
-  expect(markup).toContain('class="avatar-top"'); expect(markup).toContain('fill="#bd555b"');
+  expect(markup).toContain('class="avatar-top"'); expect(markup).not.toContain('#bd555b');
   expect(markup).toContain('class="avatar-teddy"');
   expect(markup).toContain('165 400 L75 400');
   expect(render('mini')).toContain('165 310 L75 310');
@@ -272,7 +272,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    const top=wardrobe.find(g=>g.id==='gray-argyle-collared-sweater')!;
    const html=renderToStaticMarkup(<OutfitAvatar top={top} bottom={wardrobe.find(g=>g.id==='blue-jeans')!} shoes={wardrobe.find(g=>g.id==='white-tennis-sneakers')!}/>);
    const artwork=readFileSync('public/images/wardrobe/tops/argyle-sweater/illustration.svg','utf8');
-   for(const color of ['#a49fa0','#c98f99','#e8cfd5','#c5bfc0']){expect(html).toContain(color);expect(artwork).toContain(color);}
+   for(const color of ['#9c1f2b','#d9bc8c','#8fc0d2'])expect(artwork).toContain(color);
    expect(html).toContain('L120 153 L103 136');
    expect(html).toMatch(/class="avatar-top-pattern"[^>]+clip-path="url\(#/);
   });

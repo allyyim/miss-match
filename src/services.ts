@@ -1,12 +1,14 @@
 import { demoWardrobe, illustrationPath, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
+import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 25;
+const SEED_VERSION = 26;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
+  25: ['pink-boatneck','white-boatneck'],
  23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
@@ -27,6 +29,16 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.sample&&sourcePhotoPath(g.id)===image)g={...g,image:wardrobeCutoutPath(image)};
   const replacement = g.id===legacyBlackBoots.id?legacyBlackBoots:defaults.find(item => item.id === g.id);
   if (!g.sample || !replacement) return g;
+  // The mocha boatneck was exchanged for black; values the owner edited are kept.
+  if(g.id==='brown-boatneck'){
+   if(g.name!=='Mocha brown ribbed boatneck long-sleeve top')return g;
+   const material=g.material==='100% cotton'?{material:replacement.material,materialSource:undefined}:{};
+   return {...g,...material,name:replacement.name,color:g.color==='mocha brown'?replacement.color:g.color,price:g.price===undefined||g.demoPrice?replacement.price:g.price,demoPrice:false,notes:g.notes.includes('HomeStretch')||g.notes===''?replacement.notes:g.notes,productUrl:replacement.productUrl};
+  }
+  if(g.id==='gray-argyle-collared-sweater'){
+   if(g.color==='gray pink')g={...g,color:replacement.color};
+   if(g.material==='100% cashmere' && g.materialSource)g=referenceMaterials([{...g,material:'',materialSource:undefined}])[0];
+  }
   const defaultNotes = g.notes === '' || g.notes === replacement.notes || (g.id === 'pale-pink-cropped-poplin-blouse' && g.notes === 'Tie bow at the neckline.');
   const defaultImage = g.image === replacement.image || g.image === illustrationPath(g.id);
   const construction = defaultNotes && defaultImage ? {sleeveLength:g.sleeveLength ?? replacement.sleeveLength,neckline:g.neckline ?? replacement.neckline} : {};
@@ -44,7 +56,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes);
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)||(g.material==='100% cotton'&&oldNotes)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:g.color==='muted bright white'?replacement.color:g.color,silhouette:g.silhouette==='cropped'?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes?replacement.notes:g.notes};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:['muted bright white','red'].includes(g.color)?replacement.color:g.color,silhouette:g.silhouette==='cropped'?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
   }
   if(g.id==='black-trousers'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
@@ -57,7 +69,7 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    const oldNotes=g.notes===''||g.notes==='Short sleeves.';
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   return {...g,...construction,...ownerMaterial,...ownerPrice,name:['Butter-yellow boatneck knit','Butter-yellow boatneck knit T-shirt'].includes(g.name)?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,color:g.color==='butter yellow'?replacement.color:g.color,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:oldPhoto&&oldNotes&&g.neckline==='boatneck'?replacement.neckline:construction.neckline??g.neckline,notes:oldNotes?replacement.notes:g.notes};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:['Butter-yellow boatneck knit','Butter-yellow boatneck knit T-shirt'].includes(g.name)?replacement.name:g.name,image:oldPhoto?replacement.image:g.image,color:g.color==='butter yellow'?replacement.color:g.color,silhouette:g.silhouette==='fitted'?replacement.silhouette:g.silhouette,neckline:oldPhoto&&oldNotes&&g.neckline==='boatneck'?replacement.neckline:construction.neckline??g.neckline,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
   }
   if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/black-knee-boots/illustration.svg'?replacement.image:g.image};
   if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/merlot-knee-boots/illustration.svg'?replacement.image:g.image};
@@ -79,9 +91,9 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   return {...g, ...construction, image: g.image === illustrationPath(g.id) ? replacement.image : g.image,
    texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && ['knit','cashmere knit'].includes(g.texture)) || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
    name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
-   color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && g.color === 'muted bright white') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
+   color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && ['muted bright white','red'].includes(g.color)) || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
    silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
-   notes: (g.id==='white-tennis-sneakers' && g.notes==='Veja-style reference.') || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
+   notes: (g.id==='white-tennis-sneakers' && (g.notes==='Veja-style reference.' || g.notes.startsWith('All-white Adidas Superstar-style'))) || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
  });
  const remapped: Record<string, string> = {};
  const duplicateBoots=wardrobe.find(g=>g.id===legacyBlackBoots.id && g.sample);
@@ -227,10 +239,15 @@ export function interpret(prompt: string): Intent {
   const unit=degrees&&(degrees[2]?.startsWith('c'))?'C':'F';
  const temperatureC=degrees ? unit==='F'?(Number(degrees[1])-32)*5/9:Number(degrees[1]) : undefined;
  const temperatureError=temperatureC!==undefined && (temperatureC < -90 || temperatureC > 60) ? 'Please enter a temperature between -130°F and 140°F (or -90°C and 60°C).' : undefined;
+ // A typed "feels like" value counts alongside the stated temperature.
+ const felt=text.match(/\bfeels[ -]like\s+(-?\d+(?:\.\d+)?)\s*(?:(?:°|degrees?)\s*)?(c(?:elsius)?|f(?:ahrenheit)?)?(?=\s*(?:[°,.;!?)]|$))/);
+ const feltC=felt ? felt[2]?.startsWith('c')?Number(felt[1]):(Number(felt[1])-32)*5/9 : undefined;
+ const stated=[temperatureC,feltC].filter((value):value is number=>value!==undefined);
+ const chilly=stated.some(value=>value<16);
  const snow=hasPositiveCue(text,/\b(?:snow|snowy|snowing|icy(?![ -]+(?:blue|palette|colou?rs?|mood|vibes?|tones?))|ice(?![ -]+(?:princess|queen|skating|rink|vibes?|blue)))\b/g);
  return {required:[...new Set(required)],excluded:[...new Set(excluded)],styles,occasions,seasons,snow,temperatureC,temperature:degrees?`${Number(degrees[1])}°${unit}`:undefined,temperatureError,
-  cold:snow || (temperatureC!==undefined?temperatureC<16:hasPositiveCue(text,/\b(cold|cool|chilly|winter|warm layers)\b/g)),
-  hot:temperatureC!==undefined?temperatureC>=25:hasPositiveCue(text,/\b(hot|heat|summer|warm weather|warm day|breathable)\b/g),
+  cold:snow || (stated.length?chilly:hasPositiveCue(text,/\b(cold|cool|chilly|winter|warm layers)\b/g)),
+  hot:stated.length?!chilly && stated.some(value=>value>=25):hasPositiveCue(text,/\b(hot|heat|summer|warm weather|warm day|breathable)\b/g),
   rain:hasPositiveCue(text,/\b(rain|rainy|wet|rain-ready)\b/g),wind:hasPositiveCue(text,/\b(wind|windy|breezy)\b/g),novelty:/\b(different|rediscover|new combination)\b/.test(text),
   monochrome:hasPositiveCue(text,/\b(monochrome|monochromatic|tonal|tone on tone)\b/g),
   spring:hasPositiveCue(text,/\b(spring|easter)\b/g), picnic:hasPositiveCue(text,/\b(picnic|picnics)\b/g), cute:hasPositiveCue(text,/\b(cute|sweet|playful)\b/g)};
@@ -412,12 +429,14 @@ function withConditions(intent: Intent, prompt: string, weather?: Conditions): I
  const sky = statedSky(prompt);
  const stated = intent.temperatureC !== undefined || intent.cold || intent.hot || sky.warm || intent.seasons.some(season => season !== 'spring');
  const denied = (word: string) => new RegExp(`\\b(?:no|not|without)\\s+(?:${word})`).test(text);
- const felt = weather.apparentTemperatureC ?? weather.temperatureC;
+ // Either reading can signal cold or heat; cold wins so there is never too little to wear.
+ const readings = [weather.temperatureC, weather.apparentTemperatureC].filter((value): value is number => value !== undefined);
+ const chilly = readings.some(value => value < 16), heat = !chilly && readings.some(value => value >= 25);
  const tooWarmForSnow = sky.warm || intent.hot || (intent.temperatureC ?? 0) >= 16;
  const snow = intent.snow || (!!weather.snow && !denied('snow') && !sky.dry && !tooWarmForSnow);
  return {...intent, snow,
-  cold: intent.cold || (!stated && (snow || (felt !== undefined && felt < 16))),
-  hot: intent.hot || ((!stated || (sky.warm && !intent.cold && intent.temperatureC === undefined)) && felt !== undefined && felt >= 25),
+  cold: intent.cold || (!stated && (snow || chilly)),
+  hot: intent.hot || ((!stated || (sky.warm && !intent.cold && intent.temperatureC === undefined)) && heat),
   rain: intent.rain || (!!weather.rain && !denied('rain') && !sky.dry),
   wind: intent.wind || ((weather.windKmh ?? 0) >= 30 && !denied('wind') && !sky.calm)};
 }
@@ -459,8 +478,11 @@ function recommend(profile: Profile, prompt: string, locked: Partial<Record<Garm
   }]));
   const ranked: RankedOutfit[] = [];
   const clashingPrints = new Set<RankedOutfit>();
+  // Boatnecks differ only by colour, so a named colour has to land on the boatneck itself.
+  const boatnecks = intent.required.includes('boatneck') ? available.filter(g => intent.required.every(term => matchesGarment(g,term))) : [];
   for (const top of groups[0]) for (const bottom of groups[1]) for (const shoes of groups[2]) {
    const items: Items = [top,bottom,shoes]; if (!intent.required.every(term => items.some(g => matchesGarment(g,term)))) continue;
+   if (boatnecks.length && !items.some(g => boatnecks.includes(g))) continue;
    const parts = items.map(g => garmentScores.get(g.id)!);
    const ids: [string,string,string] = [top.id,bottom.id,shoes.id];
    let variety = 0;

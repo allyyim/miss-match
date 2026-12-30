@@ -20,7 +20,7 @@ const jeans:MaterialReference={retailer:"Levi's",product:'501 Original Fit, Sals
 
 export function testUserMaterialReference(item:Garment):MaterialReference|undefined {
  const details=`${item.name} ${item.silhouette} ${item.texture} ${item.pattern}`.toLowerCase();
- if(item.category==='top') return /cashmere/.test(details) || (item.sample && ['gray-argyle-collared-sweater','chocolate-knit'].includes(item.id)) ? cashmere : /sheer|chiffon/.test(details)?chiffon:/knit|sweater|cardigan|wool/.test(details)?wool:cotton;
+ if(item.category==='top') return /cashmere/.test(details) || (item.sample && ['chocolate-knit'].includes(item.id)) ? cashmere : /sheer|chiffon/.test(details)?chiffon:/knit|sweater|cardigan|wool/.test(details)?wool:cotton;
  if(item.category!=='bottom') return undefined;
  if(/skirt/.test(details)) return /denim/.test(details)?denimSkirt:/floral|midi|pleated/.test(details)?pleated:skirt;
  return /\bjeans?\b/.test(details)?jeans:trousers;

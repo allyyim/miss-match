@@ -21,7 +21,7 @@ describe('Test User reference materials',()=>{
   const mine=initialProfile('my-profile');
   const seeded=applyDemoPrices(mine);
   expect(seeded.wardrobe.find(g=>g.id==='blue-jeans')?.material).toBe('99% cotton, 1% elastane');
-  for(const id of ['gray-argyle-collared-sweater','chocolate-knit']) expect(seeded.wardrobe.find(g=>g.id===id)?.material).toBe('100% cashmere');
+  for(const id of ['chocolate-knit']) expect(seeded.wardrobe.find(g=>g.id===id)?.material).toBe('100% cashmere');
   const item={...mine.wardrobe[0],material:'95% linen, 5% elastane'};
   expect(referenceMaterials([item])[0]).toBe(item);
   const added={...item,id:'custom-jeans',name:'Wide-leg jeans',category:'bottom' as const,sample:false,material:''};
@@ -29,7 +29,7 @@ describe('Test User reference materials',()=>{
   expect(demoPurchasePrices([added],'my-profile')[0].material).toBe('');
  });
  it('corrects prior reference wool to cashmere without overwriting entered labels',()=>{
-  const top=demoWardrobe().find(g=>g.id==='gray-argyle-collared-sweater')!;
+  const top=demoWardrobe().find(g=>g.id==='chocolate-knit')!;
   const wool=testUserMaterialReference({...top,id:'other-knit',name:'Merino sweater',texture:'wool'})!;
   expect(referenceMaterials([{...top,material:wool.composition,materialSource:wool}])[0].material).toBe('100% cashmere');
   const entered={...top,material:'80% cashmere, 20% wool'};

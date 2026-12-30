@@ -1,5 +1,8 @@
 .studio-weather{max-width:850px;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:0 0 18px;color:#6b5851;font-size:.79rem;line-height:1.5}
-.studio-weather small{flex-basis:100%;font-size:.75rem}
+.studio-weather small{font-size:.75rem}
+.weather-info summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;list-style:none;cursor:pointer}
+.weather-info summary::-webkit-details-marker{display:none}
+.weather-info[open]{flex-basis:100%}
 .studio-weather .text-button{min-height:44px;font-size:.8rem}
 .weather-search label{display:block;margin-bottom:6px}
 .weather-search>div{display:flex;gap:8px;flex-wrap:wrap}

@@ -21,7 +21,7 @@ describe('comparable prices', () => {
  });
  it('provides DSW estimates for previously uncovered shoes', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;
-  for (const id of ['white-tennis-sneakers', 'black-loafers', 'merlot-knee-high-block-heel-boots']) {
+  for (const id of ['black-loafers', 'merlot-knee-high-block-heel-boots']) {
    const shoes = wardrobe.find(g => g.id === id)!;
    expect(priceReference(shoes)).toMatchObject({retailer:'DSW', currency:'USD'});
    expect(shoes.price).toBeUndefined();
@@ -33,7 +33,7 @@ describe('comparable prices', () => {
   expect(references.length).toBeGreaterThan(wardrobe.length / 2);
   for (const reference of references) {
    expect(reference.price).toBeGreaterThan(0);
-   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : reference.retailer === 'DSW' ? 'www.dsw.com' : reference.retailer === 'Franco Sarto' ? 'www.francosarto.com' : 'www.stevemadden.com');
+   expect(new URL(reference.url).hostname).toBe(reference.retailer === 'Aritzia' ? 'www.aritzia.com' : reference.retailer === 'DSW' ? 'www.dsw.com' : reference.retailer === 'Franco Sarto' ? 'www.francosarto.com' : reference.retailer === "Dr. Scholl's" ? 'www.drschollsshoes.com' : 'www.stevemadden.com');
   }
  });
 });

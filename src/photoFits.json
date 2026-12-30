@@ -15,8 +15,16 @@
     "src": "/images/wardrobe/tops/green-knit-top/fitted.png",
     "category": "top"
   },
-  "/images/wardrobe/tops/mocha-boatneck-top/cutout.png": {
-    "src": "/images/wardrobe/tops/mocha-boatneck-top/fitted.png",
+  "/images/wardrobe/tops/black-boatneck-top/cutout.png": {
+    "src": "/images/wardrobe/tops/black-boatneck-top/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/pink-boatneck-top/cutout.png": {
+    "src": "/images/wardrobe/tops/pink-boatneck-top/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/white-boatneck-top/cutout.png": {
+    "src": "/images/wardrobe/tops/white-boatneck-top/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/ivory-square-neck-top/cutout.png": {
@@ -43,8 +51,8 @@
     "src": "/images/wardrobe/tops/red-cardigan/fitted.png",
     "category": "top"
   },
-  "/images/wardrobe/tops/red-teddy-tee/cutout.png": {
-    "src": "/images/wardrobe/tops/red-teddy-tee/fitted.png",
+  "/images/wardrobe/tops/white-teddy-tee/cutout.png": {
+    "src": "/images/wardrobe/tops/white-teddy-tee/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/navy-sleeveless-cardigan/cutout.png": {

@@ -22,14 +22,16 @@ TOPS = {
 	'tops/blush-bodysuit': (.69, .25, 'long', 254),
 	'tops/black-sheer-blouse': (.84, .26, 'long', 249),
 	'tops/green-knit-top': (.70, .25, 'long', 246),
-	'tops/mocha-boatneck-top': (.77, .23, 'long', 250),
+	'tops/black-boatneck-top': (.80, .23, 'long', 250),
+	'tops/pink-boatneck-top': (.80, .23, 'long', 250),
+	'tops/white-boatneck-top': (.80, .23, 'long', 250),
 	'tops/ivory-square-neck-top': (.78, .27, 'long', 248),
 	'tops/lemonade-cardigan': (.99, .19, 'short', 244),
 	'tops/poolside-cardigan': (.71, .27, 'long', 254),
-	'tops/argyle-sweater': (.84, .24, 'long', 246),
+	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
 	'tops/red-cardigan': (.84, .24, 'long', 249),
-	'tops/red-teddy-tee': (.99, .20, 'short', 254),
+	'tops/white-teddy-tee': (.99, .20, 'short', 254),
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 }
@@ -45,7 +47,7 @@ SHOES = {
 	'shoes/black-loafers': ('flat', [(0, .13), (.23, .18), (.70, .87), (.70, 1), (.40, 1), (.12, .65), (0, .40)], -33),
 	'shoes/merlot-mary-janes': ('flat', [(0, .06), (.28, .10), (.72, .73), (.70, 1), (.38, 1), (0, .60)], -32),
 	'shoes/nude-ballet-flats': ('flat', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
-	'shoes/white-sneakers': ('sneakers', [(0, .49), (.68, .43), (1, .53), (1, .96), (.5, 1), (0, .86)], -90),
+	'shoes/white-sneakers': ('sneakers', [(0, 0), (.5, 0), (.5, 1), (0, 1)], None),
 }
 
 
@@ -179,11 +181,14 @@ def open_neck(result, stem):
 	draw = ImageDraw.Draw(opening)
 	if stem == 'tops/ivory-square-neck-top':
 		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 157)), fill=255)
+	elif stem == 'tops/argyle-sweater':
+		# Back collar and label only; the buttoned placket below stays.
+		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(107, 119), (133, 119), (133, 134), (120, 145), (107, 134)]], fill=255)
 	elif stem in ['tops/magnolia-poplin-shirt', 'tops/green-knit-top', 'tops/red-cardigan', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
 		depth = 168 if stem == 'tops/black-sheer-blouse' else 158
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
 	else:
-		bounds = (97, 121, 143, 148) if stem == 'tops/mocha-boatneck-top' else (103, 119, 137, 150)
+		bounds = (97, 121, 143, 148) if stem.endswith('-boatneck-top') else (103, 119, 137, 150)
 		draw.ellipse(tuple(v*SCALE for v in bounds), fill=255)
 	data = np.array(result)
 	data[..., 3] = np.minimum(data[..., 3], 255-np.array(opening))

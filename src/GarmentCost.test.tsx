@@ -10,15 +10,15 @@ describe('GarmentCost', () => {
  it('labels a linked reference estimate', () => {
   const html = render({wears: 2});
   expect(html).toContain('class="garment-cost"');
-  expect(html).toContain('Estimated $35.00 / wear');
-  expect(html).toContain('href="https://www.dsw.com/');
+  expect(html).toContain('Estimated $37.50 / wear');
+  expect(html).toContain('href="https://www.drschollsshoes.com/');
   expect(html).toContain('not your purchase price');
  });
  it('prefers the actual price, including zero', () => {
   const html = render({wears: 2, price: 40});
   expect(html).toContain('$20.00 / wear');
   expect(html).not.toContain('Estimated');
-  expect(html).not.toContain('dsw.com');
+  expect(html).not.toContain('drschollsshoes.com');
   expect(render({wears: 2, price: 0})).toContain('$0.00 / wear');
  });
  it('labels converted prices as estimates', () => {
@@ -38,7 +38,7 @@ describe('GarmentCost', () => {
   const html=render({price:69.99,wears:2,demoPrice:true});
   expect(html).toContain('$35.00 / wear');
   expect(html).toContain('Sample purchase price');
-  expect(html).toContain('DSW');
+  expect(html).toContain('Dr. Scholl&#x27;s');
   expect(html).not.toContain('Based on your purchase price');
  });
  it('exposes a reusable summary', () => {

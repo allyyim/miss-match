@@ -2,7 +2,7 @@ import { demoWardrobe, illustrationPath, type Garment } from './model';
 
 const samples = new Map(demoWardrobe().map(item=>[item.id,item]));
 export function garmentArtwork(item:Garment):string {
- if(!item.sample || samples.get(item.id)?.image!==item.image) return item.image;
+ if(!item.sample || samples.get(item.id)?.image!==item.image) return item.illustration ?? item.image;
  return illustrationPath(item.id);
 }
 

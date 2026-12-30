@@ -33,7 +33,6 @@ EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 # Hangers and neck forms that the matting model keeps as foreground. Each entry holds the
 # photo's SHA-256 prefix, the lowest affected row, and the pixels to erase.
 HARDWARE = {
-    "tops/argyle-sweater": ("aaf21b", 85, lambda y, r, g, b: (y < 48) | ((y < 80) & (r - b > 35))),
     "tops/black-sheer-blouse": ("5b9dc0", 210, lambda y, r, g, b: y < 196),
     "tops/blush-bodysuit": ("3e4c92", 135, lambda y, r, g, b: (y < 125) & ~((r - g > 12) & (r > 100))),
     "bottoms/floral-midi-skirt": ("d65e8a", 195, lambda y, r, g, b: y < 181),

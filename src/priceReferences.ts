@@ -6,7 +6,7 @@ export interface PriceReference {
  product: string;
  url: string;
  checked: string;
- retailer: 'Aritzia' | 'Steve Madden' | 'DSW' | "Levi's" | 'Franco Sarto' | 'Adidas';
+ retailer: 'Aritzia' | 'Steve Madden' | 'DSW' | "Levi's" | 'Franco Sarto' | 'Adidas' | "Dr. Scholl's";
 }
 const checked = '2026-12-29';
 const shirt: PriceReference = {price:98, currency:'USD', product:'Archive Poplin Shirt', url:'https://www.aritzia.com/us/en/product/archive-poplin-shirt/131200.html', checked, retailer:'Aritzia'};
@@ -20,9 +20,9 @@ const croppedBlouse: PriceReference = {price:98, currency:'USD', product:'Wordsw
 const argyle: PriceReference = {price:128, currency:'USD', product:'Peggy Sweater', url:'https://www.aritzia.com/us/en/product/peggy-sweater/112684.html', checked, retailer:'Aritzia'};
 const floralSkirt: PriceReference = {price:160, currency:'USD', product:'Twirl Pleated Skirt', url:'https://www.aritzia.com/us/en/product/twirl-pleated-skirt/119054.html', checked, retailer:'Aritzia'};
 const blackBoots: PriceReference = {price:139.95, currency:'USD', product:'Aria Black Knee-High Boot', url:'https://www.stevemadden.com/collections/classic-black/products/aria-black', checked, retailer:'Steve Madden'};
-const brownBoots: PriceReference = {price:200, currency:'USD', product:'Franco Flexa Blix Knee High Boot', url:'https://www.francosarto.com/browse/shoes/womens/boots/knee-high-boots', checked, retailer:'Franco Sarto'};
+const brownBoots: PriceReference = {price:100, currency:'USD', product:'Franco Flexa Blix Knee High Boot', url:'https://www.francosarto.com/browse/shoes/womens/boots/knee-high-boots', checked, retailer:'Franco Sarto'};
 const maryJanes: PriceReference = {price:99.95, currency:'USD', product:'Lolli Burgundy Patent Mary Jane', url:'https://www.stevemadden.com/products/lolli-burgundy-patent', checked, retailer:'Steve Madden'};
-const whiteSneakers: PriceReference = {price:69.99, currency:'USD', product:'adidas Grand Court 3.0 Sneaker, White', url:'https://www.dsw.com/product/adidas-grand-court-3.0-sneaker---womens/607431', checked:'2026-12-28', retailer:'DSW'};
+const whiteSneakers: PriceReference = {price:75, currency:'USD', product:"Dr. Scholl's Time Off Sneaker, White", url:'https://www.drschollsshoes.com/product/dr-scholls-womens-time-off-sneaker-5266458', checked, retailer:"Dr. Scholl's"};
 const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy Street Genesis Loafer, Black', url:'https://www.dsw.com/product/easy-street-genesis-flat/340881', checked:'2026-12-16', retailer:'DSW'};
 const merlotBoots: PriceReference = {price:179.99, currency:'USD', product:'ALDO Elyne Boot, Burgundy', url:'https://www.dsw.com/product/aldo-elyne-boot/611698', checked:'2026-12-28', retailer:'DSW'};
 const references: Record<string, PriceReference> = {
@@ -51,6 +51,8 @@ export function testUserPriceReference(garment:Garment):PriceReference|undefined
  const details=`${garment.name} ${garment.silhouette}`.toLowerCase();
  if(garment.category==='bottom' && /\bjeans?\b/.test(details)) return testJeans;
  if(garment.category!=='shoes') return undefined;
+ // These two sample pairs have owner-confirmed brands and prices.
+ if(garment.sample && ['brown-boots','white-tennis-sneakers'].includes(garment.id)) return undefined;
  if(/\bsneakers?\b|\btrainers?\b|\btennis shoes?\b/.test(details)) return testSneakers;
  if(/\bboots?\b|\bbooties?\b/.test(details)) return /\bankle\b|\bbooties?\b/.test(details)?testAnkleBoots:testBoots;
  if(/\bloafers?\b/.test(details)) return testLoafers;

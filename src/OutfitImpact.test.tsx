@@ -27,12 +27,12 @@ describe('USD outfit impact', () => {
  it('labels DSW prices as indexed estimates and prefers a purchase price', () => {
   const shoes = {...initialProfile('my-profile').wardrobe.find(g => g.id === 'white-tennis-sneakers')!, wears:2};
   const estimate = renderToStaticMarkup(<OutfitImpact items={[shoes]}/>);
-  expect(estimate).toContain('$35.00 / wear');
-  expect(estimate).toContain('DSW: adidas Grand Court 3.0 Sneaker, White');
-  expect(estimate).toContain('listed price indexed 2026-12-28');
+  expect(estimate).toContain('$37.50 / wear');
+  expect(estimate).toContain('Time Off Sneaker, White');
+  expect(estimate).toContain('regular price checked 2026-12-29');
   const actual = renderToStaticMarkup(<OutfitImpact items={[{...shoes, price:40}]}/>);
   expect(actual).toContain('$20.00 / wear');
-  expect(actual).not.toContain('DSW:');
+  expect(actual).not.toContain('Time Off Sneaker');
  });
  it('explains the equal-piece material mix without presenting it as an environmental score', () => {
   const wardrobe = initialProfile('my-profile').wardrobe;

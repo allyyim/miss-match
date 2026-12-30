@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { initialProfile } from './model';
 import { OutfitImpactService, OutfitRecommendationService, WearHistoryService, OutfitFeedbackService, sameCombination, interpret, matchesGarment } from './services';
 describe('local styling', () => {
- it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(30); });
+ it('keeps test profile empty', () => { expect(initialProfile('test-user').wardrobe).toHaveLength(0); expect(initialProfile('my-profile').wardrobe).toHaveLength(32); });
   it('styles the requested Nine West flats and respects exclusions',()=>{
    const profile=initialProfile('my-profile');expect(OutfitRecommendationService.generate(profile,'style my Nine West flats').outfit?.items).toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without ballet flats').outfit?.items).not.toContain('nine-west-flats');expect(OutfitRecommendationService.generate(profile,'without Nine West flats').outfit?.items).not.toContain('nine-west-flats');
   });
  it('styles the renamed blush bodysuit',()=>{expect(OutfitRecommendationService.generate(initialProfile('my-profile'),'style my blush bodysuit').outfit?.items).toContain('blush-blouse');});
  it('styles the requested argyle sweater', () => { const result=OutfitRecommendationService.generate(initialProfile('my-profile'),'style my argyle sweater'); expect(result.outfit?.items).toContain('gray-argyle-collared-sweater'); });
- it('styles the mocha ribbed boatneck and respects neckline or texture exclusions',()=>{
-  const p=initialProfile('my-profile');expect(OutfitRecommendationService.generate(p,'style my mocha brown ribbed boatneck').outfit?.items).toContain('brown-boatneck');expect(OutfitRecommendationService.generate(p,'without ribbed boatneck').outfit?.items).not.toContain('brown-boatneck');expect(interpret('boat neck')).toMatchObject({required:['boatneck']});expect(interpret('without ribbed boatneck')).toMatchObject({required:[],excluded:['boatneck','ribbed']});
+ it('styles the black ribbed boatneck and respects neckline or texture exclusions',()=>{
+  const p=initialProfile('my-profile');expect(OutfitRecommendationService.generate(p,'style my black ribbed boatneck').outfit?.items).toContain('brown-boatneck');expect(OutfitRecommendationService.generate(p,'without ribbed boatneck').outfit?.items).not.toContain('brown-boatneck');expect(interpret('boat neck')).toMatchObject({required:['boatneck']});expect(interpret('without ribbed boatneck')).toMatchObject({required:[],excluded:['boatneck','ribbed']});
  });
  it('recognizes cardigan and sweater requests and exclusions', () => {
   const p = initialProfile('my-profile');
@@ -114,6 +114,11 @@ describe('local styling', () => {
   p.wardrobe.find(g=>g.id==='gray-argyle-collared-sweater')!.color='gray turquoise rose butter yellow';
   for(const prompt of ['Help me rediscover a butter yellow piece for work','yellow in summer at 28°C','butter yellow at 77°F']) expect(OutfitRecommendationService.generate(p,prompt).outfit?.items).toContain('yellow-knit');
   p.wardrobe=p.wardrobe.filter(g=>g.id!=='yellow-knit');expect(OutfitRecommendationService.generate(p,'butter yellow').error).toContain('No available garment');
+ });
+ it('weighs both a stated temperature and how it feels',()=>{
+  expect(interpret("it's 65°F but feels like 55°F")).toMatchObject({cold:true,hot:false});
+  expect(interpret('75°F, feels like 80')).toMatchObject({cold:false,hot:true});
+  expect(interpret('something that feels like 90s minimalism')).toMatchObject({cold:false,hot:false});
  });
  it('parses all seasons and signed Celsius/Fahrenheit temperatures with explicit errors',()=>{
   expect(interpret('rainy autumn at 50°F')).toMatchObject({seasons:['autumn'],rain:true,cold:true,temperatureC:10});

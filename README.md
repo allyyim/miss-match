@@ -122,6 +122,6 @@ A service worker caches the app and images for offline use after a successful on
 ## Limitations
 
 - The doll is a 2D styling preview, not a size-accurate or physical try-on.
-- Uploaded photos are not automatically cut out or fitted to the doll.
+- In Test User, uploaded photos are cut out and traced into SVG artwork in the browser. Plain, contrasting backdrops work best; uploads are placed on the doll approximately, not warped to fit.
 - Request matching is rule-based and does not understand every phrase.
 - Data export/import and a full accessibility audit are still to come.

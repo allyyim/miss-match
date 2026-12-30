@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { getCurrentWeather, getLocalTime, searchCities, type City, type CurrentWeather, type RecommendationContext } from './weatherContext';
 import type { Profile } from './model';
-import { CloudSun } from 'lucide-react';
+import { CloudSun, Info } from 'lucide-react';
 import { SettingsGroup } from './SettingsGroup';
 
 const STALE_MS = 60 * 60 * 1000;
@@ -68,10 +68,10 @@ export function WeatherStatus({state}: {state: StudioWeatherState}) {
  const {city, weather, status, stale, context, refresh} = state;
  return <div className="studio-weather" aria-live="polite">
   <span>{context.localTime ? `${context.localTime.label} · ${context.localTime.daypart}${city ? ` in ${city.label}` : ' · device time'}` : 'Local time unavailable'}</span>
-  <span>{!city ? 'No city selected — choose one in Settings for live weather.' : <>{status && `${status} `}{weather ? `${stale ? 'Stale weather (not used)' : 'Live weather'}: ${Math.round(weather.temperatureC * 9 / 5 + 32)}°F${weather.rain ? ', rain' : ''}${weather.snow ? ', snow' : ''}` : !status ? 'Loading live weather…' : ''}</>}</span>
+  <span>{!city ? 'No city selected — choose one in Settings for live weather.' : <>{status && `${status} `}{weather ? `${stale ? 'Stale weather (not used)' : 'Live weather'}: ${Math.round(weather.temperatureC * 9 / 5 + 32)}°F, feels like ${Math.round(weather.apparentTemperatureC * 9 / 5 + 32)}°F${weather.rain ? ', rain' : ''}${weather.snow ? ', snow' : ''}` : !status ? 'Loading live weather…' : ''}</>}</span>
   {!city&&status&&<span role="status">{status}</span>}
   {city && <button type="button" className="text-button" onClick={refresh}>Refresh weather</button>}
-  <small>Weather by Open-Meteo. Describe weather, temperature or time of day in your request to override it.</small>
+  <details className="weather-info"><summary aria-label="About live weather" title="About live weather"><Info size={16} aria-hidden="true"/></summary><small>Weather by Open-Meteo. Describe weather, temperature or time of day in your request to override it.</small></details>
  </div>;
 }
 
