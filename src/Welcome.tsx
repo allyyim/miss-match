@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accessibility, ArrowLeft, ArrowRight, Check, Leaf, Shirt, Sparkles, Wallet, X } from 'lucide-react';
+import { Accessibility, ArrowLeft, ArrowRight, Check, Leaf, Orbit, Shirt, Sparkles, Wallet, X } from 'lucide-react';
 
 const slides=[
  {icon:Shirt,kicker:'YOUR CLOTHES. MORE POSSIBILITIES.',title:'A fresh look, already in your wardrobe.',body:'Personal style meets thoughtful technology. Turn the pieces you own into outfits that feel like you, without starting with a shopping basket.',points:['Add your pieces and their real photos','Choose your style, comfort and plans','Generate a look, then make it yours']},
  {icon:Accessibility,kicker:'LESS FRICTION. YOUR WAY.',title:'A little help getting dressed.',body:'Swipe a piece on the doll, see its actual photo, or use labeled buttons and keyboard controls. Speak a new request where your browser supports dictation.',points:['Save the combinations you want to repeat','Love a look or tell Muse it is not a match','Your wardrobe stays in this browser']},
- {icon:Leaf,kicker:'MORE WEAR. MORE INTENTION.',title:'See the value in every wear.',body:'Notice what you use, reflect on spending and keep clothes in rotation. Small, practical habits, without guilt or pressure to buy.',points:['Cost per wear uses your price and confirmed wears','Rewear, care and repair come first','Material mix is information, not a full footprint rating']}
+ {icon:Leaf,kicker:'MORE WEAR. MORE INTENTION.',title:'See the value in every wear.',body:'Notice what you use, reflect on spending and keep clothes in rotation. Small, practical habits, without guilt or pressure to buy.',points:['Cost per wear uses your price and confirmed wears','Rewear, care and repair come first','Material mix is information, not a full footprint rating']},
+ {icon:Orbit,kicker:'YOUR EVOLVING ENERGY.',title:'Watch your style aura grow.',body:'A soft, glowing halo reflects the style that is uniquely yours, and it changes as you do.',points:['Set something in My Style to plant it','Save or love a look, or add a top and a bottom','The more you add, the richer it gets']}
 ];
 // The introduction opens on every visit, so nothing about it is remembered.
 export function Welcome({demo,onStart}:{demo?:boolean;onStart:(page:'studio'|'wardrobe'|'style')=>void}) {

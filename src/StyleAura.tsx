@@ -26,7 +26,7 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
  let start=0;
  const stops=aura.energies.map(energy=>{const middle=start+energy.share/2;start+=energy.share;return `${energy.color} ${middle}%`;});
  const gradient=`conic-gradient(${[...stops,`${aura.energies[0].color} 100%`].join(',')})`;
- return <section className={`aura-page ${paused?'is-paused':''}`}>{heading}
+ return <section className={`aura-page is-revealed ${paused?'is-paused':''}`}><header className="aura-heading">{heading}</header><div className="aura-visual">
   <div className={`aura-stage stage-${aura.stage}`} aria-hidden="true">
    <div className="aura-glow" style={{background:gradient}}/>
    <div className="aura-halo" style={{background:gradient}}/>
@@ -35,11 +35,13 @@ export function StyleAura({profile,onStyle,onWardrobe,onStudio}:{profile:Profile
   </div>
   <p className="aura-sentence">{auraSentence(aura,turn)}</p>
   <button type="button" className="aura-pause" onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15} aria-hidden="true"/>:<Pause size={15} aria-hidden="true"/>}{paused?'Play motion':'Pause motion'}</button>
+  </div><div className="aura-details">
   <section className="aura-legend" aria-labelledby="aura-legend-title"><h2 id="aura-legend-title">Your colour key</h2>
    <ul>{aura.energies.map(energy=><li key={energy.id}><span className="aura-swatch" style={{background:energy.color}} aria-hidden="true"/><div><strong>{energy.name}</strong><p>{energy.meaning}</p><small>From {energy.sources.join(', ')}</small></div><b>{energy.share}%</b></li>)}</ul>
   </section>
   <section className="aura-growth" aria-labelledby="aura-growth-title"><h2 id="aura-growth-title">How it grows</h2><p>Your aura is read from My Style, your wardrobe and the looks you save, love and wear, all on this device. The more you add, the more colours and detail it gains. It’s a playful reflection, not a rule.</p>
    <label>{aura.stage<4?`Stage ${aura.stage} of 4, ${aura.progress}% to the next`:'Stage 4 of 4, fully radiant'}<progress max={100} value={aura.progress}/></label>
   </section>
+  </div>
  </section>;
 }

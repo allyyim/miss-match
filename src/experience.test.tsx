@@ -23,7 +23,7 @@ describe('clear first-use and outfit controls',()=>{
   const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('financial health');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
  });
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
-  vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 3');expect(html).toContain('aria-labelledby="welcome-title"');
+  vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 4');expect(html).toContain('aria-labelledby="welcome-title"');
  });
  it('opens directly in Studio with no Home tab and links Help and branding',async()=>{
   vi.stubGlobal('window',{});vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{}});

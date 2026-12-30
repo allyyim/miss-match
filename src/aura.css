@@ -41,3 +41,28 @@
 @keyframes aura-turn{to{transform:rotate(360deg)}}
 @keyframes aura-drift{0%,100%{translate:0 0;scale:.94}50%{translate:0 -4px;scale:1.06;rotate:40deg}}
 @media(prefers-reduced-motion:reduce){.aura-page *{animation:none!important}}
+/* Laptops and landscape tablets: halo beside its key, so the key is not cut off below the fold. */
+@media(min-width:1000px){
+ .aura-page.is-revealed{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}
+ .aura-heading{grid-column:1/-1}
+ .app .content[data-page=aura]{padding-top:28px}
+ .aura-page.is-revealed h1{font-size:2.4rem;margin-bottom:8px}
+ .is-revealed .aura-stage{width:min(300px,38svh);margin:16px auto 24px}
+ .is-revealed .aura-sentence{font-size:1.3rem;min-height:3em}
+ .is-revealed .aura-legend{margin-top:0;padding:16px 18px}
+ .is-revealed .aura-legend li{padding:8px 0}
+ .is-revealed .aura-legend p{font-size:.8rem}
+}
+.app .topbar button.aura-shortcut{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%}
+.aura-shortcut span{width:26px;height:26px;border-radius:50%;background:conic-gradient(#f4b6c8,#ffcaab,#f2dca6,#bfe0bd,#ade2df,#b9d9f2,#cdc0f1,#eeb2e0,#f4b6c8);box-shadow:0 0 12px 3px #cdc0f1b3;-webkit-mask:radial-gradient(closest-side,transparent 34%,#000 46%);mask:radial-gradient(closest-side,transparent 34%,#000 46%);animation:aura-turn 12s linear infinite}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+@media(max-width:767px){.app .topbar button.aura-shortcut{display:none}}
+/* Laptops: clear the space above the doll so the whole outfit shows without scrolling. */
+@media(min-width:1000px){
+ .app .result .studio-unified{position:relative}
+ .app .result .studio-unified-heading{position:absolute;top:8px;right:8px;z-index:2;margin:0}
+ .app .result .studio-unified-heading p,.app .result .studio-request,.app .result .score-badges{display:none}
+ .app .result .doll-howto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .app .result .studio-photo-doll figcaption,.app .result .studio-selections{margin-top:8px}
+ .app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(180px,calc((100svh - 280px) * 3 / 7)))}
+}
