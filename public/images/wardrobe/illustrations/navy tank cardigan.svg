@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="navy-tank-title navy-tank-description">
+ <title id="navy-tank-title">Navy knit sleeveless cardigan</title>
+ <desc id="navy-tank-description">Original reference-matched illustration of a navy fine-knit sleeveless cardigan with a round crew neckline, short extended shoulders, a narrow button placket with eight tonal buttons and a wide fitted ribbed waistband. Transparent background.</desc>
+ <defs>
+  <path id="navy-tank-cut" d="M82 46 Q86 82 120 84 Q154 82 158 46 L178 53 Q199 66 212 80 Q205 118 188 144 Q184 150 181 151 Q166 184 166 204 L169 252 Q120 255 71 252 L74 204 Q74 184 59 151 Q56 150 52 144 Q35 118 28 80 Q41 66 62 53Z"/>
+  <clipPath id="navy-tank-clip"><use href="#navy-tank-cut"/></clipPath>
+  <linearGradient id="navy-tank-knit" x1="0" x2="1" y2=".15"><stop stop-color="#333854"/><stop offset=".3" stop-color="#3e4361"/><stop offset=".55" stop-color="#3b405d"/><stop offset=".75" stop-color="#404563"/><stop offset="1" stop-color="#323751"/></linearGradient>
+  <pattern id="navy-tank-stitch" width="1.7" height="2.3" patternUnits="userSpaceOnUse"><path d="m.2 .3.6.8.6-.8" fill="none" stroke="#141829" stroke-opacity=".22" stroke-width=".22"/></pattern>
+  <pattern id="navy-tank-rib" width="3" height="6" patternUnits="userSpaceOnUse"><path d="M.6 0v6" stroke="#1f233a" stroke-opacity=".55" stroke-width=".8"/><path d="M1.9 0v6" stroke="#656b8c" stroke-opacity=".35" stroke-width=".55"/></pattern>
+  <radialGradient id="navy-tank-button" cx=".4" cy=".35"><stop stop-color="#8a90ad"/><stop offset=".55" stop-color="#4b5172"/><stop offset="1" stop-color="#252a43"/></radialGradient>
+ </defs>
+ <path d="M82 46 Q120 36 158 46 Q154 82 120 84 Q86 82 82 46Z" fill="#2c3049"/>
+ <path d="M106 48h28v11h-28Z" fill="#f1efea"/>
+ <path d="M113 52h14m-10 4h6" stroke="#9a9894" stroke-width=".7"/>
+ <use href="#navy-tank-cut" fill="url(#navy-tank-knit)" stroke="#2a2f48" stroke-width=".8"/>
+ <g clip-path="url(#navy-tank-clip)">
+  <use href="#navy-tank-cut" fill="url(#navy-tank-stitch)"/>
+  <path d="M56 170 Q120 178 184 170 V256 H56Z" fill="url(#navy-tank-rib)"/>
+  <path d="M58 151 Q70 130 76 112 M182 151 Q170 130 164 112 M84 168 Q96 180 100 196 M158 168 Q146 180 141 198" fill="none" stroke="#252a42" stroke-opacity=".5" stroke-width="1"/>
+  <path d="M59 149 Q42 122 33 82 M181 149 Q198 122 207 82" fill="none" stroke="#59607f" stroke-opacity=".55" stroke-width=".8"/>
+ </g>
+ <path d="M80 46 Q84 85 120 87 Q156 85 160 46" fill="none" stroke="#474d6e" stroke-width="3.2"/>
+ <path d="M80 46 Q84 85 120 87 Q156 85 160 46" fill="none" stroke="#262b43" stroke-width=".5"/>
+ <path d="M116 86h9l-1 167h-8Z" fill="#3d4261" stroke="#282d46" stroke-width=".6"/>
+ <g fill="url(#navy-tank-button)" stroke="#20243a" stroke-width=".5">
+  <circle cx="120.4" cy="93" r="2.6"/><circle cx="120.3" cy="114" r="2.6"/><circle cx="120.2" cy="135" r="2.6"/><circle cx="120.1" cy="156" r="2.6"/><circle cx="120" cy="177" r="2.6"/><circle cx="120" cy="199" r="2.6"/><circle cx="120" cy="221" r="2.6"/><circle cx="120" cy="242" r="2.6"/>
+ </g>
+ <path d="M71 249 Q120 252 169 249" fill="none" stroke="#565c7c" stroke-width=".7"/>
+</svg>

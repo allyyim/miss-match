@@ -3,7 +3,7 @@ import { demoWardrobe, type Garment } from './model';
 const samples = new Map(demoWardrobe().map(item=>[item.id,item]));
 export function garmentArtwork(item:Garment):string {
  if(!item.sample || samples.get(item.id)?.image!==item.image) return item.image;
- const name=item.id==='poolside-cardigan'?'poolside cardigan':item.id==='black-knit'?'black-sheer-ruffle-v-neck-blouse':item.id==='ivory-shirt'?'magnolia-poplin-shirt':item.id==='white-cropped-teddy-tee'?'hip-hugging-red-teddy-tee':item.id;
+ const name=item.id==='poolside-cardigan'?'poolside cardigan':item.id==='navy-tank-cardigan'?'navy tank cardigan':item.id==='black-knit'?'black-sheer-ruffle-v-neck-blouse':item.id==='ivory-shirt'?'magnolia-poplin-shirt':item.id==='white-cropped-teddy-tee'?'hip-hugging-red-teddy-tee':item.id;
   return `/images/wardrobe/illustrations/${name}.svg`;
 }
 

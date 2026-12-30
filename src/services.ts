@@ -3,9 +3,10 @@ import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 23;
+const SEED_VERSION = 24;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
+ 23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
  19: ['nine-west-flats'],

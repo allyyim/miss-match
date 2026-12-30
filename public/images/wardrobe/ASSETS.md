@@ -6,12 +6,13 @@
 - `photos/`: supplied JPEG/WebP references and compatible JPEG derivatives of AVIF uploads.
 - `originals/`: unchanged AVIF uploads.
 - `cutouts/`: transparent garment-only PNG derivatives, named after the source photo stem. Originals are never overwritten.
-- `fitted/`: 27 full-canvas 720 x 1680 transparent photographic layers, calibrated to the shared Studio doll by `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
+- `fitted/`: 28 full-canvas 720 x 1680 transparent photographic layers, calibrated to the shared Studio doll by `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
 
-The 27-piece sample collection uses stable garment IDs. Vite development/preview, Vercel rewrites and the service worker preserve old flat photo/SVG URLs. Seed 21 adds Poolside; seed 22 adds the later grey micro skirt. Seed 23 migrates known old brown-boot and houndstooth image references to their replacements without adding pieces. Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
+The 28-piece sample collection uses stable garment IDs. Vite development/preview, Vercel rewrites and the service worker preserve old flat photo/SVG URLs. Seed 21 adds Poolside; seed 22 adds the later grey micro skirt. Seed 23 migrates known old brown-boot and houndstooth image references to their replacements without adding pieces. Seed 24 adds the navy sleeveless cardigan. Custom uploads, personal names, manual prices, wears and saved/current outfit references are preserved.
 
 ## Latest supplied pieces
 
+- **Navy knit sleeveless cardigan**: `navy tank cardigan.svg`, `navy tank cardigan.avif` and `navy tank cardigan.jpg`. Owner price $88 USD; 60% viscose / 40% polyester.
 - **Poolside Blue crewneck cardigan**: `poolside cardigan.svg`, `poolside cardigan.avif` and `poolside-cardigan.jpg`. Pale aqua-blue fine knit, round neckline, dropped shoulders, eight tonal buttons and ribbed cuffs/waist. Owner price $118 USD; main 61% viscose / 39% polyester. Separate trim, Hand wash, imported and attributed ECOVERO product claims are in garment notes, not an overall sustainability rating.
 - **Black super low-rise flared trousers**: `black-trousers.svg`, `flared-black trousers.avif` and `flared-black-trousers.jpg`. Clean low flat waistband, slim thighs and long flared stretch-twill legs. Owner price $118.40 USD; main 47% viscose / 44% polyester / 6% acrylic / 3% elastane; Machine wash, imported. The old black-trouser photo remains a compatibility source, not a second piece.
 - **Little Ribbed Icon crewneck T-Shirt**: the stable `white-cropped-teddy-tee` ID and historical `white tshirt.webp` photo remain, while `hip-hugging-red-teddy-tee.svg` is redrawn with a red fitted shape, fine ribs and a small tan chest teddy. Owner price $30 USD; main 57% cotton / 38% polyester / 5% elastane, exclusive of ornamentation; Machine wash, imported.

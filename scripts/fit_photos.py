@@ -30,6 +30,7 @@ TOPS = {
 	'Pale pink cropped poplin blouse': (.88, .23, 'short', 254),
 	'red cardigan': (.84, .24, 'long', 249),
 	'white tshirt': (.99, .20, 'short', 254),
+	'navy tank cardigan': (.99, .08, 'sleeveless', 254),
 }
 SKIRTS = {'floral skirt': 410, 'houndstooth new': 329,
 		  'medium-denim-a-line-mini-skirt': 329, 'heather-grey-pleated-micro-skirt': 325}
@@ -120,6 +121,11 @@ def top(stem, settings):
 	w, h = image.size
 	result = canvas()
 	sy = np.arange(h)
+	if sleeve == 'sleeveless':
+		# No sleeves to pose: the whole silhouette, cap shoulders included, maps onto the torso.
+		strip(result, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),
+							  (176, h * .50, 90, 150), (200, h * .66, 95, 145), (hem, h - 1 - h * .03, 93, 147)], *rows(image))
+		return open_neck(result, stem)
 	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
 	right = w - left
 	shoulder_source = .28 if stem == 'cream blouse' else .14
@@ -154,6 +160,10 @@ def top(stem, settings):
 			if sleeve == 'long':
 				edge[sy > h * end] = inner[sy > h * end]
 			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
+	return open_neck(result, stem)
+
+
+def open_neck(result, stem):
 	# Flat lays include the rear collar inside the opening; it belongs behind the neck.
 	opening = Image.new('L', SIZE)
 	draw = ImageDraw.Draw(opening)
@@ -196,17 +206,28 @@ def pants(stem, crotch):
 	left, right = rows(image)
 	result = canvas()
 	waist = 249 if stem == 'flared-black-trousers' else 237
-	strip(result, image, [(waist, 0, 93, 147), (waist+11, h * .06, 87.5, 152.5), (269, h * .13, 84.5, 155.5),
-						  (294, h * (.13 + crotch) / 2, 85.5, 154.5), (319, h * crotch, 90, 150)], left, right)
+	centre = (left + right) / 2
+	alpha = np.array(image.getchannel('A')) > 128
+	# 0 while the halves meet at the middle, 1 once the legs part and each follows its own inseam.
+	joined = alpha[np.arange(h), centre.astype(int)]
+	parted = np.flatnonzero(~joined & (np.arange(h) > h * .15))
+	part = parted[0] if parted.size else h * crotch
+	split = np.clip((np.arange(h) - part) / (h * .02), 0, 1)
 	for side in ['left', 'right']:
 		a, b = rows(image, side, run=True)
-		# Distinct photo legs are warped independently; they overlap slightly at centre so no slit shows between them.
-		outer, inner = ([90, 90, 90, 88], [120.5, 121, 121, 121]) if side == 'left' else ([119.5, 119, 119, 119], [150, 150, 150, 152])
-		alpha = np.array(image.getchannel('A')) > 128
 		half = alpha[:, :int(image.width * .48)] if side == 'left' else alpha[:, int(image.width * .52):]
 		foot = int(np.flatnonzero(half.any(axis=1))[-1]) - 3
-		strip(result, image, list(zip([318, 350, 425, 510], [h*crotch, h*.52, h*.76, foot], outer, inner)), a, b)
-	return fill_hips(result, waist)
+		# One mesh per side from waist to hem, so the hips and legs cannot step or seam apart.
+		if side == 'left':
+			sources = left, centre * (1 - split) + b * split
+			outer, inner = [93, 87.5, 84.5, 85.5, 90, 90, 90, 88], [120.5] * 8
+		else:
+			sources = centre * (1 - split) + a * split, right
+			outer, inner = [119.5] * 8, [147, 152.5, 155.5, 154.5, 150, 150, 150, 152]
+		mapping = list(zip([waist, waist+11, 269, 294, 319, 350, 425, 510],
+						   [0, h*.06, h*.13, h*(.13+crotch)/2, h*crotch, h*.52, h*.76, foot], outer, inner))
+		strip(result, image, mapping, *sources)
+	return fill_hips(seal(result, despeckle=False), waist)
 
 
 def fill_hips(layer, waist):
@@ -221,6 +242,25 @@ def fill_hips(layer, waist):
 		y, x = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True)
 		data[hole] = data[y[hole], x[hole]]
 		data[hole, 3] = 255
+	return Image.fromarray(data)
+
+
+def seal(layer, despeckle=True):
+	"""Fill slits between a garment's outer edges and paint over pale slivers in dark footwear."""
+	data = np.array(layer)
+	solid = data[..., 3] > 128
+	if not solid.any():
+		return layer
+	inside = np.maximum.accumulate(solid, axis=1) & np.maximum.accumulate(solid[:, ::-1], axis=1)[:, ::-1]
+	light = data[..., :3] @ np.array([.299, .587, .114])
+	pale = np.zeros_like(solid)
+	if despeckle and np.median(light[solid]) < 80:
+		pale = ndimage.binary_dilation(solid & (light > 120), iterations=2)
+	bad = inside & (~solid | pale)
+	if bad.any():
+		y, x = ndimage.distance_transform_edt(~(solid & ~pale), return_distances=False, return_indices=True)
+		data[bad, :3] = data[y[bad], x[bad], :3]
+		data[bad, 3] = 255
 	return Image.fromarray(data)
 
 
@@ -246,6 +286,7 @@ def footwear(stem, settings):
 			   (498, 0, 99, 116), (510, image.height*.38, 95, 117.5),
 			   (526, image.height*.87, 89, 117.5), (532, image.height-1, 91, 117)]
 	strip(result, image, mapping, left, right, shade=False)
+	result = seal(result)
 	result.alpha_composite(result.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
 	return result
 
