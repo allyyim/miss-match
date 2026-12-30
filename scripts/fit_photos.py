@@ -132,15 +132,21 @@ def top(stem, settings):
 	result = canvas()
 	sy = np.arange(h)
 	if sleeve == 'halter':
+		# The backdrop shows inside the neckline; clear it so the doll's chest shows instead.
+		data = np.array(image)
+		upper = data[:int(h * .4)]
+		backdrop = ndimage.binary_dilation(upper[..., :3].mean(-1) > 110, iterations=2) & (upper[..., :3].mean(-1) > 70)
+		upper[backdrop, 3] = 0
+		image = Image.fromarray(data)
 		# Start below the neck tie so the straps disappear behind the doll's neck.
-		strip(result, image, [(133, h * .19, 108, 132), (153, h * .39, 95, 145), (174, h * .51, 92, 148),
-							  (196, h * .66, 97, 143), (216, h * .75, 99, 141), (hem, h - 1 - h * .01, 93, 147)], *rows(image))
+		strip(result, image, [(133, h * .19, 108, 132), (153, h * .39, 95, 145), (174, h * .51, 90, 150),
+							  (196, h * .66, 93, 147), (216, h * .75, 94.5, 145.5), (hem, h - 1 - h * .01, 93.5, 146.5)], *rows(image))
 		return result
 	if sleeve == 'sleeveless':
 		# No sleeves to pose: the whole silhouette, cap shoulders included, maps onto the torso.
 		strip(result, image, [(135, h * .03, 103, 137), (143, h * .13, 83, 157), (158, h * .30, 85, 155),
 							  (176, h * .50, 90, 150), (200, h * .66, 95, 145), (hem, h - 1 - h * .03, 93, 147)], *rows(image))
-		return open_neck(result, stem)
+		return open_neck(cover_torso(result), stem)
 	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
 	right = w - left
 	shoulder_source = .28 if stem == 'tops/cacao-square-neck-bodysuit' else .14
@@ -208,7 +214,27 @@ def top(stem, settings):
 			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
 	if sleeve in ['long', 'elbow']:
 		strip(result, image, body, left, right)
-	return open_neck(result, stem)
+	return open_neck(cover_torso(result), stem)
+
+
+def cover_torso(layer):
+	"""Widen any row narrower than the doll's torso, so no skin shows beside the side seams."""
+	data = np.array(layer)
+	for y in range(152 * SCALE, 254 * SCALE):
+		solid = data[y, :, 3] > 128
+		if not solid[120 * SCALE]:
+			continue
+		gaps = np.flatnonzero(~solid)
+		start = gaps[gaps < 120 * SCALE].max() + 1
+		end = gaps[gaps > 120 * SCALE].min() - 1
+		# Left half of the doll's torso outline; the right half mirrors it.
+		edge = np.interp(y / SCALE, [144, 179, 194, 212, 232, 254], [86, 91, 93.9, 95.7, 96.4, 96]) - 1.2
+		left, right = min(start, int(edge * SCALE)), max(end, int((240 - edge) * SCALE))
+		if left < start or right > end:
+			sample = np.linspace(start, end, right - left + 1)
+			row = data[y, start:end + 1].astype(np.float64)
+			data[y, left:right + 1] = np.stack([np.interp(sample, np.arange(start, end + 1), row[:, c]) for c in range(4)], axis=-1).round()
+	return Image.fromarray(data)
 
 
 def open_neck(result, stem):
