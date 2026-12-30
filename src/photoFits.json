@@ -1,6 +1,6 @@
 {
-  "/images/wardrobe/tops/magnolia-poplin-shirt/cutout.png": {
-    "src": "/images/wardrobe/tops/magnolia-poplin-shirt/fitted.png",
+  "/images/wardrobe/tops/white-drapey-blouse/cutout.png": {
+    "src": "/images/wardrobe/tops/white-drapey-blouse/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/blush-bodysuit/cutout.png": {
@@ -27,8 +27,8 @@
     "src": "/images/wardrobe/tops/white-boatneck-top/fitted.png",
     "category": "top"
   },
-  "/images/wardrobe/tops/ivory-square-neck-top/cutout.png": {
-    "src": "/images/wardrobe/tops/ivory-square-neck-top/fitted.png",
+  "/images/wardrobe/tops/cacao-square-neck-bodysuit/cutout.png": {
+    "src": "/images/wardrobe/tops/cacao-square-neck-bodysuit/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/tops/yellow-cashmere-tee/cutout.png": {
@@ -65,6 +65,10 @@
   },
   "/images/wardrobe/tops/black-halter-top/cutout.png": {
     "src": "/images/wardrobe/tops/black-halter-top/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/baby-blue-croquet-vest/cutout.png": {
+    "src": "/images/wardrobe/tops/baby-blue-croquet-vest/fitted.png",
     "category": "top"
   },
   "/images/wardrobe/bottoms/black-linen-micro-skort/cutout.png": {

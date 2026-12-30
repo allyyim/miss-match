@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Baby blue Croquet sweater vest</title>
+ <desc id="desc">Slim waist-length baby blue rib-knit vest with a V neckline, cut-in armholes, a pearl button front and a notched hem.</desc>
+ <defs>
+  <path id="cut" d="M74 34 L100 27 Q108 60 120 86 Q132 60 140 27 L166 34 Q162 100 186 124 Q178 180 181 244 L125 247 L120 232 L115 247 L59 244 Q62 180 54 124 Q78 100 74 34Z"/>
+  <pattern id="rib" width="3" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#8fb4cc" stroke-opacity=".35" stroke-width=".6"/></pattern>
+ </defs>
+ <use href="#cut" fill="#c3dcea"/>
+ <use href="#cut" fill="url(#rib)" stroke="#8fb0c6" stroke-width="1.1" stroke-linejoin="round"/>
+ <path d="M100 27 Q108 60 120 86 Q132 60 140 27" fill="none" stroke="#a9c8da" stroke-width="4"/>
+ <path d="M74 34 Q78 100 54 124 M166 34 Q162 100 186 124" fill="none" stroke="#a9c8da" stroke-width="3"/>
+ <path d="M124 86 V233" fill="none" stroke="#8fb0c6" stroke-width=".9"/>
+ <g fill="#f4efe4" stroke="#b9ad97" stroke-width=".7"><circle cx="120" cy="102" r="2.8"/><circle cx="120" cy="118" r="2.8"/><circle cx="120" cy="134" r="2.8"/><circle cx="120" cy="150" r="2.8"/><circle cx="120" cy="166" r="2.8"/><circle cx="120" cy="182" r="2.8"/><circle cx="120" cy="198" r="2.8"/><circle cx="120" cy="214" r="2.8"/><circle cx="120" cy="230" r="2.8"/></g>
+</svg>

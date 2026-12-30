@@ -7,8 +7,8 @@ import { FittedPhoto, photoFitArtwork } from './photoFit';
 type OutfitAvatarProps = { top: Garment; bottom: Garment; shoes: Garment; photographic?: boolean; onPhotoError?: (item: Garment) => void };
 
 const palette: [RegExp, string][] = [
- [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bbrown\b/, '#805843'],
- [/\bpoolside\b/, '#c3dedd'], [/\bblack\b/, '#29252b'], [/\bnavy\b/, '#3b405d'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
+ [/\b(merlot|burgundy)\b/, '#6d253e'], [/\bmocha\b/, '#71584e'], [/\bchocolate\b/, '#59403a'], [/\bcacao\b/, '#5d4236'], [/\bbrown\b/, '#805843'], [/\bbaby blue\b/, '#c3dcea'],
+ [/\b(poolside|aqua)\b/, '#c3dedd'], [/\bblack\b/, '#29252b'], [/\bnavy\b/, '#3b405d'], [/\b(gray|grey)\b/, '#a49fa0'], [/\bdenim\b|\bblue\b/, '#6a8eac'],
  [/\bturquoise\b/, '#72a9a0'], [/\bgreen\b/, '#738d69'], [/\b(red|rose)\b/, '#bd555b'],
  [/\bpale pink\b/, '#f5e4e0'], [/\b(blush|pink)\b/, '#e4b7b9'], [/\boatmeal\b/, '#e7ded0'], [/\blemonade\b/, '#f2edaa'], [/\b(yellow|butter)\b/, '#ecd89d'], [/\b(taupe|beige)\b/, '#b2a194'],
  [/\bmagnolia\b/, '#f3e8e2'], [/\b(cream|ivory)\b/, '#f0e5d3'], [/\bwhite\b/, '#f9f8f2'], [/\b(lilac|purple)\b/, '#baacc9']
@@ -138,7 +138,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
    {(skirt || shorts) && <path className="avatar-legs" d={legShape}/>}
    {!skirt && !shorts && fittedReferenceShoes && <path className="avatar-foot-connection" d={ankles(leftFoot, rightFoot)}/>}
    {!skirt && !shorts && croppedPants && !fittedReferenceShoes && <path className="avatar-ankles" d={shoeArtwork?ankles('L115 506', 'L141 506'):ankles('L98 514 Q84 521 90 529 Q112 527 115 519 L115 506', 'L125 519 Q128 527 150 529 Q156 521 142 514 L141 506')}/>}
-   <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L148 84 Q146 109 120 121 Q94 109 92 84Z"/>
+   <path d="M91 61 Q91 34 120 33 Q149 34 149 61 L149 80 C149 105 135 120 120 120 C105 120 91 105 91 80Z"/>
   </g>
   <path d="M89 65 Q84 30 109 25 Q138 18 151 38 Q156 49 151 67 Q135 59 120 43 Q111 57 89 65Z" fill={`url(#${hairId})`}/>
   <g className="avatar-headband"><path d="M80.5 61 Q82 26 120 24.5 Q158 26 160.5 61 L156.5 60 Q150 34.5 120 33.5 Q90 34.5 84.5 60Z" fill="#121011"/><path d="M87 43 Q98 28 120 28 Q142 28 153 43" fill="none" stroke="#5d5456" strokeOpacity=".55" strokeWidth="1.4" strokeLinecap="round"/></g>
@@ -160,7 +160,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
         {boatneck && <path className="avatar-boatneck" d="M99 142 Q120 149 141 142" fill="none" stroke={outline} strokeOpacity=".7"/>}
         {longSleeves && /poplin|blouse|button[\s-]*down/.test(topMetadata) && <g className="avatar-cuffs" fill="none" strokeOpacity=".55"><path d="m62 229 13 6m90 0 13-6"/><path d={`M${waistLeft - 1} ${hem - 5} Q120 ${hem - 3} ${waistRight + 1} ${hem - 5}`} strokeWidth=".7"/></g>}
     {tieBow && <g className="avatar-tie-bow" transform={waistBow?`translate(22 ${hem-163})`:undefined} fill="#fff1ed" stroke={outline} strokeWidth="1"><path d="M118 146 Q108 138 104 144 Q105 152 117 151Z"/><path d="M122 146 Q132 138 136 144 Q135 152 123 151Z"/><path d="M118 149 L113 160 L120 157 L121 150 M122 149 L128 159 L121 157"/><ellipse cx="120" cy="148" rx="2.5" ry="2.2"/></g>}
-    {/teddy bear/.test(`${topDetails} ${top.notes}`.toLowerCase()) && <g className="avatar-teddy" fill="#d5b18c" stroke="#684b49" strokeWidth=".8"><circle cx="115" cy="164" r="2.5"/><circle cx="125" cy="164" r="2.5"/><circle cx="120" cy="169" r="6"/><ellipse cx="120" cy="177" rx="5" ry="5"/><circle cx="118" cy="168" r=".6" fill="#47302e"/><circle cx="122" cy="168" r=".6" fill="#47302e"/></g>}
+    {/tabby cat/.test(`${topDetails} ${top.notes}`.toLowerCase()) && <g className="avatar-tabby" fill="#b9936b" stroke="#6b4a32" strokeWidth=".7" strokeLinejoin="round"><ellipse cx="120" cy="175" rx="4.5" ry="5"/><path d="M115 167v-7l3.4 2.6h3.2l3.4-2.6v7q-.4 4.4-5 4.4t-5-4.4Z"/><path d="M118.4 163v2m1.6-2.3v2.6m1.6-2.3v2" fill="none"/><circle cx="118" cy="167" r=".6" fill="#3d2c20"/><circle cx="122" cy="167" r=".6" fill="#3d2c20"/></g>}
    {waistBow && <path className="avatar-wrap-waist" d={`M94 ${hem-13} Q117 ${hem-1} 142 ${hem-15} M100 173 Q121 197 142 ${hem-15}`} fill="none" stroke={outline} strokeWidth="1"/>}
    {buttonFront && <g className="avatar-button-front"><path d={`M120 150V${hem}`} fill="none" stroke={outline} strokeOpacity=".45" strokeWidth=".8"/>{[163,181,199,217,235].filter(y=>y<hem-4).map(y=><circle key={y} cx="123" cy={y} r="1.3" fill="#f8eee3" stroke={outline} strokeWidth=".5"/>)}</g>}
    {/wrap/.test(topDetails) && <path d={`M104 145 Q119 171 143 182 M136 145 Q123 172 97 187`} fill="none" stroke={outline} strokeOpacity=".5"/>}

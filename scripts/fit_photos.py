@@ -18,23 +18,24 @@ SCALE = 3
 SIZE = (240 * SCALE, 560 * SCALE)
 # Body hem and side seams are measured in each tightly cropped source photograph.
 TOPS = {
-	'tops/magnolia-poplin-shirt': (.82, .25, 'long', 252),
+	'tops/white-drapey-blouse': (.80, .22, 'elbow', 256),
 	'tops/blush-bodysuit': (.69, .25, 'long', 254),
 	'tops/black-sheer-blouse': (.84, .26, 'long', 249),
 	'tops/green-knit-top': (.70, .25, 'long', 246),
 	'tops/black-boatneck-top': (.80, .23, 'long', 250),
 	'tops/pink-boatneck-top': (.80, .23, 'long', 250),
 	'tops/white-boatneck-top': (.80, .23, 'long', 250),
-	'tops/ivory-square-neck-top': (.78, .27, 'long', 248),
+	'tops/cacao-square-neck-bodysuit': (.70, .23, 'long', 250),
 	'tops/yellow-cashmere-tee': (.99, .20, 'short', 254),
 	'tops/poolside-cardigan': (.71, .27, 'long', 254),
 	'tops/oatmeal-scallop-cardigan': (.75, .26, 'long', 254),
 	'tops/argyle-sweater': (.74, .25, 'long', 246),
 	'tops/pink-poplin-blouse': (.88, .23, 'short', 254),
 	'tops/red-cardigan': (.84, .24, 'long', 249),
-	'tops/white-teddy-tee': (.99, .20, 'short', 254),
+	'tops/white-teddy-tee': (.99, .20, 'short', 246),
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
+	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
 }
 SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
@@ -137,11 +138,20 @@ def top(stem, settings):
 		return open_neck(result, stem)
 	left = np.interp(sy, [0, h * .2, h * .55, h * end], [w * .25, w * seam, w * (seam + .015), w * seam])
 	right = w - left
-	shoulder_source = .28 if stem == 'tops/ivory-square-neck-top' else .14
+	shoulder_source = .28 if stem == 'tops/cacao-square-neck-bodysuit' else .14
 	body = [(134, 0, 102, 138), (143, h * shoulder_source, 85, 155), (169, h * .35, 89, 151),
 			(191, h * .55, 94, 146), (hem, h * end - 1, 91, 149)]
+	if stem == 'tops/white-teddy-tee':
+		# Slim, waist-length tee that follows the body.
+		body = [(134, 0, 102, 138), (143, h * .14, 86, 154), (169, h * .35, 91, 149), (200, h * .62, 96, 144), (hem, h * end - 1, 93, 147)]
+	if stem == 'tops/cacao-square-neck-bodysuit':
+		body = [(134, 0, 102, 138), (151, h * .215, 85, 155), (171, h * .34, 90, 150), (200, h * .50, 96, 144), (hem, h * end - 1, 92, 148)]
+	if sleeve == 'elbow':
+		# Tucked blouse: soft fullness above the waist, then gathered in under the waistband.
+		body = [(134, 0, 102, 138), (144, h * .14, 85, 155), (174, h * .36, 87, 153), (212, h * .58, 84, 156),
+				(230, h * .68, 88, 152), (242, h * .73, 95, 145), (hem, h * end, 96, 144)]
 	# Long sleeves tuck under the torso, leaving a single seam from shoulder to underarm.
-	if sleeve != 'long':
+	if sleeve not in ['long', 'elbow']:
 		strip(result, image, body, left, right)
 	for side in ['left', 'right']:
 		outer, inner = rows(image, side, run=True)
@@ -157,6 +167,13 @@ def top(stem, settings):
 			source_y = [h * .14, h * .36, h * .64, cuff_y - 1]
 			outer_x, inner_x = [84, 76, 67, 59], [101, 98, 85, 74]
 			target_y = [141, 169, 208, 244]
+		elif sleeve == 'elbow':
+			support = np.array(image.getchannel('A')) > 128
+			columns = support[:, :int(w * .16)] if side == 'left' else support[:, int(w * .84):]
+			cuff_y = np.flatnonzero(columns.any(axis=1))[-1]
+			source_y = [h * .12, h * .26, h * .44, cuff_y - 1]
+			outer_x, inner_x = [85, 73, 68, 66], [101, 99, 91, 84]
+			target_y = [141, 164, 188, 204]
 		else:
 			source_y = [h * .14, h * .24, h * .40]
 			outer_x, inner_x = [85, 74, 73], [95, 94, 86]
@@ -171,7 +188,7 @@ def top(stem, settings):
 			if sleeve == 'long':
 				edge[sy > h * end] = inner[sy > h * end]
 			strip(result, image, list(zip(target_y, source_y, [240-x for x in inner_x], [240-x for x in outer_x])), edge, outer)
-	if sleeve == 'long':
+	if sleeve in ['long', 'elbow']:
 		strip(result, image, body, left, right)
 	return open_neck(result, stem)
 
@@ -180,12 +197,14 @@ def open_neck(result, stem):
 	# Flat lays include the rear collar inside the opening; it belongs behind the neck.
 	opening = Image.new('L', SIZE)
 	draw = ImageDraw.Draw(opening)
-	if stem == 'tops/ivory-square-neck-top':
-		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 157)), fill=255)
+	if stem == 'tops/cacao-square-neck-bodysuit':
+		draw.rectangle(tuple(v*SCALE for v in (104, 119, 136, 150)), fill=255)
 	elif stem == 'tops/argyle-sweater':
 		# Back collar and label only; the buttoned placket below stays.
 		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(107, 119), (133, 119), (133, 134), (120, 145), (107, 134)]], fill=255)
-	elif stem in ['tops/magnolia-poplin-shirt', 'tops/green-knit-top', 'tops/red-cardigan', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
+	elif stem == 'tops/baby-blue-croquet-vest':
+		draw.polygon([(x*SCALE, y*SCALE) for x, y in [(104, 119), (136, 119), (121, 149), (119, 149)]], fill=255)
+	elif stem in ['tops/white-drapey-blouse', 'tops/green-knit-top', 'tops/red-cardigan', 'tops/black-sheer-blouse', 'tops/pink-poplin-blouse']:
 		depth = 168 if stem == 'tops/black-sheer-blouse' else 158
 		draw.polygon([(104*SCALE, 120*SCALE), (136*SCALE, 120*SCALE), (136*SCALE, 135*SCALE), (120*SCALE, depth*SCALE), (104*SCALE, 135*SCALE)], fill=255)
 	else:
@@ -241,14 +260,31 @@ def pants(stem, crotch):
 		# One mesh per side from waist to hem, so the hips and legs cannot step or seam apart.
 		if side == 'left':
 			sources = left, centre * (1 - split) + b * split
-			outer, inner = [93, 87.5, 84.5, 85.5, 90, 90, 90, 88], [120.5] * 8
+			# The legs part below the crotch and flare slightly, so they never read as one tube.
+			outer, inner = [93, 87.5, 84.5, 85.5, 89, 88.5, 86.5, 84], [120.5, 120.5, 120.5, 120.5, 120.5, 118.5, 116.5, 114.5]
 		else:
 			sources = centre * (1 - split) + a * split, right
-			outer, inner = [119.5] * 8, [147, 152.5, 155.5, 154.5, 150, 150, 150, 152]
+			outer, inner = [119.5, 119.5, 119.5, 119.5, 119.5, 121.5, 123.5, 125.5], [147, 152.5, 155.5, 154.5, 151, 151.5, 153.5, 156]
 		mapping = list(zip([waist, waist+11, 269, 294, 319, 350, 425, 510],
 						   [0, h*.06, h*.13, h*(.13+crotch)/2, h*crotch, h*.52, h*.76, foot], outer, inner))
 		strip(result, image, mapping, *sources)
-	return fill_hips(seal(result, despeckle=False), waist)
+	# Sealing works row by row, so stop above the crotch to keep the gap between the legs.
+	upper = (0, 0, result.width, 318 * SCALE)
+	result.paste(seal(result, despeckle=False).crop(upper), upper)
+	result = fill_hips(result, waist)
+	return even_light(result) if stem == 'bottoms/chocolate-trousers' else result
+
+
+def even_light(layer):
+	"""Soften the flat-lay's uneven studio shading without losing creases."""
+	data = np.array(layer).astype(np.float64)
+	solid = data[..., 3] > 128
+	light = data[..., :3].mean(-1)
+	weight = ndimage.gaussian_filter(solid.astype(np.float64), 9 * SCALE)
+	local = ndimage.gaussian_filter(light * solid, 9 * SCALE) / np.maximum(weight, 1e-6)
+	gain = (np.median(light[solid]) / np.maximum(local, 1)) ** .75
+	data[..., :3] = np.clip(data[..., :3] * gain[..., None], 0, 255)
+	return Image.fromarray(data.astype(np.uint8))
 
 
 def fill_hips(layer, waist):

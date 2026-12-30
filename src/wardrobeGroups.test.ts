@@ -6,15 +6,15 @@ const piece=(name:string,category:Garment['category'],extras:Partial<Garment>={}
 
 describe('wardrobe clothing groups',()=>{
  it('orders every requested type and keeps each piece in exactly one group',()=>{
-  const items=[piece('Other piece','top'),piece('Pumps','shoes'),piece('Heeled sandals','shoes'),piece('Flat loafers','shoes'),piece('Mary Jane ballet flats','shoes'),piece('Ballet flats','shoes'),piece('Knee-high boots','shoes'),piece('Tennis shoes','shoes'),piece('Denim skirt','bottom'),piece('Tailored trousers','bottom'),piece('Straight jeans','bottom'),piece('Long-sleeve top','top'),piece('Short-sleeve top','top')];
+  const items=[piece('Other piece','top'),piece('Tank top','top'),piece('Pumps','shoes'),piece('Heeled sandals','shoes'),piece('Flat loafers','shoes'),piece('Mary Jane ballet flats','shoes'),piece('Ballet flats','shoes'),piece('Knee-high boots','shoes'),piece('Tennis shoes','shoes'),piece('Denim skirt','bottom'),piece('Tailored trousers','bottom'),piece('Straight jeans','bottom'),piece('Long-sleeve top','top'),piece('Short-sleeve top','top')];
   const groups=groupWardrobe(items);
-  expect(groups.map(g=>g.id)).toEqual(['short-sleeve','long-sleeve','jeans','trousers','skirts','sneakers','boots','flats','mary-janes','loafers','sandals','heels','other']);
+  expect(groups.map(g=>g.id)).toEqual(['short-sleeve','long-sleeve','sleeveless','jeans','trousers','skirts','sneakers','boots','flats','mary-janes','loafers','sandals','heels','other']);
   expect(groups.every(g=>g.items.length===1)).toBe(true);expect(groups.flatMap(g=>g.items)).toHaveLength(items.length);
  });
  it('honors explicit sleeve controls over names and keeps unknown or sleeveless tops in Other',()=>{
   expect(groupWardrobe([piece('Short-sleeve blouse','top',{sleeveLength:'long'})])[0].id).toBe('long-sleeve');
   expect(groupWardrobe([piece('Long-sleeve blouse','top',{sleeveLength:'short'})])[0].id).toBe('short-sleeve');
-  expect(groupWardrobe([piece('Long-sleeve blouse','top',{sleeveLength:'sleeveless'})])[0].id).toBe('other');
+  expect(groupWardrobe([piece('Long-sleeve blouse','top',{sleeveLength:'sleeveless'})])[0].id).toBe('sleeveless');
   expect(groupWardrobe([piece('Blouse','top',{notes:'Long sleeves with button cuffs.'})])[0].id).toBe('long-sleeve');
   expect(groupWardrobe([piece('Blouse','top')])[0].id).toBe('other');
  });

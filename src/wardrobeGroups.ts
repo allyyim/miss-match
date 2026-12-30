@@ -1,7 +1,7 @@
 import type { Garment } from './model';
 
 const groups = [
- ['short-sleeve','Short-sleeve tops'], ['long-sleeve','Long-sleeve tops'],
+ ['short-sleeve','Short-sleeve tops'], ['long-sleeve','Long-sleeve tops'], ['sleeveless','Sleeveless tops'],
  ['jeans','Jeans'], ['trousers','Trousers'], ['skirts','Skirts'],
  ['sneakers','Sneakers'], ['boots','Boots'], ['flats','Flats'],
  ['mary-janes','Mary Janes'], ['loafers','Loafers'], ['sandals','Sandals'],
@@ -12,9 +12,9 @@ type WardrobeGroup = typeof groups[number][0];
 function groupFor(item:Garment):WardrobeGroup {
  const details=`${item.name} ${item.silhouette}`.toLowerCase();
  if(item.category==='top'){
-  if(item.sleeveLength)return item.sleeveLength==='short'?'short-sleeve':item.sleeveLength==='long'?'long-sleeve':'other';
+  if(item.sleeveLength)return item.sleeveLength==='short'?'short-sleeve':item.sleeveLength==='long'?'long-sleeve':'sleeveless';
   const sleeves=`${details} ${item.notes}`.toLowerCase();
-  if(/\bsleeveless\b|\btank\b|\bcamisole\b/.test(sleeves))return 'other';
+  if(/\bsleeveless\b|\btank\b|\bcamisole\b/.test(sleeves))return 'sleeveless';
   if(/\blong[ -]sleeve|\bwrist[ -]length/.test(sleeves))return 'long-sleeve';
   if(/\bshort[ -]sleeve|\bt[ -]?shirt\b|\btee\b/.test(sleeves))return 'short-sleeve';
  }else if(item.category==='bottom'){

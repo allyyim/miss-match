@@ -27,7 +27,7 @@ describe('organized wardrobe assets',()=>{
   const source=sourcePhotoPath('cream-blouse')!,top=profile.wardrobe.find(item=>item.id==='cream-blouse')!;
   top.image=source.replace('/photos/','/');
   const own=profile.wardrobe.find(item=>item.id==='brown-boatneck')!;own.image='data:image/my-upload';
-  const custom={...top,id:'custom',sample:false,image:'/images/wardrobe/tops/ivory-square-neck-top/photo.jpg'};profile.wardrobe.push(custom);
+  const custom={...top,id:'custom',sample:false,image:'/images/wardrobe/tops/cacao-square-neck-bodysuit/photo.jpg'};profile.wardrobe.push(custom);
   ProfileService.save(profile);
   const updated=ProfileService.load('my-profile');
   expect(updated.wardrobe.find(item=>item.id===top.id)?.image).toBe(wardrobeCutoutPath(source));

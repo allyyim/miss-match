@@ -9,7 +9,6 @@ export interface PriceReference {
  retailer: 'Aritzia' | 'Steve Madden' | 'DSW' | "Levi's" | 'Franco Sarto' | 'Adidas' | "Dr. Scholl's";
 }
 const checked = '2026-12-29';
-const shirt: PriceReference = {price:98, currency:'USD', product:'Archive Poplin Shirt', url:'https://www.aritzia.com/us/en/product/archive-poplin-shirt/131200.html', checked, retailer:'Aritzia'};
 const trousers: PriceReference = {price:148, currency:'USD', product:'The Effortless Pant', url:'https://www.aritzia.com/us/en/product/the-effortless-pant%E2%84%A2/127522.html', checked, retailer:'Aritzia'};
 const jeans: PriceReference = {price:110, currency:'USD', product:'004 Hi-Rise Straight Jean', url:'https://www.aritzia.com/us/en/product/004-hi-rise-straight-jean/135175.html', checked, retailer:'Aritzia'};
 const cardigan: PriceReference = {price:78, currency:'USD', product:'Joyride Cardigan', url:'https://www.aritzia.com/us/en/product/joyride-cardigan/134123.html', checked, retailer:'Aritzia'};
@@ -26,9 +25,9 @@ const whiteSneakers: PriceReference = {price:75, currency:'USD', product:"Dr. Sc
 const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy Street Genesis Loafer, Black', url:'https://www.dsw.com/product/easy-street-genesis-flat/340881', checked:'2026-12-16', retailer:'DSW'};
 const merlotBoots: PriceReference = {price:179.99, currency:'USD', product:'ALDO Elyne Boot, Burgundy', url:'https://www.dsw.com/product/aldo-elyne-boot/611698', checked:'2026-12-28', retailer:'DSW'};
 const references: Record<string, PriceReference> = {
- 'ivory-shirt':shirt, 'blue-jeans':jeans, 'chocolate-trousers':trousers,
+ 'blue-jeans':jeans, 'chocolate-trousers':trousers,
  'taupe-wide-leg-trousers':trousers, 'warm-red-fitted-cardigan':cardigan, 'medium-denim-a-line-mini-skirt':skirt,
- 'black-knit':frenchy, 'blush-blouse':blouse, 'cream-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
+ 'black-knit':frenchy, 'blush-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
  'gray-argyle-collared-sweater':argyle, 'floral-skirt':floralSkirt,
  'black-boots':blackBoots, 'heeled-below-knee-boots':blackBoots, 'brown-boots':brownBoots,
  'merlot-shiny-mary-janes':maryJanes,

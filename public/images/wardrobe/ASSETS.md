@@ -69,3 +69,9 @@ The wardrobe uses supplied JPEG and WebP photographs where available, alongside 
 `tops/pink-boatneck-top/` and `tops/white-boatneck-top/`: owner price $38, 94% cotton / 6% elastane, machine wash, imported. Each `original.avif` is the owner-supplied flat lay; photo, cutout and fitted layers derive from it.
 
 `tops/oatmeal-scallop-cardigan/`: owner price $118, 48% viscose / 31% polyester / 18% nylon / 3% elastane, hand wash, imported. `original.avif` is the owner-supplied flat lay; photo, cutout and fitted layers derive from it.
+
+`tops/white-drapey-blouse/`: the `ivory-shirt` piece is now the White drapey twill button-up blouse (owner price $75, 100% lyocell, machine wash, imported), replacing the Magnolia poplin shirt. `original.avif` is the owner-supplied flat lay; photo, cutout and fitted layers derive from it. The doll wears it tucked into the bottoms.
+
+`tops/cacao-square-neck-bodysuit/`: the `cream-blouse` piece is now the Cacao nib brown square-neck long-sleeve bodysuit, replacing the Ivory square-neck top. `original.webp` is the owner-supplied image; `photo.jpg` crops its grey side bars.
+
+`tops/baby-blue-croquet-vest/`: Baby blue Croquet sweater vest (`baby-blue-vest`, owner price $88). `photo.jpg` is the owner-supplied flat lay; cutout and fitted layers derive from it.

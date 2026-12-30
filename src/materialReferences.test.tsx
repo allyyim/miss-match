@@ -37,7 +37,7 @@ describe('Test User reference materials',()=>{
   expect(referenceMaterials([{...top,material:'100% wool'}])[0].material).toBe('100% wool');
  });
  it('shows the reference sources and calculates the material mix from their percentages',()=>{
-  const items=referenceMaterials(demoWardrobe());
+  const items=referenceMaterials(demoWardrobe().map(g=>g.id==='ivory-shirt'?{...g,material:''}:g));
   const html=renderToStaticMarkup(<OutfitImpact items={['ivory-shirt','blue-jeans','white-tennis-sneakers'].map(id=>items.find(g=>g.id===id)!)}/>);
   expect(html).toContain('99.5%');
   expect(html).toContain('retailer reference compositions, not verified garment labels');

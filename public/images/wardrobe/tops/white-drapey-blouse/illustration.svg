@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">White drapey twill button-up blouse</title>
+ <desc id="desc">Relaxed white blouse with a pointed collar, button front, dropped shoulders, elbow sleeves with buttoned tab cuffs and a dipped back hem.</desc>
+ <path d="M72 214 Q78 258 120 260 Q162 258 168 214Z" fill="#e9e9e6" stroke="#b9b7b2"/>
+ <path d="M97 34 Q120 46 143 34 L180 48 Q193 56 199 76 L222 146 L189 164 L174 128 Q170 176 176 226 Q120 236 64 226 Q70 176 66 128 L51 164 L18 146 L41 76 Q47 56 60 48Z" fill="#fdfdfb" stroke="#b9b7b2" stroke-width="1.1"/>
+ <path d="M97 34 L120 84 L143 34 Q120 46 97 34Z" fill="#e6e5e1"/>
+ <path d="M97 33 L84 56 L107 62 L120 84Z M143 33 L156 56 L133 62 L120 84Z" fill="#fff" stroke="#aeaca6" stroke-linejoin="round"/>
+ <path d="M115 83 V231 M125 83 V231" fill="none" stroke="#d2d0ca" stroke-width=".8"/>
+ <g fill="#eceae4" stroke="#a9a69f" stroke-width=".7"><circle cx="120" cy="94" r="2.3"/><circle cx="120" cy="122" r="2.3"/><circle cx="120" cy="150" r="2.3"/><circle cx="120" cy="178" r="2.3"/><circle cx="120" cy="206" r="2.3"/></g>
+ <path d="M22 134 L55 152 M218 134 L185 152 M60 48 Q70 82 66 128 M180 48 Q170 82 174 128" fill="none" stroke="#c4c2bc"/>
+ <g fill="#f4f3ef" stroke="#aeaca6" stroke-width=".8"><path d="M38 122 l8 4-6 26-8-4Z M202 122 l-8 4 6 26 8-4Z"/><circle cx="36" cy="145" r="2"/><circle cx="204" cy="145" r="2"/></g>
+ <path d="M84 112 Q92 158 82 214 M156 116 Q146 166 158 216" fill="none" stroke="#dddcd7" stroke-width="1.6"/>
+</svg>

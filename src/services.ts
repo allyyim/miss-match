@@ -1,15 +1,16 @@
-import { demoWardrobe, illustrationPath, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
+import {asTop,  demoWardrobe, illustrationPath, initialProfile, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 28;
+const SEED_VERSION = 32;
 // Sample pieces added to My Profile by each seed version. Migration adds only missing items.
 const seedAdditions: Record<number, string[]> = {
  24: ['black-halter-top','black-linen-micro-skort'],
   25: ['pink-boatneck','white-boatneck'],
   27: ['oatmeal-cardigan'],
+  30: ['baby-blue-vest'],
  23: ['navy-tank-cardigan'],
  22: ['heather-grey-pleated-micro-skirt'],
  21: ['poolside-cardigan'],
@@ -54,10 +55,10 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   }
   if(g.id==='white-cropped-teddy-tee'){
    const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear'];
-   const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes);
+   const oldNotes=['','Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.','Thickish, breathable cotton. Fitted through the hip. Small teddy bear graphic at top middle.'].includes(g.notes)||g.notes.startsWith('Short sleeves. Fitted through the hip');
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)||(g.material==='100% cotton'&&oldNotes)?{material:replacement.material,materialSource:undefined}:{};
    const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
-   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:['muted bright white','red'].includes(g.color)?replacement.color:g.color,silhouette:g.silhouette==='cropped'?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
+   return {...g,...construction,...ownerMaterial,...ownerPrice,name:oldNames.includes(g.name)?replacement.name:g.name,image:g.image==='/images/wardrobe/illustrations/white-cropped-teddy-tee.svg'?replacement.image:g.image,color:['muted bright white','red'].includes(g.color)?replacement.color:g.color,silhouette:['cropped','hip-hugging fitted'].includes(g.silhouette)?replacement.silhouette:g.silhouette,texture:g.texture==='cotton'?replacement.texture:g.texture,notes:oldNotes||g.notes.includes('supplied red reference')?replacement.notes:g.notes};
   }
   if(g.id==='black-trousers'){
    const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
@@ -78,13 +79,22 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.id==='heeled-below-knee-boots')return {...g,name:g.name==='Black heeled below-knee boots'?replacement.name:g.name,silhouette:g.silhouette==='below-knee heeled'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/black-knee-boots/illustration.svg'?replacement.image:g.image};
   if(g.id==='merlot-knee-high-block-heel-boots')return {...g,name:g.name==='Merlot knee-high block-heel boots'?replacement.name:g.name,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/shoes/merlot-knee-boots/illustration.svg'?replacement.image:g.image};
   if(g.id==='blush-blouse')return {...g,...construction,name:g.name==='Blush smocked sheer puff-sleeve blouse'?replacement.name:g.name,texture:['sheer, smocked','chiffon, sheer, smocked'].includes(g.texture)?replacement.texture:g.texture,silhouette:g.silhouette==='cropped smocked'?replacement.silhouette:g.silhouette,neckline:defaultNotes && defaultImage && g.neckline==='square'?replacement.neckline:construction.neckline??g.neckline,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/tops/blush-bodysuit/illustration.svg'?replacement.image:g.image};
-  if(g.id==='ivory-shirt')return {...g,...construction,image:g.image==='/images/wardrobe/illustrations/ivory-shirt.svg'||g.image==='/images/wardrobe/tops/magnolia-poplin-shirt/illustration.svg'?replacement.image:g.image,name:['Ivory poplin button-down','White / magnolia poplin shirt'].includes(g.name)?replacement.name:g.name,color:g.color==='ivory'?replacement.color:g.color,silhouette:g.silhouette==='relaxed'?replacement.silhouette:g.silhouette,notes:g.notes===''?replacement.notes:g.notes};
-  if(g.id==='cream-blouse') return {...g, ...construction,
-   image:g.image==='/images/wardrobe/tops/ivory-square-neck-top/illustration.svg'?replacement.image:g.image,
-   name:g.name==='Cream puff-sleeve blouse'?replacement.name:g.name,
-   color:g.color==='cream'?replacement.color:g.color,
-   silhouette:g.silhouette==='soft'?replacement.silhouette:g.silhouette,
-   notes:g.notes===''?replacement.notes:g.notes};
+  if(g.id==='ivory-shirt'){
+   // Swap the untouched poplin shirt sample for the drapey blouse, keeping personal edits.
+   if(!['Ivory poplin button-down','White / magnolia poplin shirt','Magnolia poplin shirt'].includes(g.name))return g;
+   const was=<K extends keyof Garment>(key:K,...values:Garment[K][])=>values.includes(g[key])?replacement[key]:g[key];
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   return {...g,...construction,...ownerPrice,...ownerMaterial,name:replacement.name,color:was('color','ivory','white magnolia'),silhouette:was('silhouette','relaxed','fitted'),texture:was('texture','poplin'),notes:g.notes===''||g.notes.startsWith('Long sleeves with button cuffs. Pointed shirt collar')?replacement.notes:g.notes,image:/magnolia-poplin-shirt|white-drapey-blouse|ivory-shirt/.test(g.image)?replacement.image:g.image};
+  }
+  if(g.id==='cream-blouse'){
+   // Swap the untouched ivory top sample for the cacao bodysuit, keeping personal edits.
+   if(!['Cream puff-sleeve blouse','Ivory square-neck long-sleeve top'].includes(g.name))return g;
+   const was=<K extends keyof Garment>(key:K,...values:Garment[K][])=>values.includes(g[key])?replacement[key]:g[key];
+   const ownerPrice=g.price===undefined||g.demoPrice?{price:replacement.price,currency:replacement.currency,demoPrice:false,priceSource:undefined}:{};
+   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   return {...g,...construction,...ownerPrice,...ownerMaterial,name:replacement.name,color:was('color','cream','ivory'),silhouette:was('silhouette','soft'),texture:was('texture','woven'),notes:was('notes','','Long sleeves. Square neckline.'),image:/ivory-square-neck-top|cacao-square-neck-bodysuit/.test(g.image)?replacement.image:g.image};
+  }
   if(g.id==='black-knit') return {...g, ...construction,
    image:g.image==='/images/wardrobe/illustrations/black-knit.svg'?replacement.image:g.image,
    name:g.name==='Black cropped wrap knit with balloon sleeves'?replacement.name:g.name,
@@ -94,8 +104,8 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
    notes:g.notes===''?replacement.notes:g.notes};
   return {...g, ...construction, image: g.image === illustrationPath(g.id) ? replacement.image : g.image,
    texture:(g.id==='chocolate-knit' && g.texture==='fine knit') || (g.id==='gray-argyle-collared-sweater' && ['knit','cashmere knit'].includes(g.texture)) || (g.id==='floral-skirt' && g.texture==='pleated woven') ? replacement.texture : g.texture,
-   name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') ? replacement.name : g.name,
-   color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && ['muted bright white','red'].includes(g.color)) || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') ? replacement.color : g.color,
+   name: (g.id === 'gray-argyle-collared-sweater' && g.name === 'Gray collared argyle sweater') || (g.id === 'chocolate-knit' && g.name === 'Chocolate fine-knit top') || (g.id === 'white-cropped-teddy-tee' && ['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear'].includes(g.name)) || (g.id==='floral-skirt' && g.name==='Pleated floral midi skirt') || (g.id === 'yellow-knit' && g.name === 'Butter-yellow boatneck knit') || (g.id === 'warm-red-fitted-cardigan' && g.name === 'Warm red fitted cardigan') ? replacement.name : g.name,
+   color: (g.id === 'chocolate-knit' && g.color === 'chocolate') || (g.id === 'white-cropped-teddy-tee' && ['muted bright white','red'].includes(g.color)) || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray turquoise rose butter yellow') || (g.id==='floral-skirt' && g.color==='cream') || (g.id === 'oatmeal-cardigan' && g.color === 'oatmeal beige') || (g.id === 'poolside-cardigan' && g.color === 'poolside blue') || (g.id === 'gray-argyle-collared-sweater' && g.color === 'gray red blue cream') || (g.id === 'warm-red-fitted-cardigan' && g.color === 'warm red') ? replacement.color : g.color,
    silhouette:(g.id==='white-cropped-teddy-tee' && g.silhouette==='cropped') || (g.id==='houndstooth-skirt' && g.silhouette==='A-line') ? replacement.silhouette:g.silhouette,
    notes: (g.id==='white-tennis-sneakers' && (g.notes==='Veja-style reference.' || g.notes.startsWith('All-white Adidas Superstar-style'))) || (g.id==='white-cropped-teddy-tee' && g.notes==='Thickish, breathable cotton. Cropped just above the hip. Small teddy bear graphic at top middle.') || ((g.id === 'yellow-knit' || g.id === 'pale-pink-cropped-poplin-blouse' || g.id === 'merlot-knee-high-block-heel-boots') && g.notes === '') || (g.id === 'pale-pink-cropped-poplin-blouse' && ['Tie bow at the neckline.','Short sleeves. Tie bow at the neckline.'].includes(g.notes)) ? replacement.notes : g.notes};
  });
@@ -186,12 +196,14 @@ export const ProfileService = {
   if (current < SEED_VERSION) {
    const ids = id === 'my-profile' ? Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list) : [];
    const additions = demoWardrobe().filter(g => ids.includes(g.id) && !profile.wardrobe.some(existing => existing.id === g.id));
-   const migrated = uniqueSaved(refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7));
+   const refreshed = refreshSamples({...profile, wardrobe: [...profile.wardrobe, ...additions], seedVersion: SEED_VERSION}, current < 7);
+   // The owner confirmed one price for every long-sleeve boatneck.
+   const migrated = uniqueSaved({...refreshed, wardrobe: refreshed.wardrobe.map(g => current < 32 && g.sample && /^(brown|pink|white)-boatneck$/.test(g.id) ? {...g, price: 38, currency: 'USD', demoPrice: false, priceSource: undefined} : g)});
    localStorage.setItem(key(id), JSON.stringify(migrated));
    return migrated;
   }
   if(profile!==parsed)localStorage.setItem(key(id),JSON.stringify(profile));
-  return profile;
+  return profile.wardrobe.some(g => asTop(g) !== g) ? {...profile, wardrobe: profile.wardrobe.map(asTop)} : profile;
  },
  save(profile: Profile) { localStorage.setItem(key(profile.id), JSON.stringify(uniqueSaved(profile))); },
 };
@@ -219,7 +231,7 @@ const words = (value: string) => value.toLowerCase().split(/[^a-z0-9]+/).filter(
 const lexicon: Record<string, string[]> = {
  'date-night':['date','date night'], evening:['evening','going out','party','drinks','night'], work:['work','office','professional'], casual:['casual','everyday'], romantic:['romantic','feminine'], minimalist:['minimalist','minimal'], preppy:['preppy'], '90s minimalism':['90s','90s-inspired'], 'Scandinavian minimalism':['scandinavian'],
  floral:['floral','florals'], houndstooth:['houndstooth'], argyle:['argyle'], black:['black'], chocolate:['chocolate','brown'], blue:['blue'], green:['green'], red:['red'], blush:['pink','blush'], cream:['cream','ivory'], 'butter yellow':['butter yellow','yellow','lemonade'], poolside:['poolside'],
- satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
+ satin:['satin'], lace:['lace'], sheer:['sheer'], cardigan:['cardigan','cardigans'], sweater:['sweater','sweaters','pullover','pullovers','jumper','jumpers','knitwear'], knit:['knit','knits'], boatneck:['boatneck','boat-neck','boat neck'], ribbed:['ribbed','rib-knit','rib knit'], icon:['little ribbed icon','icon tee','icon t-shirt'], bodysuit:['bodysuit','bodysuits','body suit'],
  flared:['flared','flare'], 'low-rise':['low-rise','low rise'], flats:['flats','ballet flat','ballet flats','ballerina flats'], boots:['boots'], sneakers:['sneakers','sneaker','tennis shoes','tennis shoe','trainers'], trousers:['trousers','pants'], skirt:['skirt'], jeans:['jeans'], camisole:['camisole','cami'], halter:['halter'], 'nine west':['nine west']
 };
 export interface Intent { required: string[]; excluded: string[]; styles: string[]; occasions: string[]; cold: boolean; hot: boolean; rain: boolean; snow: boolean; wind: boolean; seasons: string[]; temperatureC?: number; temperature?: string; temperatureError?: string; novelty: boolean; monochrome: boolean; spring: boolean; picnic: boolean; cute: boolean }
@@ -260,7 +272,7 @@ const textFor = (g: Garment) => [g.name,g.color,g.pattern,g.texture,g.silhouette
 export function matchesGarment(g: Garment, term: string): boolean {
  const family:Record<string,string>={black:'black',chocolate:'brown',blue:'blue',green:'green',red:'red',blush:'pink',cream:'white','butter yellow':'yellow'};
  if(family[term]) return colorFamily(g.color)===family[term];
- if(term==='sweater')return g.category==='top' && /\b(?:sweaters?|cardigans?|knits?|knitted|knitwear|henleys?|pullovers?)\b/i.test(`${g.name} ${g.texture} ${g.silhouette}`);
+ if(term==='sweater')return g.category==='top' && /\b(?:sweaters?|cardigans?|knits?|knitted|knitwear|henleys?|pullovers?|jumpers?|hoodies?|sweatshirts?|polo[ -]sweaters?|sweater[ -]vests?)\b/i.test(`${g.name} ${g.texture} ${g.silhouette}`);
  // Brands live in the notes; the stable id covers profiles saved with the earlier name.
  if(term==='nine west') return g.id==='nine-west-flats' || /\bnine west\b/i.test(`${g.name} ${g.notes}`);
  return (lexicon[term] ?? [term]).some(alias=>new RegExp(`\\b${alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(textFor(g)));
@@ -276,7 +288,7 @@ function personalScore(g: Garment, profile: Profile): number {
   preferenceMatch(p.silhouettes, g.silhouette) + preferenceMatch(p.customTags, textFor(g));
 }
 const colorFamilies: Record<string, string[]> = {
- black:['black'], white:['white','ivory','cream'], brown:['brown','chocolate','taupe','beige'], blue:['blue','denim','navy'],
+ black:['black'], white:['white','ivory','cream'], brown:['brown','chocolate','taupe','beige','oatmeal'], blue:['blue','denim','navy','aqua'],
  red:['red','merlot','burgundy'], pink:['pink','blush','rose'], green:['green'], yellow:['yellow'], gray:['gray','grey'], purple:['purple','lilac'], turquoise:['turquoise']
 };
 function colorFamily(color: string): string | undefined {
