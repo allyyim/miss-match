@@ -42,11 +42,14 @@ TOPS = {
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
+	'tops/heather-dark-grey-cardigan': (.88, .26, 'long', 254),
+	'tops/navy-ribbed-baby-tee': (.99, .20, 'short', 254),
+	'tops/pink-crewneck-tee': (.99, .20, 'short', 254),
 }
 SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/birch-twirl-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326, 'bottoms/brown-beige-plaid-mini-skirt': 329,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
 PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
-		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}
+		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44, 'bottoms/black-high-rise-relaxed-jeans': .35, 'bottoms/levi-725-heritage-bootcut-jeans': .35}
 # Front waist line as (top y, centre dip, half width) for photos that show the inside of the back.
 LINING = {'bottoms/black-linen-micro-skort': (247, 5.5, 27), 'bottoms/denim-mini-skirt': (238, 5.5, 25), 'bottoms/black-flared-trousers': (249, 3.5, 27)}
 # Polygons isolate one real shoe from overlapping pairs; its mate uses the mirrored photo.

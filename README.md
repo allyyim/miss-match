@@ -28,6 +28,20 @@ The About page pairs this story with the supplied founder illustration. Its 320Ã
 
 Settings keeps its native expandable sections and adds a section index: a side index on wider screens and a wrapping index at narrower widths. Links open their target section; profile data, reset confirmation and disclosure controls remain unchanged.
 
+## Accessibility (WCAG 2.1 AA)
+
+Miss Match targets **WCAG 2.1 Level AA** across web and mobile browsers. The practices below are the working standard for new and changed UI:
+
+- **Contrast:** text is at least 4.5:1 against its background (3:1 for large text and essential UI such as icon buttons, focus rings and form borders).
+- **Keyboard:** every control is reachable and operable with a keyboard, in a logical order, with no keyboard traps.
+- **Focus:** focus indicators stay visible on every interactive element.
+- **Touch targets:** interactive controls are at least 44Ã—44 CSS px on touch screens.
+- **Names and state:** icon-only buttons have an accessible name, and toggles expose their state (for example `aria-pressed`). Decorative icons are hidden from assistive technology.
+- **Motion:** animation respects `prefers-reduced-motion`.
+- **Live updates:** status and error messages are announced through live regions.
+
+This is a design target, not a certified audit. Automated checks cover the colour pairings in `src/brandContrast.test.ts`; keyboard, screen reader and mobile browser testing still need to be done by hand for each release.
+
 ## Contents
 
 <details>
@@ -36,6 +50,7 @@ Settings keeps its native expandable sections and adds a section index: a side i
 - [Styling baseline and learning](#styling-baseline-and-learning)
 - [Founder story](#founder-story)
 - [Interface design](#interface-design)
+- [Accessibility (WCAG 2.1 AA)](#accessibility-wcag-21-aa)
 - [Quick start](#quick-start)
 - [Features](#features)
 - [How recommendations work](#how-recommendations-work)

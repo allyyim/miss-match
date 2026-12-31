@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="birch-title birch-description">
+ <title id="birch-title">Light Birch Satin Squareneck Bustier</title>
+ <desc id="birch-description">Sleeveless light birch satin bustier with a square neckline, a smooth fitted bodice, visible side seams and a narrow hem.</desc>
+ <defs>
+  <path id="birch-shape" d="M59 42 L73 36 L73 66 Q120 74 167 66 L167 36 L181 42 Q177 76 179 110 Q180 129 186 139 L186 249 Q120 257 54 249 L54 139 Q60 127 61 108 Q62 75 59 42Z"/>
+  <clipPath id="birch-clip"><use href="#birch-shape"/></clipPath>
+  <linearGradient id="birch-satin" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#cdbfa2"/><stop offset=".3" stop-color="#f1e8d6"/><stop offset=".55" stop-color="#e6dbc3"/><stop offset="1" stop-color="#b9aa8c"/></linearGradient>
+ </defs>
+ <use href="#birch-shape" fill="url(#birch-satin)" stroke="#a89878" stroke-width="1.1"/>
+ <g clip-path="url(#birch-clip)">
+  <path d="M84 96 Q90 150 82 214 M156 96 Q150 150 159 216" fill="none" stroke="#fffaf0" stroke-opacity=".7" stroke-width="1.6"/>
+  <path d="M70 120 Q120 128 170 120" fill="none" stroke="#fffaf0" stroke-opacity=".35" stroke-width=".9"/>
+ </g>
+ <path d="M73 36 L73 66 Q120 74 167 66 L167 36" fill="none" stroke="#9a8b6f" stroke-width="1.1"/>
+ <path d="M74 40 L74 64 Q120 72 166 64 L166 40" fill="none" stroke="#fffaf0" stroke-opacity=".6" stroke-width=".8"/>
+ <path d="M55 246 Q120 254 185 246" fill="none" stroke="#9a8b6f" stroke-opacity=".7" stroke-width="1"/>
+</svg>

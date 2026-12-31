@@ -1,6 +1,6 @@
 const families = [
  ['black', 'Black', '#232020', /\b(black|charcoal)\b/],
- ['white', 'White & cream', '#f7f1e3', /\b(white|cream|ivory)\b/],
+ ['white', 'White & cream', '#f7f1e3', /\b(white|cream|ivory|birch)\b/],
  ['beige', 'Beige & tan', '#cbb08c', /\b(beige|oatmeal|tan|taupe|nude|camel)\b/],
  ['brown', 'Brown', '#6b4636', /\b(brown|chocolate|cacao|mocha)\b/],
  ['gray', 'Grey', '#9a9896', /\b(gray|grey|silver)\b/],

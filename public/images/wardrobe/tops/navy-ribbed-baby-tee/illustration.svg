@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Navy Ribbed Baby Tee</title>
+ <desc id="desc">Navy ribbed cotton baby tee with a round neckline, short sleeves with ribbed cuffs, a cropped fitted body and a narrow ribbed hem.</desc>
+ <defs>
+  <path id="tee" d="M94 36 Q120 44 146 36 L174 46 Q188 51 193 64 L213 136 L178 146 L167 104 Q165 145 165 160 Q164 190 172 236 Q173 244 170 249 Q120 255 70 249 Q67 244 68 236 Q76 190 75 160 Q75 145 73 104 L62 146 L27 136 L47 64 Q52 51 66 46Z"/>
+  <clipPath id="tee-clip"><use href="#tee"/></clipPath>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#1b2742"/><stop offset=".22" stop-color="#2d3d62"/><stop offset=".55" stop-color="#2a3857"/><stop offset=".8" stop-color="#33456b"/><stop offset="1" stop-color="#1b2742"/></linearGradient>
+  <pattern id="ribbed" width="2.4" height="4" patternUnits="userSpaceOnUse"><path d="M.5 0v4" stroke="#0e1a33" stroke-opacity=".55" stroke-width=".55"/><path d="M1.6 0v4" stroke="#5b6d93" stroke-opacity=".5" stroke-width=".5"/></pattern>
+ </defs>
+ <use href="#tee" fill="url(#navy)" stroke="#121d36" stroke-width=".9"/>
+ <g clip-path="url(#tee-clip)">
+  <path d="M25 123 L65 133 L61 150 L23 140Z M215 123 L175 133 L179 150 L217 140Z" fill="url(#ribbed)"/>
+  <path d="M65 239 Q120 245 175 239 V258 H65Z" fill="url(#ribbed)"/>
+  <path d="M30 123 L64 133 M210 123 L176 133 M69 238 Q120 244 171 238" fill="none" stroke="#0e1a33" stroke-width=".8"/>
+  <path d="M66 58 Q76 78 73 106 M174 58 Q164 78 167 106" fill="none" stroke="#14213d" stroke-width=".9"/>
+  <path d="M84 120 Q90 160 82 214 M156 122 Q150 168 159 216" fill="none" stroke="#8a9bc0" stroke-opacity=".6" stroke-width="1.6"/>
+ </g>
+ <path d="M94 36 Q96 55 120 56 Q144 55 146 36 Q120 44 94 36Z" fill="#142039"/>
+ <path d="M112 42h16v5h-16Z" fill="#e9ecf3"/>
+ <path d="M94 36 Q96 58 120 59 Q144 58 146 36" fill="none" stroke="#2b3c63" stroke-width="6"/>
+ <path d="M94 36 Q96 58 120 59 Q144 58 146 36" fill="none" stroke="#0d1732" stroke-opacity=".6" stroke-width="6" stroke-dasharray=".6 1.7"/>
+ <path d="M91 36 Q93 62 120 63 Q147 62 149 36 M97 36 Q99 54 120 55 Q141 54 143 36" fill="none" stroke="#0f1a33" stroke-width=".6"/>
+</svg>

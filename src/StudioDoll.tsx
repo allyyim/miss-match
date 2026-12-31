@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { Heart, X } from 'lucide-react';
 import type { Category, Garment } from './model';
 import { OutfitAvatar } from './OutfitAvatar';
 import { DollControls } from './DollControls';
@@ -11,11 +12,13 @@ type Props = {
  onChange: (category: Category, direction: -1 | 1) => void;
  badges?: ReactNode;
  persona?: 'petite';
+ onFavorite?: (garment: Garment) => void;
 };
 
-export function StudioDoll({items, options, onChange, badges, persona}: Props) {
+export function StudioDoll({items, options, onChange, badges, persona, onFavorite}: Props) {
  const [active, setActive] = useState<Category>('top');
  const [failures, setFailures] = useState<Record<string, string>>({});
+ const activeItem = items.find(item => item.category === active);
  const unavailable = items.filter(item => !item.image || failures[item.id] === item.image);
  const uncalibrated = items.filter(item => !hasPhotoFit(item));
  const alternatives = (direction: -1 | 1) => <div className={`doll-alternatives doll-alternatives-${direction === -1 ? 'previous' : 'next'}`} aria-label={`${direction === -1 ? 'Previous' : 'Next'} outfit choices`}>
@@ -33,7 +36,13 @@ export function StudioDoll({items, options, onChange, badges, persona}: Props) {
   {badges && <a className="studio-insights-link" href="#outfit-insights">Cost per wear, sustainability &amp; planet impact <span aria-hidden="true">?</span></a>}
   <div className="doll-stage">
   {badges}
-  <p className="doll-active-piece" aria-hidden="true"><span>{active}</span><strong>{items.find(item => item.category === active)?.name}</strong></p>
+  <div className="doll-active-tools">
+   <p className="doll-active-piece" aria-hidden="true"><span>{active}</span><strong>{activeItem?.name}</strong></p>
+   {activeItem && <div className="doll-piece-actions">
+    {onFavorite && <button type="button" className="doll-piece-action" aria-label={`Favorite ${activeItem.name}`} aria-pressed={!!activeItem.favorite} onClick={() => onFavorite(activeItem)}><Heart size={18} aria-hidden="true" fill={activeItem.favorite ? 'currentColor' : 'none'}/></button>}
+    <button type="button" className="doll-piece-action" aria-label={`Swap out ${activeItem.name}`} disabled={options[active].length < 2} onClick={() => onChange(active, 1)}><X size={18} aria-hidden="true"/></button>
+   </div>}
+  </div>
   {alternatives(-1)}
   <div className="doll-swipe">
    <OutfitAvatar photographic persona={persona} top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>

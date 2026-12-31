@@ -16,7 +16,8 @@ const photos: Record<string, string> = {
  'floral-skirt':'bottoms/birch-twirl-skirt/photo.jpg', 'houndstooth-skirt':'bottoms/houndstooth-mini-skirt/photo.jpg', 'black-boots':'shoes/black-knee-boots/photo.webp', 'heeled-below-knee-boots':'shoes/black-knee-boots/photo.webp',
  'brown-boots':'shoes/brown-knee-boots/photo.jpg', 'merlot-shiny-mary-janes':'shoes/brown-mary-janes/photo.webp', 'chocolate-trousers':'bottoms/chocolate-trousers/photo.jpg',
  'taupe-wide-leg-trousers':'bottoms/tan-wide-leg-trousers/photo.jpg', 'merlot-knee-high-block-heel-boots':'shoes/merlot-knee-boots/photo.jpg', 'yellow-knit':'tops/yellow-cashmere-tee/photo.jpg',
- 'pale-pink-cropped-poplin-blouse':'tops/pink-poplin-blouse/photo.jpg', 'black-knit':'tops/black-sheer-blouse/photo.jpg', 'black-loafers':'shoes/black-loafers/photo.jpg'
+ 'pale-pink-cropped-poplin-blouse':'tops/pink-poplin-blouse/photo.jpg', 'black-knit':'tops/black-sheer-blouse/photo.jpg', 'black-loafers':'shoes/black-loafers/photo.jpg',
+ 'black-high-rise-relaxed-jeans':'bottoms/black-high-rise-relaxed-jeans/photo.jpg', 'levi-725-heritage-bootcut-jeans':'bottoms/levi-725-heritage-bootcut-jeans/photo.png', 'heather-dark-grey-cardigan':'tops/heather-dark-grey-cardigan/photo.jpg', 'navy-ribbed-baby-tee':'tops/navy-ribbed-baby-tee/photo.jpg', 'pink-crewneck-tee':'tops/pink-crewneck-tee/photo.jpg'
 };
 const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>> = {
  'ivory-shirt': {sleeveLength:'short',neckline:'collared'}, 'blush-blouse': {sleeveLength:'long',neckline:'round'},
@@ -25,6 +26,7 @@ const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>
  'gray-argyle-collared-sweater': {sleeveLength:'long',neckline:'collared'},
  'pale-pink-cropped-poplin-blouse': {sleeveLength:'short',neckline:'round'},
  'warm-red-fitted-cardigan': {sleeveLength:'long',neckline:'round'}, 'white-cropped-teddy-tee': {sleeveLength:'short',neckline:'round'},
+ 'heather-dark-grey-cardigan': {sleeveLength:'long',neckline:'round'}, 'navy-ribbed-baby-tee': {sleeveLength:'short',neckline:'round'}, 'pink-crewneck-tee': {sleeveLength:'short',neckline:'round'},
  'brown-boatneck': {sleeveLength:'long',neckline:'boatneck'}, 'black-kindred-top': {sleeveLength:'sleeveless',neckline:'boatneck'},
  'white-short-sleeve-boatneck': {sleeveLength:'short',neckline:'boatneck'},
  'poolside-cardigan': {sleeveLength:'long',neckline:'round'}, 'plum-cardigan': {sleeveLength:'long',neckline:'round'}, 'oatmeal-cardigan': {sleeveLength:'long',neckline:'round'},

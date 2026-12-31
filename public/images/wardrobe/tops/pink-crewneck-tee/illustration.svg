@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Pink crewneck tee</title>
+ <desc id="desc">Pink stretch cotton jersey crewneck tee with ribbed trim at the neckline, short sleeves with ribbed cuffs, a tight fit and a hi-hip hem.</desc>
+ <defs>
+  <path id="tee" d="M94 36 Q120 44 146 36 L174 46 Q188 51 193 64 L213 136 L178 146 L167 104 Q165 145 165 160 Q164 190 172 236 Q173 244 170 249 Q120 255 70 249 Q67 244 68 236 Q76 190 75 160 Q75 145 73 104 L62 146 L27 136 L47 64 Q52 51 66 46Z"/>
+  <clipPath id="tee-clip"><use href="#tee"/></clipPath>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#e09aa8"/><stop offset=".22" stop-color="#f2b9c4"/><stop offset=".55" stop-color="#eeb1bd"/><stop offset=".8" stop-color="#f5c3cd"/><stop offset="1" stop-color="#e09aa8"/></linearGradient>
+  <pattern id="jersey" width="2" height="2.4" patternUnits="userSpaceOnUse"><path d="m.3 .4.7.9.7-.9" fill="none" stroke="#b86c7c" stroke-opacity=".15" stroke-width=".22"/></pattern>
+  <pattern id="ribbed" width="2.4" height="4" patternUnits="userSpaceOnUse"><path d="M.5 0v4" stroke="#b86c7c" stroke-opacity=".5" stroke-width=".55"/><path d="M1.6 0v4" stroke="#fde3e8" stroke-width=".5"/></pattern>
+ </defs>
+ <use href="#tee" fill="url(#pink)" stroke="#c57f8e" stroke-width=".9"/>
+ <g clip-path="url(#tee-clip)">
+  <use href="#tee" fill="url(#jersey)"/>
+  <path d="M25 123 L65 133 L61 150 L23 140Z M215 123 L175 133 L179 150 L217 140Z" fill="url(#ribbed)"/>
+  <path d="M65 239 Q120 245 175 239 V258 H65Z" fill="url(#ribbed)"/>
+  <path d="M30 123 L64 133 M210 123 L176 133 M69 238 Q120 244 171 238" fill="none" stroke="#b86c7c" stroke-width=".8"/>
+  <path d="M66 58 Q76 78 73 106 M174 58 Q164 78 167 106" fill="none" stroke="#c57f8e" stroke-width=".9"/>
+  <path d="M84 120 Q90 160 82 214 M156 122 Q150 168 159 216" fill="none" stroke="#fff3f5" stroke-opacity=".6" stroke-width="1.6"/>
+ </g>
+ <path d="M94 36 Q96 55 120 56 Q144 55 146 36 Q120 44 94 36Z" fill="#dc8c9b"/>
+ <path d="M94 36 Q96 58 120 59 Q144 58 146 36" fill="none" stroke="#f7c9d2" stroke-width="6"/>
+ <path d="M91 36 Q93 62 120 63 Q147 62 149 36 M97 36 Q99 54 120 55 Q141 54 143 36" fill="none" stroke="#b86c7c" stroke-width=".6"/>
+</svg>
