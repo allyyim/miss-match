@@ -15,6 +15,14 @@
 .studio-unified{width:min(100%,520px);min-width:0;margin:0 auto;scroll-margin-top:12px}
 .studio-unified-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .studio-unified-heading p{margin:0;color:#65534b;font-size:.75rem;letter-spacing:.08em;font-weight:700}
+.app .look-content:not(:has(.result)) .prompt-actions .primary{position:fixed;right:24px;bottom:24px;z-index:5;box-shadow:0 6px 20px #512d3b33}
+@media(min-width:768px){
+ .app .result .studio-unified-heading .avatar-regenerate{position:fixed;right:24px;bottom:24px;z-index:5;min-height:44px;padding:8px 14px;box-shadow:0 6px 20px #512d3b33}
+}
+@media(max-width:767px){
+ .app .result .studio-unified-heading .avatar-regenerate{display:none}
+ .app .look-content:not(:has(.result)) .prompt-actions .primary{right:16px;bottom:calc(76px + env(safe-area-inset-bottom))}
+}
 .studio-photo-doll{margin:0;padding:12px;background:#f8f0e8;border:1px solid #ecdfd3;border-radius:12px;min-width:0}
 .studio-photo-doll .doll-swipe{position:relative;width:min(100%,310px);margin:0 auto}
 .app .result .studio-photo-doll .avatar-illustration{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/7}

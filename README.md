@@ -20,6 +20,8 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
 
+The About page pairs this story with the supplied founder illustration, stored as a transparent cutout in `public/images/about/`.
+
 ## Interface design
 
 **miss match** uses fashion-editorial typography, delicate musical-score-inspired dividers and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/editorial-theme.css` adds striped paper framing, a dress-up stage and off-white garment backdrops. Fraunces is bundled locally for display headings under the [SIL Open Font License](public/fraunces-license.txt); body text uses the system sans-serif stack for readability. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
@@ -59,7 +61,7 @@ Settings keeps its native expandable sections and adds a section index: a side i
 
 | Area | What you can do |
 | --- | --- |
-| **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll, or use the arrow buttons or arrow keys to change pieces. Type or speak a request. |
+| **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll, or use the arrow buttons or arrow keys to change pieces. Type or speak a request; the current request appears above the look and Generate stays available on screen. |
 | **Planet impact** | See the estimated carbon, water and waste saved by rewearing the pieces in your outfit. |
 | **Wardrobe** | Add, edit, search and favorite pieces. Choose a photo or take one with a camera in supported browsers; styling, fit, cost and care fields are in expandable sections. Explore wardrobe gaps compares saved categories and occasion tags in the unfiltered active wardrobe; missing tags may make coverage look incomplete and it does not recommend buying. Search stays visible; expand **Category & color** to filter, see active choices, and clear filters together. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces are ordered by color, then style and fabric. |
 | **Saved looks** | A tab inside **Wardrobe** for browsing bookmarked looks. Duplicate combinations are merged. |

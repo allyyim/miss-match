@@ -17,10 +17,12 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe('unified photographic Studio', () => {
  it('renders one photo-dressed swipeable doll with separate disclosures', async () => {
   vi.stubGlobal('window', {}); vi.stubGlobal('localStorage', {getItem: () => 'seen', setItem: () => {}, removeItem: () => {}});
-  const p = profile(); p.currentOutfit = {id: 'look', items: ['ivory-shirt', 'black-trousers', 'black-boots'], prompt: '', explanation: 'A look', favorite: false, created: 1};
+  const p = profile(); p.currentOutfit = {id: 'look', items: ['ivory-shirt', 'black-trousers', 'black-boots'], prompt: 'Something romantic for dinner', explanation: 'A look', favorite: false, created: 1};
   vi.spyOn(ProfileService, 'load').mockReturnValue(p); vi.spyOn(ProfileService, 'save').mockImplementation(() => {});
   const {default: App} = await import('./App'); const html = renderToStaticMarkup(<App/>);
   expect(html).toContain('DRESS ME'); expect(html).not.toContain('Regenerate');
+  expect(html).toContain('<span>You asked</span>“Something romantic for dinner”');
+  expect(html).toMatch(/class="secondary dock-generate"[^>]*>.*Generate<\/button>/);
   expect(html).toContain('aria-controls="request-body"'); expect(html).toContain('Edit outfit request');
   for(const category of ['top','bottom','shoes']) expect(html).toContain(`Change ${category}; swipe or use left and right arrow keys`);
   expect(html).toContain('Previous top'); expect(html).toContain('Next shoes'); expect(html).toContain('Photo-based styling preview');

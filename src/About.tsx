@@ -8,8 +8,11 @@ export function About({onWardrobe,onStyle}:{onWardrobe:()=>void;onStyle:()=>void
   <section className="about-founder" aria-labelledby="founder-heading">
    <div className="eyebrow">THE GIRL BEHIND THE CLOSET</div><h2 id="founder-heading">Founder story</h2>
    <blockquote>Get dressed for you, make the most of what you own, and have fun doing it.</blockquote>
-   <div className="founder-story">
-    <p>I’ve always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created <strong>miss match</strong> to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.</p>
+   <div className="founder-content">
+    <div className="founder-story">
+     <p>I’ve always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created <strong>miss match</strong> to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.</p>
+    </div>
+    <img className="founder-illustration" src="/images/about/founder-cutout.png" width="320" height="320" alt="" />
    </div>
    <p className="founder-sign">Love, Alison <svg className="founder-heart" viewBox="0 0 28 26" width="24" height="23" fill="none" aria-hidden="true"><path d="M14 23C11 20 3 15 3 9c0-6 7-8 11-2 4-6 11-4 11 2 0 6-7 11-11 14Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></p>
   </section>

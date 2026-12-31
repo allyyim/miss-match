@@ -137,7 +137,10 @@ body,.app { background:#faf4ed; }
 .app .about-clear .about-founder .eyebrow { margin-bottom:8px; color:#f5e1e4; }
 .app .about-clear .about-founder h2 { margin:4px 0 10px; color:#fff8f1; font-size:clamp(1.6rem,2.5vw,2.15rem); }
 .app .about-clear .about-founder blockquote { max-width:38ch; margin:0 auto 14px; padding:0; border:0; color:#f5e1e4; font-family:'Fraunces Variable',Georgia,serif; font-size:clamp(1.1rem,1.8vw,1.3rem); line-height:1.35; }
-.app .about-clear .about-founder .founder-story { max-width:72ch; margin:0 auto; }
+.founder-content { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,24px); }
+.app .about-clear .about-founder .founder-story { max-width:72ch; margin:0; }
+.founder-illustration { display:block; flex:none; width:clamp(112px,20vw,160px); height:auto; background:radial-gradient(ellipse at center,#fffaf6 0 52%,transparent 53%); }
+@media (max-width:600px) { .founder-content { flex-direction:column; } .founder-illustration { width:128px; } }
 .app .about-clear .about-founder p { color:#fff8f1; font-size:1rem; line-height:1.55; }
 .app .about-clear .about-founder p.founder-sign { max-width:72ch; margin:12px auto 0; color:#f5e1e4; font-size:1.05rem; }
 .founder-heart { display:inline-block; vertical-align:middle; margin-left:3px; transform:rotate(-8deg); }

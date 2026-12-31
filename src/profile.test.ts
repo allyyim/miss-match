@@ -218,7 +218,7 @@ describe('profile persistence and sample assets', () => {
   handlers.install({waitUntil:promise => {pending = promise;}}); await pending;
   expect(fetch).toHaveBeenCalledWith('/index.html', {cache:'reload'});
   expect(put.mock.calls.map(args => args[0])).toEqual(['/','/index.html']);
-  expect(addAll.mock.calls[0][0]).toEqual(expect.arrayContaining(['/assets/new.js','/images/wardrobe/bottoms/tan-wide-leg-trousers/cutout.png','/images/wardrobe/shoes/merlot-knee-boots/cutout.png','/images/wardrobe/tops/yellow-cashmere-tee/cutout.png','/images/wardrobe/tops/pink-poplin-blouse/cutout.png']));
+  expect(addAll.mock.calls[0][0]).toEqual(expect.arrayContaining(['/assets/new.js','/images/about/founder-cutout.png','/images/wardrobe/bottoms/tan-wide-leg-trousers/cutout.png','/images/wardrobe/shoes/merlot-knee-boots/cutout.png','/images/wardrobe/tops/yellow-cashmere-tee/cutout.png','/images/wardrobe/tops/pink-poplin-blouse/cutout.png']));
   for (const garment of initialProfile('my-profile').wardrobe) {
    expect(addAll.mock.calls[0][0]).toContain(garment.image);
    expect(addAll.mock.calls[0][0]).toContain(garmentArtwork(garment));

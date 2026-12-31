@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { About } from './About';
 import { AdminConfirm } from './AdminConfirm';
@@ -24,6 +25,8 @@ describe('clear first-use and outfit controls',()=>{
  it('presents the value proposition and five native About accordions with honest limitations',()=>{
   const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('Smarter spending.');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
   expect(html).toContain('Get dressed for you, make the most of what you own');expect(html).toMatch(/class="founder-story"><p>(?:(?!<\/p>)[\s\S])+<\/p><\/div>/);expect(html).toContain('<strong>miss match</strong>');expect(html).toContain('music of Tchaikovsky inspire');expect(html).not.toContain('Debussy');expect(html).toContain('Love, Alison');expect(html).toContain('class="founder-heart"');
+  expect(html).toContain('src="/images/about/founder-cutout.png"');expect(html).toContain('alt=""');
+  const image=readFileSync('public/images/about/founder-cutout.png');expect(image.subarray(1,4).toString()).toBe('PNG');expect([image.readUInt32BE(16),image.readUInt32BE(20),image[25]]).toEqual([320,320,6]);
  });
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
   vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 4');expect(html).toContain('aria-labelledby="welcome-title"');

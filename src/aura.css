@@ -60,7 +60,7 @@
 /* Laptops: keep the doll and its controls compact. */
 @media(min-width:1000px){
  .app .result .studio-unified-heading{justify-content:flex-end;margin-bottom:8px}
- .app .result .studio-unified-heading p,.app .result .studio-request,.app .result .score-badges{display:none}
+ .app .result .studio-unified-heading p,.app .result .score-badges{display:none}
  .app .result .doll-howto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .app .result .studio-photo-doll figcaption,.app .result .studio-selections{margin-top:8px}
  .app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(180px,calc((100svh - 332px) * 3 / 7)))}
