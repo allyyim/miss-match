@@ -10,7 +10,7 @@ type Props = {
  options: Record<Category, Garment[]>;
  onChange: (category: Category, direction: -1 | 1) => void;
  badges?: ReactNode;
- persona?: 'petite' | 'alice';
+ persona?: 'petite';
 };
 
 export function StudioDoll({items, options, onChange, badges, persona}: Props) {

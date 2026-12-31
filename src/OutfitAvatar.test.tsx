@@ -8,17 +8,14 @@ import { initialProfile, illustrationPath } from './model';
 const OutfitAvatar=({top,bottom,shoes}:Parameters<typeof ReferenceAvatar>[0])=><ReferenceAvatar top={{...top,image:'data:image/metadata-fixture'}} bottom={bottom} shoes={{...shoes,image:'data:image/metadata-fixture'}}/>;
 
 describe('metadata-driven avatar fallback and SVG construction', () => {
- it('gives Alison cacao curtain bangs and layered hair over the top without changing Alice',()=>{
+ it('gives Alison cacao curtain bangs and layered hair over the top',()=>{
   const wardrobe=initialProfile('my-profile').wardrobe, top=wardrobe.find(g=>g.id==='yellow-knit')!, bottom=wardrobe.find(g=>g.id==='blue-jeans')!, shoes=wardrobe.find(g=>g.id==='black-loafers')!;
-  const render=(persona:'petite'|'alice')=>renderToStaticMarkup(<ReferenceAvatar photographic persona={persona} top={top} bottom={bottom} shoes={shoes}/>);
-  const alison=render('petite'), alice=render('alice');
+  const render=(persona:'petite')=>renderToStaticMarkup(<ReferenceAvatar photographic persona={persona} top={top} bottom={bottom} shoes={shoes}/>);
+  const alison=render('petite');
   expect(alison).toContain('class="avatar-curtain-bangs"');
   expect(alison).toContain('stop-color="#392018"');
   expect(alison.match(/class="avatar-face-framing-layer"/g)).toHaveLength(2);
   expect(alison.indexOf('class="avatar-hair-front"')).toBeGreaterThan(alison.indexOf('class="avatar-reference-top"'));
-  expect(alice).toContain('class="avatar-bob"');
-  expect(alice).not.toContain('avatar-curtain-bangs');
-  expect(alice).not.toContain('avatar-face-framing-layer');
  });
  it('matches the blouse, loafers and flats artwork to their reference construction',()=>{
   const blush=readFileSync('public/images/wardrobe/tops/blush-bodysuit/illustration.svg','utf8'),loafers=readFileSync('public/images/wardrobe/shoes/black-loafers/illustration.svg','utf8'),flats=readFileSync('public/images/wardrobe/shoes/nude-ballet-flats/illustration.svg','utf8');
