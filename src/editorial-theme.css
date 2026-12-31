@@ -41,6 +41,15 @@ body,.app { background:#faf4ed; }
 .app .look-content .examples .example-chips button:hover { background:#dceee9; }
 .app .studio-photo-doll { background:radial-gradient(ellipse at 50% 40%,#fffaf3 0%,#f8e9e5 53%,transparent 78%), repeating-linear-gradient(90deg,#d5e8e4 0 18px,#edf4ef 18px 36px); border:1px solid #a9c5bd; border-radius:18px; box-shadow:inset 0 0 0 5px #fffaf6b3,0 8px 0 #d9e7e0; }
 .app .doll-howto { background:#e2f0ec; }
+.app .result .outfit-actions .outfit-primary-actions { padding:7px; gap:6px; border:1px solid #dbc4bc; border-radius:26px; background:#fffaf6; box-shadow:0 10px 24px #512d3b1a; }
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+ .app .result .outfit-actions .outfit-primary-actions { background:#fffaf6e8; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+}
+.app .result .outfit-actions .outfit-primary-actions button { border-radius:20px; }
+.app .result .outfit-actions .outfit-primary-actions .secondary { background:#fffaf6; color:#512d3b; border:1px solid #ddc9c4; }
+.app .result .outfit-actions .outfit-primary-actions .secondary:hover:not(:disabled) { background:#f5e1e4; }
+.app .result .outfit-actions .outfit-primary-actions .primary:not(:disabled) { border-radius:20px; background:#721838; color:#fff; box-shadow:none; }
+.app .result .outfit-actions .outfit-primary-actions .primary:hover:not(:disabled) { background:#512d3b; }
 .app .closet-tabs { border-color:#cba8aa; background:#fffaf6; padding:4px; }
 .app .closet-tabs button { border-radius:7px; }
 .app .wardrobe-gaps { margin:0 0 18px; border:1px solid #d8b8b5; border-radius:12px; background:#fffaf6; }
@@ -91,6 +100,9 @@ body,.app { background:#faf4ed; }
  .style-voice-collage { height:120px; }
  .style-voice-paper { padding:4px; }
  .style-voice-collage-note { font-size:.72rem; }
+ .app .result .outfit-actions .outfit-primary-actions { left:10px; right:10px; min-height:60px; padding:6px; border-radius:28px; }
+ .app .result .outfit-actions .outfit-primary-actions button { min-height:48px; border-radius:22px; }
+ .app .result .outfit-actions .outfit-primary-actions .primary:not(:disabled) { border-radius:22px; }
  .app .result .outfit-actions .primary:not(:disabled) { box-shadow:none; }
 }
 @media (forced-colors:active) {
@@ -101,4 +113,5 @@ body,.app { background:#faf4ed; }
  .app .look-content .prompt-box :is(label,#voice-status) { color:CanvasText; }
  .app .about-clear .about-founder { border:2px solid CanvasText; color:CanvasText; }
  .app .about-clear .about-founder :is(.eyebrow,h2,blockquote,p,p.founder-sign) { color:CanvasText; }
+ .app .result .outfit-actions .outfit-primary-actions { border:2px solid CanvasText; }
 }

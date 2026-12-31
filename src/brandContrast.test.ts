@@ -42,4 +42,9 @@ describe('brand palette contrast', () => {
   for (const color of ['#23464b','#33565b','#513446','#fff8f1','#f5e1e4']) expect(css).toContain(color);
   for (const [foreground,background] of [['#fff8f1','#23464b'],['#fff8f1','#33565b'],['#fff8f1','#513446'],['#f5e1e4','#512d3b'],['#3f302b','#fffaf6'],['#62504a','#fffaf6']]) expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
  });
+ it('keeps action dock button colors legible', () => {
+  expect(contrast('#512d3b','#fffaf6')).toBeGreaterThanOrEqual(4.5);
+  expect(contrast('#512d3b','#f5e1e4')).toBeGreaterThanOrEqual(4.5);
+  expect(contrast('#ffffff','#721838')).toBeGreaterThanOrEqual(4.5);
+ });
 });
