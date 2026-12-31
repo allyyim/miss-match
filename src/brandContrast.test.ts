@@ -37,4 +37,9 @@ describe('brand palette contrast', () => {
   for (const color of ['#512d3b','#fff8f1','#f5e1e4','#f2d5d8','#704454']) expect(css).toContain(color);
   for (const [foreground,background] of [['#fff8f1','#512d3b'],['#f2d5d8','#512d3b'],['#fff8f1','#704454'],['#512d3b','#f5e1e4']]) expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
  });
+ it('keeps the dreamy prompt and founder story text readable', () => {
+  const css = readFileSync('src/editorial-theme.css','utf8');
+  for (const color of ['#23464b','#33565b','#513446','#fff8f1','#f5e1e4']) expect(css).toContain(color);
+  for (const [foreground,background] of [['#fff8f1','#23464b'],['#fff8f1','#33565b'],['#fff8f1','#513446'],['#f5e1e4','#512d3b'],['#3f302b','#fffaf6'],['#62504a','#fffaf6']]) expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
+ });
 });

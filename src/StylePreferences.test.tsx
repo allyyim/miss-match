@@ -23,5 +23,7 @@ describe('style preferences',()=>{
   expect(html).toContain('Describe my style');
   expect(html).toContain('on-device model');
   expect(html).toContain('id="style-description"');
+  expect(html).toContain('class="style-voice-collage" aria-hidden="true"');
+  expect(html).toContain('class="style-voice-content"');
  });
 });

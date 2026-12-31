@@ -37,13 +37,17 @@
 .app .wardrobe-group .garment .image { border-radius:10px; }
 
 /* Preference cards do not stretch to match the height of a neighboring card. */
-.app .preference-grid { align-items:start; gap:16px; }
+.app .style-preferences { max-width:1060px; }
+.app .preference-grid { align-items:start; gap:24px; }
 .app .preference-group, .app .style-more { background:#fff; border:1px solid #ded8d9; border-radius:12px; }
-.app .preference-group { padding:18px; }
-.app .preference-group legend { padding:0 7px; color:#292c3b; font-size:1.16rem; }
-.app .preference-chips button { min-height:44px; border-color:#857a80; border-radius:8px; background:#fff; color:#292c3b; font-weight:600; }
-.app .preference-chips button[aria-pressed=true] { border:2px solid #78314f; padding:7px 11px; background:#f6eaf0; color:#692d49; }
+.app .preference-group { padding:clamp(18px,2.4vw,28px); }
+.app .preference-group legend { padding:0 8px; color:#292c3b; font-size:1.16rem; }
+.app .preference-chips { gap:10px; }
+.app .preference-chips button { min-width:0; max-width:100%; min-height:44px; padding:10px 14px; border-color:#857a80; border-radius:8px; background:#fff; color:#292c3b; font-size:.86rem; font-weight:600; overflow-wrap:anywhere; }
+.app .preference-chips button svg { flex:none; }
+.app .preference-chips button[aria-pressed=true] { border:2px solid #78314f; padding:9px 13px; background:#f6eaf0; color:#692d49; }
 .app .preference-custom summary, .app .season-info summary { min-height:44px; padding:10px 0; color:#31586b; font-size:.85rem; }
+@media (max-width:1023px) { .app .preference-grid { grid-template-columns:minmax(0,1fr); gap:18px; } }
 .app .style-save-bar { background:#fff; border-color:#b9cdd5; }
 .app .settings-group { background:#fff; border-color:#ded8d9; }
 .app .settings-group>summary { color:#31586b; }

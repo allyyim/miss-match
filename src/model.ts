@@ -2,11 +2,9 @@ import type { PriceReference } from './priceReferences';
 import type { MaterialReference } from './materialReferences';
 
 import { demoWardrobe, myPreferences } from './closets/alison';
-import { aliceProfile } from './closets/alice';
 import { emptyPreferences } from './closets/shared';
 
 export { demoWardrobe, myPreferences } from './closets/alison';
-export { refreshAlice } from './closets/alice';
 export { emptyPreferences, illustrationPath, sourcePhotoPath } from './closets/shared';
 
 export type Category = 'top' | 'bottom' | 'shoes';
@@ -20,9 +18,9 @@ export interface Outfit { id: string; items: [string, string, string]; prompt: s
 export interface Wear { id: string; items: string[]; date: number }
 export interface Preferences { styles: string; colors: string; patterns: string; textures: string; silhouettes: string; jewelry: string; comfort: string; occasions: string; seasons: string; weather: string; sustainability: string; customTags: string; learning: boolean; cpw: boolean; showImpact: boolean; onboarded: boolean; colorSeason?: string }
 export const profileNames = { 'my-profile': 'Alison', 'test-user': 'Test User', alice: 'Alice' } as const;
-// Alice is disabled: her closet stays in the code but cannot be selected.
+// The legacy ID remains reserved for stored-data migration and cannot be selected.
 export const profileOptions = Object.entries(profileNames).filter(([id]) => id !== 'alice');
 export interface Profile { id: keyof typeof profileNames; wardrobe: Garment[]; preferences: Preferences; saved: Outfit[]; currentOutfit?: Outfit; wears: Wear[]; feedback: Record<string, number>; outfitFeedback?: Record<string, number>; history: string[]; seedVersion?: number; demoPricingVersion?: number }
 // A bodysuit is worn as a top, whatever category it was saved under.
 export const asTop = (g: Garment): Garment => g.category !== 'top' && /\bbody[\s-]?suits?\b/i.test(g.name) ? {...g, category: 'top'} : g;
-export function initialProfile(id: Profile['id']): Profile { if (id === 'alice') return aliceProfile(); return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 26}; }
+export function initialProfile(id: Profile['id']): Profile { if (id === 'alice') throw new Error('This demo profile has been removed.'); return {id, wardrobe: id === 'my-profile' ? demoWardrobe() : [], preferences: id === 'my-profile' ? myPreferences() : emptyPreferences(), saved: [], wears: [], feedback: {}, history: [], seedVersion: 26}; }

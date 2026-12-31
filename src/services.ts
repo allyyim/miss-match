@@ -1,4 +1,4 @@
-import {asTop,  demoWardrobe, illustrationPath, initialProfile, refreshAlice, myPreferences, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
+import {asTop,  demoWardrobe, illustrationPath, initialProfile, myPreferences, sourcePhotoPath, type Garment, type Outfit, type Profile } from './model';
 import { wardrobeAssetPath, wardrobeCutoutPath } from './wardrobeAssets';
 import { referenceMaterials } from './materialReferences';
 import type { Conditions, Daypart, RecommendationContext } from './weatherContext';
@@ -239,11 +239,14 @@ function uniqueSaved(profile:Profile):Profile {
 }
 export const ProfileService = {
  load(id: Profile['id']): Profile {
+  if (id === 'alice') throw new Error('This demo profile has been removed.');
+  if (id === 'my-profile') {
+   for (const legacyKey of ['closet-muse:v1:alice','outfit-muse-weather-city:alice']) if (localStorage.getItem(legacyKey) !== null) localStorage.removeItem(legacyKey);
+  }
   const raw = localStorage.getItem(key(id)); if (!raw) return initialProfile(id);
   const parsed: unknown = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object' || (parsed as Profile).id !== id || !Array.isArray((parsed as Profile).wardrobe) || !Array.isArray((parsed as Profile).saved)) throw new Error('Stored profile data is invalid. No data has been overwritten.');
-  const unique = uniqueSaved(parsed as Profile);
-  const profile = id === 'alice' ? refreshAlice(unique) : unique;
+  const profile = uniqueSaved(parsed as Profile);
   const current = profile.seedVersion ?? 1;
   if (current < SEED_VERSION) {
    const ids = id === 'my-profile' ? Object.entries(seedAdditions).filter(([version]) => Number(version) > current).flatMap(([, list]) => list) : [];
@@ -265,7 +268,7 @@ export const ProfileService = {
   if(profile!==parsed)localStorage.setItem(key(id),JSON.stringify(profile));
   return profile.wardrobe.some(g => asTop(g) !== g) ? {...profile, wardrobe: profile.wardrobe.map(asTop)} : profile;
  },
- save(profile: Profile) { localStorage.setItem(key(profile.id), JSON.stringify(uniqueSaved(profile))); },
+ save(profile: Profile) { if (profile.id === 'alice') throw new Error('This demo profile has been removed.'); localStorage.setItem(key(profile.id), JSON.stringify(uniqueSaved(profile))); },
 };
 export function sameCombination(first:Outfit,second:Outfit):boolean {
  return combinationKey(first)===combinationKey(second);

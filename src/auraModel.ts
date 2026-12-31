@@ -29,12 +29,6 @@ const tones: { name: AuraTone; match: RegExp }[] = [
  { name: 'earthy', match: /earth|natural|neutral|brown|chocolate|olive|sage|\btan\b|camel|khaki|rust|terracotta|mustard|taupe|burgundy|merlot|linen|wool|autumn/ }
 ];
 
-// Alice's demo aura skips pastels: [saturated, dark earthy] for each energy.
-const alicePalette: Record<string, [string, string]> = {
- romantic: ['#c2185b','#7b2d43'], classic: ['#c98a00','#6e4c16'], minimal: ['#1f5fbf','#34495a'], polished: ['#6a1fd0','#432a62'], earthy: ['#0f8a3c','#45561f'],
- playful: ['#e25500','#8a3a19'], evening: ['#b0002a','#56101e'], street: ['#2430b8','#232b42'], coquette: ['#d6007a','#7c1c4c'], calm: ['#007f8c','#1c4a46']
-};
-
 // Blends the two strongest shades so each mix of signals gives its own colour.
 function shade(shades: string[], weights: number[]) {
  const [first, second] = [0, 1, 2].sort((a, b) => weights[b] - weights[a]);
@@ -114,8 +108,7 @@ export function styleAura(profile: Profile): Aura {
   if (fromLooks) sources.push('saved & loved looks');
   const local = toneMix(match);
   const mix = local.map((weight, index) => weight + overall[index]);
-  const tint: { color: string; tone: AuraTone } = profile.id !== 'alice' ? shade([energy.color, bright, deep], mix)
-   : mix[1] >= mix[2] ? { color: alicePalette[energy.id][0], tone: 'bright' } : { color: alicePalette[energy.id][1], tone: 'earthy' };
+  const tint: { color: string; tone: AuraTone } = shade([energy.color, bright, deep], mix);
   return { ...energy, ...tint, sources, score: soften(fromStyle + fromWardrobe + fromLooks, passed.filter(text => match.test(text)).length) };
  }).filter(energy => energy.score > 0).sort((a, b) => b.score - a.score);
 

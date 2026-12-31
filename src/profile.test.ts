@@ -7,6 +7,19 @@ import { garmentArtwork } from './garmentArtwork';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('profile persistence and sample assets', () => {
+ it('removes only the retired demo and city from local storage',()=>{
+  const owner=JSON.stringify({...initialProfile('my-profile'),seedVersion:42}),test=JSON.stringify(initialProfile('test-user'));
+  const stored=new Map([['closet-muse:v1:my-profile',owner],['closet-muse:v1:test-user',test],['closet-muse:v1:alice','old demo'],['outfit-muse-weather-city:alice','old city'],['outfit-muse-weather-city:test-user','test city']]);
+  vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value),removeItem:(key:string)=>stored.delete(key)});
+  ProfileService.load('my-profile');
+  expect(stored.has('closet-muse:v1:alice')).toBe(false);expect(stored.has('outfit-muse-weather-city:alice')).toBe(false);
+  expect(stored.get('closet-muse:v1:my-profile')).toBe(owner);expect(stored.get('closet-muse:v1:test-user')).toBe(test);expect(stored.get('outfit-muse-weather-city:test-user')).toBe('test city');
+  expect(()=>initialProfile('alice')).toThrow('removed');expect(()=>ProfileService.load('alice')).toThrow('removed');expect(()=>ProfileService.save({...initialProfile('test-user'),id:'alice'})).toThrow('removed');
+ });
+ it('surfaces a failure to remove retired local data',()=>{
+  vi.stubGlobal('localStorage',{getItem:(key:string)=>key==='closet-muse:v1:alice'?'old demo':null,removeItem:()=>{throw new Error('Storage unavailable');}});
+  expect(()=>ProfileService.load('my-profile')).toThrow('Storage unavailable');
+ });
  it.each(['my-profile','test-user'] as const)('replaces the yellow T-shirt with the cashmere tee in %s without losing personal edits',id=>{
   const stored=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(key:string)=>stored.get(key)??null,setItem:(key:string,value:string)=>stored.set(key,value)});
   const profile={...initialProfile('my-profile'),id,seedVersion:18},top=profile.wardrobe.find(g=>g.id==='yellow-knit')!;
