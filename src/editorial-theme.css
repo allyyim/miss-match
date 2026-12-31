@@ -16,9 +16,12 @@ body,.app { background:#faf4ed; }
 .app .sidebar nav button.active { background:#f5e1e4; color:#512d3b; border-left:3px solid #e6a3b4; }
 .app .sidebar-bottom p { color:#f2d5d8; border-color:#976c77; }
 .app .sidebar :is(button,input,select):focus-visible { outline-color:#fff8f1; }
-.app .content h1 { font-size:clamp(2.4rem,4.6vw,4rem); letter-spacing:-.045em; }
+.app :is(h1,h2,h3,.brand,.preference-group legend,.prompt-box label) { font-family:'Fraunces Variable',Georgia,serif; font-weight:550; }
+.app .brand { letter-spacing:-.055em; }
+.app .content h1 { font-size:clamp(2.4rem,4.6vw,4rem); line-height:1.12; letter-spacing:-.035em; }
 .app .content > .eyebrow::after,.app .about-clear > .eyebrow::after { width:52px; height:11px; background:repeating-linear-gradient(to bottom, #be8790 0 1px, transparent 1px 3px); }
 .app .prompt-box,.app .wardrobe-filters,.app .style-voice { background-color:#fffaf6; background-image:linear-gradient(90deg, #8e1e47 0 31%, #e8b3bd 31% 55%, #1d6670 55% 78%, #d7bd77 78%); background-repeat:no-repeat; background-size:100% 4px; border-color:#d8b8b5; border-radius:14px; box-shadow:0 10px 30px #512d3b0d; }
+.app .prompt-box { border:8px solid transparent; border-radius:16px; background:linear-gradient(#fffaf6,#fffaf6) padding-box, repeating-linear-gradient(90deg,#d9e9e5 0 12px,#fff8f1 12px 24px) border-box; box-shadow:0 8px 0 #e7c9c7; }
 .app .prompt-box label { color:#512d3b; }
 .app .prompt-box textarea { border-color:#9c8580; background:#fffefd; }
 .app .primary,.app .result .outfit-actions .primary:not(:disabled) { border-radius:9px; box-shadow:0 3px 0 #5f1834; }
@@ -26,13 +29,19 @@ body,.app { background:#faf4ed; }
 .app .secondary { border-radius:9px; }
 .app .look-content .examples .example-chips button { border-color:#afc8c4; background:#f2f8f6; border-radius:12px; }
 .app .look-content .examples .example-chips button:hover { background:#dceee9; }
-.app .studio-photo-doll { background:radial-gradient(ellipse at 50% 33%, #fffaf3 0%, #f6e5e2 65%, #eed6d7 100%); border:1px solid #d6b3b0; border-radius:18px; }
+.app .studio-photo-doll { background:radial-gradient(ellipse at 50% 40%,#fffaf3 0%,#f8e9e5 53%,transparent 78%), repeating-linear-gradient(90deg,#d5e8e4 0 18px,#edf4ef 18px 36px); border:1px solid #a9c5bd; border-radius:18px; box-shadow:inset 0 0 0 5px #fffaf6b3,0 8px 0 #d9e7e0; }
 .app .doll-howto { background:#e2f0ec; }
 .app .closet-tabs { border-color:#cba8aa; background:#fffaf6; padding:4px; }
 .app .closet-tabs button { border-radius:7px; }
+.app .wardrobe-gaps { margin:0 0 18px; border:1px solid #d8b8b5; border-radius:12px; background:#fffaf6; }
+.app .wardrobe-gaps summary { min-height:48px; padding:12px 16px; color:#721838; }
+.app .wardrobe-gaps-body { padding:0 16px 16px; font-size:.9rem; }
+.app .wardrobe-gaps-body p:last-child { margin-bottom:0; }
+.app .wardrobe-gaps-body h3 { margin:16px 0 8px; }
+.app .wardrobe-gaps-body ul { margin:0 0 12px; padding-left:20px; }
 .app .wardrobe-group-heading { border-color:#b27680; }
 .app .wardrobe-group-heading>span { background:#f5e1e4; color:#721838; }
-.app .garment .image { background:#f4e3df; border-color:#e4c9c4; border-radius:14px; }
+.app .garment .image { background:linear-gradient(145deg,#faeeea,#f1dcd8); border-color:#e4c9c4; border-radius:18px 18px 9px 9px; box-shadow:inset 0 0 0 5px #fffaf680; }
 .app .garment:nth-child(3n+2) .image { background:#e8f0ea; border-color:#cadbd1; }
 .app .garment:nth-child(3n) .image { background:#f5e9d8; border-color:#e8d5be; }
 .app .preference-group,.app .style-more,.app .settings-group,.app .aura-legend,.app .aura-growth { background:#fffaf6; border-color:#dbc4bc; box-shadow:0 5px 18px #512d3b08; }

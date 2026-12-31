@@ -25,13 +25,18 @@ describe('wardrobe filters', () => {
   expect(html).toContain('White &amp; cream');
   expect(html).toContain(`${wardrobe.length} pieces found`);
   expect(html).toContain('aria-pressed="true"');
+  expect(html).toContain('<details class="wardrobe-filter-disclosure"><summary>');
+  expect(html).toContain('Category &amp; color');
   expect(html).not.toContain('Clear filters');
+  expect(html).toContain('Explore wardrobe gaps');
  });
  it('reports the selected category count and offers a reset', () => {
   const section = sections[0];
   const html = renderToStaticMarkup(<WardrobeFilters {...props} activeSection={section.id}/>);
   expect(html).toContain(`${section.items.length} ${section.items.length === 1 ? 'piece' : 'pieces'} found`);
   expect(html).toContain('Clear filters');
+  expect(html).toContain(`: ${section.label}`);
+  expect(html).not.toContain('Explore wardrobe gaps');
  });
  it('keeps search and reset accessible when there are no matches', () => {
   const html = renderToStaticMarkup(<WardrobeFilters {...props} query="no match" sections={[]}/>);
