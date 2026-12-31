@@ -187,7 +187,7 @@ The first cutout run downloads public model weights into `.cutout-work/`. Keep s
 | `src/services.ts`, `src/stylingMood.ts` | Recommendations and mood matching |
 | `src/weatherContext.ts` | Weather and local time |
 | `scripts/` | Image cutout and fitting tools |
-| `public/images/wardrobe/` | One folder per piece: photo, cutout, fitted layer and illustration ([asset notes](public/images/wardrobe/ASSETS.md)) |
+| `public/images/wardrobe/` | Per-piece originals, cutouts, fitted layers and illustrations; older assets may remain for compatibility ([asset notes](public/images/wardrobe/ASSETS.md)) |
 | `public/icon*.{svg,png}`, `public/apple-touch-icon.png` | App icons: a two-tone bow over an equals sign |
 | `api/admin-authorize.ts` | Admin password check |
 

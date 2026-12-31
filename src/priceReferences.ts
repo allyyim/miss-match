@@ -14,7 +14,6 @@ const skirt: PriceReference = {price:88, currency:'USD', product:'The Gisele Mic
 const blouse: PriceReference = {price:98, currency:'USD', product:'Josephine Blouse', url:'https://www.aritzia.com/us/en/product/josephine-blouse/101653.html', checked, retailer:'Aritzia'};
 const frenchy: PriceReference = {price:98,currency:'USD',product:'Wilfred Frenchy Blouse (regular price)',url:'https://www.aritzia.com/us/en/product/frenchy-blouse/111838.html',checked,retailer:'Aritzia'};
 const croppedBlouse: PriceReference = {price:98, currency:'USD', product:'Wordsworth Poplin Blouse', url:'https://www.aritzia.com/us/en/product/wordsworth-poplin-blouse/125113.html', checked, retailer:'Aritzia'};
-const floralSkirt: PriceReference = {price:160, currency:'USD', product:'Twirl Pleated Skirt', url:'https://www.aritzia.com/us/en/product/twirl-pleated-skirt/119054.html', checked, retailer:'Aritzia'};
 const maryJanes: PriceReference = {price:99.95, currency:'USD', product:'Lolli Burgundy Patent Mary Jane', url:'https://www.stevemadden.com/products/lolli-burgundy-patent', checked, retailer:'Steve Madden'};
 const whiteSneakers: PriceReference = {price:75, currency:'USD', product:"Dr. Scholl's Time Off Sneaker, White", url:'https://www.drschollsshoes.com/product/dr-scholls-womens-time-off-sneaker-5266458', checked, retailer:"Dr. Scholl's"};
 const flatLoafers: PriceReference = {price:59.99, currency:'USD', product:'Easy Street Genesis Loafer, Black', url:'https://www.dsw.com/product/easy-street-genesis-flat/340881', checked:'2026-12-16', retailer:'DSW'};
@@ -23,8 +22,6 @@ const references: Record<string, PriceReference> = {
  'chocolate-trousers':trousers,
  'taupe-wide-leg-trousers':trousers, 'medium-denim-a-line-mini-skirt':skirt,
  'black-knit':frenchy, 'blush-blouse':blouse, 'pale-pink-cropped-poplin-blouse':croppedBlouse,
- 'floral-skirt':floralSkirt,
-
  'white-sneakers':whiteSneakers, 'white-tennis-sneakers':whiteSneakers, 'black-loafers':flatLoafers,
  'merlot-knee-high-block-heel-boots':merlotBoots
 };

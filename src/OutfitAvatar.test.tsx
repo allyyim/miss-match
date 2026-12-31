@@ -61,11 +61,12 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
    expect(html).not.toContain('Q80 249 81 253');
    expect(html).not.toContain('class="avatar-base-layer"');
   });
-  it('keeps the floral skirt black and sheer with opaque upper coverage',()=>{
+  it('renders the Light Birch twirl skirt with its own illustration',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe,find=(id:string)=>wardrobe.find(g=>g.id===id)!;
-   const html=renderToStaticMarkup(<OutfitAvatar top={find('yellow-knit')} bottom={{...find('floral-skirt'),image:'data:image/metadata-fixture'}} shoes={find('black-boots')}/>);
-   expect(find('floral-skirt').color).toBe('black');expect(html).toMatch(/class="avatar-bottom"[^>]+fill="#29252b"[^>]+fill-opacity="0.45"/);expect(html).toContain('class="avatar-skirt-lining"');
-   const asset=readFileSync('public/images/wardrobe/bottoms/floral-midi-skirt/illustration.svg','utf8');for(const detail of ['Black floral twirl midi skirt','twirl-lining','chiffon-pleats','twirl-chiffon-weave','twirl-flowers','100% polyester'])expect(asset).toContain(detail);expect(asset).not.toContain('fill="#f0e5d3"');
+   const html=renderToStaticMarkup(<OutfitAvatar top={find('yellow-knit')} bottom={find('floral-skirt')} shoes={find('black-boots')}/>);
+   expect(find('floral-skirt').color).toBe('light birch ivory');
+   expect(html).toContain('/images/wardrobe/bottoms/birch-twirl-skirt/illustration.svg');
+   const asset=readFileSync('public/images/wardrobe/bottoms/birch-twirl-skirt/illustration.svg','utf8');expect(asset).toContain('Light Birch twirl midi skirt');expect(asset).toContain('sunburst pleats');
   });
    it('shares the detailed denim SVG between Wardrobe and doll and respects customized cuts and colors',()=>{
    const wardrobe=initialProfile('my-profile').wardrobe,find=(id:string)=>wardrobe.find(g=>g.id===id)!,skirt=find('medium-denim-a-line-mini-skirt');
@@ -92,7 +93,7 @@ describe('metadata-driven avatar fallback and SVG construction', () => {
   const second = renderToStaticMarkup(<OutfitAvatar top={find('warm-red-fitted-cardigan')} bottom={find('floral-skirt')} shoes={find('merlot-shiny-mary-janes')}/>);
   expect(first).toContain('Green fine-knit top, Medium-blue straight-leg jeans, and Black below-knee boots');
   expect(first).toContain('#738d69');
-  expect(second).toContain('Crimson wool cashmere cardigan, Black floral twirl midi skirt, and Brown patent Mary Jane flats');
+  expect(second).toContain('Crimson wool cashmere cardigan, Light Birch twirl midi skirt, and Brown patent Mary Jane flats');
   expect(second).toContain('#a9112f');
   expect(second).toContain('url(#');
   expect(first).toContain('avatar-figure');

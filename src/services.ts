@@ -6,7 +6,7 @@ import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { learnTaste } from './tasteLearning';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 43;
+const SEED_VERSION = 44;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135], 'blue-jeans': [70]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -98,8 +98,11 @@ function refreshSamples(profile: Profile, migrateDuplicates: boolean): Profile {
   if(g.id==='oatmeal-cardigan')return g.name==='Oatmeal scalloped crewneck cardigan'?{...g,name:replacement.name}:g;
   if(g.id==='nine-west-flats')return {...g,name:g.name==='Nine West nude beige ballet flats'?replacement.name:g.name,image:g.image==='/images/wardrobe/shoes/nude-ballet-flats/illustration.svg'?replacement.image:g.image};
   if(g.id==='floral-skirt'){
-   const ownerMaterial=!g.material.trim()||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
-   return {...g,...ownerMaterial,name:['Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:g.color==='cream'?replacement.color:g.color,notes:g.notes===''?replacement.notes:g.notes,image:g.image==='/images/wardrobe/bottoms/floral-midi-skirt/illustration.svg'?replacement.image:g.image};
+   const ownerMaterial=!g.material.trim()||g.material==='100% polyester'||(g.materialSource&&g.material===g.materialSource.composition)?{material:replacement.material,materialSource:undefined}:{};
+   const oldNotes='Pleated chiffon midi skirt with a delicate floral pattern and an opaque lining. Subtle vertical chiffon pleats and a softly translucent lower hem matched to the real reference. Lining: 96% polyester, 4% elastane, exclusive of elastic. Care: Machine wash. Imported. Composition, lining and care supplied by the owner.';
+   const oldImage=['/images/wardrobe/bottoms/floral-midi-skirt/illustration.svg','/images/wardrobe/bottoms/floral-midi-skirt/photo.webp','/images/wardrobe/bottoms/floral-midi-skirt/cutout.png'].includes(g.image);
+   const oldDemoPrice=g.demoPrice&&(g.priceSource?.product==='Twirl Pleated Skirt'||(!g.priceSource&&g.price===160&&g.currency==='USD'))?{price:undefined,demoPrice:undefined,priceSource:undefined}:{};
+   return {...g,...ownerMaterial,...oldDemoPrice,name:['Black floral twirl midi skirt','Black sheer floral midi skirt','Pleated floral midi skirt'].includes(g.name)?replacement.name:g.name,texture:['sheer pleated woven','pleated woven'].includes(g.texture)?replacement.texture:g.texture,color:['black','cream'].includes(g.color)?replacement.color:g.color,pattern:g.pattern==='floral'?replacement.pattern:g.pattern,silhouette:g.silhouette==='midi pleated'?replacement.silhouette:g.silhouette,notes:g.notes===''||g.notes===oldNotes?replacement.notes:g.notes,image:oldImage?replacement.image:g.image};
   }
   if(g.id==='white-cropped-teddy-tee'){
    const oldNames=['Cropped white cotton tee with teddy bear','Cropped red cotton tee with teddy bear','Hip-hugging red cotton tee with teddy bear','Little Ribbed Icon crewneck T-Shirt'];

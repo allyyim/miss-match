@@ -16,7 +16,7 @@ describe('owner garment updates',()=>{
   expect(find('heather-grey-pleated-micro-skirt')).toMatchObject({name:'Heather grey high-rise pleated micro skirt',price:88,currency:'USD',material:'67% polyester, 29% viscose, 4% elastane',color:'heather grey'});
   expect(find('nine-west-flats')).toMatchObject({name:'Nude ballet flats',price:90});
   expect(find('nine-west-flats').priceSource).toBeUndefined();
-  expect(find('floral-skirt')).toMatchObject({name:'Black floral twirl midi skirt',material:'100% polyester',texture:'pleated chiffon'});
+  expect(find('floral-skirt')).toMatchObject({name:'Light Birch twirl midi skirt',material:'100% recycled polyester',color:'light birch ivory',pattern:'solid',texture:'pleated chiffon'});
   expect(find('floral-skirt').notes).toContain('Lining: 96% polyester, 4% elastane, exclusive of elastic. Care: Machine wash. Imported.');
   expect(find('poolside-cardigan')).toMatchObject({price:118,material:'61% viscose, 39% polyester',neckline:'round',sleeveLength:'long'});
   expect(find('poolside-cardigan').notes).toContain('Trim: 46% viscose, 30% polyester, 22% nylon, 2% elastane');
@@ -35,6 +35,22 @@ describe('owner garment updates',()=>{
   updated.wardrobe=updated.wardrobe.filter(piece=>!ids.includes(piece.id)); ProfileService.save(updated);
   expect(ProfileService.load('my-profile').wardrobe.some(piece=>ids.includes(piece.id))).toBe(false); expect(ProfileService.load('test-user').wardrobe).toEqual([]);
  });
+ it('migrates the previous twirl skirt without losing personal data or restoring deletions',()=>{
+  storage();
+  const profile={...initialProfile('my-profile'),seedVersion:43}, skirt=profile.wardrobe.find(piece=>piece.id==='floral-skirt')!;
+  Object.assign(skirt,{name:'Black floral twirl midi skirt',color:'black',pattern:'floral',silhouette:'midi pleated',material:'100% polyester',image:'/images/wardrobe/bottoms/floral-midi-skirt/cutout.png',notes:'',price:75,wears:4,favorite:true});
+  profile.currentOutfit={id:'look',items:['ivory-shirt',skirt.id,'black-boots'],prompt:'',explanation:'',created:1,favorite:true};
+  profile.saved=[profile.currentOutfit]; ProfileService.save(profile);
+  const next=ProfileService.load('my-profile'), migrated=next.wardrobe.find(piece=>piece.id===skirt.id)!;
+  expect(migrated).toMatchObject({name:'Light Birch twirl midi skirt',color:'light birch ivory',pattern:'solid',material:'100% recycled polyester',image:'/images/wardrobe/bottoms/birch-twirl-skirt/cutout.png',price:75,wears:4,favorite:true});
+  expect(next.saved).toEqual(profile.saved);expect(ProfileService.load('my-profile')).toEqual(next);
+  Object.assign(skirt,{price:160,currency:'USD',demoPrice:true,priceSource:undefined});ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(piece=>piece.id===skirt.id)?.price).toBeUndefined();
+  Object.assign(skirt,{name:'My skirt',color:'custom',pattern:'custom',material:'silk',image:'data:image/my-skirt',notes:'My notes',price:75,demoPrice:false});ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.find(piece=>piece.id===skirt.id)).toMatchObject({name:'My skirt',color:'custom',pattern:'custom',material:'silk',image:'data:image/my-skirt',notes:'My notes'});
+  profile.wardrobe=profile.wardrobe.filter(piece=>piece.id!==skirt.id);ProfileService.save(profile);
+  expect(ProfileService.load('my-profile').wardrobe.some(piece=>piece.id===skirt.id)).toBe(false);
+ });
  it.each(['my-profile','test-user'] as const)('updates skirt and flats defaults in %s without losing references',id=>{
   storage();
   const profile={...initialProfile('my-profile'),id,seedVersion:20};
@@ -47,7 +63,7 @@ describe('owner garment updates',()=>{
   ProfileService.save(profile);
   const updated=ProfileService.load(id);
   expect(updated.wardrobe.find(piece=>piece.id===houndstooth.id)).toMatchObject({name:'Black and White Houndstooth Mini Skirt',color:'black white',price:70,currency:'USD',demoPrice:false,wears:4,favorite:true});
-  expect(updated.wardrobe.find(piece=>piece.id===floral.id)).toMatchObject({name:'Black floral twirl midi skirt',texture:'pleated chiffon',material:'100% polyester'});
+  expect(updated.wardrobe.find(piece=>piece.id===floral.id)).toMatchObject({name:'Light Birch twirl midi skirt',texture:'pleated chiffon',material:'100% recycled polyester'});
   expect(updated.wardrobe.find(piece=>piece.id===flats.id)).toMatchObject({name:'Nude ballet flats',price:90});
   expect(updated.currentOutfit).toEqual(profile.currentOutfit);expect(updated.saved).toEqual(profile.saved);expect(updated.wears).toEqual(profile.wears);expect(updated.feedback).toEqual(profile.feedback);
   expect(ProfileService.load(id)).toEqual(updated);
@@ -58,7 +74,7 @@ describe('owner garment updates',()=>{
   profile.wardrobe=profile.wardrobe.filter(piece=>!['heather-grey-pleated-micro-skirt','poolside-cardigan'].includes(piece.id));
   ProfileService.save(profile);
   const updated=ProfileService.load('my-profile');
-  expect(updated.seedVersion).toBe(43);
+  expect(updated.seedVersion).toBe(44);
   expect(updated.wardrobe.filter(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toHaveLength(1);
   expect(updated.wardrobe.some(piece=>piece.id==='poolside-cardigan')).toBe(false);
   updated.wardrobe=updated.wardrobe.filter(piece=>piece.id!=='heather-grey-pleated-micro-skirt');ProfileService.save(updated);

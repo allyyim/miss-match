@@ -43,7 +43,7 @@ TOPS = {
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
 }
-SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326, 'bottoms/brown-beige-plaid-mini-skirt': 329,
+SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/birch-twirl-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326, 'bottoms/brown-beige-plaid-mini-skirt': 329,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
 PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
 		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}
