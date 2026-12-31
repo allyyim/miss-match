@@ -146,6 +146,14 @@ body,.app { background:#faf4ed; }
 .founder-heart { display:inline-block; vertical-align:middle; margin-left:3px; transform:rotate(-8deg); }
 .app .about-values section { border-color:#b27680; }
 .app .about-start { background:#e5f1ed; }
+/* About hierarchy: one title size for the two main sections, clearer FAQ questions, steady rhythm. */
+.app .about-clear .about-start h2 { margin:0 0 8px; font-size:clamp(1.45rem,2.4vw,1.85rem); line-height:1.2; }
+.app .about-clear .about-values,.app .about-clear .about-start { margin:clamp(24px,4vh,36px) 0; }
+.app .about-faq summary { font-size:1rem; font-weight:600; color:var(--mm-ink); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .app .about-faq details { transition:border-color .2s ease; }
+ .app .about-faq details:hover { border-color:var(--mm-raspberry); }
+}
 @media (max-width:767px) {
  .app .topbar,.app .mobile-nav { background:#fffaf6; border-color:#dbc4bc; }
  .app .content h1 { font-size:clamp(2.1rem,9vw,2.7rem); }
