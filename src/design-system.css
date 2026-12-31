@@ -1,0 +1,125 @@
+/* Shared visual language. Existing components retain their behavior and semantics. */
+:root {
+ --mm-ink:#3f302b;
+ --mm-muted:#62504a;
+ --mm-raspberry:#8e1e47;
+ --mm-raspberry-dark:#721838;
+ --mm-teal:#1d6670;
+ --mm-paper:#fffaf4;
+ --mm-canvas:#faf6f0;
+ --mm-line:#dccbc1;
+ --mm-surface:#fffdf9;
+ --mm-radius:12px;
+ --mm-shadow:0 6px 24px #49352f0a;
+}
+body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
+.app { line-height:1.5; }
+.app .content { max-width:1240px; padding-top:clamp(28px,4vw,48px); }
+.app h1,.app h2,.app h3,.app .brand { color:var(--mm-ink); }
+.app h1 { font-size:clamp(2.2rem,4vw,3.35rem); line-height:1.08; letter-spacing:-.035em; }
+.app h2 { line-height:1.2; }
+.app .eyebrow,.wardrobe-kicker { color:var(--mm-teal); letter-spacing:.11em; }
+.app .lead,.wardrobe-subtitle { color:var(--mm-muted); }
+.app h1 em,.app .accent,.app .brand i,.app .brand-icon { color:var(--mm-raspberry); }
+.app .sidebar { background:#f5ebe1; border-color:var(--mm-line); }
+.app .sidebar nav button,.app .sidebar-bottom button { border-radius:8px; }
+.app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#eedfd9; }
+.app .sidebar nav button.active { background:#f1dce0; border-left:3px solid var(--mm-raspberry); color:var(--mm-raspberry-dark); }
+.app .topbar,.app .mobile-nav { background:var(--mm-surface); border-color:var(--mm-line); }
+.app .mobile-nav button.active { background:#f1dce0; color:var(--mm-raspberry-dark); border-radius:8px; }
+.app .primary,.app .result .outfit-actions .primary:not(:disabled) { background:var(--mm-raspberry); color:#fff; border-radius:8px; box-shadow:none; }
+.app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { background:var(--mm-raspberry-dark); }
+.app .secondary { border:1px solid var(--mm-teal); border-radius:8px; color:#15545c; background:var(--mm-surface); }
+.app .secondary:hover:not(:disabled) { background:#e3f0ef; }
+.app .text-button,.wardrobe-clear { color:#15545c; text-underline-offset:3px; }
+.app .text-button:hover { text-decoration:underline; }
+.app button:focus-visible,.app input:focus-visible,.app textarea:focus-visible,.app select:focus-visible,.app summary:focus-visible { outline:3px solid #15545c; outline-offset:3px; }
+.app button:disabled { cursor:not-allowed; }
+.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { color:var(--mm-ink); }
+.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea)::placeholder { color:#6b5851; opacity:1; }
+.app .prompt-box,.app .wardrobe-filters,.app .settings-group,.app .preference-group,.app .style-more,.app .style-voice { background:var(--mm-surface); border:1px solid var(--mm-line); border-radius:var(--mm-radius); box-shadow:none; }
+.app .prompt-box { max-width:850px; box-shadow:var(--mm-shadow); }
+.app .prompt-box textarea { border:1px solid #9a8175; border-radius:8px; background:#fff; padding:12px; }
+.app .look-content .examples .example-chips button { border-radius:8px; border-color:#a8c8c8; background:var(--mm-surface); color:var(--mm-ink); }
+.app .look-content .examples .example-chips button:hover { background:#e3f0ef; }
+.app .studio-photo-doll { background:#f5ede5; border-color:var(--mm-line); border-radius:var(--mm-radius); }
+.app .result .outfit-actions { background:var(--mm-surface); border:1px solid var(--mm-line); border-radius:var(--mm-radius); box-shadow:none; }
+.app .result .outfit-actions .outfit-primary-actions button,.app .result .outfit-actions .feedback-choice { border-radius:8px; }
+.app .result .outfit-actions .outfit-primary-actions .secondary { background:#e3f0ef; color:#15545c; border:1px solid #a8c8c8; }
+.app .result .outfit-actions .feedback-choice[aria-pressed=true] { border:2px solid var(--mm-raspberry); background:#f5e1e4; color:var(--mm-raspberry-dark); }
+.app .result .outfit-actions .look-options>summary { color:#15545c; }
+.app .studio-summary { border-radius:var(--mm-radius); }
+.app .studio-summary .cost-details-toggle { width:44px; min-height:44px; }
+.app .result .outfit-explanation .explanation-toggle { border-radius:8px; color:#15545c; border-color:#9caca8; }
+.app .closet-tabs { border-radius:9px; border-color:var(--mm-line); background:var(--mm-surface); }
+.app .closet-tabs button { border-radius:6px; }
+.app .closet-tabs button[aria-pressed=true] { background:var(--mm-raspberry); color:#fff; }
+.wardrobe-intro { margin-top:24px; }
+.wardrobe-demo-note,.wardrobe-result-count { color:var(--mm-muted); }
+.wardrobe-filters-heading>div { color:var(--mm-teal); }
+.wardrobe-search-field { border-color:#8f7b70; color:var(--mm-teal); }
+.wardrobe-search-field:focus-within { outline-color:#15545c; }
+.app .wardrobe-category-list button,.app .wardrobe-color-list button,.app .preference-chips button { background:var(--mm-surface); border-color:#8f7b70; color:var(--mm-ink); }
+.app .wardrobe-category-list button[aria-pressed=true],.app .wardrobe-color-list button[aria-pressed=true],.app .preference-chips button[aria-pressed=true] { background:#f5e1e4; border-color:var(--mm-raspberry); color:var(--mm-raspberry-dark); }
+.app .wardrobe-group-heading { border-color:#b9d6d4; }
+.app .wardrobe-group-heading>span { background:#e3f0ef; color:#15545c; }
+.app .garment .image { background:#f5ede5; border:1px solid #eadbd0; border-radius:10px; }
+.app .garment h3 { line-height:1.35; }
+.app .garment .actions { gap:4px 14px; }
+.app .see-more { border-radius:8px; border-color:#7ba7a7; color:#15545c; }
+.app .saved-look { background:var(--mm-surface); border:1px solid var(--mm-line); border-radius:var(--mm-radius); box-shadow:none; }
+.app .saved-look .mini-grid>div { background:#f5ede5; }
+.app .saved-look .piece-arrow,.app button.studio-arrow,.app button.piece-arrow { background:var(--mm-surface); border:1px solid #bca9a0; box-shadow:none; color:var(--mm-raspberry); }
+.app .saved-look .piece-arrow:hover:not(:disabled),.app button.studio-arrow:hover:not(:disabled),.app button.piece-arrow:hover:not(:disabled) { background:#f5e1e4; color:var(--mm-raspberry-dark); border-color:var(--mm-raspberry); box-shadow:none; transform:none; }
+.app .style-voice { border-top:3px solid var(--mm-raspberry); }
+.app .style-voice-kicker,.app .preference-custom summary,.app .season-info summary { color:var(--mm-teal); }
+.app .style-voice-icon { background:#f5e1e4; color:var(--mm-raspberry); }
+.app .style-voice-review,.app .settings-group[open]>summary,.app .settings-current { background:#eaf3f2; }
+.app .settings-group>summary { color:var(--mm-teal); }
+.app .settings-group>summary h2,.app .preference-group legend { color:var(--mm-ink); }
+.app .settings-group>summary small { color:var(--mm-muted); }
+.app .style-save-bar { background:var(--mm-surface); border-color:var(--mm-line); }
+.app .about-founder,.app .about-faq details { background:var(--mm-surface); border-color:var(--mm-line); }
+.app .about-values section { background:transparent; border:0; border-top:2px solid #b9d6d4; border-radius:0; padding:18px 4px; }
+.app .about-start { background:#eaf3f2; }
+.app .about-founder blockquote { border-color:var(--mm-raspberry); color:var(--mm-raspberry-dark); }
+.app .about-founder p { font-size:.95rem; line-height:1.65; }
+.app .founder-story { display:block; max-width:68ch; }
+.app .aura-legend,.app .aura-growth { background:var(--mm-surface); border:1px solid var(--mm-line); border-radius:var(--mm-radius); box-shadow:none; }
+.app .aura-pause,.app button.aura-key-toggle,.app button.aura-key-jump { border-radius:8px; background:var(--mm-surface); border-color:#bca9a0; box-shadow:none; }
+.app :is(.welcome-dialog,.admin-dialog,.garment-editor,.help-dialog) { color:var(--mm-ink); background:var(--mm-paper); border:1px solid var(--mm-line); border-radius:var(--mm-radius); }
+.app .garment-editor-actions { background:var(--mm-paper); border-color:var(--mm-line); }
+.garment-photo-input { min-width:0; display:grid; align-content:start; gap:10px; }
+.garment-photo-input > button { justify-self:start; }
+.garment-photo-input p,.garment-photo-lookup { font-size:.84rem; }
+.garment-photo-lookup summary { color:#15545c; min-height:44px; padding:10px 0; }
+.garment-photo-lookup p { margin:0 0 8px; }
+.garment-photo-lookup a { color:#15545c; text-underline-offset:3px; }
+.garment-camera video { display:block; width:100%; max-height:320px; object-fit:contain; background:#3f302b; border-radius:8px; margin-bottom:10px; }
+.garment-notes-heading { display:flex; align-items:center; gap:8px; }
+.garment-notes-heading summary { min-width:44px; min-height:44px; display:grid; place-items:center; color:#15545c; list-style:none; }
+.garment-notes-heading summary::-webkit-details-marker { display:none; }
+.garment-notes-heading p { font-size:.84rem; margin:0; }
+.app .welcome-symbol { background:#f5e1e4; color:var(--mm-raspberry); }
+.app .welcome-dialog ul { background:#eaf3f2; border-color:#bdd9d6; }
+.app .toast-region,.app-update { border-color:var(--mm-line); border-radius:var(--mm-radius); box-shadow:0 8px 26px #49352f20; }
+@media (min-width:768px) and (max-width:1023px) {
+ .app .sidebar { width:190px; padding-inline:16px; }
+ .app .content { padding-inline:clamp(20px,4vw,38px); }
+}
+@media (max-width:767px) {
+ .app .content { padding:28px 18px calc(110px + env(safe-area-inset-bottom)); }
+ .app .content h1 { font-size:clamp(2rem,9vw,2.4rem); }
+ .app .mobile-nav button { min-height:51px; }
+ .app .result .outfit-actions { border:0; background:transparent; }
+ .app .result .outfit-actions .outfit-primary-actions button { border-radius:8px; }
+ .app .about-values section { padding:14px 0; }
+ .app .founder-story { display:block; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .app *,.app *::before,.app *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+@media (forced-colors:active) {
+ .app :is(button,input,textarea,select,summary):focus-visible { outline:3px solid Highlight; }
+ .app :is(button[aria-pressed=true],button[aria-current=page]) { outline:2px solid Highlight; outline-offset:-3px; }
+}

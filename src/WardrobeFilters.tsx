@@ -5,8 +5,8 @@ import type { groupWardrobe } from './wardrobeGroups';
 type Section = ReturnType<typeof groupWardrobe>[number];
 type Color = ReturnType<typeof availableColors>[number];
 
-export function WardrobeFilters({owner, demo, query, onQueryChange, sections, activeSection, onSectionChange, colors, activeColor, onColorChange, onClear, onAdd}: {
- owner: string; demo: boolean; query: string; onQueryChange: (value: string) => void;
+export function WardrobeFilters({owner, demo, allowAdd, query, onQueryChange, sections, activeSection, onSectionChange, colors, activeColor, onColorChange, onClear, onAdd}: {
+ owner: string; demo: boolean; allowAdd: boolean; query: string; onQueryChange: (value: string) => void;
  sections: Section[]; activeSection: string; onSectionChange: (value: string) => void;
  colors: Color[]; activeColor: string; onColorChange: (value: string) => void;
  onClear: () => void; onAdd: () => void;
@@ -17,9 +17,9 @@ export function WardrobeFilters({owner, demo, query, onQueryChange, sections, ac
  return <>
   <header className="wardrobe-intro">
    <div><p className="wardrobe-kicker">YOUR PERSONAL COLLECTION</p><h1>My wardrobe<span className="accent">.</span></h1><p className="wardrobe-subtitle">Find something to love all over again.</p></div>
-   <button type="button" className="primary wardrobe-add" onClick={onAdd}><Plus size={18} aria-hidden="true"/>Add a piece</button>
+   {allowAdd && <button type="button" className="primary wardrobe-add" onClick={onAdd}><Plus size={18} aria-hidden="true"/>Add a piece</button>}
   </header>
-  {demo && <p className="wardrobe-demo-note">{owner}’s demo closet · Adding, editing or deleting pieces requires the admin password. Studio and saved looks are open to explore.</p>}
+  {demo && <p className="wardrobe-demo-note">{owner}’s demo closet · {allowAdd ? 'Adding, editing or deleting pieces requires the admin password.' : 'New pieces are maintained by the site admin; editing or deleting pieces requires the admin password.'} Studio and saved looks are open to explore.</p>}
   <section className="wardrobe-filters" aria-labelledby="wardrobe-filters-title">
    <div className="wardrobe-filters-heading"><div><SlidersHorizontal size={18} aria-hidden="true"/><h2 id="wardrobe-filters-title">Find a piece</h2></div>{hasFilters && <button type="button" className="wardrobe-clear" onClick={onClear}>Clear filters</button>}</div>
    <label className="wardrobe-search" htmlFor="wardrobe-search">Search your wardrobe</label>

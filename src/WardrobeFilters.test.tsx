@@ -8,9 +8,15 @@ import { WardrobeFilters } from './WardrobeFilters';
 const wardrobe = initialProfile('my-profile').wardrobe;
 const sections = groupWardrobe(wardrobe);
 const colors = availableColors(wardrobe.map(item => item.color));
-const props = {owner:'Alison', demo:true, query:'', onQueryChange:vi.fn(), sections, activeSection:'all', onSectionChange:vi.fn(), colors, activeColor:'all', onColorChange:vi.fn(), onClear:vi.fn(), onAdd:vi.fn()};
+const props = {owner:'Alison', demo:true, allowAdd:false, query:'', onQueryChange:vi.fn(), sections, activeSection:'all', onSectionChange:vi.fn(), colors, activeColor:'all', onColorChange:vi.fn(), onClear:vi.fn(), onAdd:vi.fn()};
 
 describe('wardrobe filters', () => {
+ it('hides additions for Alison but retains them for a personal wardrobe', () => {
+  const demo = renderToStaticMarkup(<WardrobeFilters {...props}/>);
+  expect(demo).not.toContain('Add a piece'); expect(demo).toContain('maintained by the site admin');
+  const personal = renderToStaticMarkup(<WardrobeFilters {...props} demo={false} allowAdd={true}/>);
+  expect(personal).toContain('Add a piece');
+ });
  it('labels search, category and color and shows the total', () => {
   const html = renderToStaticMarkup(<WardrobeFilters {...props}/>);
   expect(html).toContain('for="wardrobe-search"');

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { emptyPreferences } from './model';
-import { applyStyleSuggestions, interpretStyle, validateSuggestions } from './styleInterpretation';
+import { applyStyleSuggestions, interpretStyle, prepareStyleModel, styleModelAvailability, validateSuggestions } from './styleInterpretation';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('style interpretation', () => {
@@ -21,7 +21,20 @@ describe('style interpretation', () => {
  });
  it('explains when a model is unavailable without calling a remote service', async () => {
   vi.stubGlobal('window', {});
+  expect(await styleModelAvailability()).toBe('unavailable');
   await expect(interpretStyle('hello')).rejects.toThrow('not ready');
+  await expect(prepareStyleModel(() => {})).rejects.toThrow('not supported');
+ });
+ it('sets up a downloadable model on request, reports progress, and releases it', async () => {
+  const destroy = vi.fn(), progress = vi.fn();
+  const create = vi.fn(async (options: {monitor: (monitor: {addEventListener: (type: string, callback: (event: {loaded:number}) => void) => void}) => void}) => {
+   options.monitor({addEventListener: (_type, callback) => callback({loaded: 0.5})});
+   return {destroy};
+  });
+  vi.stubGlobal('window', {LanguageModel:{availability:async () => 'downloadable', create}});
+  expect(await styleModelAvailability()).toBe('downloadable');
+  await prepareStyleModel(progress);
+  expect(create).toHaveBeenCalledOnce(); expect(progress).toHaveBeenCalledWith(0.5); expect(destroy).toHaveBeenCalledOnce();
  });
  it('releases the model if parsing fails', async () => {
   const destroy = vi.fn();

@@ -8,7 +8,7 @@ A visual wardrobe and personal stylist inspired by the artistry of ballet. Disco
 
 **More outfits. Less waste. Smarter spending.**
 
-A palette of warm paper, ballet rose and lake blue gives the interface a quiet stage for your clothes. Inspired by ballet and classical music, its balance of softness and structure puts personal expression and practical information side by side.
+Raspberry, teal, warm brown and paper neutrals give the interface a familiar, expressive identity. Inspired by ballet and classical music, its balance of softness and structure puts personal expression and practical information side by side.
 
 **[Open Miss Match](https://outfit-muse-ha6x.vercel.app/)**
 
@@ -50,10 +50,10 @@ As a software engineer, I wanted to bring creativity and practical tools togethe
 | --- | --- |
 | **Studio** | See your look on one doll dressed in real garment photos. Swipe, drag, scroll, or use the arrow buttons or arrow keys to change pieces. Type or speak a request. |
 | **Planet impact** | See the estimated carbon, water and waste saved by rewearing the pieces in your outfit. |
-| **Wardrobe** | Add, edit, search and favorite pieces. Filter by category or labeled color, see the number of matching pieces, and clear filters together. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces are ordered by color, then style and fabric. |
+| **Wardrobe** | Add, edit, search and favorite pieces. Choose a photo or take one with a camera in supported browsers. Filter by category or labeled color, see the number of matching pieces, and clear filters together. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces are ordered by color, then style and fabric. |
 | **Saved looks** | A tab inside **Wardrobe** for browsing bookmarked looks. Duplicate combinations are merged. |
 | **Style Aura** | A slowly pulsing pastel halo read from My Style, your wardrobe and saved, loved and worn looks, with a changing sentence and colour key. It appears once something is set in My Style and you have a saved or loved look, or a top and a bottom, and grows more detailed as you add more. |
-| **My Style** | Pick preferences or describe them by voice or text. When a compatible browser's on-device language model is ready, review and add suggested choices. Alison's demo changes still require admin approval. |
+| **My Style** | Pick preferences or describe them by voice or text. A compatible on-device language model can categorize and add preferences for you to review. Alison's demo changes still require admin approval. |
 | **About** | The founder story, the app's goals and how it works, one tap from the navigation. |
 | **Settings** | Dropdown sections for profiles, learning, weather and location, data reset, wear history and privacy. |
 | **Help (?)** | Replay the introduction or read About. |
@@ -95,8 +95,9 @@ Styling runs on your device: a local, rule-based ranker scores every eligible to
 
 - Your wardrobe, looks, history and preferences stay in **this browser's local storage**. There is no account or cloud sync, so clearing browser data removes them.
 - City searches and forecasts go to Open-Meteo. Precise device location is never requested.
-- Voice input uses your browser's speech service, which may need a connection. Miss Match does not store audio. My Style interpretation uses the browser's on-device language model only when already available; otherwise use the manual choices or keyboard dictation. Suggestions require review before adding, and the transcript is not saved automatically.
-- Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. In the Alison demo profile, adding, editing or deleting wardrobe pieces and saving My style changes also need it; Studio and Saved stay open.
+- Camera access is optional and requires browser permission. The optional Google Lens link opens a separate site; photos are not sent there automatically, and any match and details must be checked and entered manually.
+- Voice input uses your browser's speech service, which may need a connection. Miss Match does not store audio. My Style uses a compatible browser's on-device language model to categorize and add preferences after recording; review and adjust the results below. If offered, set up the model first. Unsupported devices can use the manual choices or keyboard dictation. The transcript is not saved automatically.
+- Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. New pieces for Alison's demo are maintained in the application source rather than added in the frontend. Editing or deleting existing demo pieces and saving My Style changes require approval; Studio and Saved stay open. Personal wardrobes retain the add-piece control.
 
 ## FAQ
 

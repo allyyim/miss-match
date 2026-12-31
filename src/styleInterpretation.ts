@@ -9,9 +9,22 @@ export type StyleField = keyof typeof styleFields;
 export type StyleSuggestions = Partial<Record<StyleField, string[]>>;
 
 type Session = {prompt: (text: string, options: {responseConstraint: object}) => Promise<string>; destroy: () => void};
-type Model = {availability: () => Promise<string>; create: () => Promise<Session>};
+type DownloadMonitor = {addEventListener: (type: 'downloadprogress', listener: (event: {loaded: number}) => void) => void};
+type Model = {availability: () => Promise<string>; create: (options?: {monitor: (monitor: DownloadMonitor) => void}) => Promise<Session>};
 
 type ModelWindow = Window & {LanguageModel?: Model};
+
+export async function styleModelAvailability(): Promise<string> {
+ const model = (window as ModelWindow).LanguageModel;
+ return model ? model.availability() : 'unavailable';
+}
+
+export async function prepareStyleModel(onProgress: (progress: number) => void): Promise<void> {
+ const model = (window as ModelWindow).LanguageModel;
+ if (!model) throw new Error('On-device style interpretation is not supported in this browser. Your description remains available to copy or enter manually.');
+ const session = await model.create({monitor: monitor => monitor.addEventListener('downloadprogress', event => onProgress(event.loaded))});
+ session.destroy();
+}
 
 export function validateSuggestions(input: unknown): StyleSuggestions {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('The model returned an invalid response. Try again or choose your preferences manually.');
@@ -39,11 +52,12 @@ export function applyStyleSuggestions(preferences: Preferences, suggestions: Sty
 
 export async function interpretStyle(text: string): Promise<StyleSuggestions> {
  const model = (window as ModelWindow).LanguageModel;
- if (!model || await model.availability() !== 'available') throw new Error('On-device style interpretation is not ready in this browser. Your description is kept below; use the choices or keyboard dictation to add it manually.');
- const schema = {type:'object', properties:Object.fromEntries(Object.keys(styleFields).map(key => [key, {type:'array', items:{type:'string'}}])), required:Object.keys(styleFields), additionalProperties:false};
+ if (!model || await model.availability() !== 'available') throw new Error('On-device style interpretation is not ready in this browser. Set it up if offered, or use the choices below; your description is kept here.');
+ const schema = {type:'object', properties:Object.fromEntries(Object.entries(styleFields).map(([key,label]) => [key, {type:'array', description:label, items:{type:'string'}}])), required:Object.keys(styleFields), additionalProperties:false};
  const session = await model.create();
  try {
-  const response = await session.prompt(`Extract the person's explicitly stated positive clothing preferences from the following description. Categorize short phrases under the supplied JSON fields. Do not include dislikes, guesses, instructions or inferred facts. Use empty arrays where nothing is stated. Do not infer a color season. Description: ${JSON.stringify(text)}`, {responseConstraint:schema});
+  const categories = Object.entries(styleFields).map(([key,label]) => `${key}: ${label}`).join('; ');
+  const response = await session.prompt(`Extract the person's explicitly stated positive clothing preferences from the following description. Categorize each short phrase in the appropriate JSON field: ${categories}. Use the original specific words where possible. Do not include dislikes, guesses, instructions or inferred facts. Use empty arrays where nothing is stated. Do not infer a color season. Description: ${JSON.stringify(text)}`, {responseConstraint:schema});
   let parsed: unknown;
   try { parsed = JSON.parse(response); } catch { throw new Error('The model returned an invalid response. Try again or choose your preferences manually.'); }
   return validateSuggestions(parsed);

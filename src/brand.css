@@ -1,5 +1,5 @@
-/* A quiet stage: ink, ballet rose and lake blue on warm paper. */
-:root { --brand-ink:#292c3b; --brand-rose:#823b58; --brand-lake:#31586b; --brand-paper:#fbf9f7; --brand-line:#ded8d9; --brand-soft:#f3e9ec; }
+/* Shared brand colors: warm brown, raspberry, teal and paper. */
+:root { --brand-ink:#3f302b; --brand-rose:#8e1e47; --brand-lake:#1d6670; --brand-paper:#fffaf4; --brand-line:#e6d6c9; --brand-soft:#f5e1e4; }
 body { background:var(--brand-paper); color:var(--brand-ink); }
 .app { color:var(--brand-ink); }
 .app .sidebar { background:#f3eef0; border-color:var(--brand-line); }

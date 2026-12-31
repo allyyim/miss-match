@@ -27,4 +27,9 @@ describe('brand palette contrast', () => {
   expect(contrast('#857a80','#ffffff')).toBeGreaterThanOrEqual(3);
   expect(contrast('#692d49','#f6eaf0')).toBeGreaterThanOrEqual(4.5);
  });
+ it('keeps redesigned text and selected states above AA contrast', () => {
+  const css = readFileSync('src/design-system.css','utf8');
+  for (const color of ['#3f302b','#62504a','#8e1e47','#721838','#1d6670','#fffaf4','#fffdf9']) expect(css).toContain(color);
+  for (const [foreground,background] of [['#3f302b','#fffdf9'],['#62504a','#fffaf4'],['#8e1e47','#ffffff'],['#721838','#f5e1e4'],['#1d6670','#fffdf9'],['#15545c','#e3f0ef']]) expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
+ });
 });
