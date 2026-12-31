@@ -33,4 +33,3 @@ self.onmessage = async (event: MessageEvent<Request>) => {
   postMessage({id:request.id, type:'error', message:error instanceof Error ? error.message : 'On-device interpretation failed.'});
  }
 };
-
