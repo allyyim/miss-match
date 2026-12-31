@@ -99,16 +99,12 @@
     "src": "/images/wardrobe/bottoms/black-linen-micro-skort/fitted.png",
     "category": "bottom"
   },
-  "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/cutout.png": {
-    "src": "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/fitted.png",
+  "/images/wardrobe/bottoms/floral-midi-skirt/cutout.png": {
+    "src": "/images/wardrobe/bottoms/floral-midi-skirt/fitted.png",
     "category": "bottom"
   },
   "/images/wardrobe/bottoms/birch-twirl-skirt/cutout.png": {
     "src": "/images/wardrobe/bottoms/birch-twirl-skirt/fitted.png",
-    "category": "bottom"
-  },
-  "/images/wardrobe/bottoms/floral-midi-skirt/cutout.png": {
-    "src": "/images/wardrobe/bottoms/floral-midi-skirt/fitted.png",
     "category": "bottom"
   },
   "/images/wardrobe/bottoms/houndstooth-mini-skirt/cutout.png": {
@@ -117,6 +113,10 @@
   },
   "/images/wardrobe/bottoms/pine-houndstooth-belt-shorts/cutout.png": {
     "src": "/images/wardrobe/bottoms/pine-houndstooth-belt-shorts/fitted.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/cutout.png": {
+    "src": "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/fitted.png",
     "category": "bottom"
   },
   "/images/wardrobe/bottoms/denim-mini-skirt/cutout.png": {

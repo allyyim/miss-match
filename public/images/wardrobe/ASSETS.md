@@ -6,7 +6,8 @@ Each piece has its own folder under `tops/`, `bottoms/` or `shoes/`:
 
 - `photo.jpg` or `photo.webp`: supplied reference (AVIF uploads get a compatible JPEG).
 - `original.avif`: unchanged AVIF upload.
-- `cutout.png`: transparent garment-only derivative from `scripts/cutout_photos.py`.
+- `cutout-original.png`: transparent garment-only matte from `scripts/cutout_photos.py`, with source pixels unchanged.
+- `cutout.png`: the same garment with studio lighting evened out by `scripts/flatten_cutouts.py`; folds and seams are kept.
 - `fitted.png`: 720 x 1680 transparent layer from `scripts/fit_photos.py`; `src/photoFits.json` maps cutouts to them.
 - `illustration.svg`: Wardrobe artwork.
 

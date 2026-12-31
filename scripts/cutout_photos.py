@@ -1,9 +1,10 @@
 """Transparent garment cutouts, computed locally on CPU. Photos are never uploaded.
 
     python -m pip install -r scripts/requirements-cutouts.txt
-    python scripts/cutout_photos.py            # build and validate every cutout
+    python scripts/cutout_photos.py            # build and validate every cutout-original.png
     python scripts/cutout_photos.py --check    # validate the saved PNGs only
 
+Run scripts/flatten_cutouts.py afterwards to write the lighting-evened cutout.png.
 The first run downloads public model weights (about 1.1 GB) into --work.
 """
 import argparse
@@ -163,7 +164,7 @@ def locate(source, crop, solid):
 
 def validate(photo):
     """Return (errors, measurements) for the saved cutout of one photo."""
-    path = photo.parent / "cutout.png"
+    path = photo.parent / "cutout-original.png"
     if not path.exists():
         return ["missing PNG"], ""
     with Image.open(path) as image:
@@ -243,8 +244,8 @@ def main():
                 models = models or Models(args.work)
                 prediction = models.predict(image)
                 np.savez_compressed(saved, sal=prediction[0], lab=prediction[1], key=key)
-            cut_out(photo, np.array(image), *prediction).save(photo.parent / "cutout.png", optimize=True)
-            print(f"wrote {name_of(photo)}/cutout.png", flush=True)
+            cut_out(photo, np.array(image), *prediction).save(photo.parent / "cutout-original.png", optimize=True)
+            print(f"wrote {name_of(photo)}/cutout-original.png", flush=True)
 
     failed = 0
     for photo in photos:
@@ -252,7 +253,7 @@ def main():
         failed += bool(errors)
         print(f"{'FAIL' if errors else 'PASS'} {name_of(photo)} {info} {'; '.join(errors)}")
     if not args.only:
-        extra = sorted({name_of(p) for p in WARDROBE.glob("*/*/cutout.png")} - {name_of(p) for p in photos})
+        extra = sorted({name_of(p) for p in WARDROBE.glob("*/*/cutout-original.png")} - {name_of(p) for p in photos})
         if extra:
             print(f"FAIL cutouts without a photo: {', '.join(extra)}")
             failed += 1

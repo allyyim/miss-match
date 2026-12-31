@@ -171,7 +171,9 @@ Requires Python 3.11 and `scripts/requirements-cutouts.txt`, ideally in a virtua
 
 ```sh
 python scripts/cutout_photos.py --only bottoms/grey-pleated-micro-skirt  # process one piece
-python scripts/cutout_photos.py --check  # validate all cutouts
+python scripts/cutout_photos.py --check  # validate all cutout-original.png files
+python scripts/flatten_cutouts.py        # write the lighting-evened cutout.png from each original
+python scripts/flatten_cutouts.py --check
 python scripts/fit_photos.py             # rebuild all fitted layers and the manifest
 python scripts/fit_photos.py --check     # validate size and coverage
 ```
