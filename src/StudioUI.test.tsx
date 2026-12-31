@@ -22,6 +22,7 @@ describe('unified photographic Studio', () => {
   expect(html).toContain('DRESS ME'); expect(html).not.toContain('Regenerate');
   for(const category of ['top','bottom','shoes']) expect(html).toContain(`Change ${category}; swipe or use left and right arrow keys`);
   expect(html).toContain('Previous top'); expect(html).toContain('Next shoes'); expect(html).toContain('Photo-based styling preview');
+  expect(html).toMatch(/class="doll-active-piece"[^>]*><span>top<\/span><strong>White drapey twill button-up blouse<\/strong>/);
   expect(html.match(/class="avatar-illustration"/g)).toHaveLength(1);
   expect(html).not.toContain('piece-switcher'); expect(html).not.toContain('/illustrations/');
   expect(html.indexOf('piece-shoes')).toBeLessThan(html.indexOf('Outfit cost per wear'));

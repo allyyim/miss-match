@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 
-export function GarmentPhotoInput({onPhoto, busy}: {onPhoto: (file: File) => void; busy: boolean}) {
+export function GarmentPhotoInput({onPhoto, busy, error:photoError}: {onPhoto: (file: File) => void; busy: boolean; error?: string}) {
  const [stream, setStream] = useState<MediaStream>();
  const [starting, setStarting] = useState(false);
  const [ready, setReady] = useState(false);
@@ -51,11 +51,13 @@ export function GarmentPhotoInput({onPhoto, busy}: {onPhoto: (file: File) => voi
  };
  return <div className="garment-photo-input">
   <label>Choose an existing photo <input type="file" accept="image/*" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label>
-  {!stream && <button className="secondary" type="button" onClick={() => void start()} disabled={busy || starting}><Camera size={17} aria-hidden="true"/>{starting?'Opening camera…':'Take a photo'}</button>}
+  {!stream && <button className="secondary garment-browser-camera" type="button" onClick={() => void start()} disabled={busy || starting}><Camera size={17} aria-hidden="true"/>{starting?'Opening camera…':'Take a photo'}</button>}
+  <label className="secondary garment-native-camera"><Camera size={17} aria-hidden="true"/>Take a photo<input className="sr-only" type="file" accept="image/*" capture="environment" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label>
   {starting && <button className="text-button" type="button" onClick={stop}>Cancel camera request</button>}
   {stream && <div className="garment-camera"><video ref={video} autoPlay muted playsInline onCanPlay={() => setReady(true)} aria-label="Live camera preview"/><div className="actions"><button type="button" className="primary" disabled={!ready || busy} onClick={capture}>Use photo</button><button type="button" className="secondary" onClick={stop}>Close camera</button></div></div>}
-  {busy && <small role="status">Cutting out and drawing your piece…</small>}
-  {error && <p role="alert">{error}</p>}
+  {busy && <small role="status">Preparing your photo…</small>}
+  {(error || photoError) && <p role="alert">{error || photoError}</p>}
+  <p>Choose Save piece after the photo is ready. Demo changes may require approval.</p>
   <details className="garment-photo-lookup"><summary>Need help identifying this piece?</summary><p>You can open Google Lens and upload your photo there yourself. Check the match and enter any price or material details below; the app does not search or send your photo automatically.</p><a href="https://lens.google.com/" target="_blank" rel="noreferrer">Open Google Lens (opens a new tab)</a></details>
  </div>;
 }

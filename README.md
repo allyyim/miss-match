@@ -1,6 +1,6 @@
-<img src="public/icon.svg" alt="Miss Match app icon" width="96" />
+<img src="public/icon.svg" alt="miss match app icon" width="96" />
 
-# Miss Match
+# miss match
 
 **Girl Math, meet real math.**
 
@@ -10,7 +10,7 @@ A visual wardrobe and personal stylist inspired by the artistry of ballet. Disco
 
 Raspberry, teal, warm brown and paper neutrals give the interface a familiar, expressive identity. Inspired by ballet and classical music, its balance of softness and structure puts personal expression and practical information side by side.
 
-**[Open Miss Match](https://outfit-muse-ha6x.vercel.app/)**
+**[Open miss match](https://outfit-muse-ha6x.vercel.app/)**
 
 ## Styling baseline and learning
 
@@ -18,26 +18,35 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 ## Founder story
 
-I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created Miss Match to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
+I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
 
 ## Interface design
 
-Miss Match uses fashion-editorial typography and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
+**miss match** uses fashion-editorial typography, delicate musical-score-inspired dividers and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
 
 Settings keeps its native expandable sections and adds a section index: a side index on wider screens and a wrapping index at narrower widths. Links open their target section; profile data, reset confirmation and disclosure controls remain unchanged.
 
 ## Contents
 
+<details>
+<summary>Explore this README</summary>
+
+- [Styling baseline and learning](#styling-baseline-and-learning)
 - [Founder story](#founder-story)
+- [Interface design](#interface-design)
 - [Quick start](#quick-start)
 - [Features](#features)
 - [How recommendations work](#how-recommendations-work)
 - [Privacy and data](#privacy-and-data)
 - [FAQ](#faq)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
 - [Development](#development)
 - [Project layout](#project-layout)
 - [Deployment](#deployment)
 - [Limitations](#limitations)
+
+</details>
 
 ## Quick start
 
@@ -97,19 +106,49 @@ Styling runs on your device: a local, rule-based ranker scores every eligible to
 
 - Your wardrobe, looks, history and preferences stay in **this browser's local storage**. There is no account or cloud sync, so clearing browser data removes them.
 - City searches and forecasts go to Open-Meteo. Precise device location is never requested.
-- Camera access is optional and requires browser permission. The optional Google Lens link opens a separate site; photos are not sent there automatically, and any match and details must be checked and entered manually.
-- Voice input uses your browser's speech service, which may need a connection. Miss Match does not store audio. My Style uses a compatible browser's on-device language model to categorize and add preferences after recording; review and adjust the results below. If offered, set up the model first. Unsupported devices can use the manual choices or keyboard dictation. The transcript is not saved automatically.
+- Camera access is optional and requires browser permission. On phones, **Take a photo** requests the device's rear camera through its native capture interface when supported. Library and camera images are prepared locally before you select **Save piece**; large images are resized to fit browser storage, and demo edits may require approval. Browser storage limits still apply. The optional Google Lens link opens a separate site; photos are not sent there automatically, and any match and details must be checked and entered manually.
+- Voice input uses your browser's speech service, which may need a connection. miss match does not store audio. My Style uses a compatible browser's on-device language model to categorize and add preferences after recording; review and adjust the results below. If offered, set up the model first. Unsupported devices can use the manual choices or keyboard dictation. The transcript is not saved automatically.
 - Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. New pieces for Alison's demo are maintained in the application source rather than added in the frontend. Editing or deleting existing demo pieces and saving My Style changes require approval; Studio and Saved stay open. Personal wardrobes retain the add-piece control.
 
 ## FAQ
 
-**Why can't I switch a piece?** Your request may require it or exclude the alternatives. Try a broader request.
+<details><summary>Why can't I switch a piece?</summary>
 
-**Why is cost per wear unavailable?** Add a purchase price, then log at least one wear with **I wore this**.
+Your request may require it or exclude the alternatives. Try a broader request.
 
-**Why do I still see an old version?** Wait for the deployment to finish, then choose **Refresh** when the update notice appears, or reload the page. Your data is kept.
+</details>
+<details><summary>Why is cost per wear unavailable?</summary>
 
-**How do I test without touching my wardrobe?** Switch to **Test User** and load its demo collection.
+Add a purchase price, then log at least one wear with **I wore this**.
+
+</details>
+<details><summary>Why do I still see an old version?</summary>
+
+Wait for the deployment to finish, then choose **Refresh** when the update notice appears, or reload the page. Your data is kept.
+
+</details>
+<details><summary>How do I test without touching my wardrobe?</summary>
+
+Switch to **Test User** and load its demo collection.
+
+</details>
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Interface | React, TypeScript, CSS, lucide-react icons |
+| Build and tests | Vite, TypeScript, Vitest |
+| Storage | Browser localStorage and a service worker cache |
+| External services | Open-Meteo for optional city weather; Vercel serverless function for admin approval |
+| Optional browser capabilities | Speech recognition, camera, and compatible on-device Language Model API |
+| Image preparation | Python scripts for garment cutouts and fitting |
+
+## Architecture
+
+The React application in `src/App.tsx` owns page navigation and profile state. Components render the wardrobe, Style Aura, Settings and Studio; the doll composes garment imagery using `OutfitAvatar.tsx` and photo-fit helpers. `services.ts` and related modules perform recommendation, feedback, wear-history and cost calculations locally. Profiles and their data persist in the browser rather than a database or account service.
+
+Weather requests use Open-Meteo only when a city is selected. Protected demo changes call `api/admin-authorize.ts` for approval; the API does not provide wardrobe storage. The service worker caches the application shell and assets for subsequent offline visits. Speech recognition and on-device language interpretation depend on browser support, as described in [Privacy and data](#privacy-and-data).
 
 ## Development
 

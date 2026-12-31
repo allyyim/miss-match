@@ -186,7 +186,7 @@ html,body{overscroll-behavior-y:none}
 @media(max-width:767px){
  .look-content[data-page=studio]{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
  .app .result .outfit-actions{padding:0;background:transparent;box-shadow:none}
- .app .result .outfit-actions .outfit-primary-actions,.app .result .outfit-actions .look-feedback{position:fixed;bottom:calc(81px + env(safe-area-inset-bottom));z-index:4;height:60px;margin:0;padding:7px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;background:#fff;border:1px solid #ead9d2;box-shadow:0 14px 30px -12px #3d0d1f66}
+ .app .result .outfit-actions .outfit-primary-actions,.app .result .outfit-actions .look-feedback{position:fixed;bottom:calc(67px + env(safe-area-inset-bottom));z-index:4;height:60px;margin:0;padding:7px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;background:#fff;border:1px solid #ead9d2;box-shadow:0 14px 30px -12px #3d0d1f66}
  .app .result .outfit-actions .outfit-primary-actions{left:10px;right:114px;border-right:0;border-radius:999px 0 0 999px}
  .app .result .outfit-actions .look-feedback{right:10px;width:104px;padding-left:3px;border-left:0;border-radius:0 999px 999px 0}
  .app .result .outfit-actions .look-feedback>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

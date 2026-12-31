@@ -22,6 +22,7 @@ export function StudioDoll({items, options, onChange, badges, persona}: Props) {
   <p className="doll-howto" id="doll-instructions"><strong>Swipe to mix &amp; match</strong><span>Swipe the top, bottom or shoes left or right, or tap the arrows.</span><span className="sr-only"> With a keyboard, focus a piece and press Left or Right.</span></p>
   <div className="doll-stage">
   {badges}
+  <p className="doll-active-piece" aria-hidden="true"><span>{active}</span><strong>{items.find(item => item.category === active)?.name}</strong></p>
   <div className="doll-swipe">
    <OutfitAvatar photographic persona={persona} top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>
    <DollControls active={active} counts={{top: options.top.length, bottom: options.bottom.length, shoes: options.shoes.length}} onSelect={setActive} onChange={(category, direction) => { setActive(category); onChange(category, direction); }}/>

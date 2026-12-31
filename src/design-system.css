@@ -19,6 +19,8 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 .app h1 { font-size:clamp(2.2rem,4vw,3.35rem); line-height:1.08; letter-spacing:-.035em; }
 .app h2 { line-height:1.2; }
 .app .eyebrow,.wardrobe-kicker { color:var(--mm-teal); letter-spacing:.11em; }
+.app .content > .eyebrow,.app .about-clear > .eyebrow { display:flex; align-items:center; gap:12px; }
+.app .content > .eyebrow::after,.app .about-clear > .eyebrow::after { content:''; width:38px; height:9px; flex:none; background:repeating-linear-gradient(to bottom, var(--mm-line) 0 1px, transparent 1px 3px); }
 .app .lead,.wardrobe-subtitle { color:var(--mm-muted); }
 .app h1 em,.app .accent,.app .brand i,.app .brand-icon { color:var(--mm-raspberry); }
 .app .sidebar { background:#f5ebe1; border-color:var(--mm-line); }
@@ -96,6 +98,9 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 .app .garment-editor-actions { background:var(--mm-paper); border-color:var(--mm-line); }
 .garment-photo-input { min-width:0; display:grid; align-content:start; gap:10px; }
 .garment-photo-input > button { justify-self:start; }
+.garment-photo-input .garment-native-camera { display:none; cursor:pointer; }
+.garment-native-camera:focus-within { outline:3px solid #15545c; outline-offset:3px; }
+@media (max-width:767px) { .garment-photo-input .garment-browser-camera { display:none; } .garment-photo-input .garment-native-camera { display:inline-flex; justify-self:start; } }
 .garment-photo-input p,.garment-photo-lookup { font-size:.84rem; }
 .garment-photo-lookup summary { color:#15545c; min-height:44px; padding:10px 0; }
 .garment-photo-lookup p { margin:0 0 8px; }
