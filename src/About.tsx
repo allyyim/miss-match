@@ -7,11 +7,9 @@ export function About({onWardrobe,onStyle}:{onWardrobe:()=>void;onStyle:()=>void
   <p className="lead">A visual wardrobe and personal stylist inspired by the artistry of ballet. Discover more ways to wear what you own and make thoughtful choices for your <strong>wallet</strong> and the <strong>planet</strong>.</p>
   <section className="about-founder" aria-labelledby="founder-heading">
    <div className="eyebrow">THE GIRL BEHIND THE CLOSET</div><h2 id="founder-heading">Founder story</h2>
-   <blockquote>Style can be thoughtful, expressive and entirely your own.</blockquote>
+   <blockquote>Get dressed for you, make the most of what you own, and have fun doing it.</blockquote>
    <div className="founder-story">
-    <p>I’ve always been both a fashion girlie and an environmental science girlie. As a child I watched Project Runway and made clothes for my dolls; today I still love the possibility in a wardrobe of familiar pieces, mixed in a new way.</p>
-    <p>I also love the artistry of ballet: the worlds of Swan Lake, Giselle and Sleeping Beauty, and the music of Tchaikovsky and Debussy. Their contrast of strength and softness inspired the quieter, expressive feel of Miss Match.</p>
-    <p>As a software engineer, I wanted to bring creativity and practical tools together. I believe in girl math, especially cost per wear, but also in taking a breath before buying more. Miss Match is my invitation to rediscover what you own, make thoughtful decisions and enjoy getting dressed along the way.</p>
+    <p>I’ve always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created Miss Match to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.</p>
    </div>
    <p className="founder-sign">Alison, founder</p>
   </section>

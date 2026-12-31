@@ -26,6 +26,11 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 .app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#eedfd9; }
 .app .sidebar nav button.active { background:#f1dce0; border-left:3px solid var(--mm-raspberry); color:var(--mm-raspberry-dark); }
 .app .topbar,.app .mobile-nav { background:var(--mm-surface); border-color:var(--mm-line); }
+@media (min-width:768px) {
+ .app .topbar { height:auto; min-height:64px; padding:10px 7% 0; justify-content:flex-end; background:transparent; border:0; }
+ .app .topbar>span { display:none; }
+ .app .content { padding-top:clamp(20px,3vw,36px); }
+}
 .app .mobile-nav button.active { background:#f1dce0; color:var(--mm-raspberry-dark); border-radius:8px; }
 .app .primary,.app .result .outfit-actions .primary:not(:disabled) { background:var(--mm-raspberry); color:#fff; border-radius:8px; box-shadow:none; }
 .app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { background:var(--mm-raspberry-dark); }

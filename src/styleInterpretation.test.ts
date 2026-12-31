@@ -22,8 +22,16 @@ describe('style interpretation', () => {
  it('explains when a model is unavailable without calling a remote service', async () => {
   vi.stubGlobal('window', {});
   expect(await styleModelAvailability()).toBe('unavailable');
-  await expect(interpretStyle('hello')).rejects.toThrow('not ready');
+  await expect(interpretStyle('hello')).rejects.toThrow('does not provide an on-device language model');
   await expect(prepareStyleModel(() => {})).rejects.toThrow('not supported');
+ });
+ it.each(['downloadable', 'downloading'])('explains setup when the model is %s', async availability => {
+  vi.stubGlobal('window', {LanguageModel:{availability:async () => availability}});
+  await expect(interpretStyle('I like teal')).rejects.toThrow('setup button');
+ });
+ it('explains when a browser model cannot run on the device', async () => {
+  vi.stubGlobal('window', {LanguageModel:{availability:async () => 'unavailable'}});
+  await expect(interpretStyle('I like teal')).rejects.toThrow('unavailable on this device');
  });
  it('sets up a downloadable model on request, reports progress, and releases it', async () => {
   const destroy = vi.fn(), progress = vi.fn();

@@ -52,7 +52,10 @@ export function applyStyleSuggestions(preferences: Preferences, suggestions: Sty
 
 export async function interpretStyle(text: string): Promise<StyleSuggestions> {
  const model = (window as ModelWindow).LanguageModel;
- if (!model || await model.availability() !== 'available') throw new Error('On-device style interpretation is not ready in this browser. Set it up if offered, or use the choices below; your description is kept here.');
+ if (!model) throw new Error('This browser does not provide an on-device language model. Your description is still here; try a supported browser or choose preferences below.');
+ const availability = await model.availability();
+ if (availability === 'downloadable' || availability === 'downloading') throw new Error('The on-device model needs to be set up first. Use the setup button above; your description is still here.');
+ if (availability !== 'available') throw new Error('The on-device model is unavailable on this device. Your description is still here; choose preferences below or try a supported device.');
  const schema = {type:'object', properties:Object.fromEntries(Object.entries(styleFields).map(([key,label]) => [key, {type:'array', description:label, items:{type:'string'}}])), required:Object.keys(styleFields), additionalProperties:false};
  const session = await model.create();
  try {

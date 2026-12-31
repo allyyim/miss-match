@@ -44,6 +44,12 @@ export function StyleVoice({preferences, onChange}: {preferences: Preferences; o
    } else setMessage('No preferences were found. Edit your description or choose them below.');
   } catch (error) {
    if (mounted.current) setMessage(error instanceof Error ? error.message : 'Style interpretation failed. Try again or choose your preferences manually.');
+   try {
+    const currentAvailability = await styleModelAvailability();
+    if (mounted.current) setAvailability(currentAvailability);
+   } catch {
+    if (mounted.current) setAvailability('error');
+   }
   } finally { if (mounted.current) setBusy(false); }
  };
  const start = () => {

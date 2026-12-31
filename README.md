@@ -18,11 +18,13 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 ## Founder story
 
-I've always been both a fashion girlie and an environmental science girlie. As a child I watched Project Runway and made clothes for my dolls; today I still love the possibility in a wardrobe of familiar pieces, mixed in a new way.
+I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created Miss Match to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
 
-I also love the artistry of ballet: the worlds of Swan Lake, Giselle and Sleeping Beauty, and the music of Tchaikovsky and Debussy. Their contrast of strength and softness inspired the quieter, expressive feel of Miss Match.
+## Interface design
 
-As a software engineer, I wanted to bring creativity and practical tools together. I believe in girl math, especially cost per wear, but also in taking a breath before buying more. Miss Match is my invitation to rediscover what you own, make thoughtful decisions and enjoy getting dressed along the way.
+Miss Match uses fashion-editorial typography and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
+
+Settings keeps its native expandable sections and adds a section index: a side index on wider screens and a wrapping index at narrower widths. Links open their target section; profile data, reset confirmation and disclosure controls remain unchanged.
 
 ## Contents
 

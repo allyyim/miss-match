@@ -7,6 +7,8 @@ import { Welcome } from './Welcome';
 import { Help } from './Help';
 import { WearHistory } from './WearHistory';
 import { Brand } from './Brand';
+import { SettingsGroup, SettingsLayout } from './SettingsGroup';
+import { UserRound } from 'lucide-react';
 import { initialProfile } from './model';
 
 afterEach(()=>vi.unstubAllGlobals());
@@ -21,6 +23,7 @@ describe('clear first-use and outfit controls',()=>{
  });
  it('presents the value proposition and five native About accordions with honest limitations',()=>{
   const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('Smarter spending.');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
+  expect(html).toContain('Get dressed for you, make the most of what you own');expect(html).toMatch(/class="founder-story"><p>[^<]+<\/p><\/div>/);
  });
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
   vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 4');expect(html).toContain('aria-labelledby="welcome-title"');
@@ -39,6 +42,10 @@ describe('clear first-use and outfit controls',()=>{
  it('offers an accessible circular Help trigger with introduction replay and About',()=>{
   const html=renderToStaticMarkup(<Help onOpen={()=>{}} onTour={()=>{}} onAbout={()=>{}}/>);
   expect(html).toContain('aria-label="Help"');expect(html).toContain('aria-haspopup="dialog"');expect(html).toContain('aria-labelledby="help-title"');expect(html).toContain('Replay introduction');expect(html).toContain('About Miss Match');expect(html).toContain('aria-label="Close help"');
+ });
+ it('offers a labeled Settings index linked to the existing native disclosures',()=>{
+  const html=renderToStaticMarkup(<SettingsLayout><SettingsGroup icon={UserRound} title="Profile & testing" hint="Switch profiles">Profile options</SettingsGroup></SettingsLayout>);
+  expect(html).toContain('aria-label="Settings sections"');expect(html).toContain('href="#settings-profile-testing"');expect(html).toContain('<details id="settings-profile-testing"');expect(html).toContain('Profile options');expect(html.match(/<a href="#settings-/g)).toHaveLength(6);
  });
  it('shows a helpful empty wear-history state without invented wears',()=>{
   const html=renderToStaticMarkup(<WearHistory profile={initialProfile('my-profile')} onRemove={()=>{}}/>);
