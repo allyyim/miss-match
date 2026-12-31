@@ -64,7 +64,7 @@ Settings keeps its native expandable sections and adds a section index: a side i
 | **Wardrobe** | Add, edit, search and favorite pieces. Choose a photo or take one with a camera in supported browsers; styling, fit, cost and care fields are in expandable sections. Filter by category or labeled color, see the number of matching pieces, and clear filters together. Each section grouped by type shows two rows, with **See more** revealing two more rows at a time and **See less** to collapse. Cards show the purchase price and cost per wear. Within a section, pieces are ordered by color, then style and fabric. |
 | **Saved looks** | A tab inside **Wardrobe** for browsing bookmarked looks. Duplicate combinations are merged. |
 | **Style Aura** | A slowly pulsing pastel halo read from My Style, your wardrobe and saved, loved and worn looks, with a changing sentence and colour key. It appears once something is set in My Style and you have a saved or loved look, or a top and a bottom, and grows more detailed as you add more. |
-| **My Style** | Pick preferences or describe them by voice or text. A compatible on-device language model can categorize and add preferences for you to review. Alison's demo changes still require admin approval. |
+| **My Style** | Pick preferences or describe them by voice or text. Use a compatible browser model or set up a free on-device semantic model that suggests existing choices for you to select. Alison's demo changes still require admin approval. |
 | **About** | The founder story, the app's goals and how it works, one tap from the navigation. |
 | **Settings** | Dropdown sections for profiles, learning, weather and location, data reset, wear history and privacy. |
 | **Help (?)** | Replay the introduction or read About. |
@@ -107,7 +107,7 @@ Styling runs on your device: a local, rule-based ranker scores every eligible to
 - Your wardrobe, looks, history and preferences stay in **this browser's local storage**. There is no account or cloud sync, so clearing browser data removes them.
 - City searches and forecasts go to Open-Meteo. Precise device location is never requested.
 - Camera access is optional and requires browser permission. On phones, **Take a photo** requests the device's rear camera through its native capture interface when supported. Library and camera images are prepared locally before you select **Save piece**; large images are resized to fit browser storage, and demo edits may require approval. Browser storage limits still apply. The optional Google Lens link opens a separate site; photos are not sent there automatically, and any match and details must be checked and entered manually.
-- Voice input uses your browser's speech service, which may need a connection. miss match does not store audio. My Style uses a compatible browser's on-device language model to categorize and add preferences after recording; review and adjust the results below. If offered, set up the model first. Unsupported devices can use the manual choices or keyboard dictation. The transcript is not saved automatically.
+- Voice input uses your browser's speech service, which may need a connection. miss match does not store audio. My Style uses a compatible browser model when available. Otherwise, you can set up a free quantized DeBERTa natural-language-inference model: the first download is approximately 120 MB, needs internet and storage, and fetches model files from Hugging Face and runtime files from jsDelivr. Interpretation runs locally; descriptions are not sent to either host. It suggests from the existing style, color, pattern, material, fit and occasion choices, not arbitrary custom phrases. Suggestions can be wrong or misunderstand dislikes, so select each one before adding it. Performance and support vary by device; custom details can be entered manually. Browser storage may evict model files. The transcript is not saved automatically.
 - Resets and deletions require the admin password, checked online for each action. This prevents accidents; it is not account security. New pieces for Alison's demo are maintained in the application source rather than added in the frontend. Editing or deleting existing demo pieces and saving My Style changes require approval; Studio and Saved stay open. Personal wardrobes retain the add-piece control.
 
 ## FAQ
@@ -139,6 +139,7 @@ Switch to **Test User** and load its demo collection.
 | --- | --- |
 | Interface | React, TypeScript, CSS, lucide-react icons |
 | Build and tests | Vite, TypeScript, Vitest |
+| Local semantic inference | Transformers.js and quantized DeBERTa, running in a Web Worker |
 | Storage | Browser localStorage and a service worker cache |
 | External services | Open-Meteo for optional city weather; Vercel serverless function for admin approval |
 | Optional browser capabilities | Speech recognition, camera, and compatible on-device Language Model API |
