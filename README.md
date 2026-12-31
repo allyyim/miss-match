@@ -18,9 +18,9 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 ## Founder story
 
-I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
+I’ve always been a fashion girlie and an environmental science girlie at heart. As a kid, I watched Project Runway and sewed clothes for my dolls. Today, I still find new possibilities in the pieces I already own. As a software engineer, I built **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful way to get dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you see your wardrobe with fresh eyes, feel good in what you wear and pause before buying more.
 
-The About page pairs this story with the supplied founder illustration, stored as a transparent cutout in `public/images/about/`.
+The About page pairs this story with the supplied founder illustration. Its 320×320 transparent cutout in `public/images/about/founder-cutout.png` already includes the cream circle behind the figure, so the page does not add a background.
 
 ## Interface design
 

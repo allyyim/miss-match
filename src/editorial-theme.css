@@ -112,6 +112,10 @@ body,.app { background:#faf4ed; }
  .app .result .doll-alternative:hover,.app .result .doll-alternative:focus-visible { border-color:#721838; background:#fffaf6d9; }
  .app .result .doll-alternative img { width:100%; height:clamp(48px,calc((100svh - 420px) / 3),100px); object-fit:contain; }
  .app .result .doll-alternative span { max-width:20ch; font-size:.72rem; line-height:1.3; overflow-wrap:anywhere; }
+ /* Text buttons meet the 44px touch-target minimum. */
+ .app .text-button { min-height:44px; display:inline-flex; align-items:center; gap:6px; }
+ /* Light garments need a hairline edge so white pieces stay readable on the cream studio backdrop. */
+ .app .result .doll-alternative img, .app .studio-photo-doll image[class^="avatar-photo-"] { filter:drop-shadow(0 0 .6px #512d3bb3) drop-shadow(0 1px 2px #512d3b33); }
  .app .result .studio-selections { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:720px; margin-inline:auto; }
  .app .result .studio-selections li { display:flex; flex-direction:column; gap:2px; }
 }
@@ -139,7 +143,7 @@ body,.app { background:#faf4ed; }
 .app .about-clear .about-founder blockquote { max-width:38ch; margin:0 auto 14px; padding:0; border:0; color:#f5e1e4; font-family:'Fraunces Variable',Georgia,serif; font-size:clamp(1.1rem,1.8vw,1.3rem); line-height:1.35; }
 .founder-content { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,24px); }
 .app .about-clear .about-founder .founder-story { max-width:72ch; margin:0; }
-.founder-illustration { display:block; flex:none; width:clamp(112px,20vw,160px); height:auto; background:radial-gradient(ellipse at center,#fffaf6 0 52%,transparent 53%); }
+.founder-illustration { display:block; flex:none; width:clamp(112px,20vw,160px); height:auto; }
 @media (max-width:600px) { .founder-content { flex-direction:column; } .founder-illustration { width:128px; } }
 .app .about-clear .about-founder p { color:#fff8f1; font-size:1rem; line-height:1.55; }
 .app .about-clear .about-founder p.founder-sign { max-width:72ch; margin:12px auto 0; color:#f5e1e4; font-size:1.05rem; }

@@ -10,7 +10,7 @@ export function About({onWardrobe,onStyle}:{onWardrobe:()=>void;onStyle:()=>void
    <blockquote>Get dressed for you, make the most of what you own, and have fun doing it.</blockquote>
    <div className="founder-content">
     <div className="founder-story">
-     <p>I’ve always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created <strong>miss match</strong> to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.</p>
+     <p>I’ve always been a fashion girlie and an environmental science girlie at heart. As a kid, I watched Project Runway and sewed clothes for my dolls. Today, I still find new possibilities in the pieces I already own. As a software engineer, I built <strong>miss match</strong> to bring that creativity together with practical tools, a little girl math and a more thoughtful way to get dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you see your wardrobe with fresh eyes, feel good in what you wear and pause before buying more.</p>
     </div>
     <img className="founder-illustration" src="/images/about/founder-cutout.png" width="320" height="320" alt="" />
    </div>
