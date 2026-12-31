@@ -47,4 +47,11 @@ describe('brand palette contrast', () => {
   expect(contrast('#512d3b','#f5e1e4')).toBeGreaterThanOrEqual(4.5);
   expect(contrast('#ffffff','#721838')).toBeGreaterThanOrEqual(4.5);
  });
+ it('keeps the outfit metric cards readable', () => {
+  const css = readFileSync('src/editorial-theme.css','utf8');
+  for (const [foreground,background] of [['#512d3b','#f5e1e4'],['#fff8f1','#512d3b'],['#f5e1e4','#512d3b'],['#23464b','#e3f0ef']]) {
+   expect(css).toContain(foreground); expect(css).toContain(background);
+   expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
+  }
+ });
 });

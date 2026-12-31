@@ -18,15 +18,27 @@ export function StudioDoll({items, options, onChange, badges, persona}: Props) {
  const [failures, setFailures] = useState<Record<string, string>>({});
  const unavailable = items.filter(item => !item.image || failures[item.id] === item.image);
  const uncalibrated = items.filter(item => !hasPhotoFit(item));
+ const alternatives = (direction: -1 | 1) => <div className={`doll-alternatives doll-alternatives-${direction === -1 ? 'previous' : 'next'}`} aria-label={`${direction === -1 ? 'Previous' : 'Next'} outfit choices`}>
+  {(['top','bottom','shoes'] as const).map(category => {
+   const candidates = options[category], current = candidates.findIndex(item => items.some(selected => selected.id === item.id));
+   if (candidates.length < 2 || (direction === -1 && candidates.length === 2)) return <div key={category}/>;
+   const item = candidates[(current + direction + candidates.length) % candidates.length];
+   return <button key={category} type="button" className="doll-alternative" aria-label={`Choose ${item.name} as ${category}`} onClick={() => {setActive(category); onChange(category, direction);}}>
+    {item.image && <img src={item.image} alt="" loading="lazy"/>}<span>{item.name}</span>
+   </button>;
+  })}
+ </div>;
  return <figure className="studio-photo-doll" aria-label="Swipeable photographic outfit">
   <p className="doll-howto" id="doll-instructions"><strong>Swipe to mix &amp; match</strong><span>Swipe the top, bottom or shoes left or right, or tap the arrows.</span><span className="sr-only"> With a keyboard, focus a piece and press Left or Right.</span></p>
   <div className="doll-stage">
   {badges}
   <p className="doll-active-piece" aria-hidden="true"><span>{active}</span><strong>{items.find(item => item.category === active)?.name}</strong></p>
+  {alternatives(-1)}
   <div className="doll-swipe">
    <OutfitAvatar photographic persona={persona} top={items[0]} bottom={items[1]} shoes={items[2]} onPhotoError={item => setFailures(previous => ({...previous, [item.id]: item.image}))}/>
    <DollControls active={active} counts={{top: options.top.length, bottom: options.bottom.length, shoes: options.shoes.length}} onSelect={setActive} onChange={(category, direction) => { setActive(category); onChange(category, direction); }}/>
   </div>
+  {alternatives(1)}
   </div>
   <figcaption>Photo-based styling preview, not size-accurate try-on.</figcaption>
   <ul className="studio-selections" aria-label="Selected garments" aria-live="polite" aria-atomic="true">

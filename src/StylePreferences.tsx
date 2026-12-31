@@ -22,17 +22,17 @@ function ChoiceGroup({title,options,value,onChange}:{title:string;options:string
  const selected=preferenceValues(value);
  const choices=[...options,...selected.filter(item=>!options.some(option=>option.toLowerCase()===item.toLowerCase()))];
  const addCustom=()=>{const next=custom.trim();if(next){onChange([...new Set([...selected,...preferenceValues(next)])].join(', '));setCustom('');}};
- return <fieldset className="preference-group"><legend>{title}</legend><div className="preference-chips">{choices.map(option=>{
+ return <details className="preference-group"><summary><span>{title}</span><small>{selected.length ? `${selected.length} selected` : 'None selected'}</small></summary><fieldset className="preference-group-body"><legend className="sr-only">{title}</legend><div className="preference-chips">{choices.map(option=>{
   const active=selected.some(item=>item.toLowerCase()===option.toLowerCase());
   return <button type="button" key={option} aria-pressed={active} onClick={()=>onChange(togglePreference(value,option))}>{active && <Check size={15} aria-hidden="true"/>}{option.charAt(0).toUpperCase()+option.slice(1)}</button>;
- })}</div><details className="preference-custom"><summary>Add your own</summary><form onSubmit={event=>{event.preventDefault();addCustom();}}><label><span className="sr-only">Custom {title.toLowerCase()}</span><input value={custom} maxLength={100} onBlur={addCustom} onChange={event=>setCustom(event.target.value)} placeholder="Your own detail"/></label><button className="piece-arrow" type="submit" aria-label={`Add custom ${title.toLowerCase()}`} disabled={!custom.trim()}><Plus size={18} aria-hidden="true"/></button></form></details></fieldset>;
+ })}</div><details className="preference-custom"><summary>Add your own</summary><form onSubmit={event=>{event.preventDefault();addCustom();}}><label><span className="sr-only">Custom {title.toLowerCase()}</span><input value={custom} maxLength={100} onBlur={addCustom} onChange={event=>setCustom(event.target.value)} placeholder="Your own detail"/></label><button className="piece-arrow" type="submit" aria-label={`Add custom ${title.toLowerCase()}`} disabled={!custom.trim()}><Plus size={18} aria-hidden="true"/></button></form></details></fieldset></details>;
 }
 const colorSeasons = [['Light','True','Bright','Spring'],['Light','True','Soft','Summer'],['Soft','True','Deep','Autumn'],['Deep','True','Bright','Winter']].map(([a,b,c,season])=>[a,b,c].map(tone=>`${tone} ${season}`));
 function ColorSeason({value,onChange}:{value:string;onChange:(value:string)=>void}) {
- return <fieldset className="preference-group color-season"><legend>Color season <span>Optional</span></legend>
+ return <details className="preference-group color-season"><summary><span>Color season</span><small>{value || 'Optional'}</small></summary><fieldset className="preference-group-body"><legend className="sr-only">Color season</legend>
   {colorSeasons.map(types=><div className="preference-chips" key={types[0]}>{types.map(type=><button type="button" key={type} aria-pressed={value===type} onClick={()=>onChange(value===type?'':type)}>{value===type && <Check size={15} aria-hidden="true"/>}{type}</button>)}</div>)}
   <details className="season-info"><summary><Info size={17} aria-hidden="true"/>What is color season?</summary><p>A color analysis idea that matches clothing colors to your natural coloring: skin undertone, eyes and hair. Spring is warm and clear, Summer cool and soft, Autumn warm and muted, Winter cool and vivid. Not sure? Leave it blank.</p></details>
- </fieldset>;
+ </fieldset></details>;
 }
 export function StylePreferences({preferences,onChange,onSave,locked,owner='Alison'}:{owner?:string;locked?:boolean;preferences:Preferences;onChange:(preferences:Preferences)=>void;onSave?:()=>void}) {
  const set=(key:keyof Preferences,value:string|boolean)=>onChange({...preferences,[key]:value});

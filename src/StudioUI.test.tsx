@@ -4,6 +4,7 @@ import { initialProfile, type Outfit } from './model';
 import { ProfileService, OutfitRecommendationService } from './services';
 import { StudioMaterialSummary } from './StudioMaterialSummary';
 import { StudioGenerateButton } from './StudioGenerateButton';
+import { StudioDoll } from './StudioDoll';
 import { WeatherSettings, WeatherStatus, type StudioWeatherState } from './StudioWeather';
 import { cycleStudioPiece, generateStudioLook, studioPieceOptions } from './studioNavigation';
 import type { RecommendationContext } from './weatherContext';
@@ -32,6 +33,13 @@ describe('unified photographic Studio', () => {
   expect(html).toContain('aria-describedby="doll-instructions"');
   expect(html.slice(html.indexOf('piece-top'), html.indexOf('Outfit cost per wear'))).not.toContain('garment-cost');
   expect(html).toContain('Save outfit'); expect(html).toContain('I wore this'); expect(html).toContain('Undo &amp; look options');
+ });
+ it('shows neighboring garment choices without duplicating a sole alternative', () => {
+  const pieces = items();
+  const top = {...pieces[0], id:'alternate-top', name:'Alternate top'};
+  const html = renderToStaticMarkup(<StudioDoll items={[pieces[0],pieces[1],pieces[2]]} options={{top:[pieces[0],top],bottom:[pieces[1]],shoes:[pieces[2]]}} onChange={() => {}}/>);
+  expect(html).toContain('aria-label="Choose Alternate top as top"');
+  expect(html.match(/aria-label="Choose Alternate top as top"/g)).toHaveLength(1);
  });
  it('labels incomplete and complete composition without claiming an overall footprint', () => {
   const pieces = items(); pieces[0] = {...pieces[0], material: ''};
