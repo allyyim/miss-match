@@ -11,7 +11,7 @@ export function About({onWardrobe,onStyle}:{onWardrobe:()=>void;onStyle:()=>void
    <div className="founder-story">
     <p>I’ve always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created <strong>miss match</strong> to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.</p>
    </div>
-   <p className="founder-sign">Alison, founder</p>
+   <p className="founder-sign">Love, Alison <svg className="founder-heart" viewBox="0 0 28 26" width="24" height="23" fill="none" aria-hidden="true"><path d="M14 23C11 20 3 15 3 9c0-6 7-8 11-2 4-6 11-4 11 2 0 6-7 11-11 14Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></p>
   </section>
   <div className="about-values">
    <section><Leaf aria-hidden="true"/><h2>Sustainability</h2><p>The greenest piece is often the one you already own. Rewear and care for your clothes, and see a fiber-based sustainability score for each look and the carbon, water and waste your rewears save.</p></section>

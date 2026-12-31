@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Plus, Search, SlidersHorizontal } from 'lucide-react';
+import { Check, Plus, Search, SlidersHorizontal } from 'lucide-react';
 import type { availableColors } from './colorFamilies';
 import type { groupWardrobe } from './wardrobeGroups';
 import { WardrobeGaps } from './WardrobeGaps';
@@ -27,7 +27,7 @@ export function WardrobeFilters({owner, demo, allowAdd, query, onQueryChange, se
    <div className="wardrobe-filters-heading"><div><SlidersHorizontal size={18} aria-hidden="true"/><h2 id="wardrobe-filters-title">Find a piece</h2></div>{hasFilters && <button type="button" className="wardrobe-clear" onClick={onClear}>Clear filters</button>}</div>
    <label className="sr-only" htmlFor="wardrobe-search">Search your wardrobe</label>
    <div className="wardrobe-search-field"><Search size={19} aria-hidden="true"/><input id="wardrobe-search" type="search" value={query} onChange={event => onQueryChange(event.target.value)} placeholder="Search by name, color or style"/></div>
-   {(sections.length > 1 || colors.length > 1) && <details className="wardrobe-filter-disclosure"><summary><span>Category &amp; color{activeLabels.length > 0 && <span className="wardrobe-active-filters">: {activeLabels.join(' · ')}</span>}</span><ChevronDown size={18} aria-hidden="true"/></summary>
+   {(sections.length > 1 || colors.length > 1) && <details className="wardrobe-filter-disclosure"><summary><span>Category &amp; color{activeLabels.length > 0 && <span className="wardrobe-active-filters">: {activeLabels.join(' · ')}</span>}</span></summary>
     {sections.length > 1 && <fieldset className="wardrobe-filter-group"><legend>Category</legend><div className="wardrobe-category-list">{[{id:'all',label:'All pieces',items:sections.flatMap(section=>section.items)}, ...sections].map(section => <button type="button" key={section.id} aria-pressed={activeSection === section.id} onClick={() => onSectionChange(section.id)}>{activeSection === section.id && <Check size={15} aria-hidden="true"/>}<span>{section.label}</span><span className="wardrobe-count">{section.items.length}</span></button>)}</div></fieldset>}
     {colors.length > 1 && <fieldset className="wardrobe-filter-group"><legend>Color</legend><div className="wardrobe-color-list">{[{id:'all',label:'All colors',swatch:''}, ...colors].map(color => <button type="button" key={color.id} aria-pressed={activeColor === color.id} onClick={() => onColorChange(color.id)}>{color.swatch && <span className="wardrobe-swatch" aria-hidden="true" style={{backgroundColor: color.swatch}}/>}{color.label}{activeColor === color.id && <Check size={15} aria-hidden="true"/>}</button>)}</div></fieldset>}
    </details>}

@@ -23,7 +23,7 @@ describe('clear first-use and outfit controls',()=>{
  });
  it('presents the value proposition and five native About accordions with honest limitations',()=>{
   const html=renderToStaticMarkup(<About onWardrobe={()=>{}} onStyle={()=>{}}/>);expect(html.match(/<details>/g)).toHaveLength(5);expect(html).toContain('Smarter spending.');expect(html).toContain('keyboard');expect(html).toContain('not an overall sustainability rating');expect(html).toContain('not a budget');expect(html).toContain('not an AI model');expect(html).toContain('clearing or editing their own browser storage');
-  expect(html).toContain('Get dressed for you, make the most of what you own');expect(html).toMatch(/class="founder-story"><p>(?:(?!<\/p>)[\s\S])+<\/p><\/div>/);expect(html).toContain('<strong>miss match</strong>');
+  expect(html).toContain('Get dressed for you, make the most of what you own');expect(html).toMatch(/class="founder-story"><p>(?:(?!<\/p>)[\s\S])+<\/p><\/div>/);expect(html).toContain('<strong>miss match</strong>');expect(html).toContain('Love, Alison');expect(html).toContain('class="founder-heart"');
  });
  it('offers a skippable first-visit tour and remembers completed visits separately from profiles',()=>{
   vi.stubGlobal('localStorage',{getItem:()=> 'seen'});const html=renderToStaticMarkup(<Welcome onStart={()=>{}}/>);expect(html).toContain('aria-label="Skip introduction"');expect(html).toContain('Introduction, step 1 of 4');expect(html).toContain('aria-labelledby="welcome-title"');
@@ -33,10 +33,10 @@ describe('clear first-use and outfit controls',()=>{
   const {default:App}=await import('./App');const html=renderToStaticMarkup(<App/>);
   expect(html).toContain('data-page="studio"');expect(html).not.toContain('<span>Home</span>');expect(html).not.toContain('home-panels');expect(html.match(/Miss Match — back to Studio/g)).toHaveLength(2);expect(html).toContain('brand mobile-brand');expect(html).toContain('aria-label="Help"');
  });
- it('uses the same eight-ray vector mark and small tagline on mobile and desktop',()=>{
+ it('uses the same accessible starry orbit wordmark and tagline on mobile and desktop',()=>{
   for(const mobile of [false,true]){
    const html=renderToStaticMarkup(<Brand mobile={mobile} onClick={()=>{}}/>);
-   expect(html).toContain('<svg');expect(html).toContain('M13 30h14M13 36h14');expect(html).toContain('<small>GIRL MATH, MEET REAL MATH</small>');expect(html).toContain('back to Studio');expect(html).not.toContain('✳');
+   expect(html).toContain('class="brand-orbit"');expect(html).toContain('stroke="currentColor"');expect(html).toContain('aria-hidden="true"');expect(html).toContain('class="brand-name">miss match</span>');expect(html).toContain('<small>GIRL MATH, MEET REAL MATH</small>');expect(html).toContain('back to Studio');
   }
  });
  it('offers an accessible circular Help trigger with introduction replay and About',()=>{

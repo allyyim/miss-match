@@ -18,10 +18,9 @@
 .app .wardrobe-search-field input:focus-visible { outline:0; }
 .wardrobe-search-field input::placeholder { color:#625a60; opacity:1; }
 .wardrobe-filter-disclosure { margin-top:8px; }
-.wardrobe-filter-disclosure>summary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; width:min(100%,520px); color:#15545c; font-size:.85rem; list-style:none; }
+.wardrobe-filter-disclosure>summary { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:48px; width:min(100%,520px); color:#15545c; font-size:.85rem; list-style:none; }
 .wardrobe-filter-disclosure>summary::-webkit-details-marker { display:none; }
-.wardrobe-filter-disclosure>summary svg { flex:none; }
-.wardrobe-filter-disclosure[open]>summary svg { transform:rotate(180deg); }
+.wardrobe-filter-disclosure>summary::before { display:grid; place-items:center; flex:none; width:32px; height:32px; margin:0; border:1px solid #b27680; border-radius:50%; background:#f5e1e4; color:#721838; font-size:1.35rem; line-height:1; }
 .wardrobe-active-filters { color:#721838; }
 .wardrobe-filter-group { min-width:0; margin:12px 0 0; padding:0; border:0; }
 .wardrobe-filter-group legend { margin-bottom:9px; color:#292c3b; font-size:.85rem; font-weight:700; }
