@@ -6,7 +6,7 @@ import { interpretStyleIntent, styleIntentScore } from './styleIntent';
 import { learnTaste } from './tasteLearning';
 import { garmentMoodTraits, interpretStylingMood, stylingMoodScore } from './stylingMood';
 const key = (id: Profile['id']) => `closet-muse:v1:${id}`;
-const SEED_VERSION = 42;
+const SEED_VERSION = 43;
 // Amounts the owner gave earlier and later corrected.
 const supersededPrices: Record<string, number[]> = {'ivory-shirt': [90], 'brown-boots': [100, 135], 'black-boots': [135], 'blue-jeans': [70]};
 // Saved wardrobes pick up the owner's sample prices; prices edited in the app are kept.
@@ -28,6 +28,7 @@ const seedAdditions: Record<number, string[]> = {
  40: ['pink-ruffle-tank'],
  41: ['buttercream-linen-top'],
  42: ['pine-houndstooth-belt-shorts'],
+ 43: ['black-kindred-top','white-short-sleeve-boatneck','brown-beige-plaid-mini-skirt'],
  36: ['pink-chenille-polo','black-patent-flats','plum-cardigan'],
  // Versions 24 and 25 were already live before these pieces were listed under them.
   33: ['black-halter-top','black-linen-micro-skort','pink-boatneck','white-boatneck'],

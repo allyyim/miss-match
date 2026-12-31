@@ -4,6 +4,8 @@ import { wardrobeAssetPath, wardrobeCutoutPath } from '../wardrobeAssets';
 
 export const emptyPreferences = (): Preferences => ({ colorSeason: '', styles: '', colors: '', patterns: '', textures: '', silhouettes: '', jewelry: '', comfort: '', occasions: '', seasons: '', weather: '', sustainability: '', customTags: '', learning: true, cpw: true, showImpact: true, onboarded: false });
 const photos: Record<string, string> = {
+ 'black-kindred-top':'tops/black-kindred-top/photo.jpg', 'white-short-sleeve-boatneck':'tops/white-short-sleeve-boatneck/photo.jpg',
+ 'brown-beige-plaid-mini-skirt':'bottoms/brown-beige-plaid-mini-skirt/photo.jpg',
  'pink-ruffle-tank':'tops/pink-ruffle-tank/photo.jpg', 'buttercream-linen-top':'tops/buttercream-linen-top/photo.jpg',
  'black-halter-top':'tops/black-halter-top/photo.jpg','pink-chenille-polo':'tops/pink-chenille-polo/photo.png','black-patent-flats':'shoes/black-patent-ballet-flats/photo.png','pink-boatneck':'tops/pink-boatneck-top/photo.jpg','white-boatneck':'tops/white-boatneck-top/photo.jpg','black-linen-micro-skort':'bottoms/black-linen-micro-skort/photo.jpg', 'pine-houndstooth-belt-shorts':'bottoms/pine-houndstooth-belt-shorts/photo.jpg',
  'navy-tank-cardigan':'tops/navy-sleeveless-cardigan/photo.jpg','baby-blue-vest':'tops/baby-blue-croquet-vest/photo.jpg',
@@ -23,7 +25,8 @@ const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>
  'gray-argyle-collared-sweater': {sleeveLength:'long',neckline:'collared'},
  'pale-pink-cropped-poplin-blouse': {sleeveLength:'short',neckline:'round'},
  'warm-red-fitted-cardigan': {sleeveLength:'long',neckline:'round'}, 'white-cropped-teddy-tee': {sleeveLength:'short',neckline:'round'},
- 'brown-boatneck': {sleeveLength:'long',neckline:'boatneck'},
+ 'brown-boatneck': {sleeveLength:'long',neckline:'boatneck'}, 'black-kindred-top': {sleeveLength:'sleeveless',neckline:'boatneck'},
+ 'white-short-sleeve-boatneck': {sleeveLength:'short',neckline:'boatneck'},
  'poolside-cardigan': {sleeveLength:'long',neckline:'round'}, 'plum-cardigan': {sleeveLength:'long',neckline:'round'}, 'oatmeal-cardigan': {sleeveLength:'long',neckline:'round'},
  'navy-tank-cardigan': {sleeveLength:'sleeveless',neckline:'round'}, 'baby-blue-vest': {sleeveLength:'sleeveless',neckline:'v-neck'},
  'black-halter-top': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-ruffle-tank': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'buttercream-linen-top': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'pink-chenille-polo': {sleeveLength:'short',neckline:'collared'}

@@ -21,6 +21,8 @@ TOPS = {
 	'tops/white-drapey-blouse': (.80, .22, 'elbow', 256),
 	'tops/blush-bodysuit': (.69, .25, 'long', 254),
 	'tops/black-sheer-blouse': (.84, .26, 'long', 249),
+	'tops/black-kindred-top': (.99, .08, 'sleeveless', 254),
+	'tops/white-short-sleeve-boatneck': (.99, .20, 'short', 250),
 	'tops/pink-ruffle-tank': (.99, .2, 'sleeveless', 250),
 	'tops/buttercream-linen-top': (.99, .08, 'sleeveless', 254),
 	'tops/green-knit-top': (.648, .25, 'long', 246),
@@ -41,7 +43,7 @@ TOPS = {
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
 }
-SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326,
+SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326, 'bottoms/brown-beige-plaid-mini-skirt': 329,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
 PANTS = {'bottoms/blue-jeans': .35, 'bottoms/black-flared-trousers': .25,
 		 'bottoms/chocolate-trousers': .44, 'bottoms/tan-wide-leg-trousers': .44}

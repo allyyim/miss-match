@@ -30,6 +30,7 @@ export function StudioDoll({items, options, onChange, badges, persona}: Props) {
  </div>;
  return <figure className="studio-photo-doll" aria-label="Swipeable photographic outfit">
   <p className="doll-howto" id="doll-instructions"><strong>Swipe to mix &amp; match</strong><span>Swipe the top, bottom or shoes left or right, or tap the arrows.</span><span className="sr-only"> With a keyboard, focus a piece and press Left or Right.</span></p>
+  {badges && <a className="studio-insights-link" href="#outfit-insights">Cost per wear, sustainability &amp; planet impact <span aria-hidden="true">?</span></a>}
   <div className="doll-stage">
   {badges}
   <p className="doll-active-piece" aria-hidden="true"><span>{active}</span><strong>{items.find(item => item.category === active)?.name}</strong></p>

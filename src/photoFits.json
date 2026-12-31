@@ -11,6 +11,14 @@
     "src": "/images/wardrobe/tops/black-sheer-blouse/fitted.png",
     "category": "top"
   },
+  "/images/wardrobe/tops/black-kindred-top/cutout.png": {
+    "src": "/images/wardrobe/tops/black-kindred-top/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/white-short-sleeve-boatneck/cutout.png": {
+    "src": "/images/wardrobe/tops/white-short-sleeve-boatneck/fitted.png",
+    "category": "top"
+  },
   "/images/wardrobe/tops/pink-ruffle-tank/cutout.png": {
     "src": "/images/wardrobe/tops/pink-ruffle-tank/fitted.png",
     "category": "top"
@@ -89,6 +97,10 @@
   },
   "/images/wardrobe/bottoms/black-linen-micro-skort/cutout.png": {
     "src": "/images/wardrobe/bottoms/black-linen-micro-skort/fitted.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/cutout.png": {
+    "src": "/images/wardrobe/bottoms/brown-beige-plaid-mini-skirt/fitted.png",
     "category": "bottom"
   },
   "/images/wardrobe/bottoms/floral-midi-skirt/cutout.png": {

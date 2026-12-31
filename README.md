@@ -4,7 +4,7 @@
 
 **Girl Math, meet real math.**
 
-A visual wardrobe and personal stylist inspired by the artistry of ballet. Discover more ways to wear what you own and make thoughtful choices for your wallet and the planet.
+A visual wardrobe and personal stylist inspired by the artistry of ballet. Fall in love with your wardrobe again, create outfits that feel like you, and make more mindful choices for your wallet and the planet.
 
 **More outfits. Less waste. Smarter spending.**
 
@@ -18,11 +18,11 @@ Every profile, browser and device starts from the same rules: colors match or co
 
 ## Founder story
 
-I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky and Debussy inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
+I've always been both a fashion girlie and an environmental science girlie. Growing up, I watched Project Runway and made clothes for my dolls; today, I love finding new possibilities in the pieces I already own. As a software engineer, I created **miss match** to bring that creativity together with practical tools, a little girl math and a more thoughtful approach to getting dressed. The artistry of ballet and the music of Tchaikovsky inspire its balance of strength and softness. I hope it helps you rediscover your wardrobe, feel good in what you wear and pause before buying more.
 
 ## Interface design
 
-**miss match** uses fashion-editorial typography, delicate musical-score-inspired dividers and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/editorial-theme.css` adds striped paper framing, a dress-up stage and colorful garment backdrops. Fraunces is bundled locally for display headings under the [SIL Open Font License](public/fraunces-license.txt); body text uses the system sans-serif stack for readability. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
+**miss match** uses fashion-editorial typography, delicate musical-score-inspired dividers and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/editorial-theme.css` adds striped paper framing, a dress-up stage and off-white garment backdrops. Fraunces is bundled locally for display headings under the [SIL Open Font License](public/fraunces-license.txt); body text uses the system sans-serif stack for readability. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
 
 Settings keeps its native expandable sections and adds a section index: a side index on wider screens and a wrapping index at narrower widths. Links open their target section; profile data, reset confirmation and disclosure controls remain unchanged.
 
@@ -168,18 +168,21 @@ npm run preview   # serve the production build
 Requires Python 3.11 and `scripts/requirements-cutouts.txt`, ideally in a virtual environment. Everything runs locally.
 
 ```sh
-python scripts/cutout_photos.py          # remove photo backgrounds
-python scripts/fit_photos.py             # fit cutouts to the doll
+python scripts/cutout_photos.py --only bottoms/grey-pleated-micro-skirt  # process one piece
+python scripts/cutout_photos.py --check  # validate all cutouts
+python scripts/fit_photos.py             # rebuild all fitted layers and the manifest
 python scripts/fit_photos.py --check     # validate size and coverage
 ```
 
-The first cutout run downloads public model weights into `.cutout-work/`. Review new cutouts before publishing. When fitted images change, bump the cache version in `public/sw.js`.
+The first cutout run downloads public model weights into `.cutout-work/`. Keep supplied originals in the appropriate per-piece folder, review new cutouts before publishing, and preserve existing illustrations unless they need updating. The fit command rebuilds every fitted layer and `src/photoFits.json`; check its changes before publishing. When images or styles change, bump the cache version in `public/sw.js`.
 
 ## Project layout
 
 | Path | Contents |
 | --- | --- |
 | `src/App.tsx` | Pages and navigation |
+| `src/closets/` | Profile seed garments and shared asset mappings |
+| `src/photoFits.json` | Cutout-to-Studio image mapping |
 | `src/OutfitAvatar.tsx` | The doll |
 | `src/services.ts`, `src/stylingMood.ts` | Recommendations and mood matching |
 | `src/weatherContext.ts` | Weather and local time |

@@ -22,6 +22,18 @@ describe('owner garment updates',()=>{
   expect(find('poolside-cardigan').notes).toContain('Trim: 46% viscose, 30% polyester, 22% nylon, 2% elastane');
   expect(find('black-trousers')).toMatchObject({price:118.40,material:'47% viscose, 44% polyester, 6% acrylic, 3% elastane',silhouette:'super low-rise slim flared'});
   expect(find('white-cropped-teddy-tee')).toMatchObject({name:'Little Icon Airbrush crewneck T-Shirt',price:30,material:'57% cotton, 38% polyester, 5% elastane'});
+  expect(find('black-kindred-top')).toMatchObject({material:'47% viscose, 32% polyester, 19% polyamide, 2% elastane',sleeveLength:'sleeveless',neckline:'boatneck'});
+  expect(find('black-kindred-top').notes).toContain('Trim: 39% viscose, 32% polyamide, 26% polyester, 3% elastane');
+  expect(find('white-short-sleeve-boatneck')).toMatchObject({price:28,material:'94% cotton, 6% elastane',sleeveLength:'short',neckline:'boatneck'});
+  expect(find('brown-beige-plaid-mini-skirt')).toMatchObject({price:88,material:'67% recycled polyester, 29% LENZING ECOVERO viscose, 4% elastane',color:'brown beige',silhouette:'high-rise slim A-line mini'});
+  expect(find('brown-beige-plaid-mini-skirt').notes).toContain('lining: 100% polyester');
+ });
+ it('adds the new garments once and preserves later deletion',()=>{
+  storage(); const ids=['black-kindred-top','white-short-sleeve-boatneck','brown-beige-plaid-mini-skirt'];
+  const profile={...initialProfile('my-profile'),seedVersion:42}; profile.wardrobe=profile.wardrobe.filter(piece=>!ids.includes(piece.id)); ProfileService.save(profile);
+  const updated=ProfileService.load('my-profile'); for(const id of ids) expect(updated.wardrobe.filter(piece=>piece.id===id)).toHaveLength(1);
+  updated.wardrobe=updated.wardrobe.filter(piece=>!ids.includes(piece.id)); ProfileService.save(updated);
+  expect(ProfileService.load('my-profile').wardrobe.some(piece=>ids.includes(piece.id))).toBe(false); expect(ProfileService.load('test-user').wardrobe).toEqual([]);
  });
  it.each(['my-profile','test-user'] as const)('updates skirt and flats defaults in %s without losing references',id=>{
   storage();
@@ -46,7 +58,7 @@ describe('owner garment updates',()=>{
   profile.wardrobe=profile.wardrobe.filter(piece=>!['heather-grey-pleated-micro-skirt','poolside-cardigan'].includes(piece.id));
   ProfileService.save(profile);
   const updated=ProfileService.load('my-profile');
-  expect(updated.seedVersion).toBe(42);
+  expect(updated.seedVersion).toBe(43);
   expect(updated.wardrobe.filter(piece=>piece.id==='heather-grey-pleated-micro-skirt')).toHaveLength(1);
   expect(updated.wardrobe.some(piece=>piece.id==='poolside-cardigan')).toBe(false);
   updated.wardrobe=updated.wardrobe.filter(piece=>piece.id!=='heather-grey-pleated-micro-skirt');ProfileService.save(updated);

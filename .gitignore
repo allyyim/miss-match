@@ -6,3 +6,5 @@ dist/
 .env.*
 !.env.example
 .vercel/
+.cutout-work/
+__pycache__/

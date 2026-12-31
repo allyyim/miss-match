@@ -27,6 +27,7 @@ describe('unified photographic Studio', () => {
   expect(html).toMatch(/class="doll-active-piece"[^>]*><span>top<\/span><strong>White drapey twill button-up blouse<\/strong>/);
   expect(html.match(/class="avatar-illustration"/g)).toHaveLength(1);
   expect(html).not.toContain('piece-switcher'); expect(html).not.toContain('/illustrations/');
+  expect(html).toContain('href="#outfit-insights"'); expect(html).toContain('Cost per wear, sustainability &amp; planet impact'); expect(html).toContain('id="outfit-insights"');
   expect(html.indexOf('piece-shoes')).toBeLessThan(html.indexOf('Outfit cost per wear'));
   expect(html.indexOf('Outfit cost per wear')).toBeLessThan(html.indexOf('Sustainability score'));
   expect(html).not.toContain('View on doll');

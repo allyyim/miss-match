@@ -32,6 +32,11 @@ describe('brand palette contrast', () => {
   for (const color of ['#3f302b','#62504a','#8e1e47','#721838','#1d6670','#fffaf4','#fffdf9']) expect(css).toContain(color);
   for (const [foreground,background] of [['#3f302b','#fffdf9'],['#62504a','#fffaf4'],['#8e1e47','#ffffff'],['#721838','#f5e1e4'],['#1d6670','#fffdf9'],['#15545c','#e3f0ef']]) expect(contrast(foreground,background),`${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
  });
+ it('uses the same off-white backdrop for garment images', () => {
+  const css = readFileSync('src/editorial-theme.css','utf8');
+  expect(css).toMatch(/\.app \.garment \.image\s*\{\s*background:#fffaf6;/);
+  expect(css).not.toMatch(/\.garment:nth-child\([^)]*\) \.image/);
+ });
  it('keeps the editorial navigation and highlighted states readable', () => {
   const css = readFileSync('src/editorial-theme.css','utf8');
   for (const color of ['#512d3b','#fff8f1','#f5e1e4','#f2d5d8','#704454']) expect(css).toContain(color);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="white-tee-title white-tee-desc">
+ <title id="white-tee-title">White short-sleeve ribbed boatneck tee</title>
+ <desc id="white-tee-desc">A fitted white ribbed tee with a wide boat neckline, short sleeves and a high-hip hem.</desc>
+ <defs>
+  <path id="tee-shape" d="M75 41 Q120 55 165 41 Q193 43 210 77 Q190 83 182 114 L174 115 Q170 173 179 250 Q120 257 61 250 Q70 173 66 115 L58 114 Q50 83 30 77 Q47 43 75 41Z"/>
+  <pattern id="tee-rib" width="2.5" height="4" patternUnits="userSpaceOnUse"><path d="M.5 0v4" stroke="#c5c6c4" stroke-opacity=".22" stroke-width=".45"/></pattern>
+ </defs>
+ <use href="#tee-shape" fill="#fafaf8" stroke="#dadbd8" stroke-width="1.2"/>
+ <use href="#tee-shape" fill="url(#tee-rib)"/>
+ <path d="M75 41 Q78 68 120 70 Q162 68 165 41 M77 44 Q81 72 120 73 Q159 72 163 44" fill="none" stroke="#dedfdb" stroke-width="1.2"/>
+ <path d="M75 42 Q60 53 58 76 M165 42 Q180 53 182 76 M61 247 Q120 252 179 247" fill="none" stroke="#dedfdb" stroke-width="1"/>
+</svg>
