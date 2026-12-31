@@ -57,14 +57,13 @@
 .aura-shortcut span{width:26px;height:26px;border-radius:50%;background:conic-gradient(#f4b6c8,#ffcaab,#f2dca6,#bfe0bd,#ade2df,#b9d9f2,#cdc0f1,#eeb2e0,#f4b6c8);box-shadow:0 0 12px 3px #cdc0f1b3;-webkit-mask:radial-gradient(closest-side,transparent 34%,#000 46%);mask:radial-gradient(closest-side,transparent 34%,#000 46%);animation:aura-turn 12s linear infinite}
 .topbar-actions{display:flex;align-items:center;gap:6px}
 @media(max-width:767px){.app .topbar button.aura-shortcut{display:none}}
-/* Laptops: clear the space above the doll so the whole outfit shows without scrolling. */
+/* Laptops: keep the doll and its controls compact. */
 @media(min-width:1000px){
- .app .result .studio-unified{position:relative}
- .app .result .studio-unified-heading{position:absolute;top:8px;right:8px;z-index:2;margin:0}
+ .app .result .studio-unified-heading{justify-content:flex-end;margin-bottom:8px}
  .app .result .studio-unified-heading p,.app .result .studio-request,.app .result .score-badges{display:none}
  .app .result .doll-howto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .app .result .studio-photo-doll figcaption,.app .result .studio-selections{margin-top:8px}
- .app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(180px,calc((100svh - 280px) * 3 / 7)))}
+ .app .result .studio-photo-doll .doll-swipe{width:min(100%,310px,max(180px,calc((100svh - 332px) * 3 / 7)))}
 }
 .aura-core small{display:block;margin-top:2px;font:600 .68rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d5a63}
 .aura-growth progress{appearance:none;border:0;border-radius:999px;overflow:hidden;background:#f3ece8}

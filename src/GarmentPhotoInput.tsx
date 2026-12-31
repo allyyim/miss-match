@@ -50,9 +50,9 @@ export function GarmentPhotoInput({onPhoto, busy, error:photoError}: {onPhoto: (
   }, 'image/jpeg', .9);
  };
  return <div className="garment-photo-input">
-  <label>Choose an existing photo <input type="file" accept="image/*" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label>
+  <div className="garment-photo-actions"><label className="secondary garment-file-picker">Choose photo <input className="sr-only" type="file" accept="image/*" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label>
   {!stream && <button className="secondary garment-browser-camera" type="button" onClick={() => void start()} disabled={busy || starting}><Camera size={17} aria-hidden="true"/>{starting?'Opening camera…':'Take a photo'}</button>}
-  <label className="secondary garment-native-camera"><Camera size={17} aria-hidden="true"/>Take a photo<input className="sr-only" type="file" accept="image/*" capture="environment" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label>
+  <label className="secondary garment-native-camera"><Camera size={17} aria-hidden="true"/>Take a photo<input className="sr-only" type="file" accept="image/*" capture="environment" disabled={busy || starting} onChange={event => {const file=event.target.files?.[0]; if (file) {stop(); setError(''); onPhoto(file);} event.target.value='';}}/></label></div>
   {starting && <button className="text-button" type="button" onClick={stop}>Cancel camera request</button>}
   {stream && <div className="garment-camera"><video ref={video} autoPlay muted playsInline onCanPlay={() => setReady(true)} aria-label="Live camera preview"/><div className="actions"><button type="button" className="primary" disabled={!ready || busy} onClick={capture}>Use photo</button><button type="button" className="secondary" onClick={stop}>Close camera</button></div></div>}
   {busy && <small role="status">Preparing your photo…</small>}
