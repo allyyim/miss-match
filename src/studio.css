@@ -39,9 +39,9 @@
 .studio-photo-doll .doll-arrows-shoes{top:87%;bottom:auto}
 .studio-photo-doll .studio-arrow{width:44px;height:44px;background:#fffaf4e8;border:1px solid #e5d6c9}
 .doll-stage{position:relative}
-.doll-active-piece{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px;text-align:center;line-height:1.35;overflow-wrap:anywhere}
-.doll-active-piece span{text-transform:capitalize;color:#71495a;font-size:.75rem}
-.doll-active-piece strong{min-width:0;max-width:100%;font-size:.82rem;font-weight:650;color:#3f302b}
+.doll-active-piece{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 8px;text-align:center;line-height:1.3;overflow-wrap:anywhere}
+.doll-active-piece span{text-transform:uppercase;letter-spacing:.14em;color:#8a6a78;font-size:.66rem;font-weight:600}
+.doll-active-piece strong{min-width:0;max-width:100%;font-family:'Fraunces Variable',Georgia,serif;font-size:1rem;font-weight:600;color:#3f302b}
 .score-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 10px;background:#fffdfb;border:1px solid #d9e6e4;border-radius:10px;overflow:hidden}
 .score-badges button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:6px;min-width:0;min-height:44px;padding:6px 8px;border:0;background:transparent;line-height:1.3;cursor:pointer}
 .score-badges button+button{border-left:1px solid #d9e6e4}

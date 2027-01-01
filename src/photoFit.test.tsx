@@ -12,7 +12,7 @@ afterEach(()=>vi.unstubAllGlobals());
 const pieces=demoWardrobe();
 const first=(category:Garment['category'])=>pieces.find(g=>g.category===category)!;
 // Samples still waiting for a fitted layer; they render as uncalibrated photo placements.
-const uncalibrated=new Set(['heather-dark-grey-cardigan','light-birch-satin-squareneck-bustier','pink-floral-mesh-puff-sleeve-top']);
+const uncalibrated=new Set(['heather-dark-grey-cardigan','light-birch-satin-squareneck-bustier','pink-floral-mesh-puff-sleeve-top','brown-floral-mesh-puff-sleeve-top']);
 describe('bundled photographic Studio',()=>{
  it('calibrates every sample to an existing transparent full-canvas PNG',()=>{
   expect(Object.keys(fits)).toHaveLength(48);

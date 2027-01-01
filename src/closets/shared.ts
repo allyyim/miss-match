@@ -33,13 +33,16 @@ const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>
  'poolside-cardigan': {sleeveLength:'long',neckline:'round'}, 'plum-cardigan': {sleeveLength:'long',neckline:'round'}, 'oatmeal-cardigan': {sleeveLength:'long',neckline:'round'},
  'navy-tank-cardigan': {sleeveLength:'sleeveless',neckline:'round'}, 'baby-blue-vest': {sleeveLength:'sleeveless',neckline:'v-neck'},
  'black-halter-top': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-ruffle-tank': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'buttercream-linen-top': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'pink-chenille-polo': {sleeveLength:'short',neckline:'collared'},
- 'light-birch-satin-squareneck-bustier': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-floral-mesh-puff-sleeve-top': {sleeveLength:'short',neckline:'round'}
+ 'light-birch-satin-squareneck-bustier': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-floral-mesh-puff-sleeve-top': {sleeveLength:'short',neckline:'round'},
+ 'brown-floral-mesh-puff-sleeve-top': {sleeveLength:'short',neckline:'round'}
 };
 export function sourcePhotoPath(id:string):string|undefined {
  return photos[id]?wardrobeAssetPath(`/images/wardrobe/${photos[id]}`):undefined;
 }
+// Illustrated pieces that do not have a garment-only photo (and so no cutout) yet.
+const illustrationFolders: Record<string, string> = {'brown-floral-mesh-puff-sleeve-top':'tops/brown-floral-mesh-puff-sleeve-top'};
 export function illustrationPath(id:string):string {
- const folder=photos[id]?.replace(/\/photo\.\w+$/,'');
+ const folder=photos[id]?.replace(/\/photo\.\w+$/,'')??illustrationFolders[id];
  return folder?`/images/wardrobe/${folder}/illustration.svg`:wardrobeAssetPath(`/images/wardrobe/${id}.svg`);
 }
 export const item = (id: string, name: string, category: Category, color: string, pattern: string, texture: string, styles: string, occasions: string, warmth: Garment['warmth'], silhouette: string): Garment => ({id, name, category, image: wardrobeCutoutPath(photos[id]?`/images/wardrobe/${photos[id]}`:illustrationPath(id)), color, pattern, texture, styles: styles.split(','), occasions: occasions.split(','), seasons: ['spring','summer','autumn','winter'], warmth, ...topConstruction[id], material: '', silhouette, notes: '', currency: 'USD', wears: 0, sample: true, favorite: false});

@@ -8,7 +8,8 @@ const fitFor = (item: Garment) => calibrated[item.image];
 export function photoFitArtwork(item: Garment): AvatarArtwork {
  const fit = fitFor(item);
  if (fit?.category === item.category) return {src: fit.src, x: 0, y: 0, width: 240, height: 560};
- const placement = item.category === 'top' ? {x: 59, y: 135, width: 122, height: 116}
+ // Uniform 240:280 scale (0.508) so uncalibrated tops keep their proportions; top sits at the shoulders.
+ const placement = item.category === 'top' ? {x: 59, y: 118, width: 122, height: 142}
   : item.category === 'bottom' ? {x: 86, y: 237, width: 68, height: /skirt|skort|shorts|dress/i.test(`${item.name} ${item.silhouette}`) ? 96 : 273}
   : {x: 86, y: 495, width: 68, height: 37};
  return {src: item.image, ...placement};
