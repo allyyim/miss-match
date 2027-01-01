@@ -11,9 +11,9 @@ body { background:var(--brand-paper); color:var(--brand-ink); }
 .app h1 em, .app .accent, .app .brand i, .app .brand-icon { color:var(--brand-rose); }
 .app .eyebrow, .app .text-button { color:var(--brand-lake); }
 .app .primary, .app .result .outfit-actions .primary:not(:disabled) { background:#78314f; color:#fff; box-shadow:none; }
-.app .primary:hover:not(:disabled), .app .result .outfit-actions .primary:hover:not(:disabled) { background:#5f233e; }
+@media (hover:hover) and (pointer:fine) { .app .primary:hover:not(:disabled), .app .result .outfit-actions .primary:hover:not(:disabled) { background:#5f233e; } }
 .app .secondary { color:#284f61; border-color:#31586b; background:#fff; }
-.app .secondary:hover { background:#eaf1f3; }
+@media (hover:hover) and (pointer:fine) { .app .secondary:hover { background:#eaf1f3; } }
 .app .result .outfit-actions .outfit-primary-actions .secondary { background:#eaf1f3; color:#284f61; border:1px solid #bed0d8; }
 .app .garment .image, .app .studio-photo-doll { background:#f1edef; border-color:#ded8d9; }
 .app .result .outfit-actions { background:#fff; border:1px solid var(--brand-line); box-shadow:0 12px 32px -28px #292c3b66; }

@@ -25,7 +25,7 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 .app h1 em,.app .accent,.app .brand i,.app .brand-icon { color:var(--mm-raspberry); }
 .app .sidebar { background:#f5ebe1; border-color:var(--mm-line); }
 .app .sidebar nav button,.app .sidebar-bottom button { border-radius:8px; }
-.app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#eedfd9; }
+@media (hover:hover) and (pointer:fine) { .app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#eedfd9; } }
 .app .sidebar nav button.active { background:#f1dce0; border-left:3px solid var(--mm-raspberry); color:var(--mm-raspberry-dark); }
 .app .topbar,.app .mobile-nav { background:var(--mm-surface); border-color:var(--mm-line); }
 @media (min-width:768px) {
@@ -35,9 +35,9 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 }
 .app .mobile-nav button.active { background:#f1dce0; color:var(--mm-raspberry-dark); border-radius:8px; }
 .app .primary,.app .result .outfit-actions .primary:not(:disabled) { background:var(--mm-raspberry); color:#fff; border-radius:8px; box-shadow:none; }
-.app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { background:var(--mm-raspberry-dark); }
+@media (hover:hover) and (pointer:fine) { .app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { background:var(--mm-raspberry-dark); } }
 .app .secondary { border:1px solid var(--mm-teal); border-radius:8px; color:#15545c; background:var(--mm-surface); }
-.app .secondary:hover:not(:disabled) { background:#e3f0ef; }
+@media (hover:hover) and (pointer:fine) { .app .secondary:hover:not(:disabled) { background:#e3f0ef; } }
 .app .text-button,.wardrobe-clear { color:#15545c; text-underline-offset:3px; }
 .app .text-button:hover { text-decoration:underline; }
 .app button:focus-visible,.app input:focus-visible,.app textarea:focus-visible,.app select:focus-visible,.app summary:focus-visible { outline:3px solid #15545c; outline-offset:3px; }
@@ -48,12 +48,12 @@ body,.app { background:var(--mm-canvas); color:var(--mm-ink); }
 .app .prompt-box { max-width:850px; box-shadow:var(--mm-shadow); }
 .app .prompt-box textarea { border:1px solid #9a8175; border-radius:8px; background:#fff; padding:12px; }
 .app .look-content .examples .example-chips button { border-radius:8px; border-color:#a8c8c8; background:var(--mm-surface); color:var(--mm-ink); }
-.app .look-content .examples .example-chips button:hover { background:#e3f0ef; }
+@media (hover:hover) and (pointer:fine) { .app .look-content .examples .example-chips button:hover { background:#e3f0ef; } }
 .app .studio-photo-doll { background:#f5ede5; border-color:var(--mm-line); border-radius:var(--mm-radius); }
 .app .result .outfit-actions { background:var(--mm-surface); border:1px solid var(--mm-line); border-radius:var(--mm-radius); box-shadow:none; }
 .app .result .outfit-actions .outfit-primary-actions button,.app .result .outfit-actions .feedback-choice { border-radius:8px; }
 .app .result .outfit-actions .outfit-primary-actions .secondary { background:#fffdf9; color:#49352f; border:1px solid #cbb8aa; }
-.app .result .outfit-actions .outfit-primary-actions .secondary:hover:not(:disabled) { background:#f5ede5; }
+@media (hover:hover) and (pointer:fine) { .app .result .outfit-actions .outfit-primary-actions .secondary:hover:not(:disabled) { background:#f5ede5; } }
 .app .result .outfit-actions .feedback-choice[aria-pressed=true] { border:2px solid var(--mm-raspberry); background:#f5e1e4; color:var(--mm-raspberry-dark); }
 .app .result .outfit-actions .look-options>summary { color:#15545c; }
 @media(max-width:767px) {

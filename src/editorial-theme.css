@@ -12,7 +12,7 @@ body,.app { background:#faf4ed; }
 .app .sidebar .brand,.app .sidebar .brand i,.app .sidebar .brand-icon { color:var(--editorial-cream); }
 .app .sidebar .brand small { color:#f2d5d8; }
 .app .sidebar nav button,.app .sidebar-bottom button { color:var(--editorial-cream); border-radius:10px; }
-.app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#704454; }
+@media (hover:hover) and (pointer:fine) { .app .sidebar nav button:hover,.app .sidebar-bottom button:hover { background:#704454; } }
 .app .sidebar nav button.active { background:#f5e1e4; color:#512d3b; border-left:3px solid #e6a3b4; }
 .app .sidebar-bottom p { color:#f2d5d8; border-color:#976c77; }
 .app .sidebar :is(button,input,select):focus-visible { outline-color:#fff8f1; }
@@ -46,10 +46,10 @@ body,.app { background:#faf4ed; }
 .app .look-content .prompt-box #voice-status { color:#fff8f1; }
 .app .look-content .prompt-box :is(button,textarea):focus-visible { outline-color:#fff8f1; }
 .app .primary,.app .result .outfit-actions .primary:not(:disabled) { border-radius:9px; box-shadow:0 3px 0 #5f1834; }
-.app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { box-shadow:0 3px 0 #50142c; }
+@media (hover:hover) and (pointer:fine) { .app .primary:hover:not(:disabled),.app .result .outfit-actions .primary:hover:not(:disabled) { box-shadow:0 3px 0 #50142c; } }
 .app .secondary { border-radius:9px; }
 .app .look-content .examples .example-chips button { border-color:#afc8c4; background:#f2f8f6; border-radius:12px; }
-.app .look-content .examples .example-chips button:hover { background:#dceee9; }
+@media (hover:hover) and (pointer:fine) { .app .look-content .examples .example-chips button:hover { background:#dceee9; } }
 .app .studio-photo-doll { background:radial-gradient(ellipse at 50% 40%,#fffaf3 0%,#f8e9e5 53%,transparent 78%), repeating-linear-gradient(90deg,#d5e8e4 0 18px,#edf4ef 18px 36px); border:1px solid #a9c5bd; border-radius:18px; box-shadow:inset 0 0 0 5px #fffaf6b3,0 8px 0 #d9e7e0; }
 .app .doll-howto { background:#e2f0ec; }
 .app .doll-active-tools { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
@@ -66,9 +66,9 @@ body,.app { background:#faf4ed; }
 }
 .app .result .outfit-actions .outfit-primary-actions button { border-radius:20px; }
 .app .result .outfit-actions .outfit-primary-actions .secondary { background:#fffaf6; color:#512d3b; border:1px solid #ddc9c4; }
-.app .result .outfit-actions .outfit-primary-actions .secondary:hover:not(:disabled) { background:#f5e1e4; }
+@media (hover:hover) and (pointer:fine) { .app .result .outfit-actions .outfit-primary-actions .secondary:hover:not(:disabled) { background:#f5e1e4; } }
 .app .result .outfit-actions .outfit-primary-actions .primary:not(:disabled) { border-radius:20px; background:#721838; color:#fff; box-shadow:none; }
-.app .result .outfit-actions .outfit-primary-actions .primary:hover:not(:disabled) { background:#512d3b; }
+@media (hover:hover) and (pointer:fine) { .app .result .outfit-actions .outfit-primary-actions .primary:hover:not(:disabled) { background:#512d3b; } }
 .app .result .outfit-actions { border-radius:24px; border-color:#e6d3cc; background:#fffcf8; box-shadow:0 18px 40px -30px #512d3b80; }
 .app .result .outfit-actions .look-feedback { margin-top:14px; padding-top:16px; border-top:1px solid #efe2db; }
 .app .result .outfit-actions .look-feedback>p { font-size:.92rem; font-weight:600; color:#3f302b; }
@@ -213,6 +213,12 @@ body,.app { background:#faf4ed; }
  .app .brand small { font-size:.72rem; line-height:1.4; }
  .app .text-button { min-height:44px; padding:10px 0; }
 }
+/* Touch baseline: no tap flash, no stuck press, no text selection on controls, no input zoom. Hover rules are gated above. */
+html { -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; }
+button,a,[role="button"] { touch-action:manipulation; }
+button,[role="button"] { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.app button:active:not(:disabled),.app a:active,.app [role="button"]:active { opacity:.82; }
+@media (pointer:coarse) { input,textarea,select { font-size:16px; } }
 @media (forced-colors:active) {
  .app .sidebar { background:Canvas; color:CanvasText; }
  .app .sidebar :is(.brand,.brand i,.brand-icon,nav button,.sidebar-bottom button,.sidebar-bottom p) { color:CanvasText; }

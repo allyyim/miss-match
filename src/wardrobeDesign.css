@@ -26,7 +26,7 @@
 .wardrobe-filter-group legend { margin-bottom:9px; color:#292c3b; font-size:.85rem; font-weight:700; }
 .wardrobe-category-list, .wardrobe-color-list { display:flex; flex-wrap:wrap; gap:8px; }
 .app .wardrobe-category-list button, .app .wardrobe-color-list button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; max-width:100%; padding:8px 12px; border:1px solid #857a80; border-radius:8px; background:#fff; color:#292c3b; font-size:.83rem; font-weight:600; line-height:1.3; text-align:left; }
-.app .wardrobe-category-list button:hover, .app .wardrobe-color-list button:hover { background:#f6f1f3; border-color:#78314f; }
+@media (hover:hover) and (pointer:fine) { .app .wardrobe-category-list button:hover, .app .wardrobe-color-list button:hover { background:#f6f1f3; border-color:#78314f; } }
 .app .wardrobe-category-list button[aria-pressed=true], .app .wardrobe-color-list button[aria-pressed=true] { border:2px solid #78314f; padding:7px 11px; background:#f6eaf0; color:#692d49; }
 .wardrobe-count { font-size:.75rem; font-weight:700; }
 .wardrobe-swatch { flex:none; width:17px; height:17px; border:1px solid #777; border-radius:50%; }
