@@ -206,6 +206,7 @@ To add a piece, convert its photo to `photo.jpg` (or `photo.png`) in `public/ima
 | `src/services.ts`, `src/stylingMood.ts` | Recommendations and mood matching |
 | `src/weatherContext.ts` | Weather and local time |
 | `scripts/` | Image cutout and fitting tools |
+| `originals/` | Unprocessed source photos as supplied; not served by the app. Photos showing a person stay out of git |
 | `public/images/wardrobe/` | Per-piece originals, cutouts, fitted layers and illustrations; older assets may remain for compatibility ([asset notes](public/images/wardrobe/ASSETS.md)) |
 | `public/icon*.{svg,png}`, `public/apple-touch-icon.png` | App icons: a two-tone bow over an equals sign |
 | `api/admin-authorize.ts` | Admin password check |
