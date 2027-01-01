@@ -1,0 +1,68 @@
+/* Laptop and desktop layer (min-width 1025px). Loaded after mobile-ui.css.
+   The doll and aura are the one memorable element; the chrome stays quiet.
+   Palette and the Fraunces display face are unchanged. Radii: 10 controls, 12 images, 16 panels. */
+@media (min-width: 1025px) {
+  .app h1 {
+    text-wrap: balance;
+  }
+  .app h1 em {
+    color: inherit;
+  }
+
+  .app .lead,
+  .app .hint,
+  .app .home-panels p,
+  .app .settings section p,
+  .app .about p {
+    max-width: 62ch;
+  }
+
+  .app .eyebrow {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-transform: none;
+    margin-bottom: 8px;
+  }
+  .app .studio-request span {
+    text-transform: none;
+    letter-spacing: .01em;
+  }
+
+  .app .content {
+    padding-top: 64px;
+  }
+  .app .result {
+    padding-top: 48px;
+  }
+  .app .home-panels,
+  .app .outfit-grid,
+  .app .wardrobe-grid,
+  .app .saved-grid,
+  .app .style-grid,
+  .app .form-grid {
+    gap: 24px;
+  }
+
+  .app .primary,
+  .app .secondary {
+    border-radius: 10px;
+  }
+  .app .home-panels article,
+  .app .saved-grid article,
+  .app .empty,
+  .app .settings section {
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .app .prompt-box {
+    border-radius: 16px;
+    box-shadow: 0 16px 40px -24px rgba(81, 45, 59, .35);
+  }
+  .app .garment .image {
+    border-radius: 12px;
+  }
+  .app .modal-backdrop dialog {
+    box-shadow: 0 24px 60px -20px rgba(81, 45, 59, .45);
+  }
+}
