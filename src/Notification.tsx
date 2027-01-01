@@ -3,7 +3,7 @@ import { Sparkles, X } from 'lucide-react';
 
 export function Notification({message, onDismiss}: {message:string; onDismiss:()=>void}) {
  useEffect(()=>{
-  const timer=window.setTimeout(onDismiss,1500);
+  const timer=window.setTimeout(onDismiss,500);
   return ()=>window.clearTimeout(timer);
  },[]);
  return <div className="toast-region">
