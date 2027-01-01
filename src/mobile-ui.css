@@ -1,0 +1,132 @@
+/* Mobile design layer. Loaded last so it overrides the per-feature mobile rules.
+   Type scale: 28 / 18 / 14 / 11px. Weights: 400 / 600. Spacing: 8pt grid.
+   Touch targets are at least 44px; the bottom nav uses 56px. */
+@media (max-width: 767px) {
+  .app .topbar {
+    height: 56px;
+    padding: 0 16px;
+  }
+  .app .topbar > span {
+    display: none;
+  }
+
+  .app .content {
+    padding: 24px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .app h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .app h2 {
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+  }
+  .app h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 4px 0;
+  }
+  .app p,
+  .app li,
+  .app summary {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .app .lead {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .app .eyebrow,
+  .app .garment .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .app label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .app .hint,
+  .app .impact-note,
+  .app .impact-intro {
+    font-size: 11px;
+  }
+
+  .app .primary,
+  .app .secondary {
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .app .text-button {
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .app .examples {
+    margin: 16px 0 24px;
+  }
+  .app .examples button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .app .prompt-box {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .app .home-panels {
+    gap: 12px;
+  }
+  .app .home-panels article,
+  .app .saved-grid article,
+  .app .empty,
+  .app .settings section {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .app .result {
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+  .app .section-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .app .outfit-grid,
+  .app .wardrobe-grid,
+  .app .saved-grid,
+  .app .style-grid,
+  .app .form-grid {
+    gap: 12px;
+  }
+  .app .garment .image {
+    border-radius: 12px;
+  }
+  .app .filters {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .app .mobile-nav {
+    padding-top: 8px;
+  }
+  .app .mobile-nav button {
+    min-height: 56px;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #66534c;
+  }
+  .app .mobile-nav .active {
+    font-weight: 600;
+  }
+}
