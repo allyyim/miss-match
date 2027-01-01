@@ -65,6 +65,23 @@
   .app .modal-backdrop dialog {
     box-shadow: 0 24px 60px -20px rgba(81, 45, 59, .45);
   }
+  .app .result .outfit-actions .feedback-save {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .app .result .outfit-actions .feedback-save:not(:disabled) {
+    background: #721838;
+    border-color: #721838;
+    color: #fff;
+  }
+  .app .result .outfit-actions .feedback-save:disabled {
+    background: #f8e4e8;
+    border-color: #e3b4c1;
+    color: #7a1f40;
+  }
 }
 
 /* Laptops: the studio is one column, so the outfit actions would sit below the doll.

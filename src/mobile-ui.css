@@ -151,9 +151,15 @@
     flex-shrink: 0;
   }
 
-  /* Leave room for the like/dislike panel so all three outfit actions stay visible. */
-  .app .result .outfit-actions .outfit-primary-actions {
-    left: 10px;
-    right: 114px;
+  /* Heart, Not a match and the bookmark share one row in the in-flow feedback panel. */
+  .app .result .outfit-actions .feedback-choices {
+    flex-wrap: nowrap;
+  }
+  .app .result .outfit-actions .feedback-save {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
   }
 }
