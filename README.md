@@ -26,6 +26,8 @@ The About page pairs this story with the supplied founder illustration. Its 320Ã
 
 **miss match** uses fashion-editorial typography, delicate musical-score-inspired dividers and restrained references to movement rather than a literal ballet theme. The shared tokens in `src/design-system.css` define raspberry actions (`--mm-raspberry`), teal accents (`--mm-teal`), warm brown text (`--mm-ink`), neutral surfaces, borders, radius and shadow. `src/editorial-theme.css` adds striped paper framing, a dress-up stage and off-white garment backdrops. Fraunces is bundled locally for display headings under the [SIL Open Font License](public/fraunces-license.txt); body text uses the system sans-serif stack for readability. `src/brandContrast.test.ts` checks selected text and state combinations; it is not a substitute for checking each new foreground/background pairing. Focus indicators must remain visible, and motion must respect reduced-motion preferences.
 
+Two layers sit on top of the shared styles for specific screen sizes. `src/mobile-ui.css` covers phones (up to 767 px), with a bottom navigation bar, compact doll header and a feedback row that fits 320 px screens. `src/desktop-ui.css` covers laptops (from 1025 px), with a wider studio and side-by-side panels. Both load last in `src/main.tsx`, so they override the shared rules at equal specificity.
+
 Settings keeps its native expandable sections and adds a section index: a side index on wider screens and a wrapping index at narrower widths. Links open their target section; profile data, reset confirmation and disclosure controls remain unchanged.
 
 ## Accessibility (WCAG 2.1 AA)
@@ -70,7 +72,7 @@ This is a design target, not a certified audit. Automated checks cover the colou
 1. In **Studio**, describe your plans, mood, weather or a piece you want to wear.
 2. Tap **DRESS ME** or **Generate**.
 3. Swipe the doll's top, bottom or shoes (or use the arrows) to change a piece.
-4. **Save** the look, rate it, or tap **I wore this** after wearing it.
+4. Tap the bookmark icon beside **Love it** and **Not a match** to save the look, rate it, or tap **I wore this** after wearing it.
 
 ## Features
 
@@ -200,6 +202,7 @@ To add a piece, convert its photo to `photo.jpg` (or `photo.png`) in `public/ima
 | Path | Contents |
 | --- | --- |
 | `src/App.tsx` | Pages and navigation |
+| `src/mobile-ui.css`, `src/desktop-ui.css` | Phone (up to 767 px) and laptop (from 1025 px) layers, loaded after the shared styles |
 | `src/closets/` | Profile seed garments and shared asset mappings |
 | `src/photoFits.json` | Cutout-to-Studio image mapping |
 | `src/OutfitAvatar.tsx` | The doll |
