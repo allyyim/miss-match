@@ -65,4 +65,13 @@
   .app .modal-backdrop dialog {
     box-shadow: 0 24px 60px -20px rgba(81, 45, 59, .45);
   }
+  .app .result .outfit-actions .outfit-primary-actions {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
+}
