@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="title desc">
+ <title id="title">Brown floral mesh puff-sleeve top</title>
+ <desc id="desc">Brown floral mesh top with a sweetheart neckline and tie detail, short puff sleeves, a smocked waist and a peplum hem.</desc>
+ <defs>
+  <path id="top" d="M86 52 Q52 46 40 72 Q34 96 52 104 Q70 110 80 98 L76 150 Q72 180 60 206 Q120 214 180 206 Q168 180 164 150 L160 98 Q170 110 188 104 Q206 96 200 72 Q188 46 154 52 Q140 70 120 84 Q100 70 86 52Z"/>
+  <clipPath id="top-clip"><use href="#top"/></clipPath>
+  <pattern id="floral" width="44" height="44" patternUnits="userSpaceOnUse">
+   <g fill="#c98f8a" fill-opacity=".85"><circle cx="12" cy="12" r="4.5"/><circle cx="34" cy="31" r="3.5"/></g>
+   <g fill="#f3e0cf"><circle cx="12" cy="12" r="1.5"/><circle cx="34" cy="31" r="1.2"/></g>
+   <ellipse cx="32" cy="8" rx="4" ry="2.4" transform="rotate(-30 32 8)" fill="#6f5a3a" fill-opacity=".8"/>
+   <ellipse cx="6" cy="36" rx="3.6" ry="2.2" transform="rotate(25 6 36)" fill="#6f5a3a" fill-opacity=".8"/>
+   <path d="M24 2 Q28 6 24 11 M2 20 Q6 16 10 22" fill="none" stroke="#f3e0cf" stroke-opacity=".45" stroke-width=".8"/>
+  </pattern>
+  <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".5" fill="#fff" fill-opacity=".4"/></pattern>
+ </defs>
+ <use href="#top" fill="#5a3229" stroke="#3d211b" stroke-width=".9"/>
+ <g clip-path="url(#top-clip)">
+  <use href="#top" fill="url(#floral)" fill-opacity=".9"/>
+  <use href="#top" fill="url(#mesh)"/>
+  <path d="M60 116 Q120 122 180 116 M62 146 Q120 152 178 146" fill="none" stroke="#e8c3b4" stroke-opacity=".7" stroke-width="1.6"/>
+  <path d="M68 124 Q120 129 172 124 M70 138 Q120 143 170 138" fill="none" stroke="#f3e0cf" stroke-opacity=".35" stroke-width=".8"/>
+  <path d="M60 204 Q120 212 180 204 V214 H60Z" fill="#5a3229" fill-opacity=".85"/>
+  <path d="M60 206 Q120 214 180 206" fill="none" stroke="#e8c3b4" stroke-width="1"/>
+ </g>
+ <path d="M86 52 Q100 70 120 84 Q140 70 154 52" fill="none" stroke="#c9a08c" stroke-width="3"/>
+ <path d="M120 84 Q124 88 120 92" fill="none" stroke="#f3e0cf" stroke-width="1"/>
+ <path d="M120 84 L114 106 M120 84 L126 106" fill="none" stroke="#e8c3b4" stroke-width="1.2"/>
+ <circle cx="120" cy="84" r="2.4" fill="#e8c3b4"/>
+</svg>

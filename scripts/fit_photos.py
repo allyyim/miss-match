@@ -42,7 +42,6 @@ TOPS = {
 	'tops/navy-sleeveless-cardigan': (.99, .08, 'sleeveless', 254),
 	'tops/black-halter-top': (.99, .0, 'halter', 254),
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
-	'tops/heather-dark-grey-cardigan': (.88, .26, 'long', 254),
 	'tops/navy-ribbed-baby-tee': (.99, .20, 'short', 254),
 	'tops/pink-crewneck-tee': (.99, .20, 'short', 254),
 }

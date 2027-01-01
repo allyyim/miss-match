@@ -17,7 +17,8 @@ const photos: Record<string, string> = {
  'brown-boots':'shoes/brown-knee-boots/photo.jpg', 'merlot-shiny-mary-janes':'shoes/brown-mary-janes/photo.webp', 'chocolate-trousers':'bottoms/chocolate-trousers/photo.jpg',
  'taupe-wide-leg-trousers':'bottoms/tan-wide-leg-trousers/photo.jpg', 'merlot-knee-high-block-heel-boots':'shoes/merlot-knee-boots/photo.jpg', 'yellow-knit':'tops/yellow-cashmere-tee/photo.jpg',
  'pale-pink-cropped-poplin-blouse':'tops/pink-poplin-blouse/photo.jpg', 'black-knit':'tops/black-sheer-blouse/photo.jpg', 'black-loafers':'shoes/black-loafers/photo.jpg',
- 'black-high-rise-relaxed-jeans':'bottoms/black-high-rise-relaxed-jeans/photo.jpg', 'levi-725-heritage-bootcut-jeans':'bottoms/levi-725-heritage-bootcut-jeans/photo.png', 'heather-dark-grey-cardigan':'tops/heather-dark-grey-cardigan/photo.jpg', 'navy-ribbed-baby-tee':'tops/navy-ribbed-baby-tee/photo.jpg', 'pink-crewneck-tee':'tops/pink-crewneck-tee/photo.jpg'
+ 'black-high-rise-relaxed-jeans':'bottoms/black-high-rise-relaxed-jeans/photo.jpg', 'levi-725-heritage-bootcut-jeans':'bottoms/levi-725-heritage-bootcut-jeans/photo.png', 'heather-dark-grey-cardigan':'tops/heather-dark-grey-cardigan/photo.jpg', 'navy-ribbed-baby-tee':'tops/navy-ribbed-baby-tee/photo.jpg', 'pink-crewneck-tee':'tops/pink-crewneck-tee/photo.jpg',
+ 'light-birch-satin-squareneck-bustier':'tops/light-birch-satin-squareneck-bustier/photo.jpg', 'pink-floral-mesh-puff-sleeve-top':'tops/pink-floral-mesh-puff-sleeve-top/photo.jpg'
 };
 const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>> = {
  'ivory-shirt': {sleeveLength:'short',neckline:'collared'}, 'blush-blouse': {sleeveLength:'long',neckline:'round'},
@@ -31,7 +32,8 @@ const topConstruction: Record<string, Pick<Garment, 'sleeveLength' | 'neckline'>
  'white-short-sleeve-boatneck': {sleeveLength:'short',neckline:'boatneck'},
  'poolside-cardigan': {sleeveLength:'long',neckline:'round'}, 'plum-cardigan': {sleeveLength:'long',neckline:'round'}, 'oatmeal-cardigan': {sleeveLength:'long',neckline:'round'},
  'navy-tank-cardigan': {sleeveLength:'sleeveless',neckline:'round'}, 'baby-blue-vest': {sleeveLength:'sleeveless',neckline:'v-neck'},
- 'black-halter-top': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-ruffle-tank': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'buttercream-linen-top': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'pink-chenille-polo': {sleeveLength:'short',neckline:'collared'}
+ 'black-halter-top': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-ruffle-tank': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'buttercream-linen-top': {sleeveLength:'sleeveless',neckline:'v-neck'}, 'pink-chenille-polo': {sleeveLength:'short',neckline:'collared'},
+ 'light-birch-satin-squareneck-bustier': {sleeveLength:'sleeveless',neckline:'square'}, 'pink-floral-mesh-puff-sleeve-top': {sleeveLength:'short',neckline:'round'}
 };
 export function sourcePhotoPath(id:string):string|undefined {
  return photos[id]?wardrobeAssetPath(`/images/wardrobe/${photos[id]}`):undefined;

@@ -193,7 +193,7 @@ python scripts/fit_photos.py             # rebuild all fitted layers and the man
 python scripts/fit_photos.py --check     # validate size and coverage
 ```
 
-The first cutout run downloads public model weights into `.cutout-work/`. Keep supplied originals in the appropriate per-piece folder, review new cutouts before publishing, and preserve existing illustrations unless they need updating. The fit command rebuilds every fitted layer and `src/photoFits.json`; check its changes before publishing. When images or styles change, bump the cache version in `public/sw.js`.
+To add a piece, convert its photo to `photo.jpg` (or `photo.png`) in `public/images/wardrobe/<category>/<piece>/`, run `cutout_photos.py --only <category>/<piece>`, then `flatten_cutouts.py`, then `fit_photos.py`. Pieces without a fitted layer still appear, but as an uncalibrated photo placement. Do not commit photos that show a person. The first cutout run downloads public model weights into `.cutout-work/`. Review new cutouts before publishing, and preserve existing illustrations unless they need updating. The fit command rebuilds every fitted layer and `src/photoFits.json`; check its changes before publishing. When images or styles change, bump the cache version in `public/sw.js`.
 
 ## Project layout
 

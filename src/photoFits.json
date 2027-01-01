@@ -95,6 +95,14 @@
     "src": "/images/wardrobe/tops/baby-blue-croquet-vest/fitted.png",
     "category": "top"
   },
+  "/images/wardrobe/tops/navy-ribbed-baby-tee/cutout.png": {
+    "src": "/images/wardrobe/tops/navy-ribbed-baby-tee/fitted.png",
+    "category": "top"
+  },
+  "/images/wardrobe/tops/pink-crewneck-tee/cutout.png": {
+    "src": "/images/wardrobe/tops/pink-crewneck-tee/fitted.png",
+    "category": "top"
+  },
   "/images/wardrobe/bottoms/black-linen-micro-skort/cutout.png": {
     "src": "/images/wardrobe/bottoms/black-linen-micro-skort/fitted.png",
     "category": "bottom"
@@ -141,6 +149,14 @@
   },
   "/images/wardrobe/bottoms/tan-wide-leg-trousers/cutout.png": {
     "src": "/images/wardrobe/bottoms/tan-wide-leg-trousers/fitted.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/bottoms/black-high-rise-relaxed-jeans/cutout.png": {
+    "src": "/images/wardrobe/bottoms/black-high-rise-relaxed-jeans/fitted.png",
+    "category": "bottom"
+  },
+  "/images/wardrobe/bottoms/levi-725-heritage-bootcut-jeans/cutout.png": {
+    "src": "/images/wardrobe/bottoms/levi-725-heritage-bootcut-jeans/fitted.png",
     "category": "bottom"
   },
   "/images/wardrobe/shoes/black-knee-boots/cutout.png": {

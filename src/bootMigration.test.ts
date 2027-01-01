@@ -26,7 +26,7 @@ describe('black knee-high boot consolidation',()=>{
   profile.outfitFeedback={[items.join('|')]:2,[['ivory-shirt','blue-jeans',canonicalId].join('|')]:1};
   ProfileService.save(profile);
   const next=ProfileService.load(id),merged=next.wardrobe.find(g=>g.id===canonicalId)!;
-  expect(next.seedVersion).toBe(45);
+  expect(next.seedVersion).toBe(46);
   expect(next.wardrobe).toHaveLength(demoWardrobe().length);
   expect(next.wardrobe.some(g=>g.id===legacyId)).toBe(false);
   expect(merged).toMatchObject({name:'Black below-knee boots',wears:4,favorite:true,price:130,currency:'USD',demoPrice:false,image:'data:image/my-boots',material:'Leather'});

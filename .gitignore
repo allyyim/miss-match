@@ -8,3 +8,7 @@ dist/
 .vercel/
 .cutout-work/
 __pycache__/
+.agents/
+.claude/
+.codex/
+skills-lock.json
