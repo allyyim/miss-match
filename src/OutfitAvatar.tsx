@@ -164,7 +164,7 @@ export function OutfitAvatar({ top, bottom, shoes, photographic = false, onPhoto
   <g stroke={outline} strokeWidth="1.5" strokeLinejoin="round">
    {topArtwork ? <g className="avatar-reference-top">
     {/sheer|chiffon/.test(topMetadata) && <path className="avatar-reference-camisole" d={camisoleShape} fill={nude} stroke="none"/>}
-    {waistY!==undefined&&<clipPath id={`${patternId}-tuck`}><rect width="240" height={waistY}/><rect y={waistY} width="80" height="320"/><rect x="94.5" y={waistY} width="51" height="320"/><rect x="160" y={waistY} width="80" height="320"/></clipPath>}
+    {waistY!==undefined&&<clipPath id={`${patternId}-tuck`}><rect width="240" height={waistY}/><rect y={waistY} width="80" height="320"/><rect x="160" y={waistY} width="80" height="320"/></clipPath>}
     {photographic ? <g clipPath={waistY===undefined?undefined:`url(#${patternId}-tuck)`}><FittedPhoto item={top} onError={onPhotoError} standIn={<path className="avatar-loading-piece" d={topShape} fill={garmentColor(top)}/>}/></g> : <image href={topArtwork.src} x={topArtwork.x} y={topArtwork.y} width={topArtwork.width} height={topArtwork.height} preserveAspectRatio="none"/>}
    </g> : <>
    <path className="avatar-top" d={topShape} fill={garmentColor(top)}/>

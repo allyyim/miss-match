@@ -1,17 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-labelledby="birch-title birch-description">
- <title id="birch-title">Light Birch Satin Squareneck Bustier</title>
- <desc id="birch-description">Sleeveless light birch satin bustier with a square neckline, a smooth fitted bodice, visible side seams and a narrow hem.</desc>
+ <title id="birch-title">Light Birch Satin Cami with Spaghetti Straps</title>
+ <desc id="birch-description">Light birch satin cami with thin spaghetti straps, a soft cowl neckline dipping slightly at centre front, a fitted bodice, visible side seams and a scalloped lace trim along the hem.</desc>
  <defs>
-  <path id="birch-shape" d="M59 42 L73 36 L73 66 Q120 74 167 66 L167 36 L181 42 Q177 76 179 110 Q180 129 186 139 L186 249 Q120 257 54 249 L54 139 Q60 127 61 108 Q62 75 59 42Z"/>
+  <path id="birch-shape" d="M70 36 L76 36 C88 62 104 80 120 80 C136 80 152 62 164 36 L170 36 Q176 70 178 108 Q181 130 186 140 L186 249 Q120 257 54 249 L54 140 Q59 130 62 108 Q64 70 70 36Z"/>
+  <path id="birch-lace-band" d="M186 222 Q120 230 54 222 L54 242 Q59.5 256.6 65 243.2 Q70.5 257.8 76 244.2 Q81.5 258.6 87 245 Q92.5 259.3 98 245.6 Q103.5 259.8 109 245.9 Q114.5 260 120 246 Q125.5 260 131 245.9 Q136.5 259.8 142 245.6 Q147.5 259.3 153 245 Q158.5 258.6 164 244.2 Q169.5 257.8 175 243.2 Q180.5 256.6 186 242Z"/>
   <clipPath id="birch-clip"><use href="#birch-shape"/></clipPath>
-  <linearGradient id="birch-satin" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#cdbfa2"/><stop offset=".3" stop-color="#f1e8d6"/><stop offset=".55" stop-color="#e6dbc3"/><stop offset="1" stop-color="#b9aa8c"/></linearGradient>
+  <linearGradient id="birch-satin" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#d8ccb4"/><stop offset=".3" stop-color="#efe6d8"/><stop offset=".55" stop-color="#e9dfcc"/><stop offset="1" stop-color="#c2b394"/></linearGradient>
+  <pattern id="birch-lace" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="none" stroke="#b5a586" stroke-opacity=".6" stroke-width=".6"/><path d="M0 0Q4 4 8 0M0 8Q4 4 8 8" fill="none" stroke="#b5a586" stroke-opacity=".35" stroke-width=".5"/></pattern>
  </defs>
  <use href="#birch-shape" fill="url(#birch-satin)" stroke="#a89878" stroke-width="1.1"/>
  <g clip-path="url(#birch-clip)">
-  <path d="M84 96 Q90 150 82 214 M156 96 Q150 150 159 216" fill="none" stroke="#fffaf0" stroke-opacity=".7" stroke-width="1.6"/>
-  <path d="M70 120 Q120 128 170 120" fill="none" stroke="#fffaf0" stroke-opacity=".35" stroke-width=".9"/>
+  <path d="M88 92 Q94 140 86 212 M152 92 Q146 140 155 212" fill="none" stroke="#fffaf0" stroke-opacity=".7" stroke-width="1.6"/>
+  <path d="M100 92 Q110 112 108 140 M140 92 Q130 112 132 140" fill="none" stroke="#a89878" stroke-opacity=".35" stroke-width=".9"/>
+  <path d="M66 116 Q68 180 62 246 M174 116 Q172 180 178 246" fill="none" stroke="#9a8b6f" stroke-opacity=".4" stroke-width=".8"/>
+  <path d="M70 170 Q120 176 170 170" fill="none" stroke="#fffaf0" stroke-opacity=".35" stroke-width=".9"/>
  </g>
- <path d="M73 36 L73 66 Q120 74 167 66 L167 36" fill="none" stroke="#9a8b6f" stroke-width="1.1"/>
- <path d="M74 40 L74 64 Q120 72 166 64 L166 40" fill="none" stroke="#fffaf0" stroke-opacity=".6" stroke-width=".8"/>
- <path d="M55 246 Q120 254 185 246" fill="none" stroke="#9a8b6f" stroke-opacity=".7" stroke-width="1"/>
+ <path d="M73 39 Q70 70 66 104 M167 39 Q170 70 174 104" fill="none" stroke="#fffaf0" stroke-opacity=".6" stroke-width="1"/>
+ <path d="M76 36 C88 62 104 80 120 80 C136 80 152 62 164 36" fill="none" stroke="#9a8b6f" stroke-width="1.1"/>
+ <path d="M80 42 C91 66 106 84 120 84 C134 84 149 66 160 42" fill="none" stroke="#fffaf0" stroke-opacity=".6" stroke-width=".8"/>
+ <use href="#birch-lace-band" fill="#f8f2e7"/>
+ <use href="#birch-lace-band" fill="url(#birch-lace)"/>
+ <path d="M186 222 Q120 230 54 222" fill="none" stroke="#9a8b6f" stroke-opacity=".7" stroke-width="1"/>
+ <use href="#birch-lace-band" fill="none" stroke="#a89878" stroke-width=".8"/>
 </svg>

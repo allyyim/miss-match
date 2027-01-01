@@ -143,19 +143,20 @@ body,.app { background:#faf4ed; }
  .app .style-voice { grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); align-items:start; }
  .style-voice-collage { height:360px; }
 }
-.app .about-clear .about-founder { position:relative; margin:18px 0; padding:clamp(22px,3vw,34px) clamp(16px,4vw,48px); border:1px solid #512d3b; border-radius:4px; background:#512d3b; color:#fff8f1; text-align:center; box-shadow:0 7px 0 #e7c9c7; }
+.app .about-clear .about-founder { position:relative; margin:18px 0; padding:clamp(22px,3vw,34px) clamp(16px,4vw,48px); border:1px solid #512d3b; border-radius:4px; background:#512d3b; color:#fff8f1; text-align:left; box-shadow:0 7px 0 #e7c9c7; }
 .app .about-clear .about-founder::before,.app .about-clear .about-founder::after { content:''; position:absolute; left:0; right:0; height:7px; background:repeating-linear-gradient(90deg,#d9e9e5 0 32px,#e8b3bd 32px 64px,#d7bd77 64px 96px); }
 .app .about-clear .about-founder::before { top:0; }
 .app .about-clear .about-founder::after { bottom:0; }
 .app .about-clear .about-founder .eyebrow { margin-bottom:8px; color:#f5e1e4; }
 .app .about-clear .about-founder h2 { margin:4px 0 10px; color:#fff8f1; font-size:clamp(1.6rem,2.5vw,2.15rem); }
-.app .about-clear .about-founder blockquote { max-width:38ch; margin:0 auto 14px; padding:0; border:0; color:#f5e1e4; font-family:'Fraunces Variable',Georgia,serif; font-size:clamp(1.1rem,1.8vw,1.3rem); line-height:1.35; }
-.founder-content { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,24px); }
-.app .about-clear .about-founder .founder-story { max-width:72ch; margin:0; }
-.founder-illustration { display:block; flex:none; width:clamp(200px,32vw,300px); height:auto; }
-@media (max-width:600px) { .founder-content { flex-direction:column; } .founder-illustration { width:220px; } }
+.app .about-clear .about-founder blockquote { max-width:40ch; margin:0 0 18px; padding:0 0 0 16px; border:0; border-left:3px solid #b27680; color:#f5e1e4; font-family:'Fraunces Variable',Georgia,serif; font-size:clamp(1.1rem,1.8vw,1.3rem); line-height:1.35; }
+.founder-content { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(20px,4vw,48px); }
+.app .about-clear .about-founder .founder-story { max-width:64ch; margin:0; }
+.app .about-clear .about-founder .founder-story p { font-size:1.02rem; line-height:1.65; }
+.founder-illustration { display:block; justify-self:end; width:clamp(200px,28vw,280px); height:auto; filter:drop-shadow(0 10px 14px #2a141d66); }
+@media (max-width:600px) { .founder-content { grid-template-columns:1fr; } .founder-illustration { justify-self:center; width:200px; } }
 .app .about-clear .about-founder p { color:#fff8f1; font-size:1rem; line-height:1.55; }
-.app .about-clear .about-founder p.founder-sign { max-width:72ch; margin:12px auto 0; color:#f5e1e4; font-size:1.05rem; }
+.app .about-clear .about-founder p.founder-sign { margin:14px 0 0; text-align:right; color:#f5e1e4; font-family:'Fraunces Variable',Georgia,serif; font-style:italic; font-size:1.15rem; }
 .founder-heart { display:inline-block; vertical-align:middle; margin-left:3px; transform:rotate(-8deg); }
 .app .about-values section { border-color:#b27680; }
 .app .about-start { background:#e5f1ed; }
