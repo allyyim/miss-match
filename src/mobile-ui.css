@@ -150,4 +150,10 @@
   .app .doll-piece-actions {
     flex-shrink: 0;
   }
+
+  /* Leave room for the like/dislike panel so all three outfit actions stay visible. */
+  .app .result .outfit-actions .outfit-primary-actions {
+    left: 10px;
+    right: 114px;
+  }
 }
