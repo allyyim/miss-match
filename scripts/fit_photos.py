@@ -44,6 +44,7 @@ TOPS = {
 	'tops/baby-blue-croquet-vest': (.99, .08, 'sleeveless', 248),
 	'tops/navy-ribbed-baby-tee': (.99, .20, 'short', 254),
 	'tops/pink-crewneck-tee': (.99, .20, 'short', 254),
+	'tops/light-birch-satin-squareneck-bustier': (.99, .08, 'sleeveless', 254),
 }
 SKIRTS = {'bottoms/black-linen-micro-skort': 312, 'bottoms/floral-midi-skirt': 410, 'bottoms/birch-twirl-skirt': 410, 'bottoms/houndstooth-mini-skirt': 329, 'bottoms/pine-houndstooth-belt-shorts': 326, 'bottoms/brown-beige-plaid-mini-skirt': 329,
 		  'bottoms/denim-mini-skirt': 329, 'bottoms/grey-pleated-micro-skirt': 325}
@@ -498,7 +499,8 @@ def validate(path, category):
 			raise ValueError(f'{path.parent.name}: exposed waist above waistband')
 		if np.mean(a[175*SCALE:225*SCALE, 100*SCALE:140*SCALE] > 150) < .98:
 			raise ValueError(f'{path.parent.name}: insufficient torso coverage')
-		for left, right in [] if 'halter' in path.parent.name else [(88, 98), (142, 152)]:
+		# Halter and strap-only tops leave the shoulders open by design.
+		for left, right in [] if any(word in path.parent.name for word in ('halter', 'bustier')) else [(88, 98), (142, 152)]:
 			if np.mean(a[151*SCALE:159*SCALE, left*SCALE:right*SCALE] > 150) < .95:
 				raise ValueError(f'{path.parent.name}: shoulder does not reach body anchor')
 	if category == 'bottom':
