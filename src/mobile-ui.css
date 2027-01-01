@@ -151,15 +151,8 @@
     flex-shrink: 0;
   }
 
-  /* Heart, Not a match and the bookmark share one row in the in-flow feedback panel. */
+  /* Love it and Not a match share one row in the in-flow feedback panel. */
   .app .result .outfit-actions .feedback-choices {
     flex-wrap: nowrap;
-  }
-  .app .result .outfit-actions .feedback-save {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    justify-content: center;
   }
 }

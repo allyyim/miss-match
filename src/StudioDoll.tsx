@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Heart, X } from 'lucide-react';
+import { Bookmark, Heart, X } from 'lucide-react';
 import type { Category, Garment } from './model';
 import { OutfitAvatar } from './OutfitAvatar';
 import { DollControls } from './DollControls';
@@ -12,10 +12,12 @@ type Props = {
  onChange: (category: Category, direction: -1 | 1) => void;
  badges?: ReactNode;
  persona?: 'petite';
- onFavorite?: (garment: Garment) => void;
-};
+   onFavorite?: (garment: Garment) => void;
+   saved?: boolean;
+   onSave?: () => void;
+ };
 
-export function StudioDoll({items, options, onChange, badges, persona, onFavorite}: Props) {
+export function StudioDoll({items, options, onChange, badges, persona, onFavorite, saved, onSave}: Props) {
  const [active, setActive] = useState<Category>('top');
  const [failures, setFailures] = useState<Record<string, string>>({});
  const activeItem = items.find(item => item.category === active);
@@ -41,7 +43,8 @@ export function StudioDoll({items, options, onChange, badges, persona, onFavorit
    {activeItem && <div className="doll-piece-actions">
     {onFavorite && <button type="button" className="doll-piece-action" aria-label={`Favorite ${activeItem.name}`} aria-pressed={!!activeItem.favorite} onClick={() => onFavorite(activeItem)}><Heart size={18} aria-hidden="true" fill={activeItem.favorite ? 'currentColor' : 'none'}/></button>}
     <button type="button" className="doll-piece-action" aria-label={`Swap out ${activeItem.name}`} disabled={options[active].length < 2} onClick={() => onChange(active, 1)}><X size={18} aria-hidden="true"/></button>
-   </div>}
+    {onSave && <button type="button" className={`doll-piece-action doll-save${saved ? ' is-saved' : ''}`} aria-label={saved ? 'Saved' : 'Save outfit'} title={saved ? 'Saved' : 'Save outfit'} disabled={saved} onClick={onSave}><Bookmark size={18} aria-hidden="true" fill={saved ? 'currentColor' : 'none'}/></button>}
+    </div>}
   </div>
   {alternatives(-1)}
   <div className="doll-swipe">

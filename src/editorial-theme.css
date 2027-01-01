@@ -59,6 +59,7 @@ body,.app { background:#faf4ed; }
 .app .doll-piece-action[aria-pressed="true"] { border-color:#721838; color:#721838; background:#fbe9ef; }
 .app .doll-piece-action:focus-visible { outline:2px solid #721838; outline-offset:2px; }
 .app .doll-piece-action:disabled { opacity:.4; cursor:not-allowed; }
+.app .doll-piece-action.is-saved:disabled { opacity:1; background:#721838; border-color:#721838; color:#fff; }
 @media (hover:none) { .app .doll-piece-action:hover:not(:disabled) { border-color:#b7cfca; color:#512d3b; } .app .doll-piece-action[aria-pressed="true"]:hover:not(:disabled) { border-color:#721838; color:#721838; } }
 .app .result .outfit-actions .outfit-primary-actions { padding:7px; gap:6px; border:1px solid #dbc4bc; border-radius:26px; background:#fffaf6; box-shadow:0 10px 24px #512d3b1a; }
 @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {

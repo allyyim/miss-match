@@ -1,14 +1,13 @@
-import { Bookmark, Check, Heart, RotateCcw, Trash2, Undo2, X } from 'lucide-react';
+import { Heart, RotateCcw, Trash2, Undo2, X } from 'lucide-react';
 
-type Props={liked?:boolean;onRate:(rating:1|-1)=>void;saved?:boolean;onSave?:()=>void;canUndo:boolean;canRestore:boolean;onUndo:()=>void;onRestore:()=>void;onClear:()=>void};
-export function LookFeedback({liked,onRate,saved,onSave,canUndo,canRestore,onUndo,onRestore,onClear}:Props) {
+type Props={liked?:boolean;onRate:(rating:1|-1)=>void;canUndo:boolean;canRestore:boolean;onUndo:()=>void;onRestore:()=>void;onClear:()=>void};
+export function LookFeedback({liked,onRate,canUndo,canRestore,onUndo,onRestore,onClear}:Props) {
  return <>
   <div className="look-feedback" role="group" aria-labelledby="look-feedback-label">
    <p id="look-feedback-label">How does this look feel?</p>
    <div className="feedback-choices">
     <button className="feedback-choice" type="button" aria-pressed={liked===true} onClick={()=>onRate(1)}><Heart size={17} fill={liked?'#c73568':'none'} stroke={liked?'#c73568':'currentColor'} aria-hidden="true"/>Love it</button>
     <button className="feedback-choice" type="button" aria-pressed={liked===false} onClick={()=>onRate(-1)}><X size={17} aria-hidden="true"/>Not a match</button>
-        {onSave&&<button className="feedback-choice feedback-save" type="button" disabled={saved} aria-label={saved?'Saved':'Save outfit'} title={saved?'Saved':'Save outfit'} onClick={onSave}>{saved?<Check size={17} aria-hidden="true"/>:<Bookmark size={17} aria-hidden="true"/>}</button>}
    </div>
   </div>
   <details className="look-options">
