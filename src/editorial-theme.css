@@ -198,6 +198,21 @@ body,.app { background:#faf4ed; }
  .app .result .outfit-actions .outfit-primary-actions .primary:not(:disabled) { border-radius:22px; }
  .app .result .outfit-actions .primary:not(:disabled) { box-shadow:none; }
 }
+/* Mobile (<=767px): readable minimum text sizes, 44px touch targets, and quieter chrome so the screen reads as one task at a time. */
+@media (max-width:767px) {
+ .app .eyebrow,.wardrobe-kicker { font-size:.75rem; letter-spacing:.1em; margin-bottom:10px; }
+ .app .content > .eyebrow::after,.app .about-clear > .eyebrow::after { display:none; }
+ .app .content { padding-top:28px; }
+ .app .lead { font-size:1rem; margin-bottom:20px; }
+ .app .mobile-nav { box-shadow:0 -6px 18px #512d3b0a; }
+ .app .mobile-nav button { min-height:56px; gap:4px; font-size:.72rem; letter-spacing:0; }
+ .app .mobile-nav button svg { width:22px; height:22px; }
+ .app .examples { gap:6px; }
+ .app .examples button { min-height:44px; padding:10px 14px; }
+ .app .examples-heading span { font-size:.75rem; letter-spacing:.1em; }
+ .app .brand small { font-size:.72rem; line-height:1.4; }
+ .app .text-button { min-height:44px; padding:10px 0; }
+}
 @media (forced-colors:active) {
  .app .sidebar { background:Canvas; color:CanvasText; }
  .app .sidebar :is(.brand,.brand i,.brand-icon,nav button,.sidebar-bottom button,.sidebar-bottom p) { color:CanvasText; }
